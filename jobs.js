@@ -18,7 +18,7 @@ h+='<div class="tot">'+ic('ti-user-question','#888780')+'Unassigned: <span class
 h+='<div class="ef" style="margin-top:8px">Shift-click: ×5 · Ctrl/Cmd-click: + takes everyone unassigned, − back to 0</div><div class="act"><button data-a="c">Reset</button><button data-a="a">Auto-balance</button><button data-a="k">Confirm ↗</button></div><div id="jbe" style="font-size:13px;color:var(--text-danger);min-height:16px"></div>';el.innerHTML=h}
 const CK=ev=>{const b=ev.target.closest('button');if(!b)return;const a=b.dataset.a;
 if(a=='c'){j=[D.w,D.g,D.s];draw()}
-else if(a=='a'){const s=Math.min(need(),A),g=Math.min(Math.round(A*.2),A-s);j=[A-s-g,g,s];draw()}
+else if(a=='a'){const s=Math.min(need(),A),g=Math.min(D.g,A-s);j=[A-s-g,g,s];draw()}
 else if(a=='k'){const un=A-j[0]-j[1]-j[2];if(un<0){document.getElementById('jbe').textContent='More jobs than people';return}sendPrompt('Jobs: Workers '+j[0]+', Guards '+j[1]+', Support '+j[2]+(un?', '+un+' unassigned':'')+'.')}
 else{const i=+b.dataset.i,dd=+b.dataset.d,un=A-j[0]-j[1]-j[2];if(ev.ctrlKey||ev.metaKey)j[i]=dd<0?0:j[i]+Math.max(0,un);else j[i]=Math.max(0,j[i]+dd*Math.min(ev.shiftKey?5:1,dd>0?Math.max(un,0):j[i]));draw()}};
 el.addEventListener('click',e=>{if(SUP){SUP=false;return}CK(e)});HOLD(el,CK);
