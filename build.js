@@ -1,5 +1,9 @@
 window.BM=function(D){
-const css='.w{font-size:14px;padding:4px 0}.hd{font-size:13px;color:var(--text-secondary);margin:14px 0 4px}.row{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:0.5px solid var(--border)}.tx{flex:1;min-width:0}.nm{font-size:14px;color:var(--text-primary)}.ef{font-size:12px;color:var(--text-secondary);line-height:1.5}.q{display:flex;align-items:center;gap:6px;flex:none}.q button{width:30px;height:30px;padding:0;display:flex;align-items:center;justify-content:center}.v{min-width:52px;text-align:center;font-size:13px}.ok{font-size:12px;color:var(--text-success);flex:none}.d{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:middle;border:0.5px solid var(--border-strong)}.s{display:inline-block;margin:0 3px 0 7px;vertical-align:middle}.fe{width:9px;height:9px;background:#5F5E5A;border-radius:2px}.cu{width:7px;height:7px;background:#E8853A;transform:rotate(45deg)}.wd{width:12px;height:7px;background:#8B5A2B;border-radius:4px}.st{width:10px;height:8px;background:#9C9A92;border-radius:50% 40% 55% 45%}.tot{margin-top:14px;padding:12px;border-radius:12px;background:var(--bg-neutral);font-size:13px;line-height:1.8}.neg{color:var(--text-danger)}.act{display:flex;gap:8px;margin-top:10px}';
+let SUP=false;const HOLD=(R,CK)=>{let t=0,iv=0,rep=false;const stop=()=>{clearTimeout(t);clearInterval(iv);if(rep)SUP=true;rep=false};
+R.addEventListener('pointerdown',e=>{const b=e.target.closest('button[data-d]');if(!b||e.ctrlKey||e.metaKey)return;const q='button[data-a="'+b.dataset.a+'"][data-i="'+b.dataset.i+'"][data-d="'+b.dataset.d+'"]',sh=e.shiftKey;
+t=setTimeout(()=>{rep=true;let n=0;const tick=()=>{const x=R.querySelector(q);if(!x||x.style.visibility=='hidden'){stop();return}CK({target:x,shiftKey:sh});n++;iv=setTimeout(tick,n<8?120:n<20?60:30)};tick()},400)});
+['pointerup','pointercancel','pointerleave'].forEach(x=>R.addEventListener(x,stop));R.addEventListener('contextmenu',e=>{if(e.target.closest('button[data-d]'))e.preventDefault()})};
+const css='.w{font-size:14px;padding:4px 0}.hd{font-size:13px;color:var(--text-secondary);margin:14px 0 4px}.row{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:0.5px solid var(--border)}.tx{flex:1;min-width:0}.nm{font-size:14px;color:var(--text-primary)}.ef{font-size:12px;color:var(--text-secondary);line-height:1.5}.q{display:flex;align-items:center;gap:6px;flex:none}.q button{flex:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:manipulation;width:30px;height:30px;padding:0;display:flex;align-items:center;justify-content:center}.v{min-width:52px;text-align:center;font-size:13px}.ok{font-size:12px;color:var(--text-success);flex:none}.d{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:middle;border:0.5px solid var(--border-strong)}.s{display:inline-block;margin:0 3px 0 7px;vertical-align:middle}.fe{width:9px;height:9px;background:#5F5E5A;border-radius:2px}.cu{width:7px;height:7px;background:#E8853A;transform:rotate(45deg)}.wd{width:12px;height:7px;background:#8B5A2B;border-radius:4px}.st{width:10px;height:8px;background:#9C9A92;border-radius:50% 40% 55% 45%}.tot{margin-top:14px;padding:12px;border-radius:12px;background:var(--bg-neutral);font-size:13px;line-height:1.8}.neg{color:var(--text-danger)}.act{display:flex;gap:8px;margin-top:10px}';
 const se=document.createElement('style');se.textContent=css;document.head.appendChild(se);
 const K=['fe','cu','wd','st'],NM=['Iron','Copper','Wood','Stone'],G={c:[.5,1,'#2C2C2A'],m:[1,2,'#D3D1C7'],u:[1.5,3,'#639922'],r:[2,4,'#378ADD'],e:[3,5,'#7F77DD'],l:[4,6,'#EF9F27']};
 const F=v=>Number.isInteger(v)?v.toLocaleString():v.toFixed(2);
@@ -36,11 +40,12 @@ if(!p.length){e.textContent='Pick something first';return}
 if(!afford(o)){e.textContent='Not enough materials for this order';return}
 sendPrompt(p.join('. ')+'. Total: '+o.t.slice(0,4).map((v,i)=>v+' '+NM[i]).join(', ')+(o.t[4]?', '+o.t[4]+' GP':'')+'.')}
 const fits=()=>{const o=tot();return afford(o)&&o.sl<=D.sl&&o.rf<=D.rf};
-app.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;const a=b.dataset.a,i=+b.dataset.i,d=+b.dataset.d,J=ev.ctrlKey||ev.metaKey,S=ev.shiftKey?10:1;
+const CK=ev=>{const b=ev.target.closest('button');if(!b)return;const a=b.dataset.a,i=+b.dataset.i,d=+b.dataset.d,J=ev.ctrlKey||ev.metaKey,S=ev.shiftKey?10:1;
 if(a=='b'){const mx=D.B[i][6];if(J){if(d<0)bq[i]=0;else while(bq[i]<mx){bq[i]++;if(!fits()){bq[i]--;break}}}else bq[i]=Math.max(0,Math.min(mx,bq[i]+d*S))}
 else if(a=='u'){const u=D.U[i];if(J){if(d<0)ut[i]=u[3];else while(ut[i]<99){ut[i]++;if(!fits()){ut[i]--;break}}}else ut[i]=Math.max(u[3],Math.min(99,ut[i]+d*S))}
 else if(a=='l')lv=Math.max(0,Math.min(1,lv+d));
 else if(a=='c'){bq=D.B.map(()=>0);ut=D.U.map(u=>u[3]);lv=0}
 else if(a=='k'){conf();return}
-draw()});
+draw()};
+app.addEventListener('click',e=>{if(SUP){SUP=false;return}CK(e)});HOLD(app,CK);
 draw()};
