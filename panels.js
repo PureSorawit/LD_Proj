@@ -12,16 +12,16 @@ return full?[['{co}Coal',F(c[0])+' / '+F(c[1]),c[2]+' parked · '+c[3]+'/h movin
 :[['{co}Coal',F(c[0])+' / '+F(c[1]),lw(dc,'~'+dc+' days')],['{wa}Water',F(w[0])+' / '+F(w[1])+' L',lw(dw,'~'+dw+' days')],['{fo}Food ('+f[3]+')','~'+F(f[0])+' kg',lw(df,'~'+df+' days')]]}
 let h='';
 if(D.h)h+='<div class="ln" style="margin-top:0;color:var(--text-secondary)">'+I(D.h)+'</div>';
-if(t=='res'){h+='<div class="ln">Cargo: '+F(D.cg[0])+' / '+F(D.cg[1])+'</div>';
+if(t=='res'){h+='<div class="ln">'+I('{i:package:brown}')+'Cargo: '+F(D.cg[0])+' / '+F(D.cg[1])+'</div>';
 h+=tb('Materials',['','Have','Today','Notes'],MAT.map((m,i)=>[m,D.R[i],D.td[i]||'—',D.nt[i]||'']));
 h+=tb('Supplies',['','Have','Per day','Lasts'],sup(1));
 h+=tb('Special items',['Item','Notes'],D.it);
-h+='<div class="ln">Gate Marks: '+F(D.gm)+' · Rake\'s GP: '+F(D.gp)+'</div>'}
+h+='<div class="ln">'+I('{i:coins:amber}')+'Gate Marks: '+F(D.gm)+' · '+I('{i:sparkles:purple}')+'Rake\'s GP: '+F(D.gp)+'</div>'}
 else if(t=='status'){const T=D.tr;
-h+=tb('Train',[],[['Hull',T[0]+'% (max '+T[1]+'%)'],['Carriages',T[2]+' / '+T[3]],['Power',T[4]+' / '+T[5]+' kW peak']].concat(D.dmg?[['Damaged',D.dmg]]:[]));
+h+=tb('Train',[],[['{i:shield:blue}Hull',T[0]+'% (max '+T[1]+'%)'],['{i:train:gray}Carriages',T[2]+' / '+T[3]],['{i:bolt:amber}Power',T[4]+' / '+T[5]+' kW peak']].concat(D.dmg?[['{i:alert-triangle:red}Damaged',D.dmg]]:[]));
 h+=tb('Supplies',[],sup(0));
-h+=tb('Materials',[],MAT.map((m,i)=>[m,D.R[i]]).concat([['Cargo',F(D.cg[0])+' / '+F(D.cg[1])]]));
-const P=D.pp;h+=tb('People',[],[['Named crew',P[0]],['Population',P[1]],['Morale',P[2]],['Berths',P[3]+' / '+P[4]+(P[3]>=P[4]?' [!full]':'')]]);
+h+=tb('Materials',[],MAT.map((m,i)=>[m,D.R[i]]).concat([['{i:package:brown}Cargo',F(D.cg[0])+' / '+F(D.cg[1])]]));
+const P=D.pp;h+=tb('People',[],[['{i:users:purple}Named crew',P[0]],['{i:users-group:teal}Population',P[1]],['{i:'+({Low:'mood-sad:red',Steady:'mood-neutral:amber',High:'mood-smile:green'}[P[2]]||'mood-neutral:amber')+'}Morale',P[2]],['{i:bed:brown}Berths',P[3]+' / '+P[4]+(P[3]>=P[4]?' [!full]':'')]]);
 h+='<div class="ln">'+I(D.rk)+'</div>'}
 else{(D.s||[]).forEach(x=>h+=tb(x[0],x[1],x[2]))}
 if(D.n)h+='<div class="ln">'+I(D.n)+'</div>';
