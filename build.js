@@ -12,7 +12,7 @@ const app=document.getElementById('app');
 let bq=D.B.map(()=>0),ut=D.U.map(u=>u[3]),lv=0;
 function uc(u,t){const o=[0,0,0,0,0],g=G[u[1]];for(let n=u[3];n<t;n++){u[2].forEach((v,k)=>o[k]+=Math.round((v||0)*n*g[0]));if(n+1>u[4])o[4]+=g[1]*(n+1-u[4])}return o}
 function cs(c){let h='';K.forEach((k,i)=>{if(c[i])h+='<span class="s '+k+'"></span>'+F(c[i])});if(c[4])h+=' · '+c[4]+' GP';return h}
-const TY={k:['Kinetic','ti-bullet','#B4B2A9'],f:['Fire','ti-flame','#D85A30'],e:['Energy','ti-bolt','#EF9F27'],c:['Corrosive','ti-droplet','#639922'],r:['Resonant','ti-wave-sine','#7F77DD'],lure:['Lure','ti-target-arrow','#1D9E75'],stun:['Stun','ti-bell-ringing','#7F77DD']};
+const TY={k:['Kinetic','ti-focus-2','#B4B2A9'],f:['Fire','ti-flame','#D85A30'],e:['Energy','ti-bolt','#EF9F27'],c:['Corrosive','ti-droplet','#639922'],r:['Resonant','ti-wave-sine','#7F77DD'],lure:['Lure','ti-target-arrow','#1D9E75'],stun:['Stun','ti-bell-ringing','#7F77DD']};
 const cw=c=>{const t=TY[c[0]]||['?','ti-help','#B4B2A9'];return '<div class="ef"><i class="ti '+t[1]+'" aria-hidden="true" style="color:'+t[2]+'"></i> '+t[0]+(c[1]?' · '+c[1]:'')+(c[2]?' · '+c[2]:'')+'</div>'};
 const ca='<div class="ef"><i class="ti ti-shield" aria-hidden="true" style="color:#378ADD"></i> Blocks all damage types equally</div>';
 const dot=g=>'<span class="d" style="background:'+G[g][2]+'"></span>';
