@@ -10,9 +10,9 @@ function draw(){const un=A-j[0]-j[1]-j[2],nd=need();
 const ef=[ore()+' ore/h hand mining'+(j[0]>D.tools?' · only '+D.tools+' have tools':'')+(D.wx?' · '+D.wx:''),watch(),'need '+nd+' for '+(D.pop+1)+' people'+(j[2]<nd?' · short':'')];
 let h='';N.forEach((n,i)=>{h+='<div class="row"><div class="tx">'+n+'<div class="ef">'+ef[i]+'</div></div>'+q(i)+'</div>'});
 h+='<div class="tot">Unassigned: <span class="'+(un<0?'neg':'')+'">'+un+'</span>'+(D.ex?' · resting/injured: '+D.ex:'')+'<br>'+(j[2]<nd?'<span class="neg">Support short: morale drops one step</span>':'Morale: no penalty from jobs')+'</div>';
-h+='<div class="act"><button data-a="a">Auto-balance</button><button data-a="k">Confirm ↗</button></div><div id="jbe" style="font-size:13px;color:var(--text-danger);min-height:16px"></div>';el.innerHTML=h}
+h+='<div class="ef" style="margin-top:8px">Shift-click: ×5 · Ctrl/Cmd-click: + takes everyone unassigned, − back to 0</div><div class="act"><button data-a="a">Auto-balance</button><button data-a="k">Confirm ↗</button></div><div id="jbe" style="font-size:13px;color:var(--text-danger);min-height:16px"></div>';el.innerHTML=h}
 el.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;const a=b.dataset.a;
 if(a=='a'){const s=Math.min(need(),A),g=Math.min(Math.round(A*.2),A-s);j=[A-s-g,g,s];draw()}
 else if(a=='k'){const un=A-j[0]-j[1]-j[2];if(un<0){document.getElementById('jbe').textContent='More jobs than people';return}sendPrompt('Jobs: Workers '+j[0]+', Guards '+j[1]+', Support '+j[2]+(un?', '+un+' unassigned':'')+'.')}
-else{const i=+b.dataset.i;j[i]=Math.max(0,j[i]+(+b.dataset.d));draw()}});
+else{const i=+b.dataset.i,dd=+b.dataset.d,un=A-j[0]-j[1]-j[2];if(ev.ctrlKey||ev.metaKey)j[i]=dd<0?0:j[i]+Math.max(0,un);else j[i]=Math.max(0,j[i]+dd*Math.min(ev.shiftKey?5:1,dd>0?Math.max(un,0):j[i]));draw()}});
 draw()};
