@@ -1,0 +1,18 @@
+window.JB=function(D){
+if(!document.getElementById('jb-css')){const se=document.createElement('style');se.id='jb-css';se.textContent='.jb{font-size:14px;padding:4px 0}.jb .row{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:0.5px solid var(--border)}.jb .tx{flex:1;min-width:0}.jb .ef{font-size:12px;color:var(--text-secondary);line-height:1.5}.jb .q{display:flex;align-items:center;gap:6px;flex:none}.jb .q button{width:30px;height:30px;padding:0;display:flex;align-items:center;justify-content:center}.jb .v{min-width:32px;text-align:center;font-size:14px}.jb .tot{margin-top:14px;padding:12px;border-radius:12px;background:var(--bg-neutral);font-size:13px;line-height:1.8}.jb .neg{color:var(--text-danger)}.jb .act{display:flex;gap:8px;margin-top:10px}';document.head.appendChild(se)}
+const el=document.getElementById('jb');el.className='jb';
+const N=['Workers','Guards','Support'],A=D.pop-(D.ex||0);let j=[D.w,D.g,D.s];
+const need=()=>Math.ceil((D.pop+1)/(D.per||8));
+const ore=()=>Math.round(Math.min(j[0],D.tools)*D.mine[0]*D.mine[1]*D.mine[2]);
+const watch=()=>{for(const x of D.gd)if(j[1]>=x[0])return x[1];return 'no watch'};
+const q=i=>'<div class="q"><button aria-label="Less" data-i="'+i+'" data-d="-1"><i class="ti ti-minus"></i></button><span class="v">'+j[i]+'</span><button aria-label="More" data-i="'+i+'" data-d="1"><i class="ti ti-plus"></i></button></div>';
+function draw(){const un=A-j[0]-j[1]-j[2],nd=need();
+const ef=[ore()+' ore/h hand mining'+(j[0]>D.tools?' · only '+D.tools+' have tools':'')+(D.wx?' · '+D.wx:''),watch(),'need '+nd+' for '+(D.pop+1)+' people'+(j[2]<nd?' · short':'')];
+let h='';N.forEach((n,i)=>{h+='<div class="row"><div class="tx">'+n+'<div class="ef">'+ef[i]+'</div></div>'+q(i)+'</div>'});
+h+='<div class="tot">Unassigned: <span class="'+(un<0?'neg':'')+'">'+un+'</span>'+(D.ex?' · resting/injured: '+D.ex:'')+'<br>'+(j[2]<nd?'<span class="neg">Support short: morale drops one step</span>':'Morale: no penalty from jobs')+'</div>';
+h+='<div class="act"><button data-a="a">Auto-balance</button><button data-a="k">Confirm ↗</button></div><div id="jbe" style="font-size:13px;color:var(--text-danger);min-height:16px"></div>';el.innerHTML=h}
+el.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;const a=b.dataset.a;
+if(a=='a'){const s=Math.min(need(),A),g=Math.min(Math.round(A*.2),A-s);j=[A-s-g,g,s];draw()}
+else if(a=='k'){const un=A-j[0]-j[1]-j[2];if(un<0){document.getElementById('jbe').textContent='More jobs than people';return}sendPrompt('Jobs: Workers '+j[0]+', Guards '+j[1]+', Support '+j[2]+(un?', '+un+' unassigned':'')+'.')}
+else{const i=+b.dataset.i;j[i]=Math.max(0,j[i]+(+b.dataset.d));draw()}});
+draw()};
