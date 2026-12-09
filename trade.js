@@ -12,7 +12,7 @@ let b=D.buy.map(()=>0),s=D.sell.map(()=>0);
 function calc(){let g=D.gm,c=D.cg[0];D.buy.forEach((x,i)=>{g-=b[i]*x[1];c+=b[i]*(x[4]==null?1:x[4])});D.sell.forEach((x,i)=>{g+=s[i]*x[1];c-=s[i]*(x[3]==null?1:x[3])});return{g,c}}
 const mx=(a,i)=>(a=='b'?D.buy[i]:D.sell[i])[2];const hid=x=>x?' style="visibility:hidden"':'';const q=(a,i,v)=>'<div class="q"><button aria-label="Less" data-a="'+a+'" data-i="'+i+'" data-d="-1"'+hid(v<=0)+'><i class="ti ti-minus"></i></button><input type="number" min="0" data-a="'+a+'" data-i="'+i+'" value="'+v+'"><button aria-label="More" data-a="'+a+'" data-i="'+i+'" data-d="1"'+hid(v>=mx(a,i))+'><i class="ti ti-plus"></i></button></div>';
 const vis=(box,a,i,v)=>{const bs=box.querySelectorAll('button');bs[0].style.visibility=v<=0?'hidden':'';bs[1].style.visibility=v>=mx(a,i)?'hidden':''};
-function draw(){let h='<div class="ef">'+esc(D.shop)+' · accepts '+esc(D.acc||cur)+(D.need?' · short of: '+esc(D.need):'')+'</div><div class="hd">Buy</div>';
+function draw(){let h='<div class="ef" style="min-height:32px;display:flex;align-items:center;padding-right:48px">'+esc(D.shop)+' · accepts '+esc(D.acc||cur)+(D.need?' · short of: '+esc(D.need):'')+'</div><div class="hd">Buy</div>';
 D.buy.forEach((x,i)=>{h+='<div class="row"><div class="tx">'+esc(x[0])+'<div class="ef">'+F(x[1])+' '+cur+' each · stock '+F(x[2])+' · you own '+F(x[3])+'</div></div>'+q('b',i,b[i])+'</div>'});
 h+='<div class="hd">Sell</div>';
 D.sell.forEach((x,i)=>{h+='<div class="row"><div class="tx">'+esc(x[0])+'<div class="ef">they pay '+F(x[1])+' '+cur+' each · you own '+F(x[2])+'</div></div>'+q('s',i,s[i])+'</div>'});

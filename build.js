@@ -22,7 +22,7 @@ D.B.forEach((b,i)=>{const n=bq[i];if(!n)return;b[2].forEach((v,k)=>t[k]+=(v||0)*
 D.U.forEach((u,i)=>{uc(u,ut[i]).forEach((v,k)=>t[k]+=v);if(u[7])sup+=u[7]*(ut[i]-u[3])});
 if(lv)D.lv[1].forEach((v,k)=>t[k]+=v||0);return{t,sl,rf,pw,sup}}
 const afford=o=>K.every((k,i)=>D.R[i]>=o.t[i])&&D.gp>=o.t[4];
-function draw(){const L=D.lv;let h='<div class="hd">Train level</div><div class="row"><div class="tx"><div class="nm">Level up Celestia · Lv '+(L[0]-1)+' → '+L[0]+'</div><div class="ef">'+L[2]+'</div><div class="ef">'+cs(L[1])+'</div></div>'+q('l',0,lv?'Lv '+L[0]:'—',!lv,lv>=1)+'</div><div class="hd">Build</div>';
+function draw(){const L=D.lv;let h='<div class="hd" style="height:32px;display:flex;align-items:center;margin-top:0;padding-right:48px">Train level</div><div class="row"><div class="tx"><div class="nm">Level up Celestia · Lv '+(L[0]-1)+' → '+L[0]+'</div><div class="ef">'+L[2]+'</div><div class="ef">'+cs(L[1])+'</div></div>'+q('l',0,lv?'Lv '+L[0]:'—',!lv,lv>=1)+'</div><div class="hd">Build</div>';
 D.B.forEach((b,i)=>{h+='<div class="row"><div class="tx"><div class="nm">'+dot(b[1])+b[0]+' <span class="ef">· '+(b[3]=='s'?b[4]+' slot'+(b[4]>1?'s':''):'roof')+'</span></div><div class="ef">'+b[5]+'</div>'+(b[8]?cw(b[8]):'')+'<div class="ef">'+cs(b[2])+'</div></div>'+(b[6]?q('b',i,bq[i],!bq[i],bq[i]>=b[6]):'<span class="ef">at cap</span>')+'</div>'});
 D.W.split('|').forEach(n=>{h+='<div class="row"><div class="tx"><div class="nm">'+n+'</div></div><span class="ok"><i class="ti ti-check"></i> Built · train-wide</span></div>'});
 h+='<div class="hd">Upgrade</div>';

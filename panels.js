@@ -11,7 +11,7 @@ function sup(full){const c=D.co,w=D.wa,f=D.fo,dc=Math.floor(c[0]/c[2]),dw=r1(w[0
 return full?[['{co}Coal',F(c[0])+' / '+F(c[1]),c[2]+' parked · '+c[3]+'/h moving',lw(dc,'~'+dc+' days parked')+' · ~'+Math.floor(c[0]/c[3])+' h moving'],['{wa}Water',F(w[0])+' / '+F(w[1])+' L','~'+w[2]+' L',lw(dw,'~'+dw+' days')],['{fo}Food ('+f[3]+')','~'+F(f[0])+' kg','−'+f[1]+' eaten · +'+f[2]+' grown',lw(df,'~'+df+' days')+(f[4]?' ('+f[4]+')':'')]]
 :[['{co}Coal',F(c[0])+' / '+F(c[1]),lw(dc,'~'+dc+' days')],['{wa}Water',F(w[0])+' / '+F(w[1])+' L',lw(dw,'~'+dw+' days')],['{fo}Food ('+f[3]+')','~'+F(f[0])+' kg',lw(df,'~'+df+' days')]]}
 let h='';
-if(D.h)h+='<div class="ln" style="margin-top:0;color:var(--text-secondary)">'+I(D.h)+'</div>';
+h+='<div style="height:32px;display:flex;align-items:center;padding-right:48px;color:var(--text-secondary)">'+I(D.h||'')+'</div>';
 if(t=='res'){h+='<div class="ln">'+I('{i:package:brown}')+'Cargo: '+F(D.cg[0])+' / '+F(D.cg[1])+'</div>';
 h+=tb('Materials',['','Have','Today','Notes'],MAT.map((m,i)=>[m,D.R[i],D.td[i]||'—',D.nt[i]||'']));
 h+=tb('Supplies',['','Have','Per day','Lasts'],sup(1));
