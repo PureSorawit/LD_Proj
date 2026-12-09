@@ -5,7 +5,7 @@ const N=['Workers','Guards','Support'],A=D.pop-(D.ex||0);let j=[D.w,D.g,D.s];
 const need=()=>Math.ceil((D.pop+1)/(D.per||8));
 const ore=()=>Math.round(Math.min(j[0],D.tools)*D.mine[0]*D.mine[1]*D.mine[2]);
 const watch=()=>{for(const x of D.gd)if(j[1]>=x[0])return x[1];return 'no watch'};
-const q=i=>'<div class="q"><button aria-label="Less" data-i="'+i+'" data-d="-1"><i class="ti ti-minus"></i></button><span class="v">'+j[i]+'</span><button aria-label="More" data-i="'+i+'" data-d="1"><i class="ti ti-plus"></i></button></div>';
+const hid=x=>x?' style="visibility:hidden"':'';const q=i=>{const un=A-j[0]-j[1]-j[2];return '<div class="q"><button aria-label="Less" data-i="'+i+'" data-d="-1"'+hid(j[i]<=0)+'><i class="ti ti-minus"></i></button><span class="v">'+j[i]+'</span><button aria-label="More" data-i="'+i+'" data-d="1"'+hid(un<=0)+'><i class="ti ti-plus"></i></button></div>'};
 function draw(){const un=A-j[0]-j[1]-j[2],nd=need();
 const ef=[ore()+' ore/h hand mining'+(j[0]>D.tools?' · only '+D.tools+' have tools':'')+(D.wx?' · '+D.wx:''),watch(),'need '+nd+' for '+(D.pop+1)+' people'+(j[2]<nd?' · short':'')];
 let h='';N.forEach((n,i)=>{h+='<div class="row"><div class="tx">'+n+'<div class="ef">'+ef[i]+'</div></div>'+q(i)+'</div>'});

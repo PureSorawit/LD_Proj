@@ -6,7 +6,8 @@ const F=v=>(Math.round(v*10)/10).toLocaleString();
 const cur=D.cur||'GM';
 let b=D.buy.map(()=>0),s=D.sell.map(()=>0);
 function calc(){let g=D.gm,c=D.cg[0];D.buy.forEach((x,i)=>{g-=b[i]*x[1];c+=b[i]*(x[4]==null?1:x[4])});D.sell.forEach((x,i)=>{g+=s[i]*x[1];c-=s[i]*(x[3]==null?1:x[3])});return{g,c}}
-const q=(a,i,v)=>'<div class="q"><button aria-label="Less" data-a="'+a+'" data-i="'+i+'" data-d="-1"><i class="ti ti-minus"></i></button><input type="number" min="0" data-a="'+a+'" data-i="'+i+'" value="'+v+'"><button aria-label="More" data-a="'+a+'" data-i="'+i+'" data-d="1"><i class="ti ti-plus"></i></button></div>';
+const mx=(a,i)=>(a=='b'?D.buy[i]:D.sell[i])[2];const hid=x=>x?' style="visibility:hidden"':'';const q=(a,i,v)=>'<div class="q"><button aria-label="Less" data-a="'+a+'" data-i="'+i+'" data-d="-1"'+hid(v<=0)+'><i class="ti ti-minus"></i></button><input type="number" min="0" data-a="'+a+'" data-i="'+i+'" value="'+v+'"><button aria-label="More" data-a="'+a+'" data-i="'+i+'" data-d="1"'+hid(v>=mx(a,i))+'><i class="ti ti-plus"></i></button></div>';
+const vis=(box,a,i,v)=>{const bs=box.querySelectorAll('button');bs[0].style.visibility=v<=0?'hidden':'';bs[1].style.visibility=v>=mx(a,i)?'hidden':''};
 function draw(){let h='<div class="ef">'+esc(D.shop)+' · accepts '+esc(D.acc||cur)+(D.need?' · short of: '+esc(D.need):'')+'</div><div class="hd">Buy</div>';
 D.buy.forEach((x,i)=>{h+='<div class="row"><div class="tx">'+esc(x[0])+'<div class="ef">'+F(x[1])+' '+cur+' each · stock '+F(x[2])+' · you own '+F(x[3])+'</div></div>'+q('b',i,b[i])+'</div>'});
 h+='<div class="hd">Sell</div>';
@@ -15,10 +16,10 @@ el.innerHTML=h+'<div class="tot" id="trt"></div><div class="act"><button data-a=
 function tot(){const o=calc();document.getElementById('trt').innerHTML=cur+': '+F(D.gm)+' → <span class="'+(o.g<0?'neg':'')+'">'+F(o.g)+'</span><br>Cargo: '+F(D.cg[0])+' → <span class="'+(o.c>D.cg[1]?'neg':'')+'">'+F(o.c)+'</span> / '+F(D.cg[1])+'<br><span style="color:var(--text-'+(o.g<0||o.c>D.cg[1]?'danger':'secondary')+')">'+(o.g<0?'Short by '+F(-o.g)+' '+cur:o.c>D.cg[1]?'Not enough cargo space':'Deal possible')+'</span>'}
 function set(a,i,v){const x=a=='b'?D.buy[i]:D.sell[i],mx=a=='b'?x[2]:x[2];v=Math.max(0,Math.min(mx,Math.round(v)||0));(a=='b'?b:s)[i]=v;return v}
 el.addEventListener('click',ev=>{const bt=ev.target.closest('button');if(!bt)return;const a=bt.dataset.a,i=+bt.dataset.i;
-if(a=='b'||a=='s'){const x=a=='b'?D.buy[i]:D.sell[i],st=x[5]||(a=='s'?x[4]:0)||10;const v=set(a,i,(a=='b'?b:s)[i]+(+bt.dataset.d)*st);bt.parentNode.querySelector('input').value=v;tot()}
+if(a=='b'||a=='s'){const x=a=='b'?D.buy[i]:D.sell[i],st=x[5]||(a=='s'?x[4]:0)||10;const v=set(a,i,(a=='b'?b:s)[i]+(+bt.dataset.d)*st);bt.parentNode.querySelector('input').value=v;vis(bt.parentNode,a,i,v);tot()}
 else if(a=='c'){b=b.map(()=>0);s=s.map(()=>0);draw()}
 else if(a=='k'){const o=calc(),e=document.getElementById('tre'),p=[];D.buy.forEach((x,i)=>{if(b[i])p.push('buy '+b[i]+' '+x[0]+' ('+F(b[i]*x[1])+' '+cur+')')});D.sell.forEach((x,i)=>{if(s[i])p.push('sell '+s[i]+' '+x[0]+' (+'+F(s[i]*x[1])+' '+cur+')')});
 if(!p.length){e.textContent='Pick something first';return}if(o.g<0){e.textContent='Not enough '+cur;return}if(o.c>D.cg[1]){e.textContent='Not enough cargo space';return}
 sendPrompt('Trade with '+D.shop+': '+p.join(', ')+'. '+cur+' '+F(D.gm)+' → '+F(o.g)+'.')}});
-el.addEventListener('change',ev=>{const t=ev.target;if(t.tagName!='INPUT')return;t.value=set(t.dataset.a,+t.dataset.i,+t.value);tot()});
+el.addEventListener('change',ev=>{const t=ev.target;if(t.tagName!='INPUT')return;t.value=set(t.dataset.a,+t.dataset.i,+t.value);vis(t.parentNode,t.dataset.a,+t.dataset.i,+t.value);tot()});
 draw()};

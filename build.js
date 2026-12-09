@@ -8,19 +8,25 @@ const app=document.getElementById('app');
 let bq=D.B.map(()=>0),ut=D.U.map(u=>u[3]),lv=0;
 function uc(u,t){const o=[0,0,0,0,0],g=G[u[1]];for(let n=u[3];n<t;n++){u[2].forEach((v,k)=>o[k]+=Math.round((v||0)*n*g[0]));if(n+1>u[4])o[4]+=g[1]*(n+1-u[4])}return o}
 function cs(c){let h='';K.forEach((k,i)=>{if(c[i])h+='<span class="s '+k+'"></span>'+F(c[i])});if(c[4])h+=' · '+c[4]+' GP';return h}
+const TY={k:'Kinetic',f:'Fire',e:'Energy',c:'Corrosive',r:'Resonant'},TI={k:'ti-bullet',f:'ti-flame',e:'ti-bolt',c:'ti-droplet',r:'ti-wave-sine'};
+const ML=(e,d)=>e>=d+2?'devastating':e>=d?'full':e==d-1?'half':'weak pts';
+const FO=D.foes||[];
+const wv=(t,a)=>FO.map(f=>{const e=Math.min(a,D.sv)+(f[2]==t?1:0)-(f[3]==t?1:0);return [f,e]});
+const cw=(t,r,a0,a1)=>{let h='<div class="ef"><i class="ti '+TI[t]+'" aria-hidden="true"></i> '+TY[t]+(r?' · '+r:'')+'</div>';if(FO.length){const A=wv(t,a0),B=a1==null?null:wv(t,a1);h+='<div class="ef">vs '+A.map((x,i)=>x[0][0]+' (def '+x[0][1]+(x[0][2]==t?', weak':'')+(x[0][3]==t?', resists':'')+'): '+ML(x[1],x[0][1])+(B&&ML(B[i][1],x[0][1])!=ML(x[1],x[0][1])?' → '+ML(B[i][1],x[0][1]):'')).join(' · ')+'</div>'}return h};
+const ca=(d0,d1)=>{const F=FO.filter(f=>f[4]!=null);if(!F.length)return '';const g=(a,d)=>{d=Math.min(d,D.sv);return a>=d+0?'full':a==d-1?'half':'weak pts only'};return '<div class="ef">Incoming: '+F.map(f=>f[0]+' atk '+f[4]+': '+g(f[4],d0)+(g(f[4],d0)!=g(f[4],d1)?' → '+g(f[4],d1):'')).join(' · ')+'</div>'};
 const dot=g=>'<span class="d" style="background:'+G[g][2]+'"></span>';
-const q=(a,i,v)=>'<div class="q"><button aria-label="Less" data-a="'+a+'" data-i="'+i+'" data-d="-1"><i class="ti ti-minus"></i></button><span class="v">'+v+'</span><button aria-label="More" data-a="'+a+'" data-i="'+i+'" data-d="1"><i class="ti ti-plus"></i></button></div>';
+const hid=x=>x?' style="visibility:hidden"':'';const q=(a,i,v,lo,hi)=>'<div class="q"><button aria-label="Less" data-a="'+a+'" data-i="'+i+'" data-d="-1"'+hid(lo)+'><i class="ti ti-minus"></i></button><span class="v">'+v+'</span><button aria-label="More" data-a="'+a+'" data-i="'+i+'" data-d="1"'+hid(hi)+'><i class="ti ti-plus"></i></button></div>';
 function tot(){const t=[0,0,0,0,0];let sl=0,rf=0,pw=0,sup=D.sup;
 D.B.forEach((b,i)=>{const n=bq[i];if(!n)return;b[2].forEach((v,k)=>t[k]+=(v||0)*n);if(b[3]=='s')sl+=b[4]*n;else rf+=n;pw+=(b[7]||0)*n});
 D.U.forEach((u,i)=>{uc(u,ut[i]).forEach((v,k)=>t[k]+=v);if(u[7])sup+=u[7]*(ut[i]-u[3])});
 if(lv)D.lv[1].forEach((v,k)=>t[k]+=v||0);return{t,sl,rf,pw,sup}}
 const afford=o=>K.every((k,i)=>D.R[i]>=o.t[i])&&D.gp>=o.t[4];
-function draw(){const L=D.lv;let h='<div class="hd">Train level</div><div class="row"><div class="tx"><div class="nm">Level up Celestia · Lv '+(L[0]-1)+' → '+L[0]+'</div><div class="ef">'+L[2]+'</div><div class="ef">'+cs(L[1])+'</div></div>'+q('l',0,lv?'Lv '+L[0]:'—')+'</div><div class="hd">Build</div>';
-D.B.forEach((b,i)=>{h+='<div class="row"><div class="tx"><div class="nm">'+dot(b[1])+b[0]+' <span class="ef">· '+(b[3]=='s'?b[4]+' slot'+(b[4]>1?'s':''):'roof')+'</span></div><div class="ef">'+b[5]+'</div><div class="ef">'+cs(b[2])+'</div></div>'+(b[6]?q('b',i,bq[i]):'<span class="ef">at cap</span>')+'</div>'});
+function draw(){const L=D.lv;let h='<div class="hd">Train level</div><div class="row"><div class="tx"><div class="nm">Level up Celestia · Lv '+(L[0]-1)+' → '+L[0]+'</div><div class="ef">'+L[2]+'</div><div class="ef">'+cs(L[1])+'</div></div>'+q('l',0,lv?'Lv '+L[0]:'—',!lv,lv>=1)+'</div><div class="hd">Build</div>';
+D.B.forEach((b,i)=>{h+='<div class="row"><div class="tx"><div class="nm">'+dot(b[1])+b[0]+' <span class="ef">· '+(b[3]=='s'?b[4]+' slot'+(b[4]>1?'s':''):'roof')+'</span></div><div class="ef">'+b[5]+'</div>'+(b[8]?cw(b[8][0],b[8][2],b[8][1]):'')+'<div class="ef">'+cs(b[2])+'</div></div>'+(b[6]?q('b',i,bq[i],!bq[i],bq[i]>=b[6]):'<span class="ef">at cap</span>')+'</div>'});
 D.W.split('|').forEach(n=>{h+='<div class="row"><div class="tx"><div class="nm">'+n+'</div></div><span class="ok"><i class="ti ti-check"></i> Built · train-wide</span></div>'});
 h+='<div class="hd">Upgrade</div>';
 D.U.forEach((u,i)=>{const t=ut[i],nx=t>u[3]?t:u[3]+1;let note=nx>u[4]?' · Break Limit':'';if(u[6]&&nx>D.sv)note+=' · suppressed to Lv '+D.sv+' here';
-h+='<div class="row"><div class="tx"><div class="nm">'+dot(u[1])+u[0]+' <span class="ef">· Lv '+u[3]+' / '+u[4]+'</span></div><div class="ef">'+ef(u[5],u[3])+' → '+ef(u[5],nx)+note+'</div><div class="ef">'+(t>u[3]?'Total ':'Next ')+cs(uc(u,nx))+'</div></div>'+q('u',i,'Lv '+Math.max(t,u[3]))+'</div>'});
+h+='<div class="row"><div class="tx"><div class="nm">'+dot(u[1])+u[0]+' <span class="ef">· Lv '+u[3]+' / '+u[4]+'</span></div><div class="ef">'+ef(u[5],u[3])+' → '+ef(u[5],nx)+note+'</div>'+(Array.isArray(u[6])?cw(u[6][0],u[6][1],u[6][2]+u[6][3]*(u[3]-1),u[6][2]+u[6][3]*(nx-1)):u[6]=='a'?ca(u[3],nx):'')+'<div class="ef">'+(t>u[3]?'Total ':'Next ')+cs(uc(u,nx))+'</div></div>'+q('u',i,'Lv '+Math.max(t,u[3]),t<=u[3],t>=99)+'</div>'});
 const o=tot(),t=o.t;let left='';K.forEach((k,i)=>{const r=D.R[i]-t[i];left+='<span class="s '+k+'"></span><span class="'+(r<0?'neg':'')+'">'+F(r)+'</span>'});
 const gl=D.gp-t[4],sll=D.sl-o.sl,rfl=D.rf-o.rf,pk=D.pw+o.pw,ok=afford(o)&&sll>=0&&rfl>=0,none=t.every(v=>!v);
 h+='<div class="tot"><div>Total cost: '+(cs(t)||'nothing yet')+'</div><div>Left after: '+left+' · <span class="'+(gl<0?'neg':'')+'">'+gl+' GP</span></div><div>Space left: <span class="'+(sll<0?'neg':'')+'">'+sll+' slots</span> · <span class="'+(rfl<0?'neg':'')+'">'+rfl+' roof</span></div><div>Power at peak: <span class="'+(pk>o.sup?'neg':'')+'">'+pk+' / '+o.sup+' kW</span> ('+D.so+' · '+D.ba+')</div><div>Iron left for MG ammo: '+F(Math.max(0,D.R[0]-t[0]))+' bursts</div><div style="color:var(--text-'+(ok||none?(none?'secondary':'success'):'danger')+')">'+(none?'Pick something to build or upgrade':ok?'Affordable':'Not possible yet')+'</div></div><div class="act"><button data-a="c">Clear</button><button data-a="k">Confirm order ↗</button></div><div id="err" style="font-size:13px;color:var(--text-danger);min-height:16px"></div>';
@@ -34,7 +40,7 @@ if(!afford(o)){e.textContent='Not enough materials for this order';return}
 sendPrompt(p.join('. ')+'. Total: '+o.t.slice(0,4).map((v,i)=>v+' '+NM[i]).join(', ')+(o.t[4]?', '+o.t[4]+' GP':'')+'.')}
 app.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;const a=b.dataset.a,i=+b.dataset.i,d=+b.dataset.d;
 if(a=='b')bq[i]=Math.max(0,Math.min(D.B[i][6],bq[i]+d));
-else if(a=='u'){const u=D.U[i];ut[i]=Math.max(u[3],Math.min(u[4]+5,ut[i]+d))}
+else if(a=='u'){const u=D.U[i];ut[i]=Math.max(u[3],Math.min(99,ut[i]+d))}
 else if(a=='l')lv=Math.max(0,Math.min(1,lv+d));
 else if(a=='c'){bq=D.B.map(()=>0);ut=D.U.map(u=>u[3]);lv=0}
 else if(a=='k'){conf();return}
