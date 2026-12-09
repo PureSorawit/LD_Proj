@@ -12,8 +12,9 @@ const watch=()=>{for(const x of D.gd)if(j[1]>=x[0])return x[1];return 'no watch'
 const hid=x=>x?' style="visibility:hidden"':'';const q=i=>{const un=A-j[0]-j[1]-j[2];return '<div class="q"><button aria-label="Less" data-i="'+i+'" data-d="-1"'+hid(j[i]<=0)+'><i class="ti ti-minus"></i></button><span class="v">'+j[i]+'</span><button aria-label="More" data-i="'+i+'" data-d="1"'+hid(un<=0)+'><i class="ti ti-plus"></i></button></div>'};
 function draw(){const un=A-j[0]-j[1]-j[2],nd=need();
 const ef=[ore()+' ore/h hand mining'+(j[0]>D.tools?' · only '+D.tools+' have tools':'')+(D.wx?' · '+D.wx:''),watch(),'need '+nd+' for '+(D.pop+1)+' people'+(j[2]<nd?' · short':'')];
-let h='';N.forEach((n,i)=>{h+='<div class="row"><div class="tx">'+n+'<div class="ef">'+ef[i]+'</div></div>'+q(i)+'</div>'});
-h+='<div class="tot">Unassigned: <span class="'+(un<0?'neg':'')+'">'+un+'</span>'+(D.ex?' · resting/injured: '+D.ex:'')+'<br>'+(j[2]<nd?'<span class="neg">Support short: morale drops one step</span>':'Morale: no penalty from jobs')+'</div>';
+const IC=[['ti-pick','#EF9F27'],['ti-shield','#378ADD'],['ti-heart-handshake','#D4537E']],ic=(c,col)=>'<i class="ti '+c+'" aria-hidden="true" style="color:'+col+';margin-right:6px;font-size:16px;vertical-align:-2px"></i>';
+let h='';N.forEach((n,i)=>{h+='<div class="row"><div class="tx">'+ic(IC[i][0],IC[i][1])+n+'<div class="ef">'+ef[i]+'</div></div>'+q(i)+'</div>'});
+h+='<div class="tot">'+ic('ti-user-question','#888780')+'Unassigned: <span class="'+(un<0?'neg':'')+'">'+un+'</span>'+(D.ex?' · '+ic('ti-bed','#A0703C')+'resting/injured: '+D.ex:'')+'<br>'+(j[2]<nd?'<span class="neg">Support short: morale drops one step</span>':'Morale: no penalty from jobs')+'</div>';
 h+='<div class="ef" style="margin-top:8px">Shift-click: ×5 · Ctrl/Cmd-click: + takes everyone unassigned, − back to 0</div><div class="act"><button data-a="a">Auto-balance</button><button data-a="k">Confirm ↗</button></div><div id="jbe" style="font-size:13px;color:var(--text-danger);min-height:16px"></div>';el.innerHTML=h}
 const CK=ev=>{const b=ev.target.closest('button');if(!b)return;const a=b.dataset.a;
 if(a=='a'){const s=Math.min(need(),A),g=Math.min(Math.round(A*.2),A-s);j=[A-s-g,g,s];draw()}
