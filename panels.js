@@ -20,7 +20,7 @@ if(t=='res'){h+='<div class="ln">'+I('{i:package:brown}')+'Cargo: '+F(D.cg[0])+'
 h+=tb('Materials',['','Have','Today','Notes'],MAT.map((m,i)=>[m,D.R[i],D.td[i]||'—',D.nt[i]||'']));
 h+=tb('Supplies',['','Have','Per day','Lasts'],sup(1));
 h+=tb('Special items',['Item','Notes'],D.it);
-h+='<div class="ln">'+I('{i:coins:amber}')+'Gate Marks: '+F(D.gm)+' · '+I('{i:sparkles:purple}')+'Rake\'s GP: '+F(D.gp)+'</div>'}
+h+='<div class="ln">'+I('{i:coins:amber}')+'Gold: '+F(D.gm)+' · '+I('{i:sparkles:purple}')+'Rake\'s GP: '+F(D.gp)+'</div>'}
 else if(t=='status'){const T=D.tr;
 h+=tb('Train',[],[['{i:shield:blue}Hull',T[0]+'% (max '+T[1]+'%)'],['{i:train:gray}Carriages',T[2]+' / '+T[3]],['{i:bolt:amber}Power',T[4]+' / '+T[5]+' kW peak']].concat(D.dmg?[['{i:alert-triangle:red}Damaged',D.dmg]]:[]));
 h+=tb('Supplies',[],sup(0));
