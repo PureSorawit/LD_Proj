@@ -14,6 +14,36 @@ const lw=(d,s)=>d<3?'[!'+s+']':s;
 function sup(full){const c=D.co,w=D.wa,f=D.fo,dc=Math.floor(c[0]/c[2]),dw=r1(w[0]/w[2]),net=f[1]-f[2],df=net>0?Math.floor(f[0]/net):'∞';
 return full?[['{co}Coal',F(c[0])+' / '+F(c[1]),c[2]+' parked · '+c[3]+'/h moving',lw(dc,'~'+dc+' days parked')+' · ~'+Math.floor(c[0]/c[3])+' h moving'],['{wa}Water',F(w[0])+' / '+F(w[1])+' L','~'+w[2]+' L',lw(dw,'~'+dw+' days')],['{fo}Food ('+f[3]+')','~'+F(f[0])+' kg','−'+f[1]+' eaten · +'+f[2]+' grown',lw(df,'~'+df+' days')+(f[4]?' ('+f[4]+')':'')]]
 :[['{co}Coal',F(c[0])+' / '+F(c[1]),lw(dc,'~'+dc+' days')],['{wa}Water',F(w[0])+' / '+F(w[1])+' L',lw(dw,'~'+dw+' days')],['{fo}Food ('+f[3]+')','~'+F(f[0])+' kg',lw(df,'~'+df+' days')]]}
+if(t=='layout'){
+if(!document.getElementById('ly-css')){const s2=document.createElement('style');s2.id='ly-css';s2.textContent='.ly-top{height:32px;display:flex;align-items:center;padding-right:56px;font-weight:500;font-size:14px}.ly-bar{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 6px}.ly-bar button{height:30px;font-size:13px;padding:0 10px;display:flex;align-items:center;gap:6px}.ly-bar .on{background:var(--fill-accent);color:var(--on-accent);border-color:var(--fill-accent)}.ly-show{font-size:12px;color:var(--text-secondary);margin:0 0 8px}.ly-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:6px}.ly-car{border:0.5px solid var(--border);border-radius:var(--radius);background:var(--surface-2);min-width:0}.ly-car.op{grid-column:1/-1}.ly-hd{display:flex;align-items:center;gap:8px;padding:6px 10px;cursor:pointer;min-height:20px;font-size:14px}.ly-nm{font-weight:500;white-space:nowrap}.ly-kd{font-size:12px;padding:0 7px;border-radius:var(--radius);background:var(--bg-tint-violet);color:var(--text-tint-violet);white-space:nowrap}.ly-nt{font-size:12px;color:var(--text-secondary)}.ly-ct{color:var(--text-secondary);font-size:12px;margin-left:auto;white-space:nowrap}.ly-dots{display:flex;gap:2px;flex-wrap:wrap;align-items:center;min-width:0}.ly-dt{width:8px;height:8px;border-radius:2px;box-sizing:border-box;flex:none}.ly-bd{padding:0 10px 10px}.ly-sl{font-size:12px;color:var(--text-secondary);margin:6px 0 4px}.ly-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:6px}.ly-t{padding:7px 9px;border-radius:var(--radius);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ly-e{border:0.5px dashed var(--border-strong);color:var(--text-muted)}.ly-off{border:0.5px solid var(--border);color:var(--text-muted)}.ly-kid{margin:10px 0 0 4px;border-left:2px solid var(--border-strong);padding-left:10px;display:grid;gap:6px}.ly-kid .ly-car{background:transparent}';document.head.appendChild(s2)}
+const LC=Object.assign({l:['Living','green'],i:['Industry','orange'],c:['Combat','red'],o:['Other','blue']},D.cat||{});
+const hue=k=>(LC[k]||LC.o)[1];
+const NC=c=>{const o=c[3]||{};return{n:c[0],note:c[1]||'',secs:c[2]||[],k:o.k,core:o.core,cap:o.cap,kids:(o.kids||[]).map(NC)}};
+const cars=(D.cars||[]).map(NC);
+let LF='all';const open=new Set(D.open||[]);
+const own=c=>c.secs.reduce((a,s)=>a.concat(s[1]||[]),[]);
+const all=c=>c.kids.reduce((a,k)=>a.concat(all(k)),own(c));
+const hit=c=>LF=='all'?true:LF=='free'?all(c).some(x=>!x):all(c).some(x=>x&&(LC[x[2]]?x[2]:'o')==LF);
+const cnt=c=>{if(c.cap)return I(c.cap);if(c.core)return'core';let u=0,m=0;own(c).forEach(x=>{const w=x?(x[3]||1):1;m+=w;if(x)u+=w});return u+'/'+m};
+const SI={1:['alert-triangle','var(--text-warning)','damaged'],2:['x','var(--text-danger)','broken'],3:['lock','var(--text-secondary)','locked']};
+const dot=x=>x?'<span class="ly-dt" style="background:var(--text-tint-'+hue(x[2])+')"></span>':'<span class="ly-dt" style="border:1px dashed var(--border-stronger)"></span>';
+const tile=x=>{if(!x)return'<div class="ly-t ly-e">empty</div>';const w=x[3]>1?'grid-column:span '+x[3]:'',k=LC[x[2]]?x[2]:'o',m=LF=='all'||LF=='free'||k==LF,s=SI[x[4]],tx=I(x[0])+(x[1]||x[1]===0?' '+I(x[1]):'')+(s?' <i class="ti ti-'+s[0]+'" style="font-size:14px;vertical-align:-2px;color:'+s[1]+'" aria-label="'+s[2]+'"></i>':'');
+return m?'<div class="ly-t" style="background:var(--bg-tint-'+hue(k)+');color:var(--text-tint-'+hue(k)+');'+w+'">'+tx+'</div>':'<div class="ly-t ly-off" style="'+w+'">'+tx+'</div>'};
+const ids=(cs,p,out)=>{cs.forEach((c,i)=>{out.push(p+i);ids(c.kids,p+i+'/',out)});return out};
+const car=(c,id)=>{if(!hit(c))return'';const o=open.has(id)||open.has(c.n);
+let x='<div class="ly-car'+(o?' op':'')+'"><div class="ly-hd" role="button" tabindex="0" aria-expanded="'+o+'" data-id="'+id+'"><i class="ti ti-chevron-'+(o?'down':'right')+'" style="font-size:16px;color:var(--text-secondary)" aria-hidden="true"></i><span class="ly-nm">'+I(c.n)+'</span>'+(c.k?'<span class="ly-kd">'+I(c.k)+'</span>':'')+(o?'<span class="ly-nt">'+I(c.note)+'</span>':'<span class="ly-dots">'+all(c).map(dot).join('')+'</span>')+'<span class="ly-ct">'+cnt(c)+'</span></div>';
+if(o){x+='<div class="ly-bd">'+c.secs.map(s=>'<div class="ly-sl">'+I(s[0])+'</div><div class="ly-g">'+(s[1]||[]).map(tile).join('')+'</div>').join('');if(c.kids.length)x+='<div class="ly-kid">'+c.kids.map((k,i)=>car(k,id+'/'+i)).join('')+'</div>';x+='</div>'}
+return x+'</div>'};
+const draw=()=>{const chips=[['all','All']].concat(Object.keys(LC).map(k=>[k,LC[k][0]])).concat([['free','Free slots']]);
+const shown=cars.filter(hit).length,fs=cars.reduce((a,c)=>a+all(c).filter(x=>!x).length,0),any=open.size>0;
+let x='<div class="ly-top">'+(D.h?I(D.h):'Train layout · '+cars.length+' carriages · '+fs+' free slots')+'</div><div class="ly-bar">'+chips.map(c=>{const on=LF==c[0];return'<button data-f="'+c[0]+'" aria-pressed="'+on+'" class="'+(on?'on':'')+'">'+(on?'<i class="ti ti-check" style="font-size:14px" aria-hidden="true"></i>':c[0]=='free'?dot(0):c[0]=='all'?'':dot([0,0,c[0]]))+I(c[1])+'</button>'}).join('')+'<button data-x="1"><i class="ti ti-'+(any?'fold':'fold-down')+'" style="font-size:16px" aria-hidden="true"></i>'+(any?'Collapse all':'Expand all')+'</button></div>';
+x+='<div class="ly-show">Showing: '+(LF=='all'?'everything':LF=='free'?'carriages with free slots':I(LC[LF][0]))+' · '+shown+' of '+cars.length+' carriages</div>';
+const b=cars.map((c,i)=>car(c,''+i)).join('');
+el.innerHTML=x+(b?'<div class="ly-list">'+b+'</div>':'<div class="ly-show">No carriage matches this filter.</div>')+(D.n?'<div class="ln">'+I(D.n)+'</div>':'')};
+const nm=new Set(open);if(nm.size){open.clear();const walk=(cs,p)=>cs.forEach((c,i)=>{if(nm.has(c.n))open.add(p+i);walk(c.kids,p+i+'/')});walk(cars,'')}
+const act=e=>{const b=e.target.closest('[data-f],[data-x],[data-id]');if(!b)return;if(b.dataset.f)LF=b.dataset.f;else if(b.dataset.x){if(open.size)open.clear();else ids(cars,'',[]).forEach(i=>open.add(i))}else{const i=b.dataset.id;open.has(i)?open.delete(i):open.add(i)}draw()};
+el.onclick=act;el.onkeydown=e=>{if((e.key=='Enter'||e.key==' ')&&e.target.closest('[data-id]')){e.preventDefault();act(e)}};
+draw();return}
 let h='';
 h+='<div style="height:32px;display:flex;align-items:center;padding-right:48px;color:var(--text-secondary)">'+I(D.h||'')+'</div>';
 if(t=='res'){h+='<div class="ln">'+I('{i:package:brown}')+'Cargo: '+F(D.cg[0])+' / '+F(D.cg[1])+'</div>';
