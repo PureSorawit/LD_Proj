@@ -45,7 +45,7 @@ x+='<div class="ly-show">Showing: '+(LF=='all'?'everything':LF=='free'?'carriage
 const b=cars.map((c,i)=>car(c,''+i)).join('');
 el.innerHTML=x+(b?'<div class="ly-list">'+b+'</div>':'<div class="ly-show">No carriage matches this filter.</div>')+(D.n?'<div class="ln">'+I(D.n)+'</div>':'')};
 const nm=new Set(open);if(nm.size){open.clear();const walk=(cs,p)=>cs.forEach((c,i)=>{if(nm.has(c.n))open.add(p+i);walk(c.kids,p+i+'/')});walk(cars,'')}
-const act=e=>{const b=e.target.closest('[data-f],[data-x],[data-id]');if(!b)return;if(b.dataset.f)LF=b.dataset.f;else if(b.dataset.x){if(open.size)open.clear();else ids(cars,'',[]).forEach(i=>open.add(i))}else{const i=b.dataset.id;open.has(i)?open.delete(i):open.add(i)}draw()};
+const act=e=>{const b=e.target.closest('[data-f],[data-x],[data-id]');if(!b)return;if(b.dataset.f)LF=b.dataset.f;else if(b.dataset.x){if(open.size)open.clear();else ids(cars,'',[]).forEach(i=>open.add(i))}else{const i=b.dataset.id;if(open.has(i))open.delete(i);else{if(!D.multi)Array.from(open).forEach(x=>{if(i.indexOf(x+'/')!==0)open.delete(x)});open.add(i)}}draw()};
 el.addEventListener('click',act);el.addEventListener('keydown',e=>{if((e.key=='Enter'||e.key==' ')&&e.target.closest('[data-id]')){e.preventDefault();act(e)}});
 draw();return}
 let h='';
