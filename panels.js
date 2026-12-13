@@ -42,7 +42,7 @@ const b=cars.map((c,i)=>car(c,''+i)).join('');
 el.innerHTML=x+(b?'<div class="ly-list">'+b+'</div>':'<div class="ly-show">No carriage matches this filter.</div>')+(D.n?'<div class="ln">'+I(D.n)+'</div>':'')};
 const nm=new Set(open);if(nm.size){open.clear();const walk=(cs,p)=>cs.forEach((c,i)=>{if(nm.has(c.n))open.add(p+i);walk(c.kids,p+i+'/')});walk(cars,'')}
 const act=e=>{const b=e.target.closest('[data-f],[data-x],[data-id]');if(!b)return;if(b.dataset.f)LF=b.dataset.f;else if(b.dataset.x){if(open.size)open.clear();else ids(cars,'',[]).forEach(i=>open.add(i))}else{const i=b.dataset.id;open.has(i)?open.delete(i):open.add(i)}draw()};
-el.onclick=act;el.onkeydown=e=>{if((e.key=='Enter'||e.key==' ')&&e.target.closest('[data-id]')){e.preventDefault();act(e)}};
+el.addEventListener('click',act);el.addEventListener('keydown',e=>{if((e.key=='Enter'||e.key==' ')&&e.target.closest('[data-id]')){e.preventDefault();act(e)}});
 draw();return}
 let h='';
 h+='<div style="height:32px;display:flex;align-items:center;padding-right:48px;color:var(--text-secondary)">'+I(D.h||'')+'</div>';
