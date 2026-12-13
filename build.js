@@ -19,7 +19,7 @@ const cf=n=>(D.CAT&&(D.CAT[n]||D.CAT[base(n)]))||CM[n]||CM[base(n)]||'ot';const 
 const V=(k,n,io)=>(MODE=='all'||MODE==k)&&(!IO||io)&&(!Q||(n+' '+sub(n)).toLowerCase().indexOf(Q)>=0);
 const own=n=>(D.own&&D.own[n]!=null)?D.own[n]:D.U.filter(u=>u[0]==n||base(u[0])==n).length;
 const AR=D.ar||[500,200],WI=D.U.filter(u=>Array.isArray(u[6])&&(u[6][2]||'').indexOf(NM[0])>=0).length,FUEL=(CF.sup&&CF.sup.co)||'Coal',WC=D.U.filter(u=>Array.isArray(u[6])&&(u[6][2]||'').indexOf(FUEL)>=0).length;
-const MS=D.ms||[10,20,30,40,50,60,70,80,90],MSE=D.mse||0,MSF=D.msf||2,msk=(cp,lv)=>{let k=0;MS.forEach(x=>{if(x>cp&&lv>x)k++});if(MSE)for(let x=MS[MS.length-1]+MSE;x<lv;x+=MSE)if(x>cp)k++;return k};
+const MS=D.ms||[10,20,30,50,75],MSE=D.mse||0,MSF=D.msf||2,msk=(cp,lv)=>{let k=0;MS.forEach(x=>{if(x>cp&&lv>x)k++});if(MSE)for(let x=MS[MS.length-1]+MSE;x<lv;x+=MSE)if(x>cp)k++;return k};
 function uc(u,t,f){f=f==null?u[3]:f;const o=K.map(()=>0).concat([0]),g=gg(u[1]),cp=u[4],bc=cp+5*(u[8]||0);for(let n=f;n<t;n++){const lv=n+1;let m=n*g[0];if(lv>cp){const k=msk(cp,lv);m=cp*g[0]*MSF**k}u[2].forEach((v,k)=>{if(k<NK)o[k]+=Math.round((v||0)*m)});if(lv>bc){const k=msk(cp,lv);o[NK]+=Math.round(g[1]*3*MSF**k)}}return o}
 function cs(c,R){let h='';K.forEach((k,i)=>{if(c[i]){const sh=R&&c[i]>Math.max(0,R.r[i]);h+=sw(i)+'<span'+(sh?' class="neg"':'')+'>'+F(c[i])+'</span>'}});if(c[NK]){const sh=R&&c[NK]>Math.max(0,R.g);h+=' · <span'+(sh?' class="neg"':'')+'>'+c[NK]+' GP</span>'}return h}
 function chk(c,R){const s=[];K.forEach((k,i)=>{const x=(c[i]||0)-Math.max(0,R.r[i]);if(x>0)s.push(sw(i)+F(x))});const gx=(c[NK]||0)-Math.max(0,R.g);if(gx>0)s.push(gx+' GP');return s}
