@@ -27,7 +27,7 @@ const GR={c:['Crude','#444441','#888780'],m:['Common','#D3D1C7',''],u:['Uncommon
 const gr=g=>{let x=GR[g];if(!x)Object.keys(GR).forEach(k=>{if(GR[k][0]==g)x=GR[k]});return x||null};
 const MK={L:['Learned','var(--text-secondary)'],P:['Practised','#378ADD'],M:['Mastered','#BA7517']};
 const mk=m=>{const k=String(m||'').charAt(0).toUpperCase(),x=MK[k];return x?'<span class="mk" style="color:'+x[1]+'">'+x[0]+'</span>':'<span class="mk" style="color:var(--text-secondary)">'+esc(m)+'</span>'};
-const bar=(lb,ic,col,v)=>{if(!v)return'';const p=v[1]>0?Math.max(0,Math.min(100,v[0]/v[1]*100)):0;return '<div class="bar"><span class="lb">'+lb+'</span><div class="tr"><span style="width:'+p.toFixed(1)+'%;background:'+col+'"></span></div><span class="nu'+(v[1]>0&&v[0]/v[1]<=.25?' neg':'')+'">'+N(v[0])+' / '+N(v[1])+'</span></div>'};
+const BX=D.bars||[],LW=Math.max.apply(null,[2].concat(BX.map(x=>String(x[0]).length)))+1;const bar=(lb,ic,col,v)=>{if(!v)return'';const p=v[1]>0?Math.max(0,Math.min(100,v[0]/v[1]*100)):0;return '<div class="bar"><span class="lb" style="width:'+LW+'ch">'+esc(lb)+'</span><div class="tr"><span style="width:'+p.toFixed(1)+'%;background:'+col+'"></span></div><span class="nu'+(v[1]>0&&v[0]/v[1]<=.25?' neg':'')+'">'+N(v[0])+' / '+N(v[1])+'</span></div>'};
 const SK=D.sk||[],TL=D.talents||[],TI=D.titles||[];
 const nsk=SK.reduce((a,g)=>a+(g[1]||[]).length,0);
 const TABS=[['r','Record']].concat(D.sk?[['s','Skills'+(nsk?' '+nsk:'')]]:[]).concat(D.talents||D.titles?[['t','Talents']]:[]);
@@ -50,7 +50,7 @@ return h||'<div class="em">No talents or titles yet.</div>'}
 function draw(){let h='<div class="top"><div class="nm">'+esc(D.name||D.h||'')+'</div>'+(D.sub?'<div class="sub">'+I(D.sub)+'</div>':'')+'</div>';
 let c='';if(D.rank)c+='<span class="chip"><span class="k">Overall rank</span>'+rk(D.rank)+'</span>';if(D.cls)c+='<span class="chip"><span class="k">Class</span><b>'+esc(D.cls)+'</b></span>';if(D.cond)c+='<span class="chip"><span class="k">Condition</span><b>'+I(D.cond)+'</b></span>';if(D.money!=null)c+='<span class="chip"><i class="ti ti-coin" style="color:#EF9F27;font-size:15px" aria-hidden="true"></i><b>'+M(D.money)+'</b></span>';
 if(c)h+='<div class="chips">'+c+'</div>';
-h+=bar('HP','heart','#E24B4A',D.hp)+bar('MP','droplet','#378ADD',D.mp);
+h+=bar('HP','heart','#E24B4A',D.hp)+bar('MP','droplet','#378ADD',D.mp)+BX.map(x=>bar(x[0],'',HU[x[3]]||x[3]||'#888780',[x[1],x[2]])).join('');
 if(TABS.length>1)h+='<div class="tabs" role="tablist">'+TABS.map(x=>'<button role="tab" aria-selected="'+(tab==x[0])+'" data-t="'+x[0]+'" class="'+(tab==x[0]?'on':'')+'">'+x[1]+'</button>').join('')+'</div>';
 h+=tab=='s'?skl():tab=='t'?tal():rec();
 if(D.n)h+='<div class="ln">'+I(D.n)+'</div>';
