@@ -59,7 +59,7 @@ if(mx&&k<mx){s=chk(b[2],R);if(b[3]=='s'&&b[4]>R.sl)s.push('no slots left');if(b[
 const can=s&&!s.length;if(can)ok++;if(FL&&!k&&!can)return;
 put(sub(b[0]),'b','<div class="row'+(s&&s.length&&!k?' no':'')+'"><div class="tx"><div class="nm">'+dot(b[1])+b[0]+' <span class="ef">· '+(b[3]=='s'?b[4]+' slot'+(b[4]>1?'s':''):MT2[b[3]]?(b[4]||1)+' '+MT2[b[3]][0]:b[3]=='n'?'no slot':'roof')+'</span><span class="hv">Have '+hv+(k?' → '+(hv+k):'')+'</span></div><div class="ef">'+b[5]+'</div>'+(b[8]?cw(b[8]):'')+fxl(b[9],k,'each')+cgl(b[9],k,'each')+'<div class="ef">'+cs(b[2],R)+'</div>'+(s?stl(s,k>0):'')+'</div>'+(mx?q('b',i,k,!k,k>=mx):'<span class="ef">at cap</span>')+'</div>')});
 const wl=D.W.split('|').filter(w=>w&&cat(w)==g),wv=FL||BC?[]:wl.filter(w=>V('b',w,false));wv.forEach(w=>put(sub(w),'b','<div class="row"><div class="tx"><div class="nm">'+w+'<span class="hv">Have 1</span></div></div><span class="ok"><i class="ti ti-check"></i> Built · train-wide</span></div>'));
-if(!tn&&!wl.length)return;if((MODE!='all'||IO||Q||BC)&&!n&&!wv.length)return;GS++;const open=!!op[g]||((Q||IO||BC)&&(n>0||wv.length>0));
+if(!tn&&!wl.length)return;if((MODE!='all'||IO||Q||BC)&&!n&&!wv.length)return;GS++;const open=!!op[g]||((Q||IO)&&(n>0||wv.length>0));
 h+='<button class="gh'+(g=='ot'?' un':'')+'" data-a="g" data-g="'+g+'" aria-expanded="'+open+'"><i class="ti '+c[2]+'" aria-hidden="true"></i>'+c[1]+(g=='ot'?' ('+tn+')':'')+'<span class="c'+(ok?' cy':'')+'">'+ok+' of '+n+' affordable'+(sel?' · '+sel+' in order':'')+'</span><i class="ti ti-chevron-'+(open?'up':'down')+'" aria-hidden="true"></i></button>';
 if(open)h+='<div class="gb">'+(SO.map(x=>(x?'<div class="sg">'+x+'</div>':'')+(SG[x].u?(MODE=='all'?'<div class="sub su"><i class="ti ti-arrow-big-up" aria-hidden="true"></i>Upgrade</div>':'')+SG[x].u:'')+(SG[x].b?(MODE=='all'?'<div class="sub sb"><i class="ti ti-hammer" aria-hidden="true"></i>Build new</div>':'')+SG[x].b:'')).join('')||'<div class="ef" style="padding:8px 0">Nothing '+(FL?'affordable ':'')+'here right now</div>')+'</div>'});
 if(BC&&!GS)h+='<div class="ef" style="padding:10px 0">Nothing to show: every installed module'+(MODE=='b'?' is hidden while only Build new is lit':Q||IO||FL?' that matches the other filters is at its cap':' is at its cap')+'</div>';let left='';K.forEach((k,i)=>{const r=R.r[i];left+=sw(i)+'<span class="'+(r<0?'neg':'')+'">'+F(r)+'</span>'});
@@ -82,7 +82,7 @@ else if(a=='o')IO=!IO;
 else if(a=='cf'){MODE='all';IO=false;FL=false;BC=false;Q='';SQ.value=''}
 else if(a=='sx'){SQ.value='';Q='';if(SQ.focus)SQ.focus()}
 else if(a=='f')FL=!FL;
-else if(a=='bc')BC=!BC;
+else if(a=='bc'){BC=!BC;if(BC)CAT.forEach(c=>op[c[0]]=true)}
 else if(a=='b'){const mx=D.B[i][6];if(J){if(d<0)bq[i]=0;else while(bq[i]<mx){bq[i]++;if(!fits()){bq[i]--;break}}}else bq[i]=Math.max(0,Math.min(mx,bq[i]+d*S))}
 else if(a=='u'){const u=D.U[i];if(J){if(d<0)ut[i]=u[3];else while(ut[i]<999){ut[i]++;if(!fits()){ut[i]--;break}}}else ut[i]=Math.max(u[3],Math.min(999,ut[i]+d*S))}
 else if(a=='l')lv=Math.max(0,Math.min(1,lv+d));
