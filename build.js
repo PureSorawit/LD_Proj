@@ -21,7 +21,7 @@ const STK=D.stk==null?2:D.stk,SC={};D.U.forEach(u=>{const b=base(u[0]);SC[b]=(SC
 const own=n=>(D.own&&D.own[n]!=null)?D.own[n]:D.U.filter(u=>u[0]==n||base(u[0])==n).length;
 const AR=D.ar||[500,200],WI=D.U.filter(u=>Array.isArray(u[6])&&(u[6][2]||'').indexOf(NM[0])>=0).length,FUEL=(CF.sup&&CF.sup.co)||'Coal',WC=D.U.filter(u=>Array.isArray(u[6])&&(u[6][2]||'').indexOf(FUEL)>=0).length;
 const MS=D.ms||[10,20,30,50,75],MSE=D.mse||0,MSF=D.msf||2,msk=(cp,lv)=>{let k=0;MS.forEach(x=>{if(x>cp&&lv>x)k++});if(MSE)for(let x=MS[MS.length-1]+MSE;x<lv;x+=MSE)if(x>cp)k++;return k};
-const PJ=D.pj||[[5,2],[10,2],[20,3],[30,2],[50,3],[75,2]],pjm=lv=>PJ.reduce((m,x)=>x[0]<lv?m*x[1]:m,1),DS=Math.max(0,Math.min(100,+D.ds||0)),BP=D.B.map(b=>K.map((k,i)=>Math.round((b[2][i]||0)*(100-DS)/100)));
+const PJ=D.pj||[[5,2],[10,2],[20,3],[30,2],[50,3],[75,2],[100,5]],pjm=lv=>PJ.reduce((m,x)=>x[0]<lv?m*x[1]:m,1),DS=Math.max(0,Math.min(100,+D.ds||0)),BP=D.B.map(b=>K.map((k,i)=>Math.round((b[2][i]||0)*(100-DS)/100)));
 function uc(u,t,f){f=f==null?u[3]:f;const o=K.map(()=>0).concat([0]),g=gg(u[1]),cp=u[4],bc=cp+5*(u[8]||0);for(let n=f;n<t;n++){const lv=n+1,m=g[0]*pjm(lv),dk=lv>bc?100:100-DS;u[2].forEach((v,k)=>{if(k<NK)o[k]+=Math.round((v||0)*m*dk/100)});if(lv>bc){const k=msk(cp,lv);o[NK]+=Math.round(g[1]*3*MSF**k)}}return o}
 function cs(c,R){let h='';K.forEach((k,i)=>{if(c[i]){const sh=R&&c[i]>Math.max(0,R.r[i]);h+=sw(i)+'<span'+(sh?' class="neg"':'')+'>'+F(c[i])+'</span>'}});if(c[NK]){const sh=R&&c[NK]>Math.max(0,R.g);h+=' · <span'+(sh?' class="neg"':'')+'>'+c[NK]+' GP</span>'}return h}
 function chk(c,R){const s=[];K.forEach((k,i)=>{const x=(c[i]||0)-Math.max(0,R.r[i]);if(x>0)s.push(sw(i)+F(x))});const gx=(c[NK]||0)-Math.max(0,R.g);if(gx>0)s.push(gx+' GP');return s}
