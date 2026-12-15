@@ -75,7 +75,7 @@ if(!afford(o)){e.textContent='Not enough materials for this order';return}
 sendPrompt(p.join('. ')+'. Total: '+o.t.slice(0,NK).map((v,i)=>v+' '+NM[i]).join(', ')+(o.t[NK]?', '+o.t[NK]+' GP':'')+'.'+(VU(o.t).some(v=>v)?' From the voucher: '+VU(o.t).map((v,i)=>v?v+' '+NM[i]:'').filter(Boolean).join(', ')+'.':''))}
 const fits=()=>{const o=tot();return afford(o)&&o.sl<=D.sl&&o.rf<=D.rf&&mfit(o)};
 const CK=ev=>{const b=ev.target.closest('button');if(!b)return;const a=b.dataset.a,i=+b.dataset.i,d=+b.dataset.d,J=ev.ctrlKey||ev.metaKey,S=ev.shiftKey?10:1;
-if(a=='g')op[b.dataset.g]=!op[b.dataset.g];
+if(a=='g'){const g=b.dataset.g;if(op[g])op[g]=false;else{if(!D.multi)CAT.forEach(c=>op[c[0]]=false);op[g]=true}}
 else if(a=='x'){const any=CAT.some(c=>op[c[0]]);CAT.forEach(c=>op[c[0]]=!any)}
 else if(a=='m')MODE=MODE==b.dataset.m?'all':b.dataset.m;
 else if(a=='o')IO=!IO;
