@@ -1,8 +1,8 @@
 window.JB=function(D){
-let SUP=false;const HOLD=(R,CK)=>{let t=0,iv=0,rep=false;const stop=()=>{clearTimeout(t);clearInterval(iv);if(rep)SUP=true;rep=false};
-R.addEventListener('pointerdown',e=>{const b=e.target.closest('button[data-d]');if(!b||e.ctrlKey||e.metaKey)return;const q='button[data-a="'+b.dataset.a+'"][data-i="'+b.dataset.i+'"][data-d="'+b.dataset.d+'"]',sh=e.shiftKey;
-const t0=Date.now();t=setTimeout(()=>{rep=true;let n=0;const tick=()=>{const x=R.querySelector(q);if(!x||x.style.visibility=='hidden'){stop();return}CK({target:x,shiftKey:sh});n++;iv=setTimeout(tick,n<6?110:n<20?70:45)};tick()},350)});
-['pointerup','pointercancel','pointerleave'].forEach(x=>R.addEventListener(x,stop));R.addEventListener('contextmenu',e=>{if(e.target.closest('button[data-d]'))e.preventDefault()})};
+let SUP=0;const HOLD=(R,CK)=>{let t=0,iv=0,rep=false,gen=0;const stop=()=>{gen++;clearTimeout(t);clearTimeout(iv);if(rep)SUP=Date.now();rep=false};
+R.addEventListener('pointerdown',e=>{stop();const b=e.target.closest('button[data-d]');if(!b||e.ctrlKey||e.metaKey)return;const q='button[data-a="'+b.dataset.a+'"][data-i="'+b.dataset.i+'"][data-d="'+b.dataset.d+'"]',sh=e.shiftKey,g=gen,pid=e.pointerId;
+const t0=Date.now();t=setTimeout(()=>{if(g!=gen)return;rep=true;try{R.setPointerCapture(pid)}catch(_){}let n=0;const tick=()=>{if(g!=gen)return;const x=R.querySelector(q);if(!x||x.style.visibility=='hidden'||Date.now()-t0>90000){stop();return}CK({target:x,shiftKey:sh,hold:n,ms:Date.now()-t0});n++;if(g==gen)iv=setTimeout(tick,n<6?110:n<20?70:45)};tick()},350)});
+['pointerup','pointercancel','pointerleave','lostpointercapture'].forEach(x=>R.addEventListener(x,stop));['pointerup','pointercancel','blur'].forEach(x=>window.addEventListener(x,stop));R.addEventListener('contextmenu',e=>{if(e.target.closest('button[data-d]'))e.preventDefault()})};
 if(!document.getElementById('jb-css')){const se=document.createElement('style');se.id='jb-css';se.textContent='.jb{font-size:14px;padding:4px 0}.jb .row{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:0.5px solid var(--border)}.jb .tx{flex:1;min-width:0}.jb .ef{font-size:12px;color:var(--text-secondary);line-height:1.5}.jb .q{display:flex;align-items:center;gap:6px;flex:none}.jb .q button{flex:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:manipulation;width:30px;height:30px;padding:0;display:flex;align-items:center;justify-content:center}.jb .v{min-width:32px;text-align:center;font-size:14px}.jb .tot{margin-top:14px;padding:12px;border-radius:12px;background:var(--bg-neutral);font-size:13px;line-height:1.8}.jb .neg{color:var(--text-danger)}.jb .act{display:flex;gap:8px;margin-top:10px}';document.head.appendChild(se)}
 const el=document.getElementById('jb');el.className='jb';
 const XJ=D.xj||[],N=(D.jn||['Workers','Guards','Support']).concat(XJ.map(x=>x[0])),A=D.pop-(D.ex||0),J0=()=>[D.w,D.g,D.s].concat(XJ.map(x=>x[1]||0));let j=J0();const US=()=>A-j.reduce((a,b)=>a+b,0);
@@ -21,5 +21,5 @@ if(a=='c'){j=J0();draw()}
 else if(a=='a'){const xs=j.slice(3),xt=xs.reduce((a,b)=>a+b,0),s=Math.min(need(),A),g=Math.min(D.g,A-s);j=[Math.max(0,A-s-g-xt),g,s].concat(xs);draw()}
 else if(a=='k'){const un=US();if(un<0){document.getElementById('jbe').textContent='More jobs than people';return}sendPrompt('Jobs: '+N.map((n,i)=>n+' '+j[i]).join(', ')+(un?', '+un+' unassigned':'')+'.')}
 else{const i=+b.dataset.i,dd=+b.dataset.d,un=US();if(ev.ctrlKey||ev.metaKey)j[i]=dd<0?0:j[i]+Math.max(0,un);else j[i]=Math.max(0,j[i]+dd*Math.min(ev.shiftKey?5:1,dd>0?Math.max(un,0):j[i]));draw()}};
-el.addEventListener('click',e=>{if(SUP){SUP=false;return}CK(e)});HOLD(el,CK);
+el.addEventListener('click',e=>{if(SUP){const z=Date.now()-SUP<600;SUP=0;if(z)return}CK(e)});HOLD(el,CK);
 draw()};
