@@ -2,7 +2,7 @@
    Levels, materials and everything else that changes come from the chat's data. Source: claude/REF_BLUEPRINTS.md, GM_DESIGN section 3, CAMPAIGN.md section 4 (Day 126).
    Entry: g grade · c build cost [iron,copper,wood,stone] · s space ('s' slots, 'r' roof, 'n' none) · n slots · one: one per train · core: always installed, never built
    k kW · kwl generator kW per level · w combat [type,range,ammo] or 'a' · e effect terms · t build-row text · q build-menu group · od known Overdrives · cg/cgb cargo per level / per build · mx most that can be built */
-window.LDBP={v:1,day:126,M:{
+window.LDBP={v:1,day:129,M:{
 'Engine':{g:'m',c:[100,20],core:1,q:'pw',e:[[60,8,'km/h'],['@coal']],od:[[5,'Sprint: ×2 speed for 10 min, once a day'],[10,'Ironwheels: no slowdown on rough ground'],[20,'Second Gear: Sprint twice a day']]},
 'Generator':{g:'m',c:[120,60],core:1,q:'pw',kwl:6,e:[[10,6,'kW']],od:[[5,'Lean Burn: −25% fuel'],[10,'-']]},
 'Coal Bunker':{g:'m',c:[100],core:1,q:'pw',e:[['@m',500,500,'coal','',[[10,2]]]],od:[[5,'-'],[10,'Packed Seams: +100%']]},
@@ -93,5 +93,6 @@ window.LDBP={v:1,day:126,M:{
 'Weather Glass':{g:'m',c:[60,40],one:1,q:'sn',e:[[24,6,'h forecast']],od:[[5,'Storm Bell: storms and ash storms warned 3 days ahead']]},
 'Heat Coil':{g:'m',c:[200,180],q:'pw',e:[[6,3,'kW from waste heat']],od:[[5,'-']]},
 'Iron Moles':{g:'e',c:[4000,2000,0,600],s:'n',one:1,k:2,q:'in',e:[[40,5,'m deep seams for hand crews']],od:[[5,'Shoring: shafts stay safe and lit; setup −75%']]},
-'Repair Drones':{g:'u',c:[900,600],one:1,k:1,q:'in',e:[[1,.2,'% hull an hour','+'],[10,1,'% Repair Bay speed','+']]}
+'Repair Drones':{g:'u',c:[900,600],one:1,k:1,q:'in',e:[[1,.2,'% hull an hour','+'],[10,1,'% Repair Bay speed','+']]},
+'Salvage Crane':{g:'u',c:[1400,300,100],s:'r',one:1,k:1,q:'in',e:[[30,3,'% faster stripping','+'],[20,2,'t lift']]}
 }};
