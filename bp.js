@@ -2,7 +2,7 @@
    Levels, materials and everything else that changes come from the chat's data. Source: claude/REF_BLUEPRINTS.md, GM_DESIGN section 3, CAMPAIGN.md section 4 (Day 126). ERA 2 from Day 130 (Lv 20): every build cost ÷10 rounded, min 1, in Darksteel / Sunbronze / Ironwood / Basalt; ammo counted in batches.
    Entry: g grade · c build cost [iron,copper,wood,stone] · s space ('s' slots, 'r' roof, 'n' none) · n slots · one: one per train · core: always installed, never built
    k kW · kwl generator kW per level · w combat [type,range,ammo] or 'a' · e effect terms · t build-row text · q build-menu group · od known Overdrives · cg/cgb cargo per level / per build · mx most that can be built */
-window.LDBP={v:1,day:130,era:2,M:{
+window.LDBP={v:1,day:132,era:2,M:{
 'Engine':{g:'m',c:[10,2],core:1,q:'pw',e:[[60,8,'km/h'],['@coal']],od:[[5,'Sprint: ×2 speed for 10 min, once a day'],[10,'Ironwheels: no slowdown on rough ground'],[20,'Second Gear: Sprint twice a day']]},
 'Generator':{g:'m',c:[12,6],core:1,q:'pw',kwl:6,e:[[10,6,'kW']],od:[[5,'Lean Burn: −25% fuel'],[10,'-']]},
 'Coal Bunker':{g:'m',c:[10],core:1,q:'pw',e:[['@m',500,500,'coal','',[[10,2]]]],od:[[5,'-'],[10,'Packed Seams: +100%']]},
@@ -10,7 +10,7 @@ window.LDBP={v:1,day:130,era:2,M:{
 'Armor':{g:'m',c:[20,0,0,5],core:1,q:'df',w:'a',e:[[1,1,'','def ']],od:[[5,'Barbed Hull: melee attackers take Kinetic damage, Armor level ÷ 4'],[10,'Bulwark: first hit each fight ignored'],[20,'Living Plate: hull mends +1% an hour while parked']]},
 'Cargo Hold':{g:'c',c:[15],core:1,q:'sg',cg:4000,e:[['@m',4000,4000,'CU','',[[30,1.25]]]],od:[[5,'-'],[10,'-'],[20,'-'],[30,'Endless Shelf: this hold +25%']]},
 'Alice':{g:'u',c:[5,15],core:1,q:'sn',e:[['@tasks'],[200,100,'m','map ±']],od:[[5,'Foresight: 10-min early warning'],[10,'Second Mind: runs a full shift on her own']]},
-'Paddle Wheels':{g:'m',c:[120,5,40],s:'n',one:1,q:'pw',e:[[30,5,'km/h in water up to 1.5 m']],od:[[5,'Calm Wake: the train moves quietly in water']]},
+'Paddle Wheels':{g:'m',c:[120,5,40],s:'n',one:1,q:'pw',e:[[30,5,'km/h in water up to 1.5 m']],od:[[5,'Calm Wake: the train moves quietly in water'],[10,'Mudrunner: marsh and deep mud at full speed']]},
 'Hull Seals':{g:'u',c:[250,50,0,80],s:'n',one:1,q:'pw',e:[[20,3,'km/h as a boat']],od:[[5,'Ballast: rides out storms on water'],[10,'Shallow Dive: submerge to half its level in metres']]},
 'Grip Claws':{g:'m',c:[180,0,0,30],s:'n',one:1,q:'pw',e:[[30,3,'° slopes, rubble and cliff roads']],od:[[5,'Anchor: can\'t be pushed, tipped or dragged'],[10,'Wallwalk: short climbs straight up walls and cliff steps']]},
 'Glide Rails':{g:'r',c:[180,90,0,40],s:'n',one:1,q:'pw',e:[[20,2,'% speed','+'],['@t',['coal −20%']]],od:[[5,'Smooth Ride: no shaking while moving'],[10,'Clean Lines: coal −10% more while moving']]},
@@ -93,6 +93,8 @@ window.LDBP={v:1,day:130,era:2,M:{
 'Weather Glass':{g:'m',c:[6,4],one:1,q:'sn',e:[[24,6,'h forecast']],od:[[5,'Storm Bell: storms and ash storms warned 3 days ahead']]},
 'Heat Coil':{g:'m',c:[20,18],q:'pw',e:[[6,3,'kW from waste heat']],od:[[5,'-']]},
 'Iron Moles':{g:'e',c:[400,200,0,60],s:'n',one:1,k:2,q:'in',e:[[40,5,'m deep seams for hand crews']],od:[[5,'Shoring: shafts stay safe and lit; setup −75%']]},
-'Repair Drones':{g:'u',c:[90,60],one:1,k:1,q:'in',e:[[1,.2,'% hull an hour','+'],[10,1,'% Repair Bay speed','+']]},
-'Salvage Crane':{g:'u',c:[140,30,10],s:'r',one:1,k:1,q:'in',e:[[30,3,'% faster stripping','+'],[20,2,'t lift']]}
+'Repair Drones':{g:'u',c:[90,60],one:1,k:1,q:'in',e:[[1,.2,'% hull an hour','+'],[10,1,'% Repair Bay speed','+']],od:[[5,'Swarm: every 2 h also repairs one damaged component by one step']]},
+'Salvage Crane':{g:'u',c:[140,30,10],s:'r',one:1,k:1,q:'in',e:[[30,3,'% faster stripping','+'],[20,2,'t lift']],od:[[5,'Clean Cut: stripped wrecks and ruins give +10% more scrap']]},
+'Dust Trap':{g:'u',c:[30,20],s:'r',one:1,k:.5,q:'in',e:[[25,2,'% Ash Sieve output','+']]},
+'Hay Loft':{g:'m',c:[4,0,12],n:1,one:1,q:'lv',e:[[50,5,'% less crew food for animals','−']]}
 }};
