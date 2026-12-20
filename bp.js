@@ -59,7 +59,7 @@ window.LDBP={v:1,day:138,era:2,M:{
 'Smoke Launcher':{g:'m',c:[12,4],s:'r',one:1,q:'df',e:[[120,15,'s of smoke, once per hour']],od:[[5,'Double Puff: twice per hour'],[10,'Thermal Smoke: the smoke also blinds heat sense and radar']]},
 'Hidden Compartment':{g:'u',c:[25,0,10],q:'sg',e:[['@m',500,250,'CU hidden','',[[5,2]]]],od:[[5,'×2 size'],[10,'-']]},
 'Ash Mask Rack':{g:'m',c:[8,0,2],one:1,q:'lv',e:[[20,20,'people covered']],od:[[5,'-'],[10,'-']]},
-'Training Yard':{g:'m',c:[30,0,15],one:1,q:'lv',e:[['@m',6,1,'places','',[[5,1,3]]]],od:[[5,'Drill Square: +3 places'],[10,'Mock Fights: squad kits +1 vs practiced foes']]},
+'Training Yard':{g:'m',c:[30,0,15],one:1,q:'lv',e:[['@s',0,1,5,'kit levels for squads','+',0,99,1]],od:[[5,'Battle Drill: once per fight, Shield Wall, Volley or Fall Back'],[10,'Mock Fights: squads +1 more vs beast kinds already killed']]},
 'Ore Sled':{g:'m',c:[25,0,8],s:'r',one:1,q:'in',e:[[1,.2,'km range']],od:[[5,'Quick Hitch: pulls the crew and their ore back in ~2 min'],[10,'-']]},
 'Rain Barrel':{g:'m',c:[6],q:'pw',e:[[20,20,'L/h in rain or snow']],od:[[5,'Storm Drinker: ×3 in rain or snow; drinks fog']]},
 'Bait Cage':{g:'m',c:[15],s:'r',q:'df',e:[[300,100,'m lure radius, monsters up to Lv 3']],od:[[5,'Live Catch: small monsters that enter are caught alive; holds 3']]},
