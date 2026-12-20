@@ -6,21 +6,27 @@ if(!document.getElementById('pt-css')){const se=document.createElement('style');
 +'.pt .act{display:flex;gap:8px;margin-top:12px}.pt .er{font-size:13px;color:var(--text-danger);min-height:16px}.pt .ln{margin-top:8px;font-size:13px;color:var(--text-secondary)}';document.head.appendChild(se)}
 const el=document.getElementById('pt');el.className='pt';
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const ST=D.stats||[],SK=D.skills||[],SP=Math.max(0,+D.sp||0),KP=Math.max(0,+D.kp||0);
-let a=ST.map(()=>0),b=SK.map(()=>0);
-const used=x=>x.reduce((p,c)=>p+c,0);
-const left=k=>k=='a'?SP-used(a):KP-used(b);
-const room=(k,i)=>k=='a'?(ST[i][2]==null?40:+ST[i][2])-ST[i][1]:(+SK[i][2]||0)-SK[i][1];
+const ro=v=>v<100?Math.floor((v-1)/10)+2:16+4*Math.floor((v-100)/5);
+const G=[{k:'a',t:'Stats',ic:'chart-bar',say:'stat',pts:Math.max(0,+D.sp||0),R:D.stats||[],cost:D.flat?()=>1:ro,dc:99,lv:0},
+{k:'t',t:'Trait stats',ic:'sparkles',say:'trait',pts:Math.max(0,+D.tp||0),R:D.traits||[],cost:()=>1,dc:100,lv:0},
+{k:'b',t:'Skills',ic:'book',say:'skill',pts:Math.max(0,+D.kp||0),R:D.skills||[],cost:()=>1,dc:10,lv:1}];
+G.forEach(g=>{g.n=g.R.map(()=>0)});
+const by=k=>G.find(g=>g.k==k);
+const cap=(g,i)=>g.R[i][2]==null?g.dc:+g.R[i][2];
+const spent=(g,i)=>{let c=0;for(let j=0;j<g.n[i];j++)c+=g.cost(g.R[i][1]+j);return c};
+const used=g=>g.R.reduce((p,x,i)=>p+spent(g,i),0);
+const left=g=>g.pts-used(g);
+const next=(g,i)=>g.cost(g.R[i][1]+g.n[i]);
+const can=(g,i)=>g.R[i][1]+g.n[i]<cap(g,i)&&left(g)>=next(g,i);
 const hid=x=>x?' style="visibility:hidden"':'';
-const row=(k,i,x)=>{const v=(k=='a'?a:b)[i];return '<div class="row"><div class="tx">'+esc(x[0])+(x[3]?'<div class="ef">'+esc(x[3])+'</div>':'')+'</div><div class="q"><button aria-label="Less '+esc(x[0])+'" data-k="'+k+'" data-i="'+i+'" data-d="-1"'+hid(v<=0)+'><i class="ti ti-minus" aria-hidden="true"></i></button><span class="v">'+(k=='a'?esc(x[1]):'Lv '+esc(x[1])+' / '+esc(x[2]))+(v?' <span class="up">+'+v+'</span>':'')+'</span><button aria-label="More '+esc(x[0])+'" data-k="'+k+'" data-i="'+i+'" data-d="1"'+hid(v>=room(k,i)||left(k)<=0)+'><i class="ti ti-plus" aria-hidden="true"></i></button></div></div>'};
+const row=(g,i)=>{const x=g.R[i],v=g.n[i],full=x[1]+v>=cap(g,i),sub=(x[3]?esc(x[3]):'')+(g.lv?'':(x[3]?' · ':'')+(full?'at the cap':'next +1 costs '+next(g,i)));
+return '<div class="row"><div class="tx">'+esc(x[0])+(sub?'<div class="ef">'+sub+'</div>':'')+'</div><div class="q"><button aria-label="Less '+esc(x[0])+'" data-k="'+g.k+'" data-i="'+i+'" data-d="-1"'+hid(v<=0)+'><i class="ti ti-minus" aria-hidden="true"></i></button><span class="v">'+(g.lv?'Lv '+esc(x[1])+' / '+cap(g,i):esc(x[1]))+(v?' <span class="up">+'+v+'</span>':'')+'</span><button aria-label="More '+esc(x[0])+'" data-k="'+g.k+'" data-i="'+i+'" data-d="1"'+hid(!can(g,i))+'><i class="ti ti-plus" aria-hidden="true"></i></button></div></div>'};
 function draw(){let h='<div class="top">'+esc(D.h||'Spend points')+'</div>';
-if(ST.length)h+='<div class="sec"><i class="ti ti-chart-bar" aria-hidden="true"></i>Stats<span class="lf">'+left('a')+' of '+SP+' points left</span></div>'+ST.map((x,i)=>row('a',i,x)).join('');
-if(SK.length)h+='<div class="sec"><i class="ti ti-book" aria-hidden="true"></i>Skills<span class="lf">'+left('b')+' of '+KP+' points left</span></div>'+SK.map((x,i)=>row('b',i,x)).join('');
+G.forEach(g=>{if(g.R.length)h+='<div class="sec"><i class="ti ti-'+g.ic+'" aria-hidden="true"></i>'+g.t+'<span class="lf">'+left(g)+' of '+g.pts+' points left</span></div>'+g.R.map((x,i)=>row(g,i)).join('')});
 h+='<div class="act"><button data-k="c">Reset</button><button data-k="k">Confirm ↗</button></div><div class="er" aria-live="polite" aria-atomic="true"></div>'+(D.n?'<div class="ln">'+esc(D.n)+'</div>':'');el.innerHTML=h}
 el.onclick=ev=>{const t=ev.target.closest('button');if(!t)return;const k=t.dataset.k,i=+t.dataset.i;
-if(k=='c'){a=a.map(()=>0);b=b.map(()=>0);draw()}
-else if(k=='k'){const p=[],q=[];ST.forEach((x,i)=>{if(a[i])p.push(x[0]+' +'+a[i]+' ('+x[1]+' → '+(x[1]+a[i])+')')});SK.forEach((x,i)=>{if(b[i])q.push(x[0]+' +'+b[i]+' (Lv '+x[1]+' → '+(x[1]+b[i])+')')});
-if(!p.length&&!q.length){el.querySelector('.er').textContent='Pick something first';return}
-sendPrompt((p.length?'I spend stat points: '+p.join(', ')+'.':'')+(p.length&&q.length?' ':'')+(q.length?'I spend skill points: '+q.join(', ')+'.':''))}
-else if(k=='a'||k=='b'){const A=k=='a'?a:b,d=+t.dataset.d;if(d>0&&(left(k)<=0||A[i]>=room(k,i)))return;if(d<0&&A[i]<=0)return;A[i]+=d;draw()}};
+if(k=='c'){G.forEach(g=>{g.n=g.n.map(()=>0)});draw()}
+else if(k=='k'){const out=[];G.forEach(g=>{const p=[];g.R.forEach((x,i)=>{if(g.n[i])p.push(x[0]+' +'+g.n[i]+' ('+(g.lv?'Lv ':'')+x[1]+' → '+(x[1]+g.n[i])+')')});if(p.length)out.push('I spend '+g.say+' points: '+p.join(', ')+'. '+g.say.charAt(0).toUpperCase()+g.say.slice(1)+' points '+g.pts+' → '+left(g)+'.')});
+if(!out.length){el.querySelector('.er').textContent='Pick something first';return}sendPrompt(out.join(' '))}
+else{const g=by(k);if(!g)return;const d=+t.dataset.d;if(d>0&&!can(g,i))return;if(d<0&&g.n[i]<=0)return;g.n[i]+=d;draw()}};
 draw()};
