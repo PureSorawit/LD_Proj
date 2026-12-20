@@ -2,7 +2,7 @@
    Levels, materials and everything else that changes come from the chat's data. Source: claude/REF_BLUEPRINTS.md, GM_DESIGN section 3, CAMPAIGN.md section 4 (Day 126). ERA 2 from Day 130 (Lv 20): every build cost ÷10 rounded, min 1, in Darksteel / Sunbronze / Ironwood / Basalt; ammo counted in batches.
    Entry: g grade · c build cost [iron,copper,wood,stone] · s space ('s' slots, 'r' roof, 'n' none) · n slots · one: one per train · core: always installed, never built
    k kW · kwl generator kW per level · w combat [type,range,ammo] or 'a' · e effect terms · t build-row text · q build-menu group · od known Overdrives · cg/cgb cargo per level / per build · mx most that can be built */
-window.LDBP={v:1,day:138,era:2,M:{
+window.LDBP={v:1,day:140,era:2,M:{
 'Engine':{g:'m',c:[10,2],core:1,q:'pw',e:[[60,8,'km/h'],['@coal']],od:[[5,'Sprint: ×2 speed for 10 min, once a day'],[10,'Ironwheels: no slowdown on rough ground'],[20,'Second Gear: Sprint twice a day']]},
 'Generator':{g:'m',c:[12,6],core:1,q:'pw',kwl:6,e:[[10,6,'kW']],od:[[5,'Lean Burn: −25% fuel'],[10,'-']]},
 'Coal Bunker':{g:'m',c:[10],core:1,q:'pw',e:[['@m',500,500,'coal','',[[10,2]]]],od:[[5,'-'],[10,'Packed Seams: +100%']]},
@@ -39,7 +39,7 @@ window.LDBP={v:1,day:138,era:2,M:{
 'Solar Array':{g:'m',c:[20,15],s:'r',q:'pw',e:[[8,4,'kW by day']],od:[[5,'-']]},
 'Battery':{g:'m',c:[15,20],q:'pw',e:[[40,40,'kWh']],od:[[5,'Surge: +1 weapon attack for 1 min, 24 h cooldown'],[10,'-']]},
 'Grow Beds':{g:'m',c:[10,0,10],q:'lv',e:[[3,2,'kg food a day (×5 in the Hearthroom)']],od:[[5,'Quick Crop: +25% food from that bed'],[10,'Strange Seeds: every 7 days the bed also grows one unknown plant']]},
-'Armory':{g:'m',c:[25,2,8],one:1,q:'df',e:[[2,1,'','kit max Lv ']],od:[[5,'Quartermaster: kit upkeep −50%'],[10,'Heirloom: one person\'s gear +2 levels']]},
+'Armory':{g:'m',c:[25,2,8],one:1,q:'df',e:[[2,1,'','kit max Lv ']],od:[[5,'Quartermaster: kit upkeep −50%'],[10,'Right Rounds: before a fight every squad is loaded with the damage type a beast is weak to (known from the bestiary): +1 attack vs it']]},
 'Research Bench':{g:'u',c:[30,20],n:2,one:1,k:1,q:'in',e:[['@s',1,1,5,'studies at once','',null,null,1]],od:[[5,'Insight: −30% time'],[10,'Eureka: +10% blueprint chance']]},
 'Hangar':{g:'m',c:[50,0,10],n:2,one:1,q:'sg',e:[['@s',2,1,2,'heavy assets']],od:[[5,'Quick Launch: assets leave and return while the train moves']]},
 'Repair Bay':{g:'m',c:[40,20],n:2,one:1,k:1,q:'in',e:[[1,1,'components at once']],od:[[5,'Field Patch: repairs while moving'],[10,'-']]},
