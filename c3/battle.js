@@ -12,12 +12,12 @@ const HU={amber:'#EF9F27',blue:'#378ADD',green:'#639922',red:'#E24B4A',purple:'#
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const I=s=>esc(s).replace(/\{i:([a-z0-9-]+)(?::([a-z]+))?\}/g,(m,n,c)=>'<i class="ti ti-'+n+' ic" aria-hidden="true"'+(c&&HU[c]?' style="color:'+HU[c]+'"':'')+'></i>').replace(/\[!(.*?)\]/g,'<span class="neg">$1</span>');
 const N=v=>(Math.round(v*10)/10).toLocaleString();
-const RKC={F:'#888780',E:'#1D9E75',D:'#639922',C:'#378ADD',B:'#7F77DD',A:'#D85A30',S:'#E24B4A',SS:'#E24B4A',SSS:'#EF9F27',EX:'#D4537E'};
-const rk=r=>r?'<span class="rk" style="color:'+(RKC[String(r).replace(/[^A-Za-z]/g,'').toUpperCase()]||'#888780')+'">'+esc(r)+'</span>':'';
+const rkc=r=>{if(/boss|mvp/i.test(r))return'#E24B4A';const m=String(r).match(/\d+/),g=m&&D.lv!=null?+m[0]-D.lv:null;return g==null?'var(--text-secondary)':g>=5?'#E24B4A':g>=2?'#D85A30':g<=-5?'#888780':'var(--text-secondary)'};
+const rk=r=>r?'<span class="rk" style="color:'+rkc(r)+'">'+esc(/^\d+$/.test(String(r))?'Lv '+r:r)+'</span>':'';
 const LW=Math.max.apply(null,[2].concat((D.a||[]).concat(D.e||[]).reduce((a,u)=>a.concat((u[6]||[]).map(x=>String(x[0]).length)),[])))+1;
 const bar=(lb,col,v)=>{if(v==null)return'';if(!Array.isArray(v))return '<div class="wd">'+esc(lb)+': '+I(v)+'</div>';const p=v[1]>0?Math.max(0,Math.min(100,v[0]/v[1]*100)):0;return '<div class="bar"><span class="lb" style="width:'+LW+'ch">'+esc(lb)+'</span><div class="tr"><span style="width:'+p.toFixed(1)+'%;background:'+col+'"></span></div><span class="nu'+(v[1]>0&&v[0]/v[1]<=.25?' neg':'')+'">'+N(v[0])+' / '+N(v[1])+'</span></div>'};
-const BAD=/down|dead|dying|bleed|poison|burn|stun|broken|unconscious|fled|out/i,WRN=/hurt|tired|bruis|slow|afraid|shaken|weak|pinned/i;
-const down=u=>(Array.isArray(u[2])&&u[2][0]<=0)||/^(down|dead|out|fled|unconscious)/i.test(String(u[4]||''));
-const unit=u=>{const c=u[4]?String(u[4]):'';return '<div class="u'+(down(u)?' dn':'')+'"><div class="hd"><span class="nm">'+esc(u[0])+'</span><span class="sb">'+I(u[1]||'')+'</span>'+(c?'<span class="cn'+(BAD.test(c)?' bad':WRN.test(c)?' warn':'')+'">'+esc(c)+'</span>':'')+rk(u[5])+'</div>'+bar('HP','#E24B4A',u[2])+bar('MP','#378ADD',u[3])+(u[6]||[]).map(x=>bar(x[0],HU[x[3]]||'#888780',[x[1],x[2]])).join('')+'</div>'};
+const BAD=/down|fallen|dead|dying|bleed|poison|burn|stun|freez|frozen|silence|blind|curse|stone|sleep|confus|broken|unconscious|fled|\bout\b/i,WRN=/hurt|tired|slow|weak|provoke|hidden|hiding|cast/i;
+const down=u=>(Array.isArray(u[2])&&u[2][0]<=0)||/^(down|fallen|dead|out|fled|unconscious)/i.test(String(u[4]||''));
+const unit=u=>{const c=u[4]?String(u[4]):'';return '<div class="u'+(down(u)?' dn':'')+'"><div class="hd"><span class="nm">'+esc(u[0])+'</span><span class="sb">'+I(u[1]||'')+'</span>'+(c?'<span class="cn'+(BAD.test(c)?' bad':WRN.test(c)?' warn':'')+'">'+esc(c)+'</span>':'')+rk(u[5])+'</div>'+bar('HP','#E24B4A',u[2])+bar('SP','#378ADD',u[3])+(u[6]||[]).map(x=>bar(x[0],HU[x[3]]||'#888780',[x[1],x[2]])).join('')+'</div>'};
 const side=(cls,ic,lb,us)=>{if(!us||!us.length)return'';const up=us.filter(u=>!down(u)).length;return '<div class="sd '+cls+'"><i class="ti ti-'+ic+'" aria-hidden="true"></i>'+esc(lb)+'<span class="ct">'+up+' of '+us.length+' standing</span></div>'+us.map(unit).join('')};
-el.innerHTML='<div class="top">'+I(D.h||'')+'</div>'+side('sa','shield',D.la||'Your side',D.a)+side('se','swords',D.le||'Enemies',D.e)+(D.n?'<div class="ln">'+I(D.n)+'</div>':'')};
+el.innerHTML='<div class="top">'+I(D.h||'')+'</div>'+side('sa','shield',D.la||'Your party',D.a)+side('se','swords',D.le||'Enemies',D.e)+(D.n?'<div class="ln">'+I(D.n)+'</div>':'')};
