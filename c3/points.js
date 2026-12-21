@@ -3,7 +3,8 @@ if(!document.getElementById('pt-css')){const se=document.createElement('style');
 +'.pt .sec{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:500;padding:6px 10px;border-radius:var(--radius);margin:12px 0 2px;background:var(--bg-accent);color:var(--text-accent)}.pt .sec .lf{margin-left:auto;font-weight:400;font-size:12px;white-space:nowrap}'
 +'.pt .row{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:0.5px solid var(--border)}.pt .tx{flex:1;min-width:0;overflow-wrap:anywhere}.pt .ef{font-size:12px;color:var(--text-secondary)}'
 +'.pt .q{display:flex;align-items:center;gap:6px;flex:none}.pt .q button{flex:none;width:32px;height:32px;padding:0;display:flex;align-items:center;justify-content:center;touch-action:manipulation}.pt .v{min-width:58px;text-align:center;font-size:13px;white-space:nowrap}.pt .up{color:var(--text-success);font-weight:500}'
-+'.pt .act{display:flex;gap:8px;margin-top:12px}.pt .er{font-size:13px;color:var(--text-danger);min-height:16px}.pt .ln{margin-top:8px;font-size:13px;color:var(--text-secondary)}';document.head.appendChild(se)}
++'.pt .act{display:flex;gap:8px;margin-top:12px}.pt .er{font-size:13px;color:var(--text-danger);min-height:16px}.pt .ln{margin-top:8px;font-size:13px;color:var(--text-secondary)}.pt .co{flex:none;font-size:12px;padding:2px 8px;border-radius:var(--radius);background:var(--bg-warning);color:var(--text-warning);white-space:nowrap}.pt .lf b{font-weight:500;font-size:14px}'
++'.pt .pv{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:6px;margin:6px 0 2px}.pt .pc{background:var(--bg-neutral);border-radius:var(--radius);padding:6px 10px;font-size:13px;display:flex;justify-content:space-between;gap:8px}.pt .pc .pl{color:var(--text-secondary)}.pt .pc.ch{background:var(--bg-success)}.pt .pc.ch .pn{color:var(--text-success);font-weight:500}';document.head.appendChild(se)}
 const el=document.getElementById('pt');el.className='pt';
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const ro=v=>v<100?Math.floor((v-1)/10)+2:16+4*Math.floor((v-100)/5);
@@ -19,10 +20,19 @@ const left=g=>g.pts-used(g);
 const next=(g,i)=>g.cost(g.R[i][1]+g.n[i]);
 const can=(g,i)=>g.R[i][1]+g.n[i]<cap(g,i)&&left(g)>=next(g,i);
 const hid=x=>x?' style="visibility:hidden"':'';
-const row=(g,i)=>{const x=g.R[i],v=g.n[i],full=x[1]+v>=cap(g,i),sub=(x[3]?esc(x[3]):'')+(g.lv?'':(x[3]?' · ':'')+(full?'at the cap':'next +1 costs '+next(g,i)));
-return '<div class="row"><div class="tx">'+esc(x[0])+(sub?'<div class="ef">'+sub+'</div>':'')+'</div><div class="q"><button aria-label="Less '+esc(x[0])+'" data-k="'+g.k+'" data-i="'+i+'" data-d="-1"'+hid(v<=0)+'><i class="ti ti-minus" aria-hidden="true"></i></button><span class="v">'+(g.lv?'Lv '+esc(x[1])+' / '+cap(g,i):esc(x[1]))+(v?' <span class="up">+'+v+'</span>':'')+'</span><button aria-label="More '+esc(x[0])+'" data-k="'+g.k+'" data-i="'+i+'" data-d="1"'+hid(!can(g,i))+'><i class="ti ti-plus" aria-hidden="true"></i></button></div></div>'};
+const row=(g,i)=>{const x=g.R[i],v=g.n[i],full=x[1]+v>=cap(g,i),sub=(x[3]?esc(x[3]):'')+(v&&!g.lv?(x[3]?' · ':'')+'spent '+spent(g,i):''),co=g.lv?'':'<span class="co">'+(full?'max':'cost '+next(g,i))+'</span>';
+return '<div class="row"><div class="tx">'+esc(x[0])+(sub?'<div class="ef">'+sub+'</div>':'')+'</div><div class="q"><button aria-label="Less '+esc(x[0])+'" data-k="'+g.k+'" data-i="'+i+'" data-d="-1"'+hid(v<=0)+'><i class="ti ti-minus" aria-hidden="true"></i></button><span class="v">'+(g.lv?'Lv '+esc(x[1])+' / '+cap(g,i):esc(x[1]))+(v?' <span class="up">+'+v+'</span>':'')+'</span>'+co+'<button aria-label="More '+esc(x[0])+'" data-k="'+g.k+'" data-i="'+i+'" data-d="1"'+hid(!can(g,i))+'><i class="ti ti-plus" aria-hidden="true"></i></button></div></div>'};
+const fl=Math.floor,P=D.pv;
+const der=S=>{const L=+P.lv||1,f=k=>S[k]||1,st=P.bow?f('DEX')+fl(f('STR')/5):f('STR')+fl(f('DEX')/5);
+return [['Max HP',fl((35+5*L+(+P.hpf||0)*L*(L+1)/2)*(1+f('VIT')/100))],['Max SP',fl((10+L*(+P.spf||0))*(1+f('INT')/100))],
+['ATK',st+fl(f('LUK')/3)+fl(L/4)+(+P.watk||0)],['MATK',f('INT')+fl(f('INT')/2)+fl(f('DEX')/5)+fl(f('LUK')/3)+fl(L/4)+(+P.wmatk||0)],
+['DEF',(+P.hdef||0)+' + '+(fl(f('VIT')/2)+fl(f('AGI')/5)+fl(L/2))],['MDEF',(+P.hmdef||0)+' + '+(f('INT')+fl(f('VIT')/5)+fl(f('DEX')/5)+fl(L/4))],
+['Hit',175+L+f('DEX')+fl(f('LUK')/3)],['Flee',100+L+f('AGI')+fl(f('LUK')/5)],['Crit',(fl((1+f('LUK')*0.3)*10)/10)+' %'],
+['Attacks per round',Math.min(5,1+fl(f('AGI')/30))],['Carry weight',2000+30*f('STR')]]};
+const prev=()=>{if(!P)return'';const g=G[0],a={},b={};g.R.forEach((x,i)=>{a[x[0]]=+x[1];b[x[0]]=+x[1]+g.n[i]});const A=der(a),B=der(b);
+return '<div class="sec"><i class="ti ti-eye" aria-hidden="true"></i>Preview<span class="lf">what the character gets</span></div><div class="pv">'+A.map((x,i)=>{const ch=String(x[1])!=String(B[i][1]);return '<div class="pc'+(ch?' ch':'')+'"><span class="pl">'+x[0]+'</span><span class="pn">'+(ch?x[1]+' → '+B[i][1]:x[1])+'</span></div>'}).join('')+'</div>'};
 function draw(){let h='<div class="top">'+esc(D.h||'Spend points')+'</div>';
-G.forEach(g=>{if(g.R.length)h+='<div class="sec"><i class="ti ti-'+g.ic+'" aria-hidden="true"></i>'+g.t+'<span class="lf">'+left(g)+' of '+g.pts+' points left</span></div>'+g.R.map((x,i)=>row(g,i)).join('')});
+G.forEach(g=>{if(g.R.length)h+='<div class="sec"><i class="ti ti-'+g.ic+'" aria-hidden="true"></i>'+g.t+'<span class="lf"><b>'+left(g)+'</b> of '+g.pts+' points left</span></div>'+g.R.map((x,i)=>row(g,i)).join('')+(g.k=='a'?prev():'')});
 h+='<div class="act"><button data-k="c">Reset</button><button data-k="k">Confirm ↗</button></div><div class="er" aria-live="polite" aria-atomic="true"></div>'+(D.n?'<div class="ln">'+esc(D.n)+'</div>':'');el.innerHTML=h}
 el.onclick=ev=>{const t=ev.target.closest('button');if(!t)return;const k=t.dataset.k,i=+t.dataset.i;
 if(k=='c'){G.forEach(g=>{g.n=g.n.map(()=>0)});draw()}
