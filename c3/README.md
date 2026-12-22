@@ -73,7 +73,7 @@ JN({day:12,t:[['Buy arrows',0,'The shop by the gate.']],m:[['Who took the bell?'
 ```js map.js
 MP({h:'Map · day 12',at:'a',save:'a',lv:11,gm:500,sea:[[[70,30],[100,30],[100,100],[70,100]]],t:[{id:'a',n:'Capital',x:30,y:30,seen:1,s:'big walls',w:['The smith'],p:[['Market','shop','opens at 8:00'],['South field','field','',[['Slime',1],['Wolf',14]]],['Old mine','cave','',[],'closed']]},{id:'b',n:'Harbor',x:62,y:50,seen:1,wp:300},{id:'c',n:'Island',x:88,y:70}],r:[['a','b',1],['b','c',0.5,'ship']]});
 ```
-**Bag.** Row: `[name, amount, weight each, what for, group, price each, icon, 1 = can be used, keep]`. `keep`: a number, or `-1` = locked. Changes are sent as `[Keep list: keep 10 Red Potion, lock Boots, free Tree Root]`. Groups: `u` use, `a` ammo, `l` loot, `k` keep, `g` gear. `ah`: shots per hour of hunting.
+**Bag.** Row: `[name, amount, weight each, what for, group, price each, icon, 1 = can be used, keep]`. `keep`: a number, or `-1` = locked. Changes are sent as `[Keep list: keep 10 Red Potion, lock Boots, free Tree Root]`. Groups: `u` use, `a` ammo, `l` loot, `k` keep (special things), `g` gear. The button "Kept" shows group `k` and everything with a keep amount or a lock. `ah`: shots per hour of hunting.
 ```js bag.js
 BG({h:'Bag',gm:500,wt:[120,2000],ah:120,r:[['Arrow',600,.1,'plain','a'],['Red Potion',3,7,'heals 45 HP','u',12,'',1],['Tree Root',56,1,'makes arrows','l',6]],n:'Prices are the last ones seen.'});
 ```
