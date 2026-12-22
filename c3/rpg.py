@@ -520,7 +520,7 @@ def hunt(S, J):
     ars = [['' + x[0], ar0[x[0]], x[1]] for x in me.get('ar', []) if ar0.get(x[0]) != x[1]]
     print('HR(' + J_(dict(h=f"{m0['kind']} hunt", me=[me['n'], me.get('job', ''), me['lv'], me['jlv']],
         cards=[['Time', tm, ''], ['Kills', str(kills), f"{kills / max(.01, hrs):.0f} an hour"], ['Base EXP', f"{G[me['n']]['b']:,.0f}", ''], ['Job EXP', f"{G[me['n']]['j']:,.0f}", '']], lv=lvs,
-        bars=[['Base EXP', int(me['exp']), 200 * me['lv'] ** 2, 'amber'], ['Job EXP', int(me['jexp']), 150 * me['jlv'] ** 2, 'blue']],
+        bars=[['Base EXP', int(me['exp']), 200 * me['lv'] ** 2, 'amber', int(G[me['n']]['b'])], ['Job EXP', int(me['jexp']), 150 * me['jlv'] ** 2, 'blue', int(G[me['n']]['j'])]],
         kills=[[k, v] + (['strong one'] if k != m0['kind'] else []) for k, v in K.items()],
         drops=[['[!' + k + ']' if k in rr else k, v, '', None] + ([pr[k]] if k in pr else []) for k, v in dr],
         res=[['HP', a[2], int(me['hp']), me['x']['mhp']], ['SP', a[3], int(me['sp']), me['x']['msp']]] + ars,

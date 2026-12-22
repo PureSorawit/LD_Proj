@@ -88,9 +88,9 @@ grow:[["Big house",60000,8,"everything built stays",10]],serv:[["Kafra chest","o
 trunk:{have:60,need:[0,100,200],each:20,n:"Willow Trunk"},
 rooms:[["Kitchen",8000,["dishes work 6 hours","8 hours","the whole day"],"tools-kitchen-2:coral",1],["Herb garden",10000,["20 to 40 herbs every 5 days","40 to 70","60 to 100"],"plant-2:green"]]});
 ```
-**Hunt report.** Drop: `[item, amount, note, icon, price each]`. Companion: `[name, [hp before, after, max], level text, share]`. `me`: `[name, class, base level, job level]` now, shown at the top.
+**Hunt report.** Drop: `[item, amount, note, icon, price each]`. Companion: `[name, [hp before, after, max], level text, share]`. `me`: `[name, class, base level, job level]` now, shown at the top. Bar: `[name, now, next level, color, gained]`: the gained part is bright, the old part pale; after a level-up everything is bright.
 ```js report.js
-HR({h:'Willow grove',me:['Hero','Archer',11,5],cards:[['Time','2 h'],['Kills',100]],bars:[['Base EXP',12450,24200,'amber']],kills:[['Willow',100]],drops:[['Tree Root',28,'',null,6]],res:[['HP',124,118,124]],party:[['Friend',[288,251,288],'no level-up','his share: 27 Tree Root']],stop:'The evening came.',n:['No points to spend']});
+HR({h:'Willow grove',me:['Hero','Archer',11,5],cards:[['Time','2 h'],['Kills',100]],bars:[['Base EXP',12450,24200,'amber',4100]],kills:[['Willow',100]],drops:[['Tree Root',28,'',null,6]],res:[['HP',124,118,124]],party:[['Friend',[288,251,288],'no level-up','his share: 27 Tree Root']],stop:'The evening came.',n:['No points to spend']});
 ```
 **Journal.** Row: `[title, day, text or list of lines, group, icon]`. Day: `0` = no date, a number = due then, `-1` = set aside, `-2` = answered. Lists: `t` to do, `m` mysteries (each line is a clue), `p` promises, `w` people, `l` places, `s` story, `n` notes. Empty lists are hidden. More lists with `x:[['q','Quests','scroll:red']]`.
 ```js journal.js
