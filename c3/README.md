@@ -57,7 +57,7 @@ RC({name:'Hero',cls:'Archer',rank:11,jlv:5,sub:'Harbor town',money:1411,hp:[124,
 ```js trade.js
 TR({shop:'Village store',wear:{weapon:['Bow',{ATK:30}]},buy:[['Long Bow (ATK 45)',2200,1,0,60,{slot:'weapon',ATK:45}],['Red Potion (heals 45 HP)',25,8,3,7]],sell:[['Tree Root',6,56,1,40]],gm:1411,cg:[427,2030]});
 ```
-**Crafting.** Row: `[loot, have, sell price, pieces of ammo each, ammo, shop price of the ammo, loot weight, note]`. `rg`: SP back per 10 minutes of rest.
+**Crafting.** Row: `[loot, have, sell price, pieces of ammo each, ammo, shop price of the ammo, loot weight, note, stock]` (`stock`: how many to keep, `-1` = locked). `spark:{boost:90, left:0}` adds a switch: more ammo and half the SP for 10 of every 30 minutes, best loot first; `left` = minutes until it is ready. `rg`: SP back per 10 minutes of rest.
 ```js craft.js
 AC({h:'Arrow crafting',sp:[32,32],rg:240,wt:[427,2030],arrows:{'Arrow':621},r:[['Tree Root',56,6,10,'Arrow',1,1],['Shell',12,4,5,'Stone Arrow',3,1,'Earth: strong against wind']]});
 ```
