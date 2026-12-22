@@ -18,7 +18,7 @@ const uses=i=>Math.ceil(n[i]/PER);
 const hid=x=>x?' style="visibility:hidden"':'';
 const line=i=>n[i]?'makes '+N(n[i]*R[i][3])+' '+esc(R[i][4]):'';
 const sum=()=>{const u=n.reduce((a,x,i)=>a+uses(i),0),c=u*SPC,mk={};let gain=0,sell=0,w=0;R.forEach((r,i)=>{if(!n[i])return;mk[r[4]]=(mk[r[4]]||0)+n[i]*r[3];gain+=n[i]*r[3]*(r[5]||0);sell+=n[i]*(r[2]||0);w+=n[i]*r[3]*AW-n[i]*(r[6]==null?1:r[6])});return{u,c,mk,gain,sell,w}};
-const rest=c=>{const m=c-SP[0];return m>0&&D.rg?Math.ceil(m/D.rg)*10:0};
+const rest=c=>{const m=c-SP[0];return m>0&&D.rg?Math.ceil(m/D.rg*10):0};
 function tot(){const s=sum(),d=s.gain-s.sell,ks=Object.keys(s.mk),wt=D.wt?D.wt[0]+s.w:0,big=D.wt&&s.w>0&&wt>D.wt[1];let h='';
 if(!s.u)h='Pick how much loot to turn into arrows.';
 else{h=ks.map(k=>esc(k)+': '+(OWN[k]!=null?N(OWN[k])+' → ':'')+'<b style="font-weight:500">'+N((OWN[k]||0)+s.mk[k])+'</b>').join('<br>')+'<br>These arrows in a shop: '+N(s.gain)+'z<br>This loot sold: '+N(s.sell)+'z<br>'+(d>=0?'<span class="up">Crafting saves you '+N(d)+'z, if you use the arrows</span>':'<span class="neg">Selling the loot and buying arrows is '+N(-d)+'z better</span>')
