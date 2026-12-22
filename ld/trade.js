@@ -1,3 +1,4 @@
+/* Trade screen with haggling. Call TR(D), div id "tr". Data format, tested example and tips: ld/README.md */
 window.TR=function(D){
 let SUP=0;const HOLD=(R,CK)=>{let t=0,iv=0,rep=false,gen=0;const stop=()=>{gen++;clearTimeout(t);clearTimeout(iv);if(rep)SUP=Date.now();rep=false};
 R.addEventListener('pointerdown',e=>{stop();const b=e.target.closest('button[data-d]');if(!b||e.ctrlKey||e.metaKey)return;const q='button[data-a="'+b.dataset.a+'"][data-i="'+b.dataset.i+'"][data-d="'+b.dataset.d+'"]',sh=e.shiftKey,g=gen,pid=e.pointerId;

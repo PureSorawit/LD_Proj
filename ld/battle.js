@@ -1,3 +1,4 @@
+/* Battle panel for big fights. Call BT(D), div id "bt". Read-only. Data format, tested example and tips: ld/README.md */
 window.BT=function(D){
 const css=`.th{min-height:32px;display:flex;align-items:center;font-size:13px;color:var(--text-secondary);padding-right:48px}
 .tb{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}.tx{box-sizing:border-box;border:.5px solid var(--border-strong);border-radius:8px;padding:6px 10px;font-size:13px;line-height:1.5;display:flex;align-items:center;gap:6px;color:var(--text-secondary);white-space:nowrap}.tx b{font-weight:500;color:var(--text-primary);font-variant-numeric:tabular-nums}.tx.w{flex:1;min-width:190px}.tm{flex:1;min-width:50px;height:4px;border-radius:2px;background:var(--bg-neutral);overflow:hidden}.tm span{display:block;height:100%;border-radius:2px}
