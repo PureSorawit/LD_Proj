@@ -2,7 +2,7 @@
  kind: town camp foe site gate land water danger | seams: fe cu wd st co sc
  status: 1 open, 2 partly done, 3 finished or emptied, 4 friendly, 5 hostile or dangerous, 6 rumour. guess 1 = direction or distance not certain. */
 window.LDMAP={v:1,day:150,R:{
-ov:{n:'The Overgrowth',s:'Lv 18–23 · Era 2 ground · deposits 2,200–22,000',w:[[[-7,-85],[-7,75],'Region wall · Ostrel side']],p:[
+ov:{n:'The Overgrowth',l:'18–23',s:'Era 2 ground · deposits 2,200–22,000',w:[[[-7,-85],[-7,75],'Region wall · Ostrel side']],p:[
 ['ramp','The old army ramp','gate','',0,'N',1,'The door between Ostrel and the Overgrowth. Passage granted.'],
 ['grove','The Glass Root','site','deep',0.3,'W',1,'Sealed site, Lv 20, not opened. Needs one Rift Key; your Lv 20 key fits. Clearing it meets the Lv 23 requirement.'],
 ['hollow','Lantern Hollow','town','ramp',60,'N',4,'About 200 people in giant trees. Stop 2 km before the trees, no gun points at them. Market: Edric Moss, Old Gwen, the sap sisters, Pip, Ruben Ash.'],
@@ -11,17 +11,17 @@ ov:{n:'The Overgrowth',s:'Lv 18–23 · Era 2 ground · deposits 2,200–22,000'
 ['iw2','Ironwood seam','wd','iwall',28,'S',1,'14,825 units, 60 m deep. Not drilled.'],
 ['watched','Watched stone seam','st','iw1',2,'E',5,'About 19,700 units. A sealed trial wakes past 40 m; Open Hand can open it without the trial.',1],
 ['deepeast','Two silent trains','danger','ramp',95,'E',6,'Deep east. Two big silent trains. Wyck does not visit them.',1],
-['w1','Wood seam','wd','ramp',13.6,'N',3,'Emptied D137.'],['i1','Iron seam','fe','ramp',16.4,'SE',3,'Emptied D138.'],
-['fr','Old freight train','sc','i1',2.1,'E',3,'Devoured D138.'],['c1','Coal seam','co','fr',6.1,'E',3,'Emptied D139.'],['i2','Iron seam','fe','fr',8.5,'NE',3,'Emptied D139.'],
-['deep','Deep Ears iron seam','fe','fr',17.1,'SW',3,'Emptied D139. The Glass Root lies beside it.'],['s1','Stone seam','st','deep',7,'SE',3,'Emptied D139.'],['w2','Wood seam','wd','s1',3,'SE',3,'Emptied D139.'],
-['iw1','Ironwood seam','wd','deep',14,'SE',3,'Emptied D140.'],['iwall','Ironwood seam by the wall','wd','hollow',60,'S',3,'Emptied D140.'],['d1','Darksteel seam','fe','hollow',41,'S',3,'Emptied D140.'],
-['cu1','Copper seam','cu','hollow',20,'NE',3,'Emptied D141.'],['i3','Iron seam','fe','hollow',27,'E',3,'Emptied D141.']]},
-os:{n:'Ostrel Marches',s:'Lv 9–13 · Era 1 ground (10 to 1 aboard) · our attack and defense count as Lv 15',w:[[[-150,-3],[150,-3],'Region wall · Pellam side'],[['ramp2',3,-70],['ramp2',3,60],'Region wall · Overgrowth side']],p:[
+['w1','Wood seam','wd','ramp',13.6,'N',3,'Emptied D137. It held 10,652 units.'],['i1','Iron seam','fe','ramp',16.4,'SE',3,'Emptied D138. It held 21,939 units.'],
+['fr','Old freight train','sc','i1',2.1,'E',3,'Devoured D138.'],['c1','Coal seam','co','fr',6.1,'E',3,'Emptied D139. It held 7,925 units.'],['i2','Iron seam','fe','fr',8.5,'NE',3,'Emptied D139. It held 3,151 units.'],
+['deep','Deep Ears iron seam','fe','fr',17.1,'SW',3,'Emptied D139. It held 15,314 units. The Glass Root lies beside it.'],['s1','Stone seam','st','deep',7,'SE',3,'Emptied D139. It held 10,296 units.'],['w2','Wood seam','wd','s1',3,'SE',3,'Emptied D139. It held 11,122 units.'],
+['iw1','Ironwood seam','wd','deep',14,'SE',3,'Emptied D140. It held 16,426 units.'],['iwall','Ironwood seam by the wall','wd','hollow',60,'S',3,'Emptied D140. It held 18,437 units.'],['d1','Darksteel seam','fe','hollow',41,'S',3,'Emptied D140. It held 8,181 units.'],
+['cu1','Copper seam','cu','hollow',20,'NE',3,'Emptied D141. It held 11,044 units.'],['i3','Iron seam','fe','hollow',27,'E',3,'Emptied D141. It held 11,149 units.']]},
+os:{n:'Ostrel Marches',l:'9–13',s:'Era 1 ground (10 to 1 aboard) · our attack and defense count as Lv 15',w:[[[-150,-3],[150,-3],'Region wall · Pellam side'],[['ramp2',3,-70],['ramp2',3,60],'Region wall · Overgrowth side']],p:[
 ['cross','The wall crossing','gate','',0,'N',1,'Where Celestia came in from Pellam on D89.'],
 ['fort','Fort Ostrel','town','cross',90,'NW',4,'Free since D148, a partner. Leader: Sigrun Dahl. About 150 people. Three lamps mean help.'],
 ['bowl','The Stone Bowl','town','fort',15,'E',4,'About 9 families farm here. Our Marker Post stands on the quarry floor. About 6,000 stone blocks are offered; the bunker is not dug.'],
 ['hills','Hills north of the Bowl','land','bowl',6,'N',3,'Hunting ground for elk. Celestia parked here D147–148.'],
-['ridge','Mossback Ridge','town','bowl',140,'ENE',4,'Hidden village under Tilde Oakes, our secret base. Food depot for Benno\'s rounds. Never say its name to strangers.',1],
+['ridge','Mossback Ridge','town','bowl',140,'ENE',4,'Hidden village under Tilde Oakes, our secret base. Food depot for Benno\'s rounds. Never say its name to strangers.'],
 ['t11','Tower 11','foe','cross',1.4,'NW',3,'Taken D89. Dark and empty.'],['t9','Tower 9','foe','t11',6,'W',2,'Watches the wall by mirror. The fort is free now, so its old signal means nothing.'],
 ['creek','Black Larch creek','land','cross',17,'N',3,'Quiet spot, no tower sees it. Both larch stands cut.',1],
 ['mere','The White Mere gate','site','creek',6,'N',3,'Cleared S on D92. The gate is gone.'],
@@ -58,7 +58,7 @@ os:{n:'Ostrel Marches',s:'Lv 9–13 · Era 1 ground (10 to 1 aboard) · our atta
 ['rift2','Rift sign','site','tessel',40,'SW',1,'Opened D144. Nobody knows how long it stays.'],
 ['ramp2','The old army ramp','gate','tessel',12,'N',1,'The door to the Overgrowth. Passage granted.'],
 ['bend','The fort road bend','land','snow',50,'NW',3,'Honest Penny was taken here.'],['logy','Old logging yard','land','fort',30,'N',3,'Short Rope and Chain Mile were devoured here.']]},
-pe:{n:'Pellam Reaches',s:'Lv 5–9 · our attack and defense count as Lv 11',w:[[[-30,56],[95,56],'Region wall · Ostrel side'],[[-24,-45],[-24,38],'The thin wall']],p:[
+pe:{n:'Pellam Reaches',l:'5–9',s:'our attack and defense count as Lv 11',w:[[[-30,56],[95,56],'Region wall · Ostrel side'],[[-24,-45],[-24,38],'The thin wall']],p:[
 ['tangle','The Tangle','town','',0,'N',4,'Rail-car canyon market. Edda\'s yard, Ninefingers, Kessa, a System kiosk, Ada and Pike.'],
 ['post4','Boundary Post 4','site','tangle',25,'WSW',5,'Station hill at the thin wall. Crane\'s hidden shaft on the north side, forty steps down to a glass door. A Wallmender walks its round, 55 min.'],
 ['warden','The Warden\'s base','foe','tangle',6,'N',5,'Old pump station. One armoured car, two riders left.'],
