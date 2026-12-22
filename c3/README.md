@@ -30,7 +30,7 @@ The little loop waits until the file has loaded, and says so when it does not. R
 | `report.js` | `HR(D)` · `hr` | result of a long hunt | loot value and companions |
 | `journal.js` | `JN(D)` · `jn` | what the hero knows: to do, mysteries with clues, promises, people, places, story, own notes | clues counted per mystery, answered ones folded away, notes by the player |
 | `map.js` | `MP(D)` · `mp` | map in three views: around the town, where to hunt, world | EXP and money per hour, ammo that fits, danger, things that wait, shortest way in days |
-| `bag.js` | `BG(D)` · `bg` | what the hero carries, what it is for and worth | search, groups, sort by worth or weight, how long the ammo lasts, a lock at the end of every row (one tap), groups `u` use, `a` arrows, `l` loot, `m` valuables, `g` gear, `k` keepsakes; the tab Kept has sub-tabs for stock, locked and keepsakes |
+| `bag.js` | `BG(D)` · `bg` | what the hero carries, what it is for and worth | search, groups, sort by worth or weight, how long the ammo lasts, a lock at the end of every row (one tap), a switch Free / Stock / Lock in the opened row, groups `u` use, `a` arrows, `l` loot, `m` valuables, `g` gear, `k` keepsakes; the tab Kept has sub-tabs for stock, locked and keepsakes |
 | `wiki.js` + `wikidata.js` | `WK(D)` · `wk` | bestiary: what the hero has seen, and what a veteran remembers of the original game | 738 monsters from the original game with places, cards and drops; search by any word; sure and unsure facts look different |
 | `menu.js` | `MN(D)` · `mn` | service desk or quest board, one tap = one order | entries can be blocked with a reason |
 | `panels.js` | `PN(null, D)` · `pn` | any read-only table | simple and small |
