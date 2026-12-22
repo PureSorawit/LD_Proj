@@ -41,5 +41,5 @@ el.onclick=ev=>{const t=ev.target.closest('button');if(!t)return;const k=t.datas
 if(k=='c'){G.forEach(g=>{g.n=g.n.map(()=>0)});draw()}
 else if(k=='k'){const out=[];G.forEach(g=>{const p=[];g.R.forEach((x,i)=>{if(g.n[i])p.push(x[0]+' +'+g.n[i]+' ('+(g.lv?'Lv ':'')+x[1]+' → '+(x[1]+g.n[i])+')')});if(p.length)out.push('I spend '+g.say+' points: '+p.join(', ')+'. '+g.say.charAt(0).toUpperCase()+g.say.slice(1)+' points '+g.pts+' → '+left(g)+'.')});
 if(!out.length){el.querySelector('.er').textContent='Pick something first';return}sendPrompt(out.join(' '))}
-else{const g=by(k);if(!g)return;const d=+t.dataset.d;if(d>0&&!can(g,i))return;if(d<0&&g.n[i]<=0)return;g.n[i]+=d;draw()}};
+else{const g=by(k);if(!g)return;const d=+t.dataset.d;let c=ev.ctrlKey||ev.metaKey?999:ev.shiftKey?5:1;while(c-->0&&(d>0?can(g,i):g.n[i]>0))g.n[i]+=d;draw()}};
 draw()};

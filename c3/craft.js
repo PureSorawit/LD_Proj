@@ -32,7 +32,7 @@ const set=(i,v)=>{n[i]=Math.max(0,Math.min(R[i][1],Math.floor(+v)||0));el.queryS
 el.onclick=ev=>{const b=ev.target.closest('button');if(!b)return;if(b.dataset.k=='c'){n=n.map(()=>0);draw();return}
 if(b.dataset.k=='k'){const s=sum(),er=el.querySelector('.er');if(!s.u){er.textContent='Pick some loot first';return}if(D.wt&&s.w>0&&D.wt[0]+s.w>D.wt[1]){er.textContent='Too much to carry';return}
 sendPrompt('I use Arrow Crafting: '+R.map((r,i)=>n[i]?n[i]+' '+r[0]+' → '+n[i]*r[3]+' '+r[4]:'').filter(Boolean).join(', ')+'. SP cost '+s.c+(s.c>SP[0]?', and I rest when my SP runs out':'')+'.');return}
-const i=+b.dataset.i,d=+b.dataset.d;set(i,d?n[i]+d*PER:R[i][1]);row(i);tot()};
+const i=+b.dataset.i,d=+b.dataset.d;set(i,!d||d>0&&(ev.ctrlKey||ev.metaKey)?R[i][1]:ev.ctrlKey||ev.metaKey?0:n[i]+d*PER*(ev.shiftKey?5:1));row(i);tot()};
 el.oninput=ev=>{const t=ev.target;if(t.tagName!='INPUT')return;const i=+t.dataset.i,raw=t.value;set(i,raw);row(i);if(raw==='')t.value='';tot()};
 el.onchange=ev=>{const t=ev.target;if(t.tagName=='INPUT')row(+t.dataset.i)};
 draw()};
