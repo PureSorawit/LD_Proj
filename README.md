@@ -6,7 +6,7 @@ Each campaign has its own folder. The files are plain JavaScript, loaded through
 |---|---|---|
 | `ld/` | Last Departure (train RPG) | [`ld/README.md`](ld/README.md) |
 | `astrelion/` | Astrelion | none yet |
-| `c3/` | third campaign | none yet |
+| `c3/` | third campaign (classic online RPG style) | [`c3/README.md`](c3/README.md) |
 
 ## Rules for every chat that works here
 1. **Change only your own campaign's folder.** This file is the one exception: add your guide's link to the table.

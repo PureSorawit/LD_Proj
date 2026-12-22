@@ -1,0 +1,87 @@
+# c3/: widgets of the third campaign
+
+For the GM of another campaign: what each file does, what data it wants, and which parts are worth copying. **Copy a file into your own folder before you change it.** The examples below are complete and tested; change the names and numbers.
+
+The style is a classic online RPG: base and job level, six stats, skill levels, HP and SP, one coin (`z`).
+
+## How a widget works
+One file = one function on `window`. The chat sends an empty `div`, the script, and a data object. The engine draws everything.
+
+```html
+<h2 class="sr-only">Choice card</h2><div id="cc"></div>
+<script src="https://cdn.jsdelivr.net/gh/PureSorawit/LD_Proj@HASH/c3/card.js"></script>
+<script>(function r(n){if(window.CC)CC("What next?",[["Plan one","Main risk"]]);else if(n<100)setTimeout(()=>r(n+1),50);else document.getElementById('cc').textContent='Widget did not load'})(0)</script>
+```
+
+The little loop waits until the file has loaded, and says so when it does not. Replace `HASH` with a commit hash, never `@main`.
+
+## The files
+| File | Call · div id | What it is | Worth taking |
+|---|---|---|---|
+| `card.js` | `CC(title, plans)` · `cc` | choice card with Go, Edit and an own action | tags for what a plan costs; buttons go under the text on a phone |
+| `battle.js` | `BT(D)` · `bt` | party, enemies, and what the hero can do | damage estimate per enemy, distance and SP check, ammo switch, boost preview |
+| `points.js` | `PT(D)` · `pt` | spend stat and skill points | live preview of all numbers; this and the next skill level |
+| `record.js` | `RC(D)` · `rc` | status window with tabs: status, skills, gear, bag, party, quests | fits any RPG with one hero |
+| `trade.js` | `TR(D)` · `tr` | buy and sell, or storage | "Sell all", gear compared with what is worn |
+| `craft.js` | `AC(D)` · `ac` | turn loot into ammo | compares crafting with selling, best first |
+| `report.js` | `HR(D)` · `hr` | result of a long hunt | loot value and companions |
+| `menu.js` | `MN(D)` · `mn` | service desk or quest board, one tap = one order | entries can be blocked with a reason |
+| `panels.js` | `PN(null, D)` · `pn` | any read-only table | simple and small |
+| `traits.js` | `TT(D)` · `tt` | pick one of several cards | main idea first, then one fact per row |
+
+Icons are Tabler outline names (`bow`, not `bow-filled`). An icon with a color is written `"flame:coral"`. In texts that support it, use `{i:flame:coral}`. Colors: amber, blue, green, red, purple, teal, coral, pink, gray, brown.
+
+## Tested examples
+
+**Choice card.** Plan: `[text, risk, what it costs]`. The third field is optional.
+```js card.js
+CC('What next?',[['I use my best arrow on the big one.','If I miss, it is gone',['Fire Arrow x1','SP 12']],['I walk back to town.','I give up the reward'],['I pay for the ferry.','Expensive',['300z']]]);
+```
+**Battle.** Unit: `[name, subtitle, [hp,max], [sp,max], status, level, bars]`. An enemy may add `distance` and `{d:[hard,soft] defense, md, el:element, f:flee}`. Without that last part the panel says "damage not known yet". Hero (`me`): attack and hit. Ammo (`ar`): `[name, count, element, attack bonus]`. Move (`m`): `[name, SP, range, note, icon, blocked because, {p:percent, n:hits}]`. A boost uses `{boost:60, burn:20}`. The hero is the first ally.
+```js battle.js
+BT({h:'Round 2 · old mill',lv:11,k:[['Boost','ready','sparkles:coral']],a:[['Hero','Archer',[96,124],[20,32],'',11,[]],['Friend','Fighter',[210,288],[35,46],'',18,[]]],e:[['Bear','earth · large',[640,1132],null,'slow',29,[],8,{d:[29,14],el:'earth',f:144}],['Frog','water · small',[90,90],null,'',5,[],25,{d:[5,2],el:'water',f:108}]],me:{atk:57,matk:10,hit:211},ar:[['Fire Arrow',31,'fire'],['Arrow',621,'']],m:[['Shoot',0,20,'','bow:brown',null,{p:100}],['Double shot',12,20,'','arrows-right:blue',null,{p:100,n:2}],['Boost',0,0,'next action 60% stronger','sparkles:coral',null,{boost:60,burn:20}],['Hide',5,0,'','eye-off:gray','8 rounds left']]});
+```
+**Points.** Stat: `[name, value, cap, note]`. Skill: `[name, level, max, 'active' or 'passive', {what it raises per level}, [text with {}, [value at Lv 1, value at top level], …], icon]`. `pv` feeds the preview: level, job factors for HP and SP, weapon and armor, `bow`, and `bon` for bonuses from skills and gear. Stats hold the bare value, because the cost depends on it.
+```js points.js
+PT({h:'Spend points',sp:10,stats:[['STR',1,99,'carry weight'],['AGI',11,99,'dodge, attacks per round'],['VIT',1,99,'HP'],['INT',1,99,'SP'],['DEX',20,99,'bow attack, Hit'],['LUK',10,99,'Crit']],kp:2,skills:[['Sharp Eye',2,10,'passive',{DEX:1},['DEX +{}',[1,10]],'eye:amber'],['Double Shot',1,10,'active',null,['SP 12 · two arrows, each {}%',[100,190]],'arrows-right:blue'],['Craft',1,1,'active',null,['SP 10 · turns loot into arrows'],'tools:brown']],pv:{lv:11,hpf:.5,spf:2,watk:30,wmatk:0,hdef:10,hmdef:0,bow:1,bon:{DEX:2}}});
+```
+**Status window.** Skill: `[name, level, cost, text, null, icon]`. Gear: `[slot, item, numbers, cards, slots, icon]`. Bag row: `[name, amount, weight each, note, icon]`. A tab shows only when its data is sent.
+```js record.js
+RC({name:'Hero',cls:'Archer',rank:11,jlv:5,sub:'Harbor town',money:1411,hp:[124,124],mp:[32,32],wt:[427,2030],bars:[['Base EXP',12450,24200,'amber']],stats:[['STR',1],['AGI',11],['VIT',1],['INT',1],['DEX',20],['LUK',10]],rows:[['Combat',[['{i:sword:red} ATK','57'],['{i:target:blue} Hit','211']]]],sk:[['Archer',[['Double Shot','1/10','SP 12','Two arrows, each 100%.',null,'arrows-right:blue']]]],gear:[['Weapon','Bow','ATK 30',[],0,'bow:brown']],bag:[['Item',[['Red Potion',3,7,'heals 45 HP']]]],party:[['Friend','Fighter',[288,288],[46,46],'fine','Lv 18']],quests:[['Ten shells','The button maker',[4,10],'45z','']],n:['No points to spend']});
+```
+**Trade.** Buy: `[item, price, stock, you own, weight each, gear]`. Gear is `{slot:'weapon', ATK:45, no:'why you cannot use it'}` and is compared with `wear`. Sell: `[item, they pay, you own, weight each, limit]`. Storage mode: `st:true` and `fee`.
+```js trade.js
+TR({shop:'Village store',wear:{weapon:['Bow',{ATK:30}]},buy:[['Long Bow (ATK 45)',2200,1,0,60,{slot:'weapon',ATK:45}],['Red Potion (heals 45 HP)',25,8,3,7]],sell:[['Tree Root',6,56,1,40]],gm:1411,cg:[427,2030]});
+```
+**Crafting.** Row: `[loot, have, sell price, pieces of ammo each, ammo, shop price of the ammo, loot weight, note]`. `rg`: SP back per 10 minutes of rest.
+```js craft.js
+AC({h:'Arrow crafting',sp:[32,32],rg:240,wt:[427,2030],arrows:{'Arrow':621},r:[['Tree Root',56,6,10,'Arrow',1,1],['Shell',12,4,5,'Stone Arrow',3,1,'Earth: strong against wind']]});
+```
+**Hunt report.** Drop: `[item, amount, note, icon, price each]`. Companion: `[name, [hp before, after, max], level text, share]`.
+```js report.js
+HR({h:'Willow grove',cards:[['Time','2 h'],['Kills',100]],bars:[['Base EXP',12450,24200,'amber']],kills:[['Willow',100]],drops:[['Tree Root',28,'',null,6]],res:[['HP',124,118,124]],party:[['Friend',[288,251,288],'no level-up','his share: 27 Tree Root']],stop:'The evening came.',n:['No points to spend']});
+```
+**Menu.** Entry: `[label, small text, the order it sends, right text, blocked because, icon]`.
+```js menu.js
+MN({h:'Travel desk',s:[['Services',[['Open storage','one use','I open my storage.','10z','','package'],['Warp to the capital','','I pay 800z for the warp to the capital.','800z','Not enough money','map-pin']]]]});
+```
+**Any table.** Section: `[title, columns, rows, widths in percent]`.
+```js panels.js
+PN(null,{h:'Monsters met',s:[['Forest',['Name','Lv','Element'],[['Bear',29,'{i:mountain:brown} earth'],['Frog',5,'{i:droplet:blue} water']]]],n:'Only what she has seen herself.'});
+```
+**Pick a card.** Effect: `[main idea, [[icon, label, text, color], …], example]`. Colors here are hex values.
+```js traits.js
+TT({h:'Choose a blessing',c:[['Warm Hands','','',['Cold hurts you less.',[['snowflake','Cold damage','−30%','#378ADD']],'A 100 damage ice hit does 70.']],['Long Stride','','',['You walk faster.',[['run','Speed','+20%','#1D9E75']],'']]]});
+```
+
+## What to change in a copy
+- The six stats, their rising cost and every preview formula are written into `points.js` (`ro`, `der`). Another rule system needs its own formulas there.
+- The damage formula, the hit chance and the element chart are in `battle.js` (`est`, `mul`, `BEAT`). They must match what the GM rolls, or the estimate is wrong.
+- Icons by name: `KW` in `points.js` and `record.js`, `KI` in `report.js`, `UI` in `card.js`, `ICN` in `craft.js`. Put your own words there. The first match wins, so special names come before general ones.
+- Skill names, "Arrow Crafting" and "Zeny" appear in button messages of `craft.js` and in `trade.js`.
+
+## Good parts to copy
+- **Show the effect, not only the price.** Before spending anything the player sees old → new.
+- **Never leak secrets in the data.** It can be read by the player. Leave out what the hero does not know, and let the widget say "not known yet".
+- **Say why something is not possible** ("too far", "not enough SP") instead of hiding it.
+- **Keep rows small.** One line per thing, details in small text, buttons on the right.
