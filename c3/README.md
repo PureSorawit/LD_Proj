@@ -25,6 +25,7 @@ The little loop waits until the file has loaded, and says so when it does not. R
 | `trade.js` | `TR(D)` · `tr` | buy and sell, or storage | "Sell all", gear compared with what is worn |
 | `craft.js` | `AC(D)` · `ac` | turn loot into ammo | compares crafting with selling, best first |
 | `report.js` | `HR(D)` · `hr` | result of a long hunt | loot value and companions |
+| `journal.js` | `JN(D)` · `jn` | what the hero knows: to do, mysteries with clues, promises, people, places, story, own notes | clues counted per mystery, answered ones folded away, notes by the player |
 | `menu.js` | `MN(D)` · `mn` | service desk or quest board, one tap = one order | entries can be blocked with a reason |
 | `panels.js` | `PN(null, D)` · `pn` | any read-only table | simple and small |
 | `traits.js` | `TT(D)` · `tt` | pick one of several cards | main idea first, then one fact per row |
@@ -60,6 +61,10 @@ AC({h:'Arrow crafting',sp:[32,32],rg:240,wt:[427,2030],arrows:{'Arrow':621},r:[[
 **Hunt report.** Drop: `[item, amount, note, icon, price each]`. Companion: `[name, [hp before, after, max], level text, share]`.
 ```js report.js
 HR({h:'Willow grove',cards:[['Time','2 h'],['Kills',100]],bars:[['Base EXP',12450,24200,'amber']],kills:[['Willow',100]],drops:[['Tree Root',28,'',null,6]],res:[['HP',124,118,124]],party:[['Friend',[288,251,288],'no level-up','his share: 27 Tree Root']],stop:'The evening came.',n:['No points to spend']});
+```
+**Journal.** Row: `[title, day, text or list of lines, group, icon]`. Day: `0` = no date, a number = due then, `-1` = set aside, `-2` = answered. Lists: `t` to do, `m` mysteries (each line is a clue), `p` promises, `w` people, `l` places, `s` story, `n` notes. Empty lists are hidden. More lists with `x:[['q','Quests','scroll:red']]`.
+```js journal.js
+JN({day:12,t:[['Buy arrows',0,'The shop by the gate.']],m:[['Who took the bell?',0,['Mud on the church floor.','The baker heard a cart at night.']],['Who is the masked man?',-2,'The mayor.']],p:[['Pay the smith',15,'200z for the repair.']],w:[['Old miller',0,'Knows the river.','Village']],l:[['The old mill',0,'Empty since spring.']],s:[['Day 1: I arrive',0,'Rain, and a warm inn.']],n:[['Never trust the cook',0,'']]});
 ```
 **Menu.** Entry: `[label, small text, the order it sends, right text, blocked because, icon]`.
 ```js menu.js
