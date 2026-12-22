@@ -25,6 +25,8 @@ The little loop waits until the file has loaded, and says so when it does not. R
 | `record.js` | `RC(D)` · `rc` | status window with tabs: status, skills, gear, bag, party, quests | fits any RPG with one hero |
 | `trade.js` | `TR(D)` · `tr` | buy and sell, or storage | "Sell all", gear compared with what is worn |
 | `craft.js` | `AC(D)` · `ac` | turn loot into ammo | compares crafting with selling, best first |
+| `make.js` | `MK(D)` · `mk` | brewing, cooking, woodworking, sewing: a chance per piece | shared material counted across all recipes, expected result, worth against the material |
+| `home.js` | `HM(D)` · `hm` | rent or buy a home, enlarge it, build and improve rooms | effect now and next, a basket with cost, material and building days |
 | `report.js` | `HR(D)` · `hr` | result of a long hunt | loot value and companions |
 | `journal.js` | `JN(D)` · `jn` | what the hero knows: to do, mysteries with clues, promises, people, places, story, own notes | clues counted per mystery, answered ones folded away, notes by the player |
 | `map.js` | `MP(D)` · `mp` | map in three views: around the town, where to hunt, world | EXP and money per hour, ammo that fits, danger, things that wait, shortest way in days |
@@ -71,6 +73,20 @@ TR({shop:'Village store',wear:{weapon:['Bow',{ATK:30}]},buy:[['Long Bow (ATK 45)
 **Crafting.** Row: `[loot, have, sell price, pieces of ammo each, ammo, shop price of the ammo, loot weight, note, stock]` (`stock`: how many to keep, `-1` = locked). `spark:{boost:90, left:0}` adds a switch: more ammo and half the SP for 10 of every 30 minutes, best loot first; `left` = minutes until it is ready. `rg`: SP back per 10 minutes of rest.
 ```js craft.js
 AC({h:'Arrow crafting',sp:[32,32],rg:240,wt:[427,2030],arrows:{'Arrow':621},r:[['Tree Root',56,6,10,'Arrow',1,1],['Shell',12,4,5,'Stone Arrow',3,1,'Earth: strong against wind']]});
+```
+**Making.** Chance = 50% + 5% per `lv` + `dex` / 5 + `mods` (`ch`; `batch` multiplies the batch). `mats:{Name:[have, shop price, sells for, stock number]}`. Recipe: `{n, lv: skill level it needs, m:{material: amount}, w: worth each, t: text, i: icon}`. `spark:{boost, left, ch}` = chance while it is on, for one batch every 30 minutes. `pay:{who, fee}` = a paid maker who never fails. `o` the verb in the order, `v` the button, `pr` the practice, `tries:[1,5,15]` pieces for 1, 2, 3 tries.
+```js make.js
+MK({h:"Potion Brewing Lv 1",i:"flask:red",o:"brew",v:"Brew",lv:1,dex:33,batch:[5,10],pr:"practice 4/5",spark:{boost:90,left:0,ch:95},
+mats:{"Red Herb":[41,12,6],"Green Herb":[12,10,5],"Yellow Herb":[12,40,21],"Empty Bottle":[22,6,3]},
+r:[{n:"Red Potion",m:{"Red Herb":2,"Empty Bottle":1},k:["Empty Bottle"],w:25,t:"heals 45 HP"},{n:"Green Potion",m:{"Green Herb":2,"Empty Bottle":1},k:["Empty Bottle"],w:40,t:"cures poison, silence, blind"},{n:"Orange Potion",lv:2,m:{"Red Herb":1,"Yellow Herb":1,"Empty Bottle":1},w:80,t:"heals 105 HP"}],
+n:"A failed potion loses its herbs and keeps the bottle."});
+```
+**Home.** Room: `[name, first price, [text of level 1, 2, 3], icon, level now, why not]`; level 2 costs twice, level 3 five times the first price (`mul`). `own:{n, slots, t}` or, without a home, `offers:[[name, price, text, order, why not, icon, button]]`. `grow:[[name, price, places, text, days, why not]]`. `serv:[[name, text, price text, order, icon, button]]`. `trunk`: the building material.
+```js home.js
+HM({h:"Home",gm:63400,own:{n:"Small house by the south gate",slots:4,t:"free bed and save point · a friend looks after it, 10z a day"},
+grow:[["Big house",60000,8,"everything built stays",10]],serv:[["Kafra chest","opens your storage at home for free","5,000z","I buy the Kafra chest for my home for 5,000z.","package:purple","Buy"]],
+trunk:{have:60,need:[0,100,200],each:20,n:"Willow Trunk"},
+rooms:[["Kitchen",8000,["dishes work 6 hours","8 hours","the whole day"],"tools-kitchen-2:coral",1],["Herb garden",10000,["20 to 40 herbs every 5 days","40 to 70","60 to 100"],"plant-2:green"]]});
 ```
 **Hunt report.** Drop: `[item, amount, note, icon, price each]`. Companion: `[name, [hp before, after, max], level text, share]`. `me`: `[name, class, base level, job level]` now, shown at the top.
 ```js report.js
