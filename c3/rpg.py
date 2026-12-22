@@ -1,0 +1,633 @@
+#!/usr/bin/env python3
+"""Rules engine for a round based RPG in the style of a classic online RPG: hunts, fights, checks, dice.
+Python 3, no packages. Holds formulas only, no story and no monster lists: monsters are pasted in as table rows.
+Guide with tested examples: c3/README.md. State lives in ./state.json (change with RPG_STATE)."""
+import sys, os, json, math, random, re, copy
+R = random.Random()
+FILE = os.environ.get('RPG_STATE', 'state.json')
+WHEEL = {'fire': 'earth', 'earth': 'wind', 'wind': 'water', 'water': 'fire'}
+CURVE = [(1, 100), (2.5, 60), (5, 40), (8, 20), (1e9, 20)]  # average rounds per kill -> kills per hour, straight lines between
+STAT = ['STR', 'AGI', 'VIT', 'INT', 'DEX', 'LUK']
+STOPS = ('stun', 'freeze', 'sleep')
+num = lambda s: float(str(s).replace(',', ''))
+chance = lambda pc: R.random() * 100 < pc
+boost = lambda v, b: int(v * (100 + b) // 100)
+
+def mult(a, t):
+    """element of the attack against element of the target"""
+    a = (a or '').lower(); t = (t or '').lower()
+    if a in ('', 'neutral'): return .9 if t == 'ghost' else 1
+    if t == 'undead': return 1.25 if a in ('fire', 'holy') else .5 if a in ('shadow', 'poison') else 1
+    if t == 'poison' and a in WHEEL: return 1.5
+    if a == t: return .25
+    if WHEEL.get(a) == t: return 1.5
+    if WHEEL.get(t) == a: return .5
+    return 1.5 if {a, t} == {'holy', 'shadow'} else 1
+
+# ---------------------------------------------------------------- units
+def derive(u):
+    """all numbers of a hero, companion or human enemy from stats, gear and running buffs"""
+    s = dict(zip(STAT, u['st']))
+    for src in [u.get('bon', {})] + [b['v'] for b in u.get('buffs', [])]:
+        for k, v in src.items():
+            if k in s: s[k] += v
+    a = dict(u.get('add', {}))
+    for b in u.get('buffs', []):
+        for k, v in b['v'].items():
+            if k not in s: a[k] = a.get(k, 0) + v
+    L = u['lv']; g = lambda k: a.get(k, 0)
+    base = (s['DEX'] + s['STR'] // 5) if u.get('bow') else (s['STR'] + s['DEX'] // 5)
+    d = dict(s=s, mhp=int((35 + 5 * L + u.get('hpf', 0) * L * (L + 1) / 2) * (100 + s['VIT']) / 100 * (100 + g('HP%')) / 100) + g('HP'),
+             msp=int((10 + L * u.get('spf', 1)) * (100 + s['INT']) / 100 * (100 + g('SP%')) / 100) + g('SP'),
+             atk=base + s['LUK'] // 3 + L // 4 + u.get('watk', 0) + g('ATK'),
+             matk=s['INT'] + s['INT'] // 2 + s['DEX'] // 5 + s['LUK'] // 3 + L // 4 + u.get('wmatk', 0) + g('MATK'),
+             hd=u.get('hdef', 0) + g('DEF'), sd=s['VIT'] // 2 + s['AGI'] // 5 + L // 2 + g('SDEF'),
+             hm=u.get('hmdef', 0) + g('MDEF'), sm=s['INT'] + s['VIT'] // 5 + s['DEX'] // 5 + L // 4 + g('SMDEF'),
+             hit=175 + L + s['DEX'] + s['LUK'] // 3 + g('Hit'), flee=100 + L + s['AGI'] + s['LUK'] // 5 + g('Flee'),
+             crit=round(1 + s['LUK'] * .3 + g('Crit'), 1))
+    d.update(u.get('fix', {}))
+    d['hpr'] = int((1 + d['mhp'] // 200 + s['VIT'] // 5) * (100 + g('HPr%')) / 100) + g('HPr')
+    d['spr'] = int((1 + d['msp'] // 100 + s['INT'] // 6) * (100 + g('SPr%')) / 100) + g('SPr')
+    d['aps'] = min(5, 1 + s['AGI'] // 30); d['more'] = (s['AGI'] % 30) * 1.5 if d['aps'] < 5 else 0
+    d['agi'] = s['AGI']; d['el'] = u.get('el', 'neutral'); d['L'] = L
+    return d
+
+def live(u):
+    u = copy.deepcopy(u); u.setdefault('buffs', []); u['x'] = derive(u); u['ally'] = 1
+    u['hp'] = min(u.get('hp', 1e9), u['x']['mhp']); u['sp'] = min(u.get('sp', 1e9), u['x']['msp'])
+    u.setdefault('ail', {}); u.setdefault('rng', 20 if u.get('bow') else 2)
+    return u
+
+def mob(m, name=None):
+    """a monster from a table row: | Name | Lv | HP | ATK | DEF hard + soft | AGI | element, size, race | base / job EXP | behavior | drops in % | (card) |"""
+    if isinstance(m, str): m = {'row': m}
+    c = [x.strip() for x in m['row'].strip().strip('|').split('|')]
+    if len(c) < 10: raise ValueError(f'a monster row needs 10 columns, this one has {len(c)}: ' + m['row'][:60])
+    df = [int(num(x)) for x in c[4].split('+')]; b = c[8].lower(); mini = 'mini-boss' in c[0] or m.get('mini')
+    kind = re.sub(r'\s*(★|\(mini-boss\))', '', c[0]).strip(); L = int(num(c[1]))
+    el, size, race = [x.strip() for x in c[6].split(',')[:3]]
+    rng = 2
+    q = re.search(r'(?:shoots from|within|from) (\d+) steps', b)
+    still = bool(re.search(r"(does not|doesn't) (walk|move)", b))
+    if q and ('shoot' in b or still): rng = int(q[1])
+    e = [int(num(re.match(r'[\d,]+', x.strip())[0])) for x in c[7].split('/')]
+    u = dict(n=name or kind, kind=kind, lv=L, hp=int(num(c[2])), el=el, size=size, race=race, exp=e, mini=bool(mini), boss=bool(m.get('boss')),
+             still=still, wild='aggressive' in b, step=0 if still else 5 if 'slow walker' in b else 20 if 'fast' in b else 10, rng=rng,
+             drops=parse_drops(c[9]) + parse_drops(m.get('x', '')), mv=[m['mv']] if isinstance(m.get('mv'), dict) else m.get('mv', []),
+             k=m.get('k', 0), ail={}, buffs=[], ally=0, sc=m.get('sc', 0), hurt=0, atk0=int(num(c[3])))
+    ag = int(num(c[5])); dx = math.ceil(L / 2)
+    u['x'] = dict(mhp=u['hp'], msp=0, atk=u['atk0'], matk=u['atk0'], hd=df[0], sd=df[1] if len(df) > 1 else 0, hm=L // 2, sm=L // 4, hit=175 + L + dx, flee=100 + L + ag,
+                  crit=0, aps=1 + ag // 30, more=0, agi=ag, el=el, L=L, s=dict(zip(STAT, [0, ag, 0, 0, dx, 0])))
+    return u
+
+def parse_drops(t):
+    o = []
+    for p in re.split(r',\s*(?![^(]*\))', t or ''):
+        q = re.match(r'\s*(.+?)\s+(?:x(\d+)\s+)?([\d.]+)\.?\s*$', p)
+        if q: o.append([q[1], float(q[3]), int(q[2] or 1)])
+    return o
+
+STRONG = {'Swift': dict(agi=1.5, step=1.5, atk=1.2, hp=3), 'Solid': dict(hp=5), 'Furious': dict(atk=1.5, hp=3), 'Ringleader': dict(hp=3)}
+def stronger(m, kind=None):
+    m = copy.deepcopy(m); k = kind or R.choice(list(STRONG)); s = STRONG[k]
+    m['hp'] = m['x']['mhp'] = int(m['x']['mhp'] * s['hp']); m['x']['atk'] = int(m['x']['atk'] * s.get('atk', 1))
+    if 'agi' in s: a = m['x']['agi']; n = int(a * 1.5); m['x'].update(agi=n, flee=m['x']['flee'] + n - a, aps=1 + n // 30); m['step'] = int(m['step'] * 1.5)
+    m['exp'] = [e * 5 for e in m['exp']]; m['strong'] = k; m['n'] = k + ' ' + m['kind']
+    return m
+
+# ---------------------------------------------------------------- one battle, round by round
+class Battle:
+    def __init__(s, allies, mobs, dist=None, res=0, log=False, arrows=None, near=1):
+        s.A = allies; s.E = mobs; s.res = res; s.log = [] if log else None; s.n = 0; s.near = near; s.killed = []; s.heals = 0
+        for i, e in enumerate(s.E):
+            if 'd' not in e: e['d'] = (dist if dist is not None else 20) + (0 if e.get('fixd') else 5 * i)
+    def say(s, t):
+        if s.log is not None: s.log.append(t)
+    up = staticmethod(lambda L: [u for u in L if u['hp'] > 0])
+    def arrow(s, u, need):
+        for a in u.get('ar', []):
+            if a[1] >= need: return a
+        return None
+    def sparkb(s, u): return u['spark']['b'] if u.get('spark', {}).get('on', 0) > 0 else 0
+    # expected damage of one hit, before the hit roll
+    def raw(s, u, e, pc, a=None, el=None, mag=0, b=None):
+        x = u['x']; t = e['x']; el = el or (a[2] if a and len(a) > 2 and a[2] else None) or (u.get('wel') if not a else None)
+        b = s.sparkb(u) if b is None else b
+        base = (x['matk'] if mag else x['atk'] + (a[3] if a and len(a) > 3 else 0)) * pc / 100 * mult(el, t['el'] if not e.get('armel') else e['armel']) * (100 + b) / 100
+        if e.get('k', 0) >= 500 and u['ally']: base *= 1.05
+        return base * (1000 + t['hm']) / (1000 + 10 * t['hm']) - t['sm'] if mag else base * (4000 + t['hd']) / (4000 + 10 * t['hd']) - t['sd']
+    def hitc(s, u, e, extra=1):
+        h = (u['x']['hit'] - (25 if 'blind' in u['ail'] else 0)) - (e['x']['flee'] - (25 if 'blind' in e['ail'] else 0))
+        return max(5, min(95, max(5, h) * extra))
+    def cost(s, u, k): c = k.get('c', 0); return math.ceil(c / 2) if s.sparkb(u) else c
+    def strike(s, u, e, pc, a=None, k=None, b=None, mag=0, name='', crit=False):
+        """one hit with dice"""
+        k = k or {}
+        if e['hp'] <= 0: return 0
+        cr = crit and chance(u['x']['crit'])
+        if not cr and not mag and not chance(s.hitc(u, e, k.get('hx', 1))) and not k.get('sure'): s.say(f"{u['n']}{name} misses {e['n']}"); return 0
+        if cr:
+            sv = e['x']['hd'], e['x']['sd']; e['x']['hd'] = e['x']['sd'] = 0; v = s.raw(u, e, pc, a, k.get('el'), 0, b) * 1.4; e['x']['hd'], e['x']['sd'] = sv
+        else: v = s.raw(u, e, pc, a, k.get('el'), mag, b)
+        v = max(1, int(v * R.uniform(.9, 1.1)))
+        if e.get('guard'): v = max(1, int(v * e.pop('guard') / 100))
+        s.hurt(u, e, v, name + (' CRIT' if cr else ''))
+        if s.sparkb(u) and u['spark'].get('burn') and e['hp'] > 0 and b is None: e['burn'] = [max(1, v * u['spark']['burn'] // 100), 3]
+        for st in STOPS:
+            if k.get(st) and e['hp'] > 0 and not e['boss'] if not e['ally'] else False:
+                if chance(k[st]): e['ail'][st] = k.get('rd', 1); s.say(f"{e['n']}: {st}")
+        return v
+    def hurt(s, u, e, v, name=''):
+        if e['ally'] and e['hp'] - v <= 0:
+            for w in s.A:
+                if w.get('memory', {}).get('on', 0) > 0: w['memory']['on'] = 0; s.say(f"The memory takes the hit of {v} for {e['n']} and is gone"); return
+        e['hp'] -= v; e['ail'].pop('sleep', None)
+        if e['ally']: e['took'] = e.get('took', 0) + v
+        else: e.setdefault('t', u['n'] if u else None)
+        s.say(f"{u['n'] if u else 'Burn'}{name} -> {e['n']} {v}" + (f" ({max(0, e['hp'])}/{e['x']['mhp']})"))
+        if e['hp'] <= 0:
+            e['hp'] = 0
+            if e['ally']: s.say(f"{e['n']} HAS FALLEN"); return
+            s.killed.append(e); s.say(f"{e['n']} is dead")
+            for w in s.A:
+                sp = w.get('spark', {})
+                if sp.get('on', 0) > 0 and sp['tot'] < 6: sp['on'] += 1; sp['tot'] += 1
+            if e.get('burn') and any(w.get('spark', {}).get('jump') for w in s.A):
+                o = [x for x in s.up(s.E) if abs(x['d'] - e['d']) <= 3]
+                if o: o[0]['burn'] = e['burn']; s.say(f"The burn jumps to {o[0]['n']}")
+    def heal(s, u, t, k):
+        c = s.cost(u, k)
+        if t['hp'] <= 0: s.say(f"{t['n']} is down, a heal does nothing"); return
+        lv = k.get('hl'); v = (u['x']['L'] + u['x']['s']['INT']) // 8 * (12 + 8 * (lv - 1)) if lv else k['heal']
+        v = boost(v, s.sparkb(u)); u['sp'] -= c; s.heals += 1
+        if t['ally']: t['hp'] = min(t['x']['mhp'], t['hp'] + v); s.say(f"{u['n']} heals {t['n']} +{v} ({t['hp']}/{t['x']['mhp']})")
+        else: s.hurt(u, t, v // 2, ' Heal')
+    def buff(s, u, t, name, k):
+        b = s.sparkb(u); u['sp'] -= s.cost(u, k)
+        for w in t:
+            w['buffs'] = [q for q in w['buffs'] if q['n'] != name] + [dict(n=name, v={x: boost(v, b) for x, v in k['v'].items()}, left=boost(k['rd'], b) + 1)]; w['x'] = derive(w)
+        s.say(f"{u['n']}: {name} on {', '.join(w['n'] for w in t)}")
+    def use(s, u, e, name, k, a, n):
+        u['sp'] -= s.cost(u, k)
+        if a and n: a[1] -= n
+        tg = [x for x in s.up(s.E) if abs(x['d'] - e['d']) <= k['area']] if k.get('area') else [e]
+        for x in tg:
+            for i in range(k.get('n', 1)):
+                y = x
+                if x['hp'] <= 0:
+                    y = next((z for z in s.up(s.E) if z['d'] <= u['rng']), None) if k.get('fly') else None
+                if not y: break
+                v = s.strike(u, y, k.get('p', 100), a, k, name=' ' + name, mag=k.get('mag', 0))
+                if v and y['hp'] > 0 and y is x:
+                    if k.get('push') and not x['still']: x['d'] += boost(k['push'], s.sparkb(u))
+                    if k.get('slow') and not x['boss'] and not x['mini']: x['ail']['slow'] = k['slow'] + 1
+    def normals(s, u, e, n):
+        for _ in range(n + (1 if chance(u['x']['more']) else 0)):
+            if e['hp'] <= 0 or e['d'] > u['rng']: e = next((z for z in s.up(s.E) if z['d'] <= u['rng']), None)
+            if not e: return
+            a = s.arrow(u, 1) if u.get('bow') else None
+            if u.get('bow') and not a: s.say(f"{u['n']} has no arrows"); return
+            if a: a[1] -= 1
+            s.strike(u, e, 100, a, name='', crit=True)
+    def attack(s, u, e, name=None):
+        """skill or normal attack, then the further normal attacks of the round"""
+        k = u.get('sk', {}).get(name) if name else None
+        if e['d'] > u['rng'] and not (k and k.get('rng', 0) >= e['d']):
+            g = 10 if 'slow' not in u['ail'] else 5; e['d'] = max(u['rng'], e['d'] - g); s.say(f"{u['n']} walks to {e['n']} ({e['d']})")
+            if e['d'] > u['rng']: return
+            if u['rng'] <= 2: return
+        n = 0
+        if k:
+            n = k.get('ar', k.get('n', 1)) if u.get('bow') else 0
+            a = s.arrow(u, n) if n else None
+            if u['sp'] < s.cost(u, k) or 'silence' in u['ail'] or n and not a: s.say(f"{u['n']} can't use {name}"); k = None
+        if k: s.use(u, e, name, k, a, n); s.normals(u, e, u['x']['aps'] - 1)
+        else: s.normals(u, e, u['x']['aps'])
+    def best(s, u, e):
+        """the single target skill that helps most now, or None for a normal attack"""
+        if 'silence' in u['ail']: return None
+        a = s.arrow(u, 1) if u.get('bow') else None
+        nor = max(1, s.raw(u, e, 100, a)) * u['x']['aps']
+        if nor * .9 >= e['hp']: return None
+        top = nor; r = None
+        for n, k in u.get('sk', {}).items():
+            if 'p' not in k or k.get('manual') or u['sp'] - s.cost(u, k) < (0 if u['hp'] < u['x']['mhp'] / 2 else u.get('keep', s.res)) * u['x']['msp']: continue
+            v = max(1, s.raw(u, e, k['p'], a, k.get('el'), k.get('mag', 0))) * k.get('n', 1) + nor * (1 - 1 / u['x']['aps'])
+            if v > top * 1.02: top = v; r = n
+        return r
+    def auto(s, u):
+        if u.get('r') == 'support':
+            for n, k in u.get('sk', {}).items():
+                if ('hl' in k or 'heal' in k) and u['sp'] >= s.cost(u, k) and 'silence' not in u['ail']:
+                    w = [x for x in s.up(s.A) if x['hp'] < x['x']['mhp'] * u.get('at', .65)]
+                    if w: s.heal(u, min(w, key=lambda x: x['hp'] / x['x']['mhp']), k); return
+            return
+        L = s.up(s.E)
+        if L: e = min(L, key=lambda x: (x['d'] > u['rng'], x['hp'] if x['d'] <= u['rng'] else x['d'])); s.attack(u, e, s.best(u, e))
+    def order(s, u, o):
+        """'Skill>A', 'shoot>A', 'wait', 'back 10', 'Heal>Name'"""
+        name, _, t = o.partition('>'); name = name.strip(); t = t.strip()
+        if name in ('wait', ''): return
+        if name.startswith('back'):
+            g = int((name.split() + ['10'])[1])
+            for e in s.up(s.E): e['d'] += g
+            s.say(f"{u['n']} steps back {g}"); return
+        k = u.get('sk', {}).get(name); al = {w['n']: w for w in s.A}; en = {e['n']: e for e in s.E}; en.update({e['n'].split()[-1]: e for e in s.E if len(s.E) > 1})
+        if k and s.cost(u, k) > u['sp']: s.say(f"{u['n']} has not enough SP for {name}"); return
+        if k and ('hl' in k or 'heal' in k): s.heal(u, al.get(t) or en.get(t) or u, k); return
+        if k and 'v' in k: s.buff(u, s.up(s.A) if k.get('all') else [al.get(t) or u], name, k); return
+        e = en.get(t) or min(s.up(s.E), key=lambda x: x['d'], default=None)
+        if e and e['hp'] <= 0: e = min(s.up(s.E), key=lambda x: x['d'], default=None)
+        if e: s.attack(u, e, name if k else None)
+    def monster(s, e, over):
+        L = s.up(s.A)
+        if not L: return
+        t = next((w for w in L if w['n'] == (over.get('t') or e.get('t'))), None) or R.choice([w for w in L if w.get('r') != 'support'] or L)
+        reach = e['rng']; st = 5 if 'slow' in e['ail'] else e['step']
+        if over.get('wait'): return
+        if e['d'] > reach:
+            if 'root' in e['ail']: return
+            e['d'] = max(min(reach, e['d']), e['d'] - st)
+            if e['d'] > reach: s.say(f"{e['n']} comes closer ({e['d']} steps)"); return
+        for _ in range(e['x']['aps']):
+            if t['hp'] <= 0: return
+            mv = next((m for m in e['mv'] if over.get('mv') == m['n']), None) or next((m for m in e['mv'] if chance(m.get('p', 25 if e['mini'] else 10))), None)
+            if not mv: s.strike(e, t, 100); continue
+            got = 0; sv = t['x']['hd']
+            if mv.get('pierce'): t['x']['hd'] = 0
+            for w in (s.up(s.A) if mv.get('all') else [t]):
+                for _ in range(mv.get('hits', 1)): got += s.strike(e, w, mv.get('x', 100), name=' ' + mv['n'], k={'el': mv.get('el')}, mag=mv.get('mag', 0))
+            t['x']['hd'] = sv
+            a = mv.get('st')
+            if got and a and t['hp'] > 0:
+                rs = t['x']['s']['INT' if a == 'sleep' else 'LUK' if a == 'curse' else 'VIT']
+                if not chance(rs): t['ail'][a] = mv.get('rd', 1) + (a not in STOPS); s.say(f"{t['n']}: {a}")
+            if mv.get('drain'): e['hp'] = min(e['x']['mhp'], e['hp'] + int(got * mv['drain'] / 100))
+            if mv.get('push'): e['d'] += mv['push']
+    def round(s, act=None, quick=None, over=None, spark=None, memory=None):
+        s.n += 1; act = act or {}; over = over or {}
+        for u in s.up(s.A):
+            u['hp'] = min(u['x']['mhp'], u['hp'] + u['x']['hpr']); u['sp'] = min(u['x']['msp'], u['sp'] + u['x']['spr'])
+            if spark == u['n']: u['spark'].update(on=3, tot=3, left=30); s.say(f"{u['n']}: Spark")
+            if memory == u['n']: u['memory'].update(on=u['memory']['rd'], left=120); s.say('Memory stands beside ' + u['n'])
+            q = (quick or {}).get(u['n'])
+            if q:
+                if q.get('hp'): v = int(q['hp'] * (100 + 2 * u['x']['s']['VIT']) / 100); u['hp'] = min(u['x']['mhp'], u['hp'] + v); s.say(f"{u['n']} uses {q['n']} +{v} HP")
+                if q.get('sp'): v = int(q['sp'] * (100 + u['x']['s']['INT']) / 100); u['sp'] = min(u['x']['msp'], u['sp'] + v); s.say(f"{u['n']} uses {q['n']} +{v} SP")
+                for c in q.get('cure', []): u['ail'].pop(c, None)
+        for u in sorted(s.up(s.A) + s.up(s.E), key=lambda x: (-x['x']['agi'], not x['ally'])):
+            if u['hp'] <= 0: continue
+            z = next((q for q in STOPS if u['ail'].get(q)), None)
+            if z:
+                u['ail'][z] -= 1; s.say(f"{u['n']} can't act ({z})")
+                if u['ail'][z] <= 0: del u['ail'][z]
+                continue
+            if not u['ally']: s.monster(u, over.get(u['n'], {})); continue
+            if not s.up(s.E) and u['n'] not in act: continue
+            s.order(u, act[u['n']]) if u['n'] in act else s.auto(u)
+            m = u.get('memory', {})
+            if m.get('on', 0) > 0 and s.up(s.E):
+                e = next((x for x in s.E if x['hp'] > 0 and x['n'] == act.get(u['n'], '').partition('>')[2].strip()), None) or min(s.up(s.E), key=lambda x: x['d'])
+                a = max([a for a in u.get('ar', []) if a[1] > 0] or [['', 0, '', 0]], key=lambda a: s.raw(u, e, m['p'], a, None, 0, 0)); g = dict(u, n='Memory'); s.strike(g, e, m['p'], a, b=0)
+        for u in s.A + s.E:
+            if u['hp'] <= 0: continue
+            if u.get('burn'): v = max(1, int(u['burn'][0] * mult('fire', u['x']['el']))); u['burn'][1] -= 1; s.hurt(None, u, v); (u['burn'][1] <= 0) and u.pop('burn', None)
+            if 'poison' in u['ail'] and u['hp'] > 0: s.hurt(None, u, max(1, u['x']['mhp'] // 50), ' (poison)')
+            for q in list(u['ail']):
+                if q not in STOPS:
+                    u['ail'][q] -= 1
+                    if u['ail'][q] <= 0: del u['ail'][q]
+            if u['ally']: tick(u, 1)
+        return s
+    def over(s, everybody=0): return not s.up(s.E) or not s.up([u for u in s.A if everybody or u.get('r') != 'support'])
+
+def tick(u, n):
+    """n rounds pass for buffs, Spark and Memory"""
+    ch = False
+    for b in u['buffs']: b['left'] -= n
+    if any(b['left'] <= 0 for b in u['buffs']): u['buffs'] = [b for b in u['buffs'] if b['left'] > 0]; ch = True
+    if ch: u['x'] = derive(u)
+    for k in ('spark', 'memory'):
+        if k in u:
+            if u[k].get('on', 0) > 0: u[k]['on'] = max(0, u[k]['on'] - n)
+            u[k]['left'] = max(0, u[k].get('left', 0) - n / 12)
+
+def quick_fight(P, M, res=0, dist=20, cap=60, guard=0):
+    b = Battle(P, M, dist, res)
+    while not b.over() and b.n < cap and not (guard and any(u['hp'] < u['x']['mhp'] * guard for u in P if u.get('r') != 'support')): b.round()
+    return b
+
+# ---------------------------------------------------------------- checks
+def curve(r):
+    for (a, x), (b, y) in zip(CURVE, CURVE[1:]):
+        if r <= b: return x + (y - x) * (max(r, a) - a) / (b - a)
+def pace(P, m, res, sc, n=120):
+    """kills per hour: average rounds per kill at the speed the SP recovery allows"""
+    P = [live(u) for u in P]; kph = 60
+    for u in P: u['sp'] = u['x']['msp'] * max(res, .2); u['fix'] = dict(u.get('fix', {}), mhp=10 ** 7); u['buffs'] = []; u['x']['mhp'] = 10 ** 7; u.pop('memory', None)
+    for step in range(4):
+        r = 0; sec = 3600 / kph * (2 if sc else 1); N = n * (1 + step)
+        for _ in range(N):
+            for u in P: u['hp'] = u['x']['mhp']; u['ail'] = {}; u.pop('spark', None)
+            ar = [copy.deepcopy(u.get('ar')) for u in P]; b = quick_fight(P, [copy.deepcopy(m)], res); r += b.n
+            for u, a in zip(P, ar):
+                if a: u['ar'] = a
+                u['sp'] = min(u['x']['msp'], u['sp'] + u['x']['spr'] * max(0, sec / 5 - b.n))
+        kph = (kph + curve(r / N)) / 2 if step < 3 else curve(r / N)
+    return kph / (2 if sc else 1), r / N
+def risk(P, m, res=.33, n=500, extra=0):
+    """average loss of one fight in parts of max HP for the weakest fighter, and how often somebody falls (starts at 50 to 100% HP, at 70 to 100% with a healer)"""
+    P = [u if 'x' in u else live(u) for u in P]; loss = fall = 0; worst = 0
+    for _ in range(n):
+        Q = copy.deepcopy(P); h = R.uniform(.7 if any(u.get('r') == 'support' for u in P) else .5, 1)
+        for u in Q: u['hp'] = int(u['x']['mhp'] * h); u['ail'] = {}; u['took'] = 0; u.pop('spark', None); u['sp'] = u['x']['msp'] * R.uniform(max(.35, res), 1)
+        E = [copy.deepcopy(m)] + [copy.deepcopy(m) for _ in range(extra)]; quick_fight(Q, E, res)
+        f = [u for u in Q if u.get('r') != 'support']; l = max(u['took'] / u['x']['mhp'] for u in f); loss += l; worst += l > 1 / 3; fall += any(u['hp'] <= 0 for u in f)
+    return loss / n, fall / n, worst / n
+def grade(P, m, extra=0):
+    """0 easy, 1 fine, 2 fine only with the healer, 3 too strong"""
+    f = [u for u in P if u.get('r') != 'support']; l, q, w = risk(f, m, extra=extra)
+    if l < .1 and q <= .002 and not extra and (not any(u.get('sk') for u in f) or risk([dict(u, sk={}) for u in f], m, n=200)[0] < .1):  # easy = also when the SP is gone
+        if not m.get('wild'): return 0, l, q
+        l2, q2, w = risk(f, m, extra=1)  # aggressive ones often come in pairs
+        if l2 <= .25 and q2 <= .005: return 0, l, q
+    if l <= 1 / 3 and q <= .02: return 1, l, q
+    if len(P) > len(f):
+        l2, q2, w = risk(P, m, res=.5, n=1000, extra=extra)
+        if q2 <= .001: return 2, l2, q2
+        return 3, l2, q2
+    return 3, l, q
+WORD = ['easy', 'fine, take care', 'fine only with the healer', 'too strong']
+
+# ---------------------------------------------------------------- EXP and drops
+def party_share(P, share=1):
+    """part of a kill's EXP for each member: +20% per extra member, split evenly; every level of distance over 15 cuts it by 10%, down to a fifth"""
+    n = len(P); over = max(u['lv'] for u in P) - min(u['lv'] for u in P) - 15
+    return (1 + .2 * (n - 1)) / n * max(.2, 1 - .1 * max(0, over))
+def gapf(lv, ml):
+    g = lv - ml
+    return 0 if g >= 20 else .5 if g >= 10 else min(2, 1 - g * .05) if g < 0 else 1
+def gain(u, m, share, G):
+    f = gapf(u['lv'], m['lv']); b = m['exp'][0] * f * share if f else 1; j = m['exp'][1] * f * share if f else 1
+    G['b'] += b; G['j'] += j; u['exp'] = u.get('exp', 0) + b; u['jexp'] = u.get('jexp', 0) + j; up = 0
+    while u['exp'] >= 200 * u['lv'] ** 2 and u['lv'] < 99: u['exp'] -= 200 * u['lv'] ** 2; G['pt'] += u['lv'] // 5 + 3; u['lv'] += 1; up = 1
+    while u['jexp'] >= 150 * u['jlv'] ** 2 and u['jlv'] < u.get('jcap', 50): u['jexp'] -= 150 * u['jlv'] ** 2; u['jlv'] += 1; G['sk'] += 1
+    if up and 'x' in u: u['x'] = derive(u); u['hp'] = u['x']['mhp']; u['sp'] = u['x']['msp']
+    return up
+def table(m):
+    L = m['lv']; o = [list(d) for d in m['drops']]
+    if m['mini']: o = [[a, max(10, b), c] for a, b, c in o]
+    if not m['still']: o.append(['Fly Wing', .5, 1])
+    o.append([m['kind'] + ' Card', 1 if m['mini'] else .1, 1])
+    if L >= 10: o.append(['Old Blue Box', .05, 1])
+    if L >= 15: o.append(['Overseas Care Package', .02, 1])
+    if L >= 30: o.append(['Old Purple Box', .02, 1])
+    if m.get('strong'): o.append(['Blacksmith Blessing', 1.02, 1])
+    if m['mini']: o.append(['Blacksmith Blessing', 100, 1])
+    return o
+def drops(m, D):
+    new = []
+    for _ in range(5 if m.get('strong') else 1):
+        for n, p, c in table(m):
+            if chance(p * (1.05 if m['k'] >= 2000 and p >= 20 else 1)):
+                D[n] = D.get(n, 0) + c; new.append((n, p))
+    return new
+HERB = re.compile(r'(Red|Green|Blue|Yellow|White) Herb'); 
+def weight(n, W): return W[n] if n in W else 7 if 'Potion' in n else 3 if HERB.search(n) else 1
+
+# ---------------------------------------------------------------- hunt
+def encounter(h, danger=0):
+    f = min(1, h / 4); x = R.random() * 100; s, d = (20, 8) if danger else (12, 3)
+    return 'REAL DANGER' if x < d * f else 'SCENE' if x < (d + s) * f else 'minor event' if x < (d + s + 35) * f else ''
+def recover(c, rounds, k):
+    for u in c['P']:
+        u['hp'] = min(u['x']['mhp'], u['hp'] + u['x']['hpr'] * rounds * k); u['sp'] = min(u['x']['msp'], u['sp'] + u['x']['spr'] * rounds * k); u['ail'] = {}; tick(u, rounds)
+def hunt(S, J):
+    m0 = mob(J['mob']); W = [S['hero']] + [u for u in S.get('party', []) if u['n'] in J.get('with', [])]; P = [live(u) for u in W]
+    me = P[0]; F = [u for u in P if u.get('r') != 'support']; H = [u for u in P if u.get('r') == 'support']
+    if J.get('ar'): bagar = me['ar']; me['ar'] = sorted([a for a in bagar if a[0] in J['ar']], key=lambda a: J['ar'].index(a[0]))
+    for u in F:
+        if J.get('skills') == 0: u['sk'] = {}
+    N = len(P); far = J.get('share', 1) == 0; share = party_share(P)
+    G1 = {}
+    for u in F: G1[u['n']] = grade([u] + H if len(F) == 1 else [u], m0)
+    if len(F) > 1 and H: w0 = max(F, key=lambda u: G1[u['n']][1]); G1[w0['n']] = grade([w0] + H, m0)
+    allg = grade(P, m0); mode = J.get('mode') or ('spread' if len(F) > 1 and all(g[0] < 3 for g in G1.values()) else 'together')
+    if len(F) == 1: mode = 'alone'
+    g = max(x[0] for x in G1.values()) if mode == 'spread' else allg[0]
+    print(f"CHECK {m0['n']}: {WORD[g]}; " + '; '.join(f"{n} loses {x[1]:.0%} per fight, falls {x[2]:.1%}" for n, x in (G1.items() if mode == 'spread' else {'party': allg}.items())))
+    if g == 3 and not J.get('force'): print('NOT STARTED: too strong for a time skip. Ask the player, or send "force":1'); return
+    res = J['res'] if 'res' in J else [0, 1 / 3, .5, .5][max(g, 2 if J.get('danger') else 0)]
+    if mode == 'spread':
+        weak = w0 if H else None; Gs = [[u] + (H if u is weak else []) for u in F]
+    else: Gs = [P]
+    if mode == 'spread' and 'res' not in J:
+        for u in F: u['keep'] = [0, 1 / 3, .5, .5][max(G1[u['n']][0], 2 if J.get('danger') else 0)]
+    hb = Battle(P, [copy.deepcopy(m0)])
+    # rest line: the player's own, else half, or enough for two and a half hits when that is more
+    line = lambda u: u['x']['mhp'] * (J['rest'] / 100 if 'rest' in J else max(.5, min(.8, 2.5 * hb.raw(hb.E[0], u, 100) / u['x']['mhp'])))
+    # alone: when normal shots only would be risky, she waits for the SP of two skills before the next fight
+    need = {}
+    for u in F:
+        kk = [k['c'] for k in u.get('sk', {}).values() if 'p' in k and not k.get('manual')]
+        need[u['n']] = min(u['x']['msp'] * .6, 2 * min(kk)) if kk and not (H and u in [P, Gs[0], Gs[-1]][0 if mode != 'spread' else 1 if H[0] in Gs[0] else 2]) and risk([dict(u, sk={})], m0, n=200)[0] > .08 else 0
+    days = J.get('days', 1); T = J.get('h', 8) * 3600; stop = 'time is over'; D = {}; K = {}; ev = []; G = {u['n']: dict(b=0, j=0, pt=0, sk=0) for u in P}
+    b0 = {u['n']: (u['lv'], u['jlv'], u['hp'], u['sp']) for u in P}; ar0 = {a[0]: a[1] for a in me.get('ar', [])}; had = set(J.get('had', [])) | set(S.get('had', [])) | {'Fly Wing'}
+    k0 = m0['k']; cardseen = J.get('card', 0); wt = J.get('wt'); used = 0; rest = 0; walk = []; cap = 200 / (2 if m0['sc'] else 1); low = {u['n']: 1 for u in F}; sparks = 0
+    for day in range(days):
+        if day:
+            for u in P: u['hp'] = u['x']['mhp']; u['sp'] = u['x']['msp']
+        end = T; half = 0
+        if J.get('enc', 1):
+            for i in range(math.ceil(T / 14400)):
+                hh = min(4, T / 3600 - 4 * i); e = encounter(hh, J.get('danger'))
+                if e == 'minor event': ev.append(f'day {day + 1}, part {i + 1}: minor event')
+                elif e: end = int((4 * i + R.random() * hh) * 3600); half = e; break
+        C = [dict(P=q, t=0, k=0, key=None) for q in Gs]; brk = None
+        while not brk:
+            c = min(C, key=lambda x: x['t'])
+            if c['t'] >= end: break
+            fs = [u for u in c['P'] if u.get('r') != 'support']; key = tuple((u['lv'], next((a[0] for a in u.get('ar', []) if a[1] > 4), '')) for u in fs)
+            if key != c['key']: c['key'] = key; c['kph'], c['r'] = pace([dict(u, buffs=[]) for u in c['P']], m0, res, m0['sc'])
+            tot = sum(x.get('kph', 0) for x in C); kph = c['kph'] * min(1, cap / tot if tot else 1)
+            if fs[0] is me and me.get('bow') and not any(a[1] > 0 for a in me['ar']): brk = 'no arrows left'; break
+            sp = me.get('spark')
+            if c['P'][0] is me and sp and sp.get('left', 0) <= 0 and J.get('spark', J.get('h', 8) >= 2) and T - c['t'] > 3600: sp.update(on=3, tot=3, left=30); sparks += 1
+            w = [u for u in fs if u['sp'] < need[u['n']] and u['x']['spr'] > 0]
+            if w: n = max(math.ceil((need[u['n']] - u['sp']) / (2 * u['x']['spr'])) for u in w); recover(c, n, 2); c['t'] += n * 5; rest += n * 5
+            m = copy.deepcopy(m0); q = c['P']; M = [m]
+            if m['lv'] >= 10 and not m['mini'] and R.random() < 1 / J.get('strong', 300):
+                s = stronger(m); q = P if mode != 'alone' else c['P']; x = 3 if s['strong'] == 'Ringleader' else 0
+                if grade(q, s, x)[0] >= (2 if not H else 3): walk.append(s['n']); c['t'] += 300; continue
+                M = [s] + [copy.deepcopy(m) for _ in range(x)]
+            for u in q: u['took'] = 0
+            h0 = [u['hp'] for u in fs]; b = quick_fight(q, M, res, 20, guard=.25); c['k'] += len(b.killed)
+            for u in fs: low[u['n']] = min(low[u['n']], u['hp'] / u['x']['mhp'])
+            rare = None
+            for d in b.killed:
+                nm = d['n'] if d.get('strong') else m0['kind']; K[nm] = K.get(nm, 0) + 1; m0['k'] += 1
+                for u in P if not far else fs:
+                    gain(u, d, party_share(P) if not far else 1 / len(fs), G[u['n']])
+                nd = drops(d, D)
+                if m0['k'] == 2000 and not cardseen and k0 < 2000 and not D.get(m0['kind'] + ' Card'): D[m0['kind'] + ' Card'] = 1; nd.append((m0['kind'] + ' Card', .1))
+                for n, p in nd:
+                    used += weight(n, J.get('w', {})) / (N if J.get('split', 1) else 1)
+                    if (p <= .5 or n.endswith(' Card')) and n not in had: rare = n; had.add(n)
+            bad = [u for u, h in zip(fs, h0) if h - u['hp'] > u['x']['mhp'] / 3 and u['hp'] < u['x']['mhp'] / 3]
+            sec = 3600 / kph; idle = max(0, sec / 5 - b.n); c['t'] += max(sec, b.n * 5)
+            if not b.over(): brk = f"{', '.join(u['n'] for u in fs if u['hp'] < u['x']['mhp'] * .25)} got away from a fight at a quarter of the HP"; break
+            if any(u['hp'] <= 0 for u in fs): brk = 'SOMEBODY FELL: ' + ', '.join(u['n'] for u in fs if u['hp'] <= 0); break
+            recover(c, idle, 1)
+            for h in c['P']:
+                if h.get('r') != 'support': continue
+                kk = next((k for k in h['sk'].values() if 'hl' in k or 'heal' in k), None)
+                while kk and h['sp'] >= 2 * kk['c']:
+                    w = [x for x in fs if x['hp'] < x['x']['mhp'] * .7]
+                    if not w: break
+                    b.heal(h, min(w, key=lambda x: x['hp'] / x['x']['mhp']), kk)
+            w = [u for u in fs if u['hp'] < line(u)]
+            if w:
+                n = max(math.ceil((u['x']['mhp'] * .9 - u['hp']) / (2 * u['x']['hpr'])) for u in w); recover(c, n, 2); c['t'] += n * 5; rest += n * 5
+            if bad and J.get('hard', 1): brk = 'one fight cost ' + bad[0]['n'] + ' more than a third of the HP and left less than a third'; break
+            if rare and J.get('stoprare', 1): brk = 'rare find: ' + rare; break
+            if wt and wt[0] + used >= wt[1]: brk = 'the bag is full'; break
+            if K.get(m0['kind'], 0) >= J.get('goal', 1e9): brk = 'goal reached'; break
+        t = min(end if not brk else max(c['t'] for c in C), T)
+        if brk or half: stop = brk or half; break
+    hrs = day * T / 3600 + t / 3600
+    n = N if J.get('split', 1) else 1; mine = {}; pr = J.get('price', {})
+    for k, v in D.items():
+        q = v // n + (R.random() < (v % n) / n)
+        if q: mine[k] = q
+    # state back
+    for u, w in zip(P, W):
+        for f in ('lv', 'jlv'): w[f] = u[f]
+        w['exp'] = int(u['exp']); w['jexp'] = int(u['jexp']); w['hp'] = int(u['hp']); w['sp'] = int(u['sp'])
+        if 'ar' in u: w['ar'] = bagar if u is me and J.get('ar') else u['ar']
+        for f in ('spark', 'memory'):
+            if f in u: w[f] = dict(u[f], on=0, left=round(u[f].get('left', 0)))
+    S['had'] = sorted(had)
+    S['hero']['pts'] = S['hero'].get('pts', 0) + G[me['n']]['pt']; S['hero']['skp'] = S['hero'].get('skp', 0) + G[me['n']]['sk']
+    tm = f"{int(hrs)} h {int(hrs * 60 % 60)} min"; kills = sum(K.values())
+    print(f"STOP: {stop} after {tm} | {kills} kills, {kills / max(.01, hrs):.0f} an hour | {mode}, SP kept {res:.0%} | rests {rest / 60:.0f} min | Spark x{sparks} | lowest HP " + ', '.join(f"{a} {v:.0%}" for a, v in low.items()))
+    if ev: print('EVENTS: ' + '; '.join(ev))
+    if walk: print('WALKED ROUND (too strong): ' + ', '.join(walk))
+    if n > 1: print('ALL LOOT: ' + ', '.join(f'{k} {v}' for k, v in D.items()))
+    print(f"KILL COUNT {m0['kind']}: {k0} -> {m0['k']}" + ''.join(f' | step {s} reached' for s in (100, 500, 2000) if k0 < s <= m0['k']))
+    a, z = b0[me['n']], me; J_ = lambda x: json.dumps(x, ensure_ascii=False)
+    lvs = [[q, x, y] for q, x, y in (('Base Lv', a[0], z['lv']), ('Job Lv', a[1], z['jlv'])) if x != y]
+    dr = sorted(mine.items(), key=lambda q: -q[1]); rr = {n_ for n_, p, _ in table(m0) if p <= .5 and n_ != 'Fly Wing'}
+    ars = [['' + x[0], ar0[x[0]], x[1]] for x in me.get('ar', []) if ar0.get(x[0]) != x[1]]
+    print('HR(' + J_(dict(h=f"{m0['kind']} hunt", me=[me['n'], me.get('job', ''), me['lv'], me['jlv']],
+        cards=[['Time', tm, ''], ['Kills', str(kills), f"{kills / max(.01, hrs):.0f} an hour"], ['Base EXP', f"{G[me['n']]['b']:,.0f}", ''], ['Job EXP', f"{G[me['n']]['j']:,.0f}", '']], lv=lvs,
+        bars=[['Base EXP', int(me['exp']), 200 * me['lv'] ** 2, 'amber'], ['Job EXP', int(me['jexp']), 150 * me['jlv'] ** 2, 'blue']],
+        kills=[[k, v] + (['strong one'] if k != m0['kind'] else []) for k, v in K.items()],
+        drops=[['[!' + k + ']' if k in rr else k, v, '', None] + ([pr[k]] if k in pr else []) for k, v in dr],
+        res=[['HP', a[2], int(me['hp']), me['x']['mhp']], ['SP', a[3], int(me['sp']), me['x']['msp']]] + ars,
+        party=[[u['n'], [b0[u['n']][2], int(u['hp']), u['x']['mhp']], f"Base Lv {b0[u['n']][0]}" + (f" → {u['lv']}" if u['lv'] != b0[u['n']][0] else '') + f", Job Lv {b0[u['n']][1]}" + (f" → {u['jlv']}" if u['jlv'] != b0[u['n']][1] else ''), ''] for u in P[1:]],
+        stop=stop, n=[])) + ')')
+    print(f"HERO now: Base Lv {me['lv']} EXP {int(me['exp']):,} / {200 * me['lv'] ** 2:,}, Job Lv {me['jlv']} EXP {int(me['jexp']):,} / {150 * me['jlv'] ** 2:,}, new stat points {G[me['n']]['pt']}, new skill points {G[me['n']]['sk']}")
+    for u in P[1:]: print(f"{u['n']} now: Base Lv {u['lv']} EXP {int(u['exp']):,}, Job Lv {u['jlv']} EXP {int(u['jexp']):,}, new points {G[u['n']]['pt']} / {G[u['n']]['sk']}, HP {int(u['hp'])}, SP {int(u['sp'])}")
+
+# ---------------------------------------------------------------- fight, played round by round
+def pack(b): return dict(A=b.A, E=b.E, n=b.n, res=b.res, killed=[e['n'] for e in b.killed])
+def unpack(o):
+    b = Battle(o['A'], o['E'], res=o['res']); b.n = o['n']; b.killed = [e for e in b.E if e['n'] in o['killed']]; return b
+def view(b):
+    x = lambda u: ', '.join([f'{k} {v}' for k, v in u['ail'].items()] + [f"{q['n']} {q['left']}" for q in u['buffs']] + (['burning'] if u.get('burn') else []))
+    print(f'-- round {b.n}')
+    for u in b.A: print(f"{u['n']}: HP {int(u['hp'])}/{u['x']['mhp']} SP {int(u['sp'])}/{u['x']['msp']} ATK {u['x']['atk']} Hit {u['x']['hit']} {x(u)}" + (f" | Spark {u['spark'].get('on', 0)} rounds, ready in {u['spark'].get('left', 0):.0f} min" if 'spark' in u else '') + (f" | {u['ar'][0][0]} {u['ar'][0][1]}" if u.get('ar') else ''))
+    for e in b.E:
+        t = e['x']; print(f"{e['n']}: HP {int(e['hp'])}/{t['mhp']} {x(e)}" + (f", {e['d']} steps" if e['hp'] > 0 else ', dead') + ' | widget ' + json.dumps([e['n'], f"{e['el']} · {e['size']} · {e['race']}", [int(e['hp']), t['mhp']], None, 'dead' if e['hp'] <= 0 else ', '.join(e['ail']), f"Lv {e['lv']}", [], e['d'], dict(d=[t['hd'], t['sd']], md=[t['hm'], t['sm']], el=e['el'], f=t['flee'])], ensure_ascii=False))
+def finish(S, b, J):
+    P = b.A; sh = party_share(P); D = {}; G = {u['n']: dict(b=0, j=0, pt=0, sk=0) for u in P}
+    for e in b.killed:
+        for u in P:
+            if u['hp'] > 0: gain(u, e, sh, G[u['n']])
+        drops(e, D)
+    print('DROPS: ' + (', '.join(f'{k} {v}' for k, v in D.items()) or 'nothing'))
+    for u in P:
+        w = S['hero'] if S['hero']['n'] == u['n'] else next(q for q in S['party'] if q['n'] == u['n'])
+        for f in ('lv', 'jlv', 'exp', 'jexp', 'hp', 'sp', 'ar', 'spark', 'memory'):
+            if f in u: w[f] = int(u[f]) if isinstance(u[f], float) else u[f]
+        g = G[u['n']]; print(f"{u['n']}: +{g['b']:.0f} base, +{g['j']:.0f} job EXP, now Base Lv {u['lv']} ({int(u['exp']):,} / {200 * u['lv'] ** 2:,}), Job Lv {u['jlv']} ({int(u['jexp']):,} / {150 * u['jlv'] ** 2:,}), new points {g['pt']} / {g['sk']}, HP {int(u['hp'])}, SP {int(u['sp'])}")
+    S.pop('battle', None)
+
+def dice(t):
+    q = re.match(r'(\d*)d(\d+)([+-]\d+)?$', t); L = [R.randint(1, int(q[2])) for _ in range(int(q[1] or 1))]; return L, sum(L) + int(q[3] or 0)
+
+def main(v):
+    c = v[0] if v else 'help'; t = v[1] if len(v) > 1 else '{}'
+    if t.startswith('@'): t = open(t[1:], encoding='utf8').read()
+    J = json.loads(t) if t.lstrip().startswith('{') else {}
+    if J.get('seed') is not None: R.seed(J['seed'])
+    if c == 'roll': print(*[f'{x}: {dice(x)}' for x in v[1:]], sep='\n'); return
+    if c == 'enc': print(encounter(float(v[1]) if len(v) > 1 else 4, 'danger' in v) or 'quiet'); return
+    if c == 'road': x = R.random() * 100; print('REAL DANGER' if x < 3 else 'SCENE' if x < 15 else 'minor event' if x < 40 else 'quiet'); return
+    if c == 'try': n = int(v[1]); p = 95 if 'spark' in v else 50; print(f'{sum(chance(p) for _ in range(n))} of {n} tries gave a point'); return
+    if c == 'loot':
+        D = {}; m = mob(J['mob']); m = stronger(m) if J.get('strong') else m
+        for _ in range(J.get('n', 1)): drops(m, D)
+        print(D or 'nothing'); return
+    S = json.load(open(FILE, encoding='utf8')) if os.path.exists(FILE) else {}
+    if c == 'undo': os.replace(FILE + '.old', FILE); print('back to the state before the last order'); return
+    old = json.dumps(S, ensure_ascii=False)
+    if c == 'set':
+        for k, x in J.items():
+            if k == 'party' and 'party' in S and not J.get('new'): S['party'] = [q for q in S['party'] if q['n'] not in [y['n'] for y in x]] + x
+            elif k == 'hero' and 'hero' in S: S['hero'].update(x)
+            elif k != 'new': S[k] = x
+    P = [S['hero']] + S.get('party', []) if 'hero' in S else []
+    if not P and c in ('check', 'hunt', 'fight', 'pass'): raise ValueError('no hero yet, use set first')
+    for n in J.get('with', []):
+        if n not in [u['n'] for u in P]: raise ValueError(f'{n} is not in the party')
+    if c in ('round', 'end') and 'battle' not in S: raise ValueError('no fight is running')
+    if c in ('set', 'show'):
+        for u in P:
+            miss = [k for k in ('n', 'lv', 'jlv', 'st', 'hpf', 'spf') if k not in u]
+            if miss: raise ValueError(f"{u.get('n')}: missing {miss}")
+            x = derive(u); print(f"{u['n']} Lv {u['lv']}/{u['jlv']}: HP {min(u.get('hp', 1e9), x['mhp'])}/{x['mhp']} SP {min(u.get('sp', 1e9), x['msp'])}/{x['msp']} ATK {x['atk']} MATK {x['matk']} DEF {x['hd']}+{x['sd']} MDEF {x['hm']}+{x['sm']} Hit {x['hit']} Flee {x['flee']} Crit {x['crit']}% attacks {x['aps']} ({x['more']:.0f}% for one more) back per round {x['hpr']} HP {x['spr']} SP")
+    elif c == 'check':
+        m = mob(J['mob']); Q = [live(u) for u in P if u is P[0] or u['n'] in J.get('with', [])]; g = grade(Q, m, J.get('more', 0)); k, r = pace([dict(u) for u in Q], m, [0, 1 / 3, .5, .5][g[0]], m['sc'])
+        print(f"{m['n']}: {WORD[g[0]]}. A fight costs {g[1]:.0%} of max HP, somebody falls in {g[2]:.1%}. {r:.1f} rounds each, {k:.0f} kills an hour"); return
+    elif c == 'hunt': hunt(S, J)
+    elif c == 'fight':
+        E = []
+        for i, o in enumerate(J['mobs']):
+            e = mob(o, o.get('n') if isinstance(o, dict) else None)
+            if len(J['mobs']) > 1 and not (isinstance(o, dict) and o.get('n')): e['n'] += ' ' + chr(65 + i)
+            if isinstance(o, dict):
+                if o.get('strong'): e = stronger(e, o['strong'])
+                if 'd' in o: e['d'] = o['d']
+                if 'hp' in o: e['hp'] = o['hp']
+            E.append(e)
+        b = Battle([live(u) for u in P if u is P[0] or u['n'] in J.get('with', [])], E, J.get('d', 20), J.get('res', 0)); S['battle'] = pack(b); view(b)
+    elif c == 'round':
+        b = unpack(S['battle']); b.log = []
+        for _ in range(J.get('n', 1)):
+            if b.over(1): break
+            if J.get('ar'): b.A[0]['ar'].sort(key=lambda a: a[0] != J['ar'])
+            b.round(J.get('act'), J.get('q'), J.get('mob'), J.get('spark'), J.get('memory')); J['spark'] = J['memory'] = J['q'] = None
+        print('\n'.join(b.log)); view(b); S['battle'] = pack(b)
+        if b.over(1) and any(u['hp'] > 0 for u in b.A): finish(S, b, J)
+    elif c == 'end': finish(S, unpack(S['battle']), J)
+    elif c == 'pass':
+        n = int(J.get('min', 0) * 12)
+        for u in P:
+            x = derive(u); k = 2 if J.get('sit') else 1; f = J.get('bed')
+            u['hp'] = x['mhp'] if f else int(min(x['mhp'], u.get('hp', x['mhp']) + x['hpr'] * n * k)); u['sp'] = x['msp'] if f else int(min(x['msp'], u.get('sp', x['msp']) + x['spr'] * n * k))
+            for q in ('spark', 'memory'):
+                if q in u: u[q]['left'] = 0 if f else max(0, round(u[q].get('left', 0) - n / 12))
+            print(f"{u['n']}: HP {u['hp']}, SP {u['sp']}")
+    else: print(__doc__ + '\nset show check hunt fight round end pass loot roll enc road try undo'); return
+    if J.get('dry'): print('(dry run, nothing kept)'); return
+    if c != 'show':
+        new = json.dumps(S, ensure_ascii=False); json.loads(new)
+        for name, text in ([(FILE + '.old', old)] if os.path.exists(FILE) else []) + [(FILE, new)]:
+            with open(name + '.tmp', 'w', encoding='utf8') as f: f.write(text)
+            os.replace(name + '.tmp', name)
+if __name__ == '__main__':
+    try: main(sys.argv[1:])
+    except Exception as e:
+        if os.environ.get('RPG_DEBUG'): raise
+        print(f'ERROR, nothing was changed: {type(e).__name__}: {e}. Check the names and the table row.'); sys.exit(1)

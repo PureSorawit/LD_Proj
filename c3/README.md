@@ -34,6 +34,8 @@ The little loop waits until the file has loaded, and says so when it does not. R
 | `panels.js` | `PN(null, D)` · `pn` | any read-only table | simple and small |
 | `traits.js` | `TT(D)` · `tt` | pick one of several cards | main idea first, then one fact per row |
 
+| `rpg.py`, `rpg_test.py` | command line, no div | the rules in code: hunts, fights round by round, danger checks, dice | the GM only gives orders and reads the result; see "The rules engine" |
+
 Icons are Tabler outline names (`bow`, not `bow-filled`). An icon with a color is written `"flame:coral"`. In texts that support it, use `{i:flame:coral}`. Colors: amber, blue, green, red, purple, teal, coral, pink, gray, brown.
 
 ## Tested examples
@@ -79,7 +81,7 @@ HR({h:'Willow grove',me:['Hero','Archer',11,5],cards:[['Time','2 h'],['Kills',10
 JN({day:12,t:[['Buy arrows',0,'The shop by the gate.']],m:[['Who took the bell?',0,['Mud on the church floor.','The baker heard a cart at night.']],['Who is the masked man?',-2,'The mayor.']],p:[['Pay the smith',15,'200z for the repair.']],w:[['Old miller',0,'Knows the river.','Village']],l:[['The old mill',0,'Empty since spring.']],s:[['Day 1: I arrive',0,'Rain, and a warm inn.']],n:[['Never trust the cook',0,'']]});
 ```
 **Map.** Three views: around the town, where to hunt, world. Town: `{id, n:name, x, y, seen:1, s:text, wp:warp price or text, w:[people], p:[places], i:icon, c:[x,y] of the town in its own little map}`. `x` and `y` are percent of the map, top left is 0, 0. A town without `seen` is dashed: only heard of. Place: `[name, kind, text, [[monster, level, 1 = not many, 2 = rare]], why it is closed, [x,y]]`. A place with `[x,y]` is drawn round the town, one without it is listed under "In town". Kinds: `town field wood danger shop inn guild holy cave water place`. Way: `[from, to, days, 'ship']`. `sea`: polygons. `mk`: things that wait somewhere, `[townId, text, day or text, icon]` with `day` = today.
-**Where to hunt.** Needs `me:{atk, hit, aps: attacks per round}`, `ar` (as in battle) and `mo:{Name:{h:HP, d:[hard,soft], el, f:flee, e:[base,job], z:loot value per kill, c:[level it is fine alone, easy, fine with a healer], j:'open job'}}`. The window finds the cheapest ammo with the best speed, counts EXP and money per hour, how long the ammo lasts and how dangerous it is. `pa`: companions, each with a switch: `{n:'Friend', lv:13, r:'support', on:1}` or `{n:'Knight', lv:18, r:'fighter', atk, hit, aps, sk:[[skill, percent per hit, hits, SP cost]], spr: SP back per round, t:'day 14'}`. A supporter makes it safer and kills nothing; fighters either spread out (kills add up) or stay together (damage adds up). Shared EXP: +20% for each extra member, then split, only within 15 levels. Loot is split evenly. `me.sk` (a list of the same shape) and `me.spr` add the switch "Use skills" (on; `sku:0` = off at the start; the order says "all my SP" for easy prey, "keeping a third" or "keeping half" for harder prey): the window takes the best skill for each monster, used with the SP that comes back, so a new skill is only a new row. What changes stays out of `mo`: `kc:{Wolf:40}` = kills so far, `sw:{Wolf:20}` = loot price today in percent. A monster in a place without a row in `mo` is listed as "not fought yet". At most 200 kills an hour in one place. Tap a line to see the math. `hu`: 'until evening' or another time for the order. `mods:[[name,{exp:10, loot:20}]]`.
+**Where to hunt.** Needs `me:{atk, hit, aps: attacks per round}`, `ar` (as in battle) and `mo:{Name:{h:HP, d:[hard,soft], el, f:flee, e:[base,job], z:loot value per kill, c:[level it is fine alone, easy, fine with a healer], j:'open job'}}`. The window finds the cheapest ammo with the best speed, counts EXP and money per hour, how long the ammo lasts and how dangerous it is. `pa`: companions, each with a switch: `{n:'Friend', lv:13, r:'support', on:1}` or `{n:'Knight', lv:18, r:'fighter', atk, hit, aps, sk:[[skill, percent per hit, hits, SP cost]], spr: SP back per round, t:'day 14'}`. A supporter makes it safer and kills nothing; fighters either spread out (kills add up) or stay together (damage adds up). Shared EXP: +20% for each extra member, then split; every level of distance over 15 between the highest and the lowest cuts it by 10%, down to a fifth. Loot is split evenly. `me.sk` (a list of the same shape) and `me.spr` add the switch "Use skills" (on; `sku:0` = off at the start; the order says "all my SP" for easy prey, "keeping a third" or "keeping half" for harder prey): the window takes the best skill for each monster, used with the SP that comes back, so a new skill is only a new row. What changes stays out of `mo`: `kc:{Wolf:40}` = kills so far, `sw:{Wolf:20}` = loot price today in percent. A monster in a place without a row in `mo` is listed as "not fought yet". At most 200 kills an hour in one place. Tap a line to see the math. `hu`: 'until evening' or another time for the order. `mods:[[name,{exp:10, loot:20}]]`.
 ```js map.js
 MP({h:'Map · day 12',day:12,at:'a',save:'a',lv:15,gm:500,pa:[{n:'Friend',lv:13,r:'support',on:1},{n:'Knight',lv:17,r:'fighter',atk:70,hit:205,aps:1.1,sk:[['Bash',250,1,8]],spr:1}],me:{atk:80,hit:215,aps:1.2,sk:[['Double Strafe',120,2,12]],spr:2},kc:{Wolf:40,Slime:120},ar:[['Arrow',900,''],['Fire Arrow',300,'fire']],mk:[['a','The smith has my sword ready',14,'sword:gray']],mo:{Wolf:{h:300,d:[14,7],el:'earth',f:121,e:[94,56],z:20,c:[14,18,12]},Slime:{h:30,d:[1,0],el:'water',f:102,e:[16,10],z:4}},sea:[[[70,30],[100,30],[100,100],[70,100]]],t:[{id:'a',n:'Capital',x:30,y:30,seen:1,s:'big walls',w:['The smith'],p:[['Market','shop','opens at 8:00'],['South field','field','',[['Slime',1],['Wolf',14,1]],'',[40,82]],['Old mine','cave','',[],'closed',[82,24]]]},{id:'b',n:'Harbor',x:62,y:50,seen:1,wp:300},{id:'c',n:'Island',x:88,y:70}],r:[['a','b',1],['b','c',0.5,'ship']]});
 ```
@@ -104,9 +106,35 @@ PN(null,{h:'Monsters met',s:[['Forest',['Name','Lv','Element'],[['Bear',29,'{i:m
 TT({h:'Choose a blessing',c:[['Warm Hands','','',['Cold hurts you less.',[['snowflake','Cold damage','−30%','#378ADD']],'A 100 damage ice hit does 70.']],['Long Stride','','',['You walk faster.',[['run','Speed','+20%','#1D9E75']],'']]]});
 ```
 
+## The rules engine: rpg.py
+Python 3, no packages, one file. It rolls hunts and fights by fixed rules, so the GM doesn't write new code every time and every fight follows the same rules. It holds formulas only: monsters are pasted in as table rows, and the hero comes from the GM's own save.
+
+**Get it** (use a commit hash, so it never changes during a campaign): `curl -s https://raw.githubusercontent.com/PureSorawit/LD_Proj/HASH/c3/rpg.py -o rpg.py`
+
+**State.** One file, `state.json`, written by `set` and kept up to date by every order (HP, SP, EXP, levels, arrows, cooldowns). `undo` goes back one order. `"dry":1` in any order rolls without keeping. An error changes nothing and says what is wrong.
+
+| Order | What it does |
+|---|---|
+| `set '{"hero":{...},"party":[...]}'` | writes heroes and companions; a later `set` changes only the fields it names (a companion is replaced as a whole). Shows all derived numbers: compare them with the save once |
+| `show` | derived numbers of everybody |
+| `check '{"mob":ROW,"with":["Friend"]}'` | how dangerous, rounds per kill, kills per hour. `"more":1` = two at once |
+| `hunt '{"mob":ROW,"h":8,"with":[...]}'` | a whole hunt; prints the reason it stopped and a ready `HR({...})` call for the hunt report |
+| `fight '{"mobs":[ROW,ROW],"d":20,"with":[...]}'` | starts a fight; names are "Wolf A", "Wolf B" |
+| `round '{"act":{"Hero":"Double Strafe>A"}}'` | plays a round (`"n":3` = three). Who has no order acts by himself. At the end it gives EXP and drops |
+| `end`, `pass '{"min":30,"sit":1}'`, `pass '{"bed":1}'` | stop a fight; time passes; a night in a bed |
+| `loot`, `roll 2d10+10`, `enc 4`, `road`, `try 3 spark` | drops of n monsters, dice, encounter checks, practice tries |
+
+**Hero or companion:** `{n, job, lv, jlv, exp, jexp, st:[STR,AGI,VIT,INT,DEX,LUK], bon:{DEX:2}, hpf, spf (HP and SP factor of the job), watk, wmatk, hdef, hmdef, add:{ATK, SP, Hit, Flee ...}, bow:1, el, hp, sp, sk, ar, spark, memory}`. A companion also has `r:"support"` or `"fighter"`. Skill: attack `{p:percent, n:hits, c:SP, push, slow, stun, area, el, mag, manual:1 = never by itself}`, buff `{c, v:{DEX:3}, rd:rounds, all:1}`, heal `{hl:skill level, c}`. Arrows `[name, count, element, extra ATK]`, the one in use first. `fix:{atk, hit, mhp ...}` sets a number directly for people whose stats are unknown.
+**Monster row**, 10 columns: name, level, HP, ATK, "hard + soft DEF", AGI, "element, size, race", "base / job EXP", behavior, "drops in %". From the behavior it reads: aggressive, slow walker, fast, does not walk, shoots from N steps. As an object: `{"row":ROW, "x":"extra drops", "k":kills so far, "sc":1 = scarce, "mv":{"n":"Bite","st":"poison","rd":3}}`. Special move: `p` chance (10), `x` percent, `hits`, `st` status with `rd` rounds, `all`, `pierce`, `drain`, `push`, `el`, `mag`.
+**Hunt options:** `days`, `mode` spread / together, `skills:0`, `res` part of the SP to keep, `rest` percent, `ar` which arrows and in what order, `danger:1`, `goal` kills, `wt:[now, max]`, `price:{}`, `had:[]` rare things already known, `stoprare:0`, `enc:0`, `share:0` (everybody keeps his own EXP), `force:1`.
+**Round options:** `spark`, `memory` (a name), `q:{"Hero":{"n":"Red Potion","hp":45,"cure":["poison"]}}` the quick item, `ar` arrow to use from now on, `mob:{"Wolf A":{"t":"Friend","mv":"Bite","wait":1}}` what a monster does. Orders: `Skill>A`, `shoot>A`, `Heal>Friend`, `wait`, `back 10`.
+
+**Test it** after every change: `python3 rpg_test.py` (about a minute) must end with ALL OK. It checks fixed numbers, errors, undo and random games.
+
 ## What to change in a copy
 - The six stats, their rising cost and every preview formula are written into `points.js` (`ro`, `der`). Another rule system needs its own formulas there.
 - The damage formula, the hit chance and the element chart are in `battle.js` (`est`, `mul`, `BEAT`). They must match what the GM rolls, or the estimate is wrong.
+- In `rpg.py`: `derive` (all numbers from stats), `mult` (elements), `CURVE` (kills per hour), `party_share`, `table` (drops every monster has). `map.js` has the same curve in `CV` and the same party rule: change both.
 - Icons by name: `KW` in `points.js` and `record.js`, `KI` in `report.js`, `UI` in `card.js`, `ICN` in `craft.js`. Put your own words there. The first match wins, so special names come before general ones.
 - Skill names, "Arrow Crafting" and "Zeny" appear in button messages of `craft.js` and in `trade.js`.
 

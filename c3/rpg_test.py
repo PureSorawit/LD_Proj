@@ -1,0 +1,86 @@
+#!/usr/bin/env python3
+"""Self test for rpg.py: fixed numbers first, then random heroes, monsters and orders. python3 rpg_test.py [rounds]
+Prints ALL OK or the exact problem. Run it after every change."""
+import sys, os, json, copy, random, re, io, contextlib, tempfile
+D = tempfile.mkdtemp(); F = os.path.join(D, 'state.json'); os.environ['RPG_STATE'] = F
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import rpg
+HERO = {"n": "Hero", "job": "Archer", "lv": 15, "jlv": 12, "exp": 14019, "jexp": 7618, "st": [1, 14, 1, 1, 23, 10], "bon": {"DEX": 10, "INT": 1}, "hpf": .5, "spf": 2, "bow": 1, "watk": 45, "hdef": 75, "hmdef": 3, "add": {"ATK": 5, "SP": 80},
+        "sk": {"Double Strafe": {"p": 120, "n": 2, "c": 12}, "Charge Arrow": {"p": 150, "c": 15, "push": 10}, "Arrow Shower": {"p": 160, "c": 15, "area": 3, "push": 3, "ar": 5, "manual": 1}, "Improve Concentration": {"c": 25, "v": {"AGI": 3, "DEX": 3}, "rd": 12}},
+        "ar": [["Fire Arrow", 400, "fire"], ["Arrow", 3000, ""]], "spark": {"b": 90, "burn": 20, "jump": 1, "left": 0}, "memory": {"p": 220, "rd": 6, "left": 0}}
+HEALER = {"n": "Healer", "job": "Acolyte", "r": "support", "lv": 13, "jlv": 10, "exp": 0, "jexp": 0, "st": [1, 1, 1, 31, 2, 1], "hpf": .4, "spf": 5, "watk": 37, "hdef": 75, "sk": {"Heal": {"hl": 6, "c": 28}}}
+KNIGHT = {"n": "Knight", "job": "Swordman", "r": "fighter", "lv": 18, "jlv": 21, "exp": 0, "jexp": 0, "st": [20, 8, 18, 1, 11, 1], "hpf": .7, "spf": 2, "watk": 45, "hdef": 25, "sk": {"Bash": {"p": 250, "c": 8, "stun": 10}}}
+ROWS = '''| Slime | 1 | 25 | 8 | 1 | 1 | water, medium, plant | 16 / 10 | passive | Jelly 60, Apple 15 |
+| Snake | 18 | 351 | 61 | 18 + 9 | 9 | earth, medium, brute | 118 / 70 | passive, normal speed | Scale 55, Meat 25, Dagger 0.5 |
+| Wolf | 25 | 620 | 87 | 25 + 12 | 19 | earth, medium, brute | 160 / 96 | aggressive, fast | Claw 55, Skin 15 | weapon: ATK +15 |
+| Egg | 4 | 73 | 0 | 12 + 2 | 0 | shadow, small, insect | 34 / 20 | does not move or attack | Shell 50 |
+| Weed | 14 | 233 | 47 | 14 + 7 | 7 | water, small, plant | 94 / 56 | does not walk, hits everything within 14 steps | Leaf 50 |
+| Bone Archer | 31 | 913 | 112 | 31 + 15 | 16 | undead, medium, undead | 196 / 118 | aggressive, shoots from 18 steps | Bone 45, Fire Arrow x20 5 | weapon |
+| Bug King (mini-boss) | 18 | 1,755 | 92 | 18 + 9 | 9 | earth, medium, insect | 1,180 / 700 | passive | Leg 60, Emerald 5 |
+| Ghost | 34 | 1,081 | 126 | 34 + 17 | 26 | ghost, small, demon | 214 / 128 | passive, fast | Fabric 20 |'''.split('\n')
+MOVES = [None, {"n": "Bite", "st": "poison", "rd": 3}, {"n": "Blow", "st": "stun"}, {"n": "Song", "st": "sleep", "rd": 2, "all": 1}, {"n": "Cuts", "hits": 2, "x": 60}, {"n": "Sting", "pierce": 1, "drain": 50, "push": 5}, {"n": "Dust", "st": "silence", "rd": 2}]
+def go(c, o=None, *a):
+    f = io.StringIO()
+    with contextlib.redirect_stdout(f): rpg.main([c] + ([json.dumps(o)] if o is not None else []) + list(a))
+    return f.getvalue()
+def same(what, a, b):
+    if a != b: raise AssertionError(f'{what}: {a} instead of {b}')
+def fixed():
+    x = rpg.derive(HERO); same('hero', [x[k] for k in ('mhp', 'msp', 'atk', 'matk', 'hd', 'sd', 'hm', 'sm', 'hit', 'flee', 'crit', 'hpr', 'spr')], [171, 120, 89, 15, 75, 9, 3, 11, 226, 131, 4.0, 1, 2])
+    x = rpg.derive(KNIGHT); same('knight', [x[k] for k in ('mhp', 'msp', 'atk', 'sd', 'hit', 'flee', 'hpr')], [288, 46, 71, 19, 204, 126, 5])
+    x = rpg.derive(HEALER); same('healer', [x[k] for k in ('mhp', 'msp', 'matk', 'spr')], [137, 98, 49, 6])
+    same('elements', [rpg.mult(a, b) for a, b in (('fire', 'earth'), ('fire', 'water'), ('fire', 'fire'), ('', 'ghost'), ('fire', 'undead'), ('wind', 'poison'), ('holy', 'shadow'), ('', 'earth'))], [1.5, .5, .25, .9, 1.25, 1.5, 1.5, 1])
+    same('party EXP', [round(rpg.party_share([{'lv': 10}] * n), 2) for n in (1, 2, 3, 4)] + [round(rpg.party_share([{'lv': 10}, {'lv': l}]), 2) for l in (25, 28, 60)], [1, .6, .47, .4, .6, .42, .12])
+    same('level gap', [rpg.gapf(a, b) for a, b in ((10, 10), (20, 10), (30, 10), (10, 14), (10, 50))], [1, .5, 0, 1.2, 2])
+    same('speed', [round(rpg.curve(r)) for r in (1, 2.5, 5, 8, 20)], [100, 60, 40, 20, 20])
+    b = rpg.Battle([rpg.live(HERO)], [rpg.mob(ROWS[1])]); u = b.A[0]; same('normal hit', round(b.raw(u, b.E[0], 100, u['ar'][0]), 1), 119.3)
+    u['spark']['on'] = 3; b.buff(u, [u], 'IC', HERO['sk']['Improve Concentration']); same('boosted buff', [u['x']['atk'], u['x']['hit'], u['sp'], u['buffs'][0]['left'] - 1], [94, 231, 107, 22])
+    h = rpg.live(HEALER); u['hp'] = 1; u['x']['mhp'] = 999; b.heal(h, u, HEALER['sk']['Heal']); same('heal', [u['hp'], h['sp']], [261, 70])
+    n = 60000; rpg.R.seed(1); G = {}; m = rpg.mob(ROWS[1])
+    for _ in range(n): rpg.drops(m, G)
+    for k, p in (('Scale', 55), ('Meat', 25), ('Dagger', .5), ('Snake Card', .1)):
+        if not .7 < G[k] / n * 100 / p < 1.35: raise AssertionError(f'drop chance of {k}: {G[k] / n:.3%}')
+def chaos(i):
+    r = random.Random(i); H, A, K = copy.deepcopy((HERO, HEALER, KNIGHT)); L = r.randint(1, 80)
+    for u in (H, A, K): u.update(lv=max(1, L + r.randint(-20, 20)), jlv=r.randint(1, 50), exp=0, jexp=0, st=[r.randint(1, 70) for _ in range(6)])
+    for a in H['ar']: a[1] = r.choice([0, 3, 60, 2000])
+    for f in os.listdir(D): os.remove(os.path.join(D, f))
+    w = r.choice([[], ['Healer'], ['Knight'], ['Healer', 'Knight']]); m = {"row": r.choice(ROWS), "sc": r.randint(0, 1), "k": r.choice([0, 499, 1999])}; v = r.choice(MOVES)
+    if v: m['mv'] = v
+    o = {"mob": m, "with": w, "h": r.choice([.5, 2, 8]), "days": r.choice([1, 1, 3]), "force": r.randint(0, 1), "danger": r.randint(0, 1), "seed": i}
+    if r.random() < .4: o['mode'] = r.choice(['spread', 'together'])
+    if r.random() < .3: o['ar'] = ['Arrow']
+    if r.random() < .2: o['wt'] = [1500, 2030]
+    if r.random() < .2: o['share'] = 0
+    go('set', {"hero": H, "party": [A, K]}); t = go('hunt', o); S = json.load(open(F))
+    q = re.search(r'\| (\d+) kills, (\d+) an hour', t)
+    if q and int(q[1]) > 30 and int(q[2]) > 215: raise AssertionError('too many kills: ' + t[:300])
+    if 'HR(' in t: json.loads(re.search(r'HR\((.*)\)\n', t)[1])
+    for u in [S['hero']] + S['party']:
+        x = rpg.derive(u)
+        if not (0 <= u.get('hp', 0) <= x['mhp'] and 0 <= u.get('sp', 0) <= x['msp'] and (u['lv'] >= 99 or 0 <= u['exp'] < 200 * u['lv'] ** 2)): raise AssertionError(f'bad numbers for {u["n"]}: {u}')
+        u['hp'] = u['sp'] = 10 ** 6
+    if any(a[1] < 0 for a in S['hero']['ar']): raise AssertionError('arrows below zero')
+    go('set', {"new": 1, **S}); go('fight', {"mobs": [m] * r.randint(1, 3), "with": w, "d": r.randint(1, 30)})
+    for t in range(60):
+        S = json.load(open(F))
+        if 'battle' not in S: break
+        if any(u['hp'] < 0 or u['sp'] < 0 for u in S['battle']['A']): raise AssertionError('below zero in a fight')
+        a = {"Hero": r.choice(["Double Strafe>A", "Charge Arrow>B", "shoot>A", "Arrow Shower", "Improve Concentration", "wait", "back 10"])} if r.random() < .8 else {}
+        if 'Healer' in w and r.random() < .5: a['Healer'] = r.choice(["Heal>Hero", "Heal>A", "wait", "shoot>A"])
+        go('round', {"act": a, **({"spark": "Hero"} if t == 0 else {}), **({"memory": "Hero"} if t == 1 else {}), "q": {"Hero": {"n": "Red Potion", "hp": 45, "cure": ["poison"]}}})
+def errors():
+    go('set', {"hero": HERO, "party": [HEALER], "new": 1}); before = open(F).read()
+    for c, o in (('hunt', {"mob": "| Snake | 18 |"}), ('hunt', {"mob": ROWS[1], "with": ["Nobody"]}), ('round', {}), ('set', {"party": [{"n": "X"}]})):
+        try: go(c, o)
+        except Exception: pass
+        else: raise AssertionError(f'{c} {o} should have been refused')
+        same('state after an error', open(F).read(), before)
+    go('pass', {"min": 5}); go('undo'); same('undo', open(F).read(), before)
+if __name__ == '__main__':
+    n = int(sys.argv[1]) if len(sys.argv) > 1 else 60
+    try:
+        fixed(); errors(); i = -1
+        for i in range(n): chaos(i)
+    except Exception as e:
+        import traceback; traceback.print_exc(); print('PROBLEM', '' if 'i' not in globals() else f'in random game {i}'); sys.exit(1)
+    print(f'ALL OK: fixed numbers, errors, undo, {n} random games')
