@@ -26,6 +26,8 @@ The little loop waits until the file has loaded, and says so when it does not. R
 | `craft.js` | `AC(D)` · `ac` | turn loot into ammo | compares crafting with selling, best first |
 | `report.js` | `HR(D)` · `hr` | result of a long hunt | loot value and companions |
 | `journal.js` | `JN(D)` · `jn` | what the hero knows: to do, mysteries with clues, promises, people, places, story, own notes | clues counted per mystery, answered ones folded away, notes by the player |
+| `map.js` | `MP(D)` · `mp` | world map: towns, roads, ships, warps, places, monsters | shortest way in days, monster levels colored against the hero |
+| `bag.js` | `BG(D)` · `bg` | what the hero carries, what it is for and worth | search, groups, sort by worth or weight, how long the ammo lasts |
 | `menu.js` | `MN(D)` · `mn` | service desk or quest board, one tap = one order | entries can be blocked with a reason |
 | `panels.js` | `PN(null, D)` · `pn` | any read-only table | simple and small |
 | `traits.js` | `TT(D)` · `tt` | pick one of several cards | main idea first, then one fact per row |
@@ -65,6 +67,14 @@ HR({h:'Willow grove',cards:[['Time','2 h'],['Kills',100]],bars:[['Base EXP',1245
 **Journal.** Row: `[title, day, text or list of lines, group, icon]`. Day: `0` = no date, a number = due then, `-1` = set aside, `-2` = answered. Lists: `t` to do, `m` mysteries (each line is a clue), `p` promises, `w` people, `l` places, `s` story, `n` notes. Empty lists are hidden. More lists with `x:[['q','Quests','scroll:red']]`.
 ```js journal.js
 JN({day:12,t:[['Buy arrows',0,'The shop by the gate.']],m:[['Who took the bell?',0,['Mud on the church floor.','The baker heard a cart at night.']],['Who is the masked man?',-2,'The mayor.']],p:[['Pay the smith',15,'200z for the repair.']],w:[['Old miller',0,'Knows the river.','Village']],l:[['The old mill',0,'Empty since spring.']],s:[['Day 1: I arrive',0,'Rain, and a warm inn.']],n:[['Never trust the cook',0,'']]});
+```
+**Map.** Town: `{id, n:name, x, y, seen:1, s:text, wp:warp price or text, w:[people], p:[places], i:icon}`. `x` and `y` are percent of the map, top left is 0, 0. A town without `seen` is dashed: only heard of. Place: `[name, kind, text, [[monster, level]], why it is closed]`. Kinds: `town field wood danger shop inn guild holy cave water place`. Way: `[from, to, days, 'ship']`. `sea`: polygons.
+```js map.js
+MP({h:'Map · day 12',at:'a',save:'a',lv:11,gm:500,sea:[[[70,30],[100,30],[100,100],[70,100]]],t:[{id:'a',n:'Capital',x:30,y:30,seen:1,s:'big walls',w:['The smith'],p:[['Market','shop','opens at 8:00'],['South field','field','',[['Slime',1],['Wolf',14]]],['Old mine','cave','',[],'closed']]},{id:'b',n:'Harbor',x:62,y:50,seen:1,wp:300},{id:'c',n:'Island',x:88,y:70}],r:[['a','b',1],['b','c',0.5,'ship']]});
+```
+**Bag.** Row: `[name, amount, weight each, what for, group, price each, icon, 1 = can be used]`. Groups: `u` use, `a` ammo, `l` loot, `k` keep, `g` gear. `ah`: shots per hour of hunting.
+```js bag.js
+BG({h:'Bag',gm:500,wt:[120,2000],ah:120,r:[['Arrow',600,.1,'plain','a'],['Red Potion',3,7,'heals 45 HP','u',12,'',1],['Tree Root',56,1,'makes arrows','l',6]],n:'Prices are the last ones seen.'});
 ```
 **Menu.** Entry: `[label, small text, the order it sends, right text, blocked because, icon]`.
 ```js menu.js
