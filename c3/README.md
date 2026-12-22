@@ -70,13 +70,13 @@ ST({h:'Skills',kp:2,g:[['Shots','bow:brown',[{n:'Double Strafe',l:3,k:'active',t
 ```js trade.js
 TR({shop:'Village store',wear:{weapon:['Bow',{ATK:30}]},buy:[['Long Bow (ATK 45)',2200,1,0,60,{slot:'weapon',ATK:45}],['Red Potion (heals 45 HP)',25,8,3,7]],sell:[['Tree Root',6,56,1,40]],gm:1411,cg:[427,2030]});
 ```
-**Crafting.** Row: `[loot, have, sell price, pieces of ammo each, ammo, shop price of the ammo, loot weight, note, stock]` (`stock`: how many to keep, `-1` = locked). `spark:{boost:90, left:0}` adds a switch: more ammo and half the SP for 10 of every 30 minutes, best loot first; `left` = minutes until it is ready. `rg`: SP back per 10 minutes of rest.
+**Crafting.** Row: `[loot, have, sell price, pieces of ammo each, ammo, shop price of the ammo, loot weight, note, stock]` (`stock`: how many to keep, `-1` = locked). `spark:{boost:90, left:0}` adds a switch: more ammo and half the SP for 10 of every 30 minutes, best loot first; `left` = minutes until it is ready. `rg`: SP back per 10 minutes of rest. `arrows` = ammo in the bag, `store` = in storage: both stand in a table on top that moves with what you pick (without `store` only the bag).
 ```js craft.js
-AC({h:'Arrow crafting',sp:[32,32],rg:240,wt:[427,2030],arrows:{'Arrow':621},r:[['Tree Root',56,6,10,'Arrow',1,1],['Shell',12,4,5,'Stone Arrow',3,1,'Earth: strong against wind']]});
+AC({h:'Arrow crafting',sp:[32,32],rg:240,wt:[427,2030],arrows:{'Arrow':621},store:{'Arrow':200},r:[['Tree Root',56,6,10,'Arrow',1,1],['Shell',12,4,5,'Stone Arrow',3,1,'Earth: strong against wind']]});
 ```
-**Making.** Chance = 50% + 5% per `lv` + `dex` / 5 + `mods` (`ch`; `batch` multiplies the batch). `mats:{Name:[have, shop price, sells for, stock number]}`. Recipe: `{n, lv: skill level it needs, m:{material: amount}, w: worth each, t: text, i: icon}`. `spark:{boost, left, ch}` = chance while it is on, for one batch every 30 minutes. `pay:{who, fee}` = a paid maker who never fails. `o` the verb in the order, `v` the button, `pr` the practice, `tries:[1,5,15]` pieces for 1, 2, 3 tries.
+**Making.** Chance = 50% + 5% per `lv` + `dex` / 5 + `mods` (`ch`; `batch` multiplies the batch). `mats:{Name:[have, shop price, sells for, stock number]}`. Recipe: `{n, lv: skill level it needs, m:{material: amount}, w: worth each, t: text, i: icon}`. `spark:{boost, left, ch}` = chance while it is on, for one batch every 30 minutes. `pay:{who, fee}` = a paid maker who never fails. `o` the verb in the order, `v` the button, `pr` the practice, `tries:[1,5,15]` pieces for 1, 2, 3 tries. `own:{Name:amount}` and `store:{Name:amount}`: what is in the bag and in storage already, in a table on top that moves with what you pick (`my` = its title).
 ```js make.js
-MK({h:"Potion Brewing Lv 1",i:"flask:red",o:"brew",v:"Brew",lv:1,dex:33,batch:[5,10],pr:"practice 4/5",spark:{boost:90,left:0,ch:95},
+MK({h:"Potion Brewing Lv 1",my:"My potions",own:{"Red Potion":23,"Green Potion":35},store:{"Red Potion":10},i:"flask:red",o:"brew",v:"Brew",lv:1,dex:33,batch:[5,10],pr:"practice 4/5",spark:{boost:90,left:0,ch:95},
 mats:{"Red Herb":[41,12,6],"Green Herb":[12,10,5],"Yellow Herb":[12,40,21],"Empty Bottle":[22,6,3]},
 r:[{n:"Red Potion",m:{"Red Herb":2,"Empty Bottle":1},k:["Empty Bottle"],w:25,t:"heals 45 HP"},{n:"Green Potion",m:{"Green Herb":2,"Empty Bottle":1},k:["Empty Bottle"],w:40,t:"cures poison, silence, blind"},{n:"Orange Potion",lv:2,m:{"Red Herb":1,"Yellow Herb":1,"Empty Bottle":1},w:80,t:"heals 105 HP"}],
 n:"A failed potion loses its herbs and keeps the bottle."});
