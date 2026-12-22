@@ -60,9 +60,9 @@ TR({shop:'Village store',wear:{weapon:['Bow',{ATK:30}]},buy:[['Long Bow (ATK 45)
 ```js craft.js
 AC({h:'Arrow crafting',sp:[32,32],rg:240,wt:[427,2030],arrows:{'Arrow':621},r:[['Tree Root',56,6,10,'Arrow',1,1],['Shell',12,4,5,'Stone Arrow',3,1,'Earth: strong against wind']]});
 ```
-**Hunt report.** Drop: `[item, amount, note, icon, price each]`. Companion: `[name, [hp before, after, max], level text, share]`.
+**Hunt report.** Drop: `[item, amount, note, icon, price each]`. Companion: `[name, [hp before, after, max], level text, share]`. `me`: `[name, class, base level, job level]` now, shown at the top.
 ```js report.js
-HR({h:'Willow grove',cards:[['Time','2 h'],['Kills',100]],bars:[['Base EXP',12450,24200,'amber']],kills:[['Willow',100]],drops:[['Tree Root',28,'',null,6]],res:[['HP',124,118,124]],party:[['Friend',[288,251,288],'no level-up','his share: 27 Tree Root']],stop:'The evening came.',n:['No points to spend']});
+HR({h:'Willow grove',me:['Hero','Archer',11,5],cards:[['Time','2 h'],['Kills',100]],bars:[['Base EXP',12450,24200,'amber']],kills:[['Willow',100]],drops:[['Tree Root',28,'',null,6]],res:[['HP',124,118,124]],party:[['Friend',[288,251,288],'no level-up','his share: 27 Tree Root']],stop:'The evening came.',n:['No points to spend']});
 ```
 **Journal.** Row: `[title, day, text or list of lines, group, icon]`. Day: `0` = no date, a number = due then, `-1` = set aside, `-2` = answered. Lists: `t` to do, `m` mysteries (each line is a clue), `p` promises, `w` people, `l` places, `s` story, `n` notes. Empty lists are hidden. More lists with `x:[['q','Quests','scroll:red']]`.
 ```js journal.js
