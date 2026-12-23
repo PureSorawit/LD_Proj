@@ -302,6 +302,8 @@ class Battle:
         return s
     def over(s, everybody=0): return not s.up(s.E) or not s.up([u for u in s.A if everybody or u.get('r') != 'support'])
 
+slots = lambda n: re.sub(r'\[(\d)/\d\]', r'[\1]', n)  # 'Pike [2/4]' in a drop list: 2 open slots now, 4 at most
+def up(n): q = re.search(r'\[(\d)/(\d)\]', n); return f'can go up to {q[2]} slots' if q and q[1] != q[2] else ''
 def drink(u, q):
     """a speed potion: chance for one more normal attack, `h` hours; a new one takes the place of the old one"""
     u['buffs'] = [b for b in u['buffs'] if 'More' not in b['v']] + [dict(n=q['n'], v={'More': q['more']}, left=int(q.get('h', 2) * 720), long=1)]; u['x'] = derive(u)
@@ -501,7 +503,7 @@ def hunt(S, J):
             if w:
                 n = max(math.ceil((u['x']['mhp'] * .9 - u['hp']) / (2 * u['x']['hpr'])) for u in w); recover(c, n, 2); c['t'] += n * 5; rest += n * 5
             if bad and J.get('hard', 1): brk = 'one fight cost ' + bad[0]['n'] + ' more than a third of the HP and left less than a third'; break
-            if rare and J.get('stoprare', 1): brk = 'rare find: ' + rare; break
+            if rare and J.get('stoprare', 1): brk = 'rare find: ' + slots(rare); break
             if wt and wt[0] + used >= wt[1]: brk = 'the bag is full'; break
             if K.get(m0['kind'], 0) >= J.get('goal', 1e9): brk = 'goal reached'; break
         t = min(end if not brk else max(c['t'] for c in C), T)
@@ -534,7 +536,7 @@ def hunt(S, J):
         cards=[['Time', tm, ''], ['Kills', str(kills), f"{kills / max(.01, hrs):.0f} an hour"], ['Base EXP', f"{G[me['n']]['b']:,.0f}", ''], ['Job EXP', f"{G[me['n']]['j']:,.0f}", '']], lv=lvs,
         bars=[['Base EXP', int(me['exp']), 200 * me['lv'] ** 2, 'amber', int(G[me['n']]['b'])], ['Job EXP', int(me['jexp']), 150 * me['jlv'] ** 2, 'blue', int(G[me['n']]['j'])]],
         kills=[[k, v] + (['strong one'] if k != m0['kind'] else []) for k, v in K.items()],
-        drops=[['[!' + k + ']' if k in rr else k, v, '', None] + ([pr[k]] if k in pr else []) for k, v in dr],
+        drops=[['[!' + slots(k) + ']' if k in rr else slots(k), v, up(k), None] + ([pr[k]] if k in pr else []) for k, v in dr],
         res=[['HP', a[2], int(me['hp']), me['x']['mhp']], ['SP', a[3], int(me['sp']), me['x']['msp']]] + ars + [[q['n'] + ('' if q['who'] == me['n'] else f" ({q['who']})"), q['have'], q['left']] for q in pots],
         party=[[u['n'], [b0[u['n']][2], int(u['hp']), u['x']['mhp']], f"Base Lv {b0[u['n']][0]}" + (f" → {u['lv']}" if u['lv'] != b0[u['n']][0] else '') + f", Job Lv {b0[u['n']][1]}" + (f" → {u['jlv']}" if u['jlv'] != b0[u['n']][1] else ''), ''] for u in P[1:]],
         stop=stop, n=[])) + ')')

@@ -10,7 +10,7 @@ if(!document.getElementById('bt-css')){const se=document.createElement('style');
 const el=document.getElementById('bt');el.className='bt';
 const HU={amber:'#EF9F27',blue:'#378ADD',green:'#639922',red:'#E24B4A',purple:'#7F77DD',teal:'#1D9E75',coral:'#D85A30',pink:'#D4537E',gray:'#B4B2A9',brown:'#A0703C'};
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const I=s=>esc(s).replace(/\{i:([a-z0-9-]+)(?::([a-z]+))?\}/g,(m,n,c)=>'<i class="ti ti-'+n+' ic" aria-hidden="true"'+(c&&HU[c]?' style="color:'+HU[c]+'"':'')+'></i>').replace(/\[!(.*?)\]/g,'<span class="neg">$1</span>');
+const I=s=>esc(s).replace(/\{i:([a-z0-9-]+)(?::([a-z]+))?\}/g,(m,n,c)=>'<i class="ti ti-'+n+' ic" aria-hidden="true"'+(c&&HU[c]?' style="color:'+HU[c]+'"':'')+'></i>').replace(/\[!((?:[^\[\]]|\[[^\]]*\])*)\]/g,'<span class="neg">$1</span>');
 const N=v=>(Math.round(v*10)/10).toLocaleString();
 const rkc=(r,fo)=>{if(!fo)return'var(--text-secondary)';if(/boss|mvp/i.test(r))return'#E24B4A';const m=String(r).match(/\d+/),g=m&&D.lv!=null?+m[0]-D.lv:null;return g==null?'var(--text-secondary)':g>=5?'#E24B4A':g>=2?'#D85A30':g<=-5?'#888780':'var(--text-secondary)'};
 const rk=(r,fo)=>r?'<span class="rk" style="color:'+rkc(r,fo)+'">'+esc(/^\d+$/.test(String(r))?'Lv '+r:r)+'</span>':'';

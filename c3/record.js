@@ -14,7 +14,7 @@ if(!document.getElementById('rc-css')){const se=document.createElement('style');
 const el=document.getElementById('rc');el.className='rc';
 const HU={amber:'#EF9F27',blue:'#378ADD',green:'#639922',red:'#E24B4A',purple:'#7F77DD',teal:'#1D9E75',coral:'#D85A30',pink:'#D4537E',gray:'#B4B2A9',brown:'#A0703C'};
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const I=s=>esc(s).replace(/\{i:([a-z0-9-]+)(?::([a-z]+))?\}/g,(m,n,c)=>'<i class="ti ti-'+n+' ic" aria-hidden="true"'+(c&&HU[c]?' style="color:'+HU[c]+'"':'')+'></i>').replace(/\[!(.*?)\]/g,'<span class="neg">$1</span>');
+const I=s=>esc(s).replace(/\{i:([a-z0-9-]+)(?::([a-z]+))?\}/g,(m,n,c)=>'<i class="ti ti-'+n+' ic" aria-hidden="true"'+(c&&HU[c]?' style="color:'+HU[c]+'"':'')+'></i>').replace(/\[!((?:[^\[\]]|\[[^\]]*\])*)\]/g,'<span class="neg">$1</span>');
 const N=v=>typeof v=='number'?(Math.round(v*10)/10).toLocaleString():esc(v);
 const CN=D.coin||[['z',1]];
 const M=v=>{if(typeof v!='number')return esc(v);v=Math.round(v);let a=Math.abs(v),o=[];CN.forEach(c=>{const k=Math.floor(a/c[1]);if(k){o.push(k.toLocaleString()+c[0]);a-=k*c[1]}});return (v<0?'−':'')+(o.join(' ')||'0'+CN[CN.length-1][0])};
