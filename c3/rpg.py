@@ -9,6 +9,8 @@ WHEEL = {'fire': 'earth', 'earth': 'wind', 'wind': 'water', 'water': 'fire'}
 CURVE = [(1, 100), (2.5, 60), (5, 40), (8, 20), (1e9, 20)]  # average rounds per kill -> kills per hour, straight lines between
 STAT = ['STR', 'AGI', 'VIT', 'INT', 'DEX', 'LUK']
 STOPS = ('stun', 'freeze', 'sleep')
+WX = {}  # conditions of the day, from the state: element percents, rng = steps, strong = 1 in N, scene and danger percent
+wxr = lambda n: max(min(n, 10), n + WX.get('rng', 0))
 num = lambda s: float(str(s).replace(',', ''))
 chance = lambda pc: R.random() * 100 < pc
 boost = lambda v, b: int(v * (100 + b) // 100)
@@ -55,7 +57,7 @@ def derive(u):
 def live(u):
     u = copy.deepcopy(u); u.setdefault('buffs', []); u['x'] = derive(u); u['ally'] = 1
     u['hp'] = min(u.get('hp', 1e9), u['x']['mhp']); u['sp'] = min(u.get('sp', 1e9), u['x']['msp'])
-    u.setdefault('ail', {}); u.setdefault('rng', 20 if u.get('bow') else 2)
+    u.setdefault('ail', {}); u['rng'] = wxr(u.get('rng', 20 if u.get('bow') else 2))
     return u
 
 def mob(m, name=None):
@@ -69,7 +71,7 @@ def mob(m, name=None):
     rng = 2
     q = re.search(r'(?:shoots from|within|from) (\d+) steps', b)
     still = bool(re.search(r"(does not|doesn't) (walk|move)", b))
-    if q and ('shoot' in b or still): rng = int(q[1])
+    if q and ('shoot' in b or still): rng = wxr(int(q[1]))
     e = [int(num(re.match(r'[\d,]+', x.strip())[0])) for x in c[7].split('/')]
     u = dict(n=name or kind, kind=kind, lv=L, hp=int(num(c[2])), el=el, size=size, race=race, exp=e, mini=bool(mini), boss=bool(m.get('boss')),
              still=still, wild='aggressive' in b, step=0 if still else 5 if 'slow walker' in b else 20 if 'fast' in b else 10, rng=rng,
@@ -113,7 +115,7 @@ class Battle:
     def raw(s, u, e, pc, a=None, el=None, mag=0, b=None):
         x = u['x']; t = e['x']; el = el or (a[2] if a and len(a) > 2 and a[2] else None) or (u.get('wel') if not a else None)
         b = s.sparkb(u) if b is None else b
-        base = (x['matk'] if mag else x['atk'] + (a[3] if a and len(a) > 3 else 0)) * pc / 100 * mult(el, t['el'] if not e.get('armel') else e['armel']) * (100 + b) / 100
+        base = (x['matk'] if mag else x['atk'] + (a[3] if a and len(a) > 3 else 0)) * pc / 100 * mult(el, t['el'] if not e.get('armel') else e['armel']) * (100 + b) / 100 * (100 + WX.get((el or '-').lower(), 0)) / 100
         if e.get('k', 0) >= 500 and u['ally']: base *= 1.05
         return base * (1000 + t['hm']) / (1000 + 10 * t['hm']) - t['sm'] if mag else base * (4000 + t['hd']) / (4000 + 10 * t['hd']) - t['sd']
     def hitc(s, u, e, extra=1):
@@ -404,7 +406,7 @@ def weight(n, W): return W[n] if n in W else 7 if 'Potion' in n else 3 if HERB.s
 
 # ---------------------------------------------------------------- hunt
 def encounter(h, danger=0):
-    f = min(1, h / 4); x = R.random() * 100; s, d = (20, 8) if danger else (12, 3)
+    f = min(1, h / 4); x = R.random() * 100; s, d = (20, 8) if danger else (WX.get('scene', 12), WX.get('danger', 3))
     return 'REAL DANGER' if x < d * f else 'SCENE' if x < (d + s) * f else 'minor event' if x < (d + s + 35) * f else ''
 def recover(c, rounds, k):
     for u in c['P']:
@@ -470,7 +472,7 @@ def hunt(S, J):
             w = [u for u in fs if u['sp'] < need[u['n']] and u['x']['spr'] > 0]
             if w: n = max(math.ceil((need[u['n']] - u['sp']) / (2 * u['x']['spr'])) for u in w); recover(c, n, 2); c['t'] += n * 5; rest += n * 5
             m = copy.deepcopy(m0); q = c['P']; M = [m]
-            if m['lv'] >= 10 and not m['mini'] and R.random() < 1 / J.get('strong', 300):
+            if m['lv'] >= 10 and not m['mini'] and R.random() < 1 / J.get('strong', WX.get('strong', 300)):
                 s = stronger(m); q = P if mode != 'alone' else c['P']; x = 3 if s['strong'] == 'Ringleader' else 0
                 if grade(q, s, x)[0] >= (2 if not H else 3): walk.append(s['n']); c['t'] += 300; continue
                 M = [s] + [copy.deepcopy(m) for _ in range(x)]
@@ -576,7 +578,7 @@ def main(v):
     J = json.loads(t) if t.lstrip().startswith('{') else {}
     if J.get('seed') is not None: R.seed(J['seed'])
     if c == 'roll': print(*[f'{x}: {dice(x)}' for x in v[1:]], sep='\n'); return
-    if c == 'enc': print(encounter(float(v[1]) if len(v) > 1 else 4, 'danger' in v) or 'quiet'); return
+    if c == 'enc': WX.update((json.load(open(FILE, encoding='utf8')).get('wx') or {}) if os.path.exists(FILE) else {}); print(encounter(float(v[1]) if len(v) > 1 else 4, 'danger' in v) or 'quiet'); return
     if c == 'road': x = R.random() * 100; print('REAL DANGER' if x < 3 else 'SCENE' if x < 15 else 'minor event' if x < 40 else 'quiet'); return
     if c == 'try': n = int(v[1]); p = 95 if 'spark' in v else 50; print(f'{sum(chance(p) for _ in range(n))} of {n} tries gave a point'); return
     if c == 'loot':
@@ -591,6 +593,7 @@ def main(v):
             if k == 'party' and 'party' in S and not J.get('new'): S['party'] = [q for q in S['party'] if q['n'] not in [y['n'] for y in x]] + x
             elif k == 'hero' and 'hero' in S: S['hero'].update(x)
             elif k != 'new': S[k] = x
+    WX.clear(); WX.update(S.get('wx') or {})
     P = [S['hero']] + S.get('party', []) if 'hero' in S else []
     if not P and c in ('check', 'hunt', 'fight', 'pass'): raise ValueError('no hero yet, use set first')
     for n in J.get('with', []):

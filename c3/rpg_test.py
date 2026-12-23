@@ -52,7 +52,7 @@ def chaos(i):
     if r.random() < .2: o['wt'] = [1500, 2030]
     if r.random() < .2: o['share'] = 0
     if r.random() < .3: o['pot'] = {"n": "Speed Potion", "have": r.randint(0, 6), "more": 20, "h": 2}
-    go('set', {"hero": H, "party": [A, K]}); t = go('hunt', o); S = json.load(open(F))
+    go('set', {"hero": H, "party": [A, K], "wx": r.choice([{}, {"fire": -10, "wind": 10}, {"rng": -5}, {"strong": 200, "scene": 15, "danger": 5}])}); t = go('hunt', o); S = json.load(open(F))
     q = re.search(r'\| (\d+) kills, (\d+) an hour', t)
     if q and int(q[1]) > 30 and int(q[2]) > 215: raise AssertionError('too many kills: ' + t[:300])
     if 'HR(' in t: json.loads(re.search(r'HR\((.*)\)\n', t)[1])
@@ -69,6 +69,12 @@ def chaos(i):
         a = {"Hero": r.choice(["Double Strafe>A", "Charge Arrow>B", "shoot>A", "Arrow Shower", "Improve Concentration", "wait", "back 10"])} if r.random() < .8 else {}
         if 'Healer' in w and r.random() < .5: a['Healer'] = r.choice(["Heal>Hero", "Heal>A", "wait", "shoot>A"])
         go('round', {"act": a, **({"spark": "Hero"} if t == 0 else {}), **({"memory": "Hero"} if t == 1 else {}), "q": {"Hero": {"n": "Red Potion", "hp": 45, "cure": ["poison"]} if t % 5 else {"n": "Speed Potion", "more": 20}}})
+def weather():
+    b = lambda w: (go('set', {"hero": HERO, "party": [], "new": 1, "wx": w}), go('fight', {"mobs": [ROWS[0]], "d": 30}), rpg.unpack(json.load(open(F))['battle']))[2]
+    hit = lambda w, a: (lambda x: x.raw(x.A[0], x.E[0], 100, ['A', 9, a, 0]) + x.E[0]['x']['sd'])(b(w))
+    same('rain, fire', round(hit({"fire": -10}, 'fire') / hit({}, 'fire'), 3), .9); same('rain, wind', round(hit({"wind": 10}, 'wind') / hit({}, 'wind'), 3), 1.1); same('rain, plain arrow', hit({"fire": -10}, ''), hit({}, ''))
+    a, c = b({}).A[0]['rng'], b({"rng": -5}).A[0]['rng']; same('fog', c, max(10, a - 5)); same('no conditions left', b({}).A[0]['rng'], a)
+    for f in os.listdir(D): os.remove(os.path.join(D, f))
 def errors():
     go('set', {"hero": HERO, "party": [HEALER], "new": 1}); before = open(F).read()
     for c, o in (('hunt', {"mob": "| Snake | 18 |"}), ('hunt', {"mob": ROWS[1], "with": ["Nobody"]}), ('round', {}), ('set', {"party": [{"n": "X"}]})):
@@ -80,7 +86,7 @@ def errors():
 if __name__ == '__main__':
     n = int(sys.argv[1]) if len(sys.argv) > 1 else 60
     try:
-        fixed(); errors(); i = -1
+        fixed(); weather(); errors(); i = -1
         for i in range(n): chaos(i)
     except Exception as e:
         import traceback; traceback.print_exc(); print('PROBLEM', '' if 'i' not in globals() else f'in random game {i}'); sys.exit(1)
