@@ -39,6 +39,23 @@ def fixed():
     for _ in range(n): rpg.drops(m, G)
     for k, p in (('Scale', 55), ('Meat', 25), ('Dagger', .5), ('Snake Card', .1)):
         if not .7 < G[k] / n * 100 / p < 1.35: raise AssertionError(f'drop chance of {k}: {G[k] / n:.3%}')
+def special():
+    H = dict(copy.deepcopy(HERO), first=1, ward=50, ksp=3); H['add'] = {"HP": 700, "HP%": 10}; H['spark'] = dict(H['spark'], cd=25)
+    same('percent counts on flat HP', rpg.derive(H)['mhp'], (171 + 700) * 110 // 100)
+    b = rpg.Battle([rpg.live(H)], [rpg.mob(ROWS[1]) for _ in range(2)]); u, e = b.A[0], b.E[0]; u['x']['hit'] = -999; e['hp'] = 10 ** 6
+    if not b.strike(u, e, 100): raise AssertionError('the first shot missed')
+    if sum(b.strike(u, e, 100) > 0 for _ in range(200)) > 40: raise AssertionError('more than the first shot is sure')
+    e['x']['hit'] = 999; e['x']['atk'] = 1000; u['x']['mhp'] = u['hp'] = 10 ** 6; x = [b.strike(e, u, 100, k={'sure': 1}) for _ in range(2)]
+    if not .3 < x[0] / x[1] < .7: raise AssertionError(f'first hit on the hero: {x}')
+    u['sp'] = 10; b.hurt(u, b.E[1], 9999); same('SP for a kill', u['sp'], 13)
+    m = {"row": ROWS[1], "cn": "King Card"}; same('card name', [n for n, p, c in rpg.table(rpg.mob(m)) if 'Card' in n], ['King Card'])
+    go('set', {"hero": H, "party": [], "new": 1}); go('fight', {"mobs": [ROWS[7]], "d": 30})
+    t = go('round', {"act": {"Hero": "wait"}, "spark": 1}); S = json.load(open(F))['battle']['A'][0]
+    same('boost on', ['Spark' in t, S['spark']['on'], 24 < S['spark']['left'] <= 25], [True, 2, True])
+    for o in ({"spark": 1}, {"spark": "Nobody"}, {"act": {"Heroo": "wait"}}, {"mob": {"X": {}}}):
+        try: go('round', o)
+        except ValueError: continue
+        raise AssertionError(f'{o} should have been refused')
 def chaos(i):
     r = random.Random(i); H, A, K = copy.deepcopy((HERO, HEALER, KNIGHT)); L = r.randint(1, 80)
     for u in (H, A, K): u.update(lv=max(1, L + r.randint(-20, 20)), jlv=r.randint(1, 50), exp=0, jexp=0, st=[r.randint(1, 70) for _ in range(6)])
@@ -68,7 +85,7 @@ def chaos(i):
         if any(u['hp'] < 0 or u['sp'] < 0 for u in S['battle']['A']): raise AssertionError('below zero in a fight')
         a = {"Hero": r.choice(["Double Strafe>A", "Charge Arrow>B", "shoot>A", "Arrow Shower", "Improve Concentration", "wait", "back 10"])} if r.random() < .8 else {}
         if 'Healer' in w and r.random() < .5: a['Healer'] = r.choice(["Heal>Hero", "Heal>A", "wait", "shoot>A"])
-        go('round', {"act": a, **({"spark": "Hero"} if t == 0 else {}), **({"memory": "Hero"} if t == 1 else {}), "q": {"Hero": {"n": "Red Potion", "hp": 45, "cure": ["poison"]} if t % 5 else {"n": "Speed Potion", "more": 20}}})
+        go('round', {"act": a, **({"spark": "Hero"} if t == 0 and not S['hero']['spark']['left'] else {}), **({"memory": "Hero"} if t == 1 else {}), "q": {"Hero": {"n": "Red Potion", "hp": 45, "cure": ["poison"]} if t % 5 else {"n": "Speed Potion", "more": 20}}})
 def weather():
     b = lambda w: (go('set', {"hero": HERO, "party": [], "new": 1, "wx": w}), go('fight', {"mobs": [ROWS[0]], "d": 30}), rpg.unpack(json.load(open(F))['battle']))[2]
     hit = lambda w, a: (lambda x: x.raw(x.A[0], x.E[0], 100, ['A', 9, a, 0]) + x.E[0]['x']['sd'])(b(w))
@@ -86,7 +103,7 @@ def errors():
 if __name__ == '__main__':
     n = int(sys.argv[1]) if len(sys.argv) > 1 else 60
     try:
-        fixed(); weather(); errors(); i = -1
+        fixed(); special(); weather(); errors(); i = -1
         for i in range(n): chaos(i)
     except Exception as e:
         import traceback; traceback.print_exc(); print('PROBLEM', '' if 'i' not in globals() else f'in random game {i}'); sys.exit(1)
