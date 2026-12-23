@@ -51,6 +51,7 @@ def chaos(i):
     if r.random() < .3: o['ar'] = ['Arrow']
     if r.random() < .2: o['wt'] = [1500, 2030]
     if r.random() < .2: o['share'] = 0
+    if r.random() < .3: o['pot'] = {"n": "Speed Potion", "have": r.randint(0, 6), "more": 20, "h": 2}
     go('set', {"hero": H, "party": [A, K]}); t = go('hunt', o); S = json.load(open(F))
     q = re.search(r'\| (\d+) kills, (\d+) an hour', t)
     if q and int(q[1]) > 30 and int(q[2]) > 215: raise AssertionError('too many kills: ' + t[:300])
@@ -67,7 +68,7 @@ def chaos(i):
         if any(u['hp'] < 0 or u['sp'] < 0 for u in S['battle']['A']): raise AssertionError('below zero in a fight')
         a = {"Hero": r.choice(["Double Strafe>A", "Charge Arrow>B", "shoot>A", "Arrow Shower", "Improve Concentration", "wait", "back 10"])} if r.random() < .8 else {}
         if 'Healer' in w and r.random() < .5: a['Healer'] = r.choice(["Heal>Hero", "Heal>A", "wait", "shoot>A"])
-        go('round', {"act": a, **({"spark": "Hero"} if t == 0 else {}), **({"memory": "Hero"} if t == 1 else {}), "q": {"Hero": {"n": "Red Potion", "hp": 45, "cure": ["poison"]}}})
+        go('round', {"act": a, **({"spark": "Hero"} if t == 0 else {}), **({"memory": "Hero"} if t == 1 else {}), "q": {"Hero": {"n": "Red Potion", "hp": 45, "cure": ["poison"]} if t % 5 else {"n": "Speed Potion", "more": 20}}})
 def errors():
     go('set', {"hero": HERO, "party": [HEALER], "new": 1}); before = open(F).read()
     for c, o in (('hunt', {"mob": "| Snake | 18 |"}), ('hunt', {"mob": ROWS[1], "with": ["Nobody"]}), ('round', {}), ('set', {"party": [{"n": "X"}]})):

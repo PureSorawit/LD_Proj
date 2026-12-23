@@ -48,7 +48,7 @@ def derive(u):
     d.update(u.get('fix', {}))
     d['hpr'] = int((1 + d['mhp'] // 200 + s['VIT'] // 5) * (100 + g('HPr%')) / 100) + g('HPr')
     d['spr'] = int((1 + d['msp'] // 100 + s['INT'] // 6) * (100 + g('SPr%')) / 100) + g('SPr')
-    d['aps'] = min(5, 1 + s['AGI'] // 30); d['more'] = (s['AGI'] % 30) * 1.5 if d['aps'] < 5 else 0
+    d['aps'] = min(5, 1 + s['AGI'] // 30); d['more'] = (s['AGI'] % 30) * 1.5 + g('More') if d['aps'] < 5 else 0
     d['agi'] = s['AGI']; d['el'] = u.get('el', 'neutral'); d['L'] = L
     return d
 
@@ -275,6 +275,7 @@ class Battle:
                 if q.get('hp'): v = int(q['hp'] * (100 + 2 * u['x']['s']['VIT']) / 100); u['hp'] = min(u['x']['mhp'], u['hp'] + v); s.say(f"{u['n']} uses {q['n']} +{v} HP")
                 if q.get('sp'): v = int(q['sp'] * (100 + u['x']['s']['INT']) / 100); u['sp'] = min(u['x']['msp'], u['sp'] + v); s.say(f"{u['n']} uses {q['n']} +{v} SP")
                 for c in q.get('cure', []): u['ail'].pop(c, None)
+                if q.get('more'): drink(u, q); s.say(f"{u['n']} drinks {q['n']}")
         for u in sorted(s.up(s.A) + s.up(s.E), key=lambda x: (-x['x']['agi'], not x['ally'])):
             if u['hp'] <= 0: continue
             z = next((q for q in STOPS if u['ail'].get(q)), None)
@@ -300,6 +301,10 @@ class Battle:
             if u['ally']: tick(u, 1)
         return s
     def over(s, everybody=0): return not s.up(s.E) or not s.up([u for u in s.A if everybody or u.get('r') != 'support'])
+
+def drink(u, q):
+    """a speed potion: chance for one more normal attack, `h` hours; a new one takes the place of the old one"""
+    u['buffs'] = [b for b in u['buffs'] if 'More' not in b['v']] + [dict(n=q['n'], v={'More': q['more']}, left=int(q.get('h', 2) * 720), long=1)]; u['x'] = derive(u)
 
 def tick(u, n):
     """n rounds pass for buffs, Spark and Memory"""
@@ -434,9 +439,12 @@ def hunt(S, J):
     days = J.get('days', 1); T = J.get('h', 8) * 3600; stop = 'time is over'; D = {}; K = {}; ev = []; G = {u['n']: dict(b=0, j=0, pt=0, sk=0) for u in P}
     b0 = {u['n']: (u['lv'], u['jlv'], u['hp'], u['sp']) for u in P}; ar0 = {a[0]: a[1] for a in me.get('ar', [])}; had = set(J.get('had', [])) | set(S.get('had', [])) | {'Fly Wing'}
     k0 = m0['k']; cardseen = J.get('card', 0); wt = J.get('wt'); used = 0; rest = 0; walk = []; cap = 200 / (2 if m0['sc'] else 1); low = {u['n']: 1 for u in F}; sparks = 0
+    pots = J.get('pot', []); pots = [dict(q, who=q.get('who', me['n']), left=q['have']) for q in ([pots] if isinstance(pots, dict) else pots)]
+    for q in pots:
+        if q['who'] not in [u['n'] for u in F]: raise ValueError(f"{q['who']} is no fighter in this hunt")
     for day in range(days):
         if day:
-            for u in P: u['hp'] = u['x']['mhp']; u['sp'] = u['x']['msp']
+            for u in P: u['buffs'] = [b for b in u['buffs'] if not b.get('long')]; u['x'] = derive(u); u['hp'] = u['x']['mhp']; u['sp'] = u['x']['msp']
         end = T; half = 0
         if J.get('enc', 1):
             for i in range(math.ceil(T / 14400)):
@@ -447,8 +455,12 @@ def hunt(S, J):
         while not brk:
             c = min(C, key=lambda x: x['t'])
             if c['t'] >= end: break
-            fs = [u for u in c['P'] if u.get('r') != 'support']; key = tuple((u['lv'], next((a[0] for a in u.get('ar', []) if a[1] > 4), '')) for u in fs)
-            if key != c['key']: c['key'] = key; c['kph'], c['r'] = pace([dict(u, buffs=[]) for u in c['P']], m0, res, m0['sc'])
+            fs = [u for u in c['P'] if u.get('r') != 'support']
+            for q in pots:
+                u = next((u for u in fs if u['n'] == q['who']), None)
+                if u and q['left'] > 0 and T - c['t'] > 1800 and not any(b.get('long') for b in u['buffs']): drink(u, q); q['left'] -= 1
+            key = tuple((u['lv'], next((a[0] for a in u.get('ar', []) if a[1] > 4), ''), any(b.get('long') for b in u['buffs'])) for u in fs)
+            if key != c['key']: c['key'] = key; c['kph'], c['r'] = pace([dict(u, buffs=[b for b in u['buffs'] if b.get('long')]) for u in c['P']], m0, res, m0['sc'])
             tot = sum(x.get('kph', 0) for x in C); kph = c['kph'] * min(1, cap / tot if tot else 1)
             if fs[0] is me and me.get('bow') and not any(a[1] > 0 for a in me['ar']): brk = 'no arrows left'; break
             sp = me.get('spark')
@@ -523,7 +535,7 @@ def hunt(S, J):
         bars=[['Base EXP', int(me['exp']), 200 * me['lv'] ** 2, 'amber', int(G[me['n']]['b'])], ['Job EXP', int(me['jexp']), 150 * me['jlv'] ** 2, 'blue', int(G[me['n']]['j'])]],
         kills=[[k, v] + (['strong one'] if k != m0['kind'] else []) for k, v in K.items()],
         drops=[['[!' + k + ']' if k in rr else k, v, '', None] + ([pr[k]] if k in pr else []) for k, v in dr],
-        res=[['HP', a[2], int(me['hp']), me['x']['mhp']], ['SP', a[3], int(me['sp']), me['x']['msp']]] + ars,
+        res=[['HP', a[2], int(me['hp']), me['x']['mhp']], ['SP', a[3], int(me['sp']), me['x']['msp']]] + ars + [[q['n'] + ('' if q['who'] == me['n'] else f" ({q['who']})"), q['have'], q['left']] for q in pots],
         party=[[u['n'], [b0[u['n']][2], int(u['hp']), u['x']['mhp']], f"Base Lv {b0[u['n']][0]}" + (f" → {u['lv']}" if u['lv'] != b0[u['n']][0] else '') + f", Job Lv {b0[u['n']][1]}" + (f" → {u['jlv']}" if u['jlv'] != b0[u['n']][1] else ''), ''] for u in P[1:]],
         stop=stop, n=[])) + ')')
     print(f"HERO now: Base Lv {me['lv']} EXP {int(me['exp']):,} / {200 * me['lv'] ** 2:,}, Job Lv {me['jlv']} EXP {int(me['jexp']):,} / {150 * me['jlv'] ** 2:,}, new stat points {G[me['n']]['pt']}, new skill points {G[me['n']]['sk']}")
