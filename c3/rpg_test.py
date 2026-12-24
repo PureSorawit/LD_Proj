@@ -106,6 +106,7 @@ def groups():
     b = rpg.quick_fight([rpg.live(H), rpg.live(KNIGHT)], rpg.gang(rpg.mob(ROWS[2]), 3), cap=0); same('who holds the group', {e['t'] for e in b.E}, {'Knight'})
     for f in os.listdir(D): os.remove(os.path.join(D, f))
 def dragging():
+    same('slow is not crowded', [rpg.limit(rpg.mob(ROWS[1].replace('normal speed', x))) for x in ('slow walker', 'packs, slow walker')], [170, 200])
     slow = "| Ogre | 44 | 1,745 | 174 | 44 + 22 | 22 | earth, medium, demihuman | 274 / 164 | passive, camps, walks slower than a person | Tusk 45 |"; quick = slow.replace('walks slower than a person', 'normal speed')
     H = copy.deepcopy(HERO); H.update(lv=40, st=[1, 40, 1, 1, 70, 13], watk=120, hdef=112, rng=30); H['add'].update(HP=900); H.pop('memory'); H.pop('spark'); H['ar'] = [['Fire Arrow', 9 ** 9, 'fire']]
     same('slower ones', [rpg.mob(slow)['step'], rpg.mob(slow)['grp'], rpg.mob(quick)['step'], rpg.mob(quick)['grp']], [7, 8, 10, 6]); a, b = (rpg.risk([rpg.live(H)], rpg.mob(r), n=200, size=4)[0] for r in (slow, quick))

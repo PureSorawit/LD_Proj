@@ -78,15 +78,15 @@ def mob(m, name=None):
     u = dict(n=name or kind, kind=kind, lv=L, hp=int(num(c[2])), el=el, size=size, race=race, exp=e, mini=bool(mini), boss=bool(m.get('boss')),
              still=still, wild='aggressive' in b, step=0 if still else 5 if 'slow walker' in b else 7 if 'slower than' in b else 20 if 'fast' in b else 10, rng=rng,
              drops=parse_drops(c[9]) + parse_drops(m.get('x', '')), mv=[m['mv']] if isinstance(m.get('mv'), dict) else m.get('mv', []),
-             k=m.get('k', 0), ail={}, buffs=[], ally=0, grp=1 if still or mini or m.get('boss') else m.get('grp') or habit(b), sc=m.get('sc', 0), hurt=0, cn=m.get('cn') or kind + ' Card', atk0=int(num(c[3])))
+             k=m.get('k', 0), ail={}, buffs=[], ally=0, grp=1 if still or mini or m.get('boss') else m.get('grp') or habit(b), crowd=(m.get('grp') or habit(b, 0)) >= 5, sc=m.get('sc', 0), hurt=0, cn=m.get('cn') or kind + ' Card', atk0=int(num(c[3])))
     ag = int(num(c[5])); dx = math.ceil(L / 2)
     u['x'] = dict(mhp=u['hp'], msp=0, atk=u['atk0'], matk=u['atk0'], hd=df[0], sd=df[1] if len(df) > 1 else 0, hm=L // 2, sm=L // 4, hit=175 + L + dx, flee=100 + L + ag,
                   crit=0, aps=1 + ag // 30, more=0, agi=ag, el=el, L=L, s=dict(zip(STAT, [0, ag, 0, 0, dx, 0])))
     return u
 
-def habit(b):
+def habit(b, slow=2):
     """the biggest group one can gather of this kind, from its behavior text; `grp` in the monster goes first"""
-    return (6 if re.search(r'of its kind help|pack|camp|in lines', b) else 4 if 'aggressive' in b else 3) + 2 * bool(re.search(r'slow walker|slower than', b))
+    return (6 if re.search(r'of its kind help|pack|camp|in lines', b) else 4 if 'aggressive' in b else 3) + slow * bool(re.search(r'slow walker|slower than', b))
 def gang(m, n):
     """n monsters of one kind, gathered: they come close together"""
     L = [copy.deepcopy(m) for _ in range(n)]
@@ -392,10 +392,10 @@ def curve(r):
         if r <= b: return PACE * (x + (y - x) * (max(r, a) - a) / (b - a))
 def group_time(r, g, m):
     """seconds for one fight and the search before it: r rounds against g monsters. Gathering costs time, long fights too"""
-    return 3600 / curve(r) + (((12 if m['grp'] >= 5 else 18) * (g - 1) + 20 * max(0, r - 8)) / PACE if g > 1 else 0)
+    return 3600 / curve(r) + (((12 if m['crowd'] else 18) * (g - 1) + 20 * max(0, r - 8)) / PACE if g > 1 else 0)
 def limit(m):
     """kills an hour one place gives, for everybody together"""
-    return (200 if m['grp'] >= 5 else 170) / (2 if m['sc'] else 1)
+    return (200 if m['crowd'] else 170) / (2 if m['sc'] else 1)
 def styles(P, m, order=None, res=None, danger=0):
     """[(monsters at once, kills an hour with rests, grade, loss, fall)], the one to take first. order: None = the fastest safe one, 1 = one by one, 4 = groups of 4, 'groups' = the best group"""
     f = [u for u in P if u.get('r') != 'support']; H = len(P) > len(f); area = any(k.get('area') and k.get('manual') != 2 for u in f for k in u.get('sk', {}).values()); out = []
