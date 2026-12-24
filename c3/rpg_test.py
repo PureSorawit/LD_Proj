@@ -56,6 +56,17 @@ def special():
         try: go('round', o)
         except ValueError: continue
         raise AssertionError(f'{o} should have been refused')
+def forms():
+    H = copy.deepcopy(HERO); H['st'][1] = 30; H['sk'] = {"Aimed": {"p": 235, "n": 2, "c": 12, "hx": 1.2, "top": 100, "acts": 2, "ex": 20}}
+    b = rpg.Battle([rpg.live(H)], [rpg.mob(ROWS[7])], log=True); u, e = b.A[0], b.E[0]; same('two attacks', u['x']['aps'], 2)
+    e['x']['mhp'] = e['hp'] = 10 ** 9; u['x']['hit'] = e['x']['flee'] + 90; u['x']['more'] = 0; same('sure hit', [b.hitc(u, e, 1.2, 100), b.hitc(u, e)], [100, 90]); three = 0
+    for _ in range(3000):
+        b.log.clear(); u['sp'] = 50; n = u['ar'][0][1] = 400; b.attack(u, e, 'Aimed'); k = sum(' Aimed -> ' in t for t in b.log)
+        if k != len(b.log) or k not in (2, 3): raise AssertionError(f'form: {b.log}')
+        same('arrows of a form', 400 - u['ar'][0][1], k); three += k == 3
+    if not .17 < three / 3000 < .23: raise AssertionError(f'third hit {three / 3000:.0%}')
+    u['one'] = 1; b.log.clear(); b.attack(u, e, 'Aimed')
+    if 'needs 2 attacks' not in b.log[0] or len(b.log) != 2: raise AssertionError(f'form while dragging: {b.log}')
 def chaos(i):
     r = random.Random(i); H, A, K = copy.deepcopy((HERO, HEALER, KNIGHT)); L = r.randint(1, 80)
     for u in (H, A, K): u.update(lv=max(1, L + r.randint(-20, 20)), jlv=r.randint(1, 50), exp=0, jexp=0, st=[r.randint(1, 70) for _ in range(6)])
@@ -145,7 +156,7 @@ def errors():
 if __name__ == '__main__':
     n = int(sys.argv[1]) if len(sys.argv) > 1 else 60
     try:
-        fixed(); special(); weather(); groups(); dragging(); jumping(); support(); errors(); i = -1
+        fixed(); special(); forms(); weather(); groups(); dragging(); jumping(); support(); errors(); i = -1
         for i in range(n): chaos(i)
     except Exception as e:
         import traceback; traceback.print_exc(); print('PROBLEM', '' if 'i' not in globals() else f'in random game {i}'); sys.exit(1)

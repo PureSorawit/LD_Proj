@@ -130,9 +130,9 @@ class Battle:
         base = (x['matk'] if mag else x['atk'] + (a[3] if a and len(a) > 3 else 0)) * pc / 100 * mult(el, t['el'] if not e.get('armel') else e['armel']) * (100 + b) / 100 * (100 + WX.get((el or '-').lower(), 0)) / 100
         if e.get('k', 0) >= 500 and u['ally']: base *= 1.05
         return base * (1000 + t['hm']) / (1000 + 10 * t['hm']) - t['sm'] if mag else base * (4000 + t['hd']) / (4000 + 10 * t['hd']) - t['sd']
-    def hitc(s, u, e, extra=1):
+    def hitc(s, u, e, extra=1, top=95):
         h = (u['x']['hit'] - (25 if 'blind' in u['ail'] else 0)) - (e['x']['flee'] - (25 if 'blind' in e['ail'] else 0))
-        return max(5, min(95, max(5, h) * extra))
+        return max(5, min(top, max(5, h) * extra))
     def once(s, u, w):
         q = u['n'] + ':' + w
         if q in s.used: return False
@@ -144,7 +144,7 @@ class Battle:
         if e['hp'] <= 0: return 0
         cr = crit and chance(u['x']['crit'])
         sure = k.get('sure') or u.get('first') and b is None and s.once(u, 'first')
-        if not cr and not mag and not sure and not chance(s.hitc(u, e, k.get('hx', 1))): s.say(f"{u['n']}{name} misses {e['n']}"); return 0
+        if not cr and not mag and not sure and not chance(s.hitc(u, e, k.get('hx', 1), k.get('top', 95))): s.say(f"{u['n']}{name} misses {e['n']}"); return 0
         if cr:
             sv = e['x']['hd'], e['x']['sd']; e['x']['hd'] = e['x']['sd'] = 0; v = s.raw(u, e, pc, a, k.get('el'), 0, b) * 1.4; e['x']['hd'], e['x']['sd'] = sv
         else: v = s.raw(u, e, pc, a, k.get('el'), mag, b)
@@ -193,12 +193,14 @@ class Battle:
         if a and n: a[1] -= n
         tg = [x for x in s.up(s.E) if abs(x['d'] - e['d']) <= k['area']] if k.get('area') else [e]
         for x in tg:
-            for i in range(k.get('n', 1)):
-                y = x
+            n0 = k.get('n', 1); i = got = 0
+            while i < n0 + (1 if i == n0 and got == n0 and k.get('ex') and chance(k['ex']) else 0):  # ex: chance for one more hit when all of them hit
+                i += 1; y = x
+                if i > n0 and a and n: a[1] = max(0, a[1] - 1)
                 if x['hp'] <= 0:
                     y = next((z for z in s.up(s.E) if z['d'] <= u['rng']), None) if k.get('fly') else None
                 if not y: break
-                v = s.strike(u, y, k.get('p', 100), a, k, name=' ' + name, mag=k.get('mag', 0))
+                v = s.strike(u, y, k.get('p', 100), a, k, name=' ' + name, mag=k.get('mag', 0)); got += v > 0
                 if v and y['hp'] > 0 and y is x:
                     if k.get('push') and not x['still']: x['d'] += boost(k['push'], s.sparkb(u))
                     if k.get('slow') and not x['boss'] and not x['mini']: x['ail']['slow'] = k['slow'] + 1
@@ -228,7 +230,8 @@ class Battle:
             a = s.arrow(u, n) if n else None
             if u['sp'] < s.cost(u, k) or 'silence' in u['ail'] or n and not a: s.say(f"{u['n']} can't use {name}"); k = None
         one = u.pop('one', 0)  # dragging: one skill or one shot
-        if k: s.use(u, e, name, k, a, n); (one or s.normals(u, e, u['x']['aps'] - 1))
+        if k and k.get('acts', 1) > (1 if one else u['x']['aps']): s.say(f"{u['n']} can't use {name} now, it needs {k['acts']} attacks"); k = None
+        if k: s.use(u, e, name, k, a, n); (one or s.normals(u, e, u['x']['aps'] - k.get('acts', 1)))
         elif one:
             a = s.arrow(u, 1) if u.get('bow') else None
             if a: a[1] -= 1; s.strike(u, e, 100, a, crit=True)
@@ -242,7 +245,10 @@ class Battle:
         top = nor; r = None
         for n, k in u.get('sk', {}).items():
             if 'p' not in k or k.get('manual') or u['sp'] - s.cost(u, k) < (0 if u['hp'] < u['x']['mhp'] / 2 else u.get('keep', s.res)) * u['x']['msp']: continue
-            v = max(1, s.raw(u, e, k['p'], a, k.get('el'), k.get('mag', 0))) * k.get('n', 1) + nor * (1 - 1 / u['x']['aps'])
+            q = k.get('acts', 1); w = max(1, s.raw(u, e, k['p'], a, k.get('el'), k.get('mag', 0))) * k.get('n', 1)
+            if q > u['x']['aps']: continue
+            if 'top' in k: w *= s.hitc(u, e, k.get('hx', 1), k['top']) / s.hitc(u, e)
+            v = w + nor * (1 - q / u['x']['aps'])
             if v > top * 1.02: top = v; r = n
         return r
     def wide(s, u, L, e, k):
