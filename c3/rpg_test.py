@@ -17,7 +17,7 @@ ROWS = '''| Slime | 1 | 25 | 8 | 1 | 1 | water, medium, plant | 16 / 10 | passiv
 | Bone Archer | 31 | 913 | 112 | 31 + 15 | 16 | undead, medium, undead | 196 / 118 | aggressive, shoots from 18 steps | Bone 45, Fire Arrow x20 5 | weapon |
 | Bug King (mini-boss) | 18 | 1,755 | 92 | 18 + 9 | 9 | earth, medium, insect | 1,180 / 700 | passive | Leg 60, Emerald 5 |
 | Ghost | 34 | 1,081 | 126 | 34 + 17 | 26 | ghost, small, demon | 214 / 128 | passive, fast | Fabric 20 |'''.split('\n')
-MOVES = [None, {"n": "Bite", "st": "poison", "rd": 3}, {"n": "Blow", "st": "stun"}, {"n": "Song", "st": "sleep", "rd": 2, "all": 1}, {"n": "Cuts", "hits": 2, "x": 60}, {"n": "Sting", "pierce": 1, "drain": 50, "push": 5}, {"n": "Dust", "st": "silence", "rd": 2}]
+MOVES = [None, {"n": "Bite", "st": "poison", "rd": 3}, {"n": "Blow", "st": "stun"}, {"n": "Song", "st": "sleep", "rd": 2, "all": 1}, {"n": "Cuts", "hits": 2, "x": 60}, {"n": "Sting", "pierce": 1, "drain": 50, "push": 5}, {"n": "Dust", "st": "silence", "rd": 2}, {"n": "Ball", "cast": 1, "mag": 1, "rng": 12}, {"n": "Storm", "cast": 2, "mag": 1, "all": 1, "st": "stun"}]
 def go(c, o=None, *a):
     f = io.StringIO()
     with contextlib.redirect_stdout(f): rpg.main([c] + ([json.dumps(o)] if o is not None else []) + list(a))
@@ -84,6 +84,7 @@ def chaos(i):
     w = r.choice([[], ['Healer'], ['Knight'], ['Healer', 'Knight']]); m = {"row": r.choice(ROWS), "sc": r.randint(0, 1), "k": r.choice([0, 499, 1999])}; v = r.choice(MOVES)
     if v: m['mv'] = v
     o = {"mob": m, "with": w, "h": r.choice([.5, 2, 8]), "days": r.choice([1, 1, 3]), "force": r.randint(0, 1), "danger": r.randint(0, 1), "seed": i}
+    if r.random() < .3: A['sk']['Heal']['cast'] = 1; H['sk']['Arrow Shower'].update(cast=2, cd=1); K['sk']['Bash']['cd'] = 1; A['fc'] = 50
     if r.random() < .4: o['mode'] = r.choice(['spread', 'together'])
     if r.random() < .6: o['group'] = r.choice([1, 2, 5, 'groups'])
     if r.random() < .3: o['ar'] = ['Arrow']
@@ -202,6 +203,23 @@ def traps():
     same('not on order', 'TRAPS' in go('hunt', {"mob": big, "h": 1, "enc": 0, "traps": 0, "force": 1}), False); go('set', {"hero": dict(H, tr=3), "party": [], "new": 1}); go('hunt', {"mob": big, "h": 2, "enc": 0, "stoprare": 0, "force": 1}); same('never below zero', json.load(open(F))['hero']['tr'] >= 0, True)
     go('set', {"hero": dict(H, sp=9999, hp=9999), "party": [], "new": 1}); go('fight', {"mobs": [big]}); go('round', {"act": {"Hero": "Snare>4"}}); same('kept between rounds', json.load(open(F))['battle']['traps'][0]['at'], 4); go('end'); same('picked up at the end', json.load(open(F))['hero']['tr'], 9)
     for f in os.listdir(D): os.remove(os.path.join(D, f))
+def casting():
+    """casts start on one turn and go off on the next one, a hit stops them, cooldowns run in fights"""
+    M = {"n": "Mage", "lv": 40, "jlv": 30, "st": [1, 5, 9, 60, 10, 1], "hpf": .3, "spf": 6, "wmatk": 90, "hdef": 80, "rng": 15, "add": {"SP": 900, "HP": 9000}, "sk": {"Bolt": {"p": 100, "n": 5, "mag": 1, "el": "water", "c": 20, "cast": 1}, "Storm": {"p": 200, "mag": 1, "c": 60, "area": 8, "cast": 2, "cd": 2}, "Light": {"heal": 50, "c": 5, "cast": 1}}}
+    def new(row=ROWS[1], d=60, **k):
+        b = rpg.Battle([rpg.live(dict(copy.deepcopy(M), **k))], [rpg.mob(row)], dist=d, log=True); u, e = b.A[0], b.E[0]; e['hp'] = e['x']['mhp'] = 10 ** 6; u['rng'] = 99; e['x']['hit'] = 9999; return b, u, e
+    b, u, e = new(); s0 = u['sp']; b.round({'Mage': 'Bolt>Snake'}); same('only begun', [e['hp'], u['sp'], u['cast']['n']], [10 ** 6, s0, 'Bolt']); b.round({'Mage': 'wait'}); same('goes off', [e['hp'] < 10 ** 6, 'cast' in u, u['sp'] < s0], [True, False, True])
+    b, u, e = new(); b.round({'Mage': 'Storm>Snake'}); b.round(); same('two rounds', [e['hp'], u['cast']['left']], [10 ** 6, 1]); b.round({'Mage': 'wait'}); same('and out', e['hp'] < 10 ** 6, True); same('cooldown', u['cdn']['Storm'], 2)
+    b.round({'Mage': 'Storm>Snake'}); same('not ready', 'cast' in u, False); b.round({'Mage': 'wait'}); b.round({'Mage': 'Storm>Snake'}); same('ready again', 'cast' in u, True)
+    b, u, e = new(d=2); s0 = u['sp']; b.round({'Mage': 'Bolt>Snake'}); e['x']['agi'] = 99; b.round({'Mage': 'wait'}); same('a hit stops it', [e['hp'], 'cast' in u, u['sp'] >= s0, b.stops], [10 ** 6, False, True, 1])
+    for k in (dict(nostop=1), dict(fc=100)): b, u, e = new(d=2, **k); b.round({'Mage': 'Bolt>Snake'}); h = e['hp']; e['x']['agi'] = 99; b.round({'Mage': 'wait'}); same(f'not stopped {k}', [e['hp'] < h, b.stops], [True, 0])
+    b, u, e = new(); b.round({'Mage': 'Bolt>Snake'}); b.round({'Mage': 'back 5'}); same('another order', [e['hp'], 'cast' in u], [10 ** 6, False]); b, u, e = new(); b.round({'Mage': 'Bolt>Snake'}); u['ail']['silence'] = 3; b.round({'Mage': 'wait'}); same('silence', e['hp'], 10 ** 6)
+    b, u, e = new(st=[1, 5, 9, 60, 45, 1]); b.round({'Mage': 'Bolt>Snake'}); same('quick hands', e['hp'] < 10 ** 6, True); u['hp'] = 100; b, u, e = new(); u['hp'] = 100; b.round({'Mage': 'Light>Mage'}); same('heals cast too', 'cast' in u, True); b.round({'Mage': 'wait'}); same('healed', u['hp'] > 150, True)
+    mv = {"n": "Fire", "p": 100, "mag": 1, "cast": 1, "rng": 40, "x": 300}; b = rpg.Battle([rpg.live(dict(copy.deepcopy(M), rng=99))], [rpg.mob({"row": ROWS[1], "mv": mv})], dist=30, log=True); u, e = b.A[0], b.E[0]; h = u['hp']; e['hp'] = e['x']['mhp'] = 10 ** 6
+    b.round({'Mage': 'wait'}); same('an enemy casts from far', [u['hp'] == h, e['cast']['n'], e['d']], [True, 'Fire', 30]); b.strike(u, e, 100, k={'sure': 1}); same('stopped by a hit', 'cast' in e, False); b.round({'Mage': 'wait'}); b.round({'Mage': 'wait'}); same('or it hits', u['hp'] < h, True)
+    e['cast'] = dict(n='Fire', t='Mage', left=1, of=1, ns=1); b.strike(u, e, 100, k={'sure': 1}); same('a boss goes on', 'cast' in e, True)
+    go('set', {"hero": dict(M, hp=9999, sp=9999, rng=99), "party": [], "new": 1}); go('fight', {"mobs": [dict(row=ROWS[1], hp=300)], "d": 60}); t = go('round', {"act": {"Hero" if 0 else "Mage": "Bolt>Snake"}}); same('shown', 'casting Bolt' in t, True); go('round', {"n": 5}); go('hunt', {"mob": ROWS[1], "h": 2, "enc": 0}) if 'battle' not in json.load(open(F)) else go('end')
+    for f in os.listdir(D): os.remove(os.path.join(D, f))
 def errors():
     go('set', {"hero": HERO, "party": [HEALER], "new": 1}); before = open(F).read()
     for c, o in (('hunt', {"mob": "| Snake | 18 |"}), ('hunt', {"mob": ROWS[1], "with": ["Nobody"]}), ('round', {}), ('set', {"party": [{"n": "X"}]})):
@@ -213,7 +231,7 @@ def errors():
 if __name__ == '__main__':
     n = int(sys.argv[1]) if len(sys.argv) > 1 else 60
     try:
-        fixed(); special(); forms(); falcon(); weather(); groups(); dragging(); jumping(); support(); helpers(); traps(); errors(); i = -1
+        fixed(); special(); forms(); falcon(); weather(); groups(); dragging(); jumping(); support(); helpers(); traps(); casting(); errors(); i = -1
         for i in range(n): chaos(i)
     except Exception as e:
         import traceback; traceback.print_exc(); print('PROBLEM', '' if 'i' not in globals() else f'in random game {i}'); sys.exit(1)

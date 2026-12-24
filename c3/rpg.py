@@ -58,6 +58,7 @@ def derive(u):
     d['hpr'] = int((1 + d['mhp'] // 200 + s['VIT'] // 5) * (100 + g('HPr%')) / 100) + g('HPr') + d['mhp'] * g('Regen%') // 100
     d['spr'] = int((1 + d['msp'] // 100 + s['INT'] // 6) * (100 + g('SPr%')) / 100) + g('SPr')
     d['aps'] = min(5, 1 + s['AGI'] // 30); d['more'] = (s['AGI'] % 30) * 1.5 + g('More') if d['aps'] < 5 else 0
+    d['quick'] = (s['DEX'] * 2 + s['INT'] >= 150) + (s['DEX'] * 2 + s['INT'] >= 300) - g('Cast'); d['cool'] = g('Cool'); d['ns'] = g('NoStop')  # casts shorter by so many rounds, cooldowns, hits don't stop a cast
     d['agi'] = s['AGI']; d['el'] = u.get('el', 'neutral'); d['L'] = L
     return d
 
@@ -117,7 +118,7 @@ def stronger(m, kind=None):
 # ---------------------------------------------------------------- one battle, round by round
 class Battle:
     def __init__(s, allies, mobs, dist=None, res=0, log=False, arrows=None, near=1):
-        s.A = allies; s.E = mobs; s.res = res; s.log = [] if log else None; s.n = 0; s.near = near; s.killed = []; s.heals = 0; s.used = []; s.traps = []; s.wide_ok = s.kite = 0
+        s.A = allies; s.E = mobs; s.res = res; s.log = [] if log else None; s.n = 0; s.near = near; s.killed = []; s.heals = 0; s.used = []; s.traps = []; s.wide_ok = s.kite = s.on = s.stops = 0
         for i, e in enumerate(s.E):
             if 'd' not in e: e['d'] = (dist if dist is not None else 20) + (0 if e.get('fixd') else 5 * i)
     def say(s, t):  # called as 's.log is None or s.say(...)': no text is built when nobody reads it
@@ -148,6 +149,33 @@ class Battle:
         if q in s.used: return False
         s.used.append(q); return True
     def cost(s, u, k): c = k.get('c', 0); f = s.fx(u, 'Save%'); c = math.ceil(c * (100 - f) / 100) if f else c; return math.ceil(c / 2) if s.sparkb(u) else c
+    def cool(s, u, name, k):  # the cooldown of a skill begins when it goes off
+        if s.on and k.get('cd'): u.setdefault('cdn', {})[name] = max(1, k['cd'] + u['x'].get('cool', 0)) + 1
+    def casts(s, u, k): return max(0, k['cast'] - u['x'].get('quick', 0)) if s.on and k.get('cast') and not u.get('now') else 0
+    def begin(s, u, name, k, t=''):
+        """in a running round a skill with `cast` only starts here and goes off at the beginning of her turn, that many rounds later, before she acts. False = it goes off at once"""
+        c = s.casts(u, k)
+        if not c: return False
+        if 'silence' in u['ail']: s.log is None or s.say(f"{u['n']} can't cast {name} (silence)"); return True
+        u['cast'] = dict(n=name, t=t, left=c, of=c, ns=int(bool(k.get('nostop') or u.get('nostop') or u['x'].get('ns')))); s.log is None or s.say(f"{u['n']} begins to cast {name}, it goes off in round {s.n + c}")
+        if u.get('fc') and s.up(s.E): s.normals(u, min(s.up(s.E), key=lambda x: x['d']), u['x']['aps'])  # Free Cast
+        return True
+    def broken(s, u, why):
+        c = u.pop('cast'); s.stops += 1; s.log is None or s.say(f"{u['n']}: {c['n']} is stopped ({why})")
+    def worth(s, u, k):
+        """(what a cast is worth against the same thing without one, its rounds): less when it takes several rounds and when somebody may stop it"""
+        c = s.casts(u, k)
+        if not c: return 1, 0
+        ok = 1
+        if not (k.get('nostop') or u.get('nostop') or u['x'].get('ns')):
+            n = len([w for w in s.up(s.A) if w.get('r') != 'support']) or 1
+            for e in s.up(s.E):
+                if e.get('t') not in (None, u['n']) or any(q in e['ail'] for q in STOPS): continue
+                step = 0 if 'root' in e['ail'] else 5 if 'slow' in e['ail'] else e['step']
+                for i in range(1, c + 1):
+                    if e['d'] - step * i <= e['rng']: ok *= (1 - s.hitc(e, u) / 100 / (1 if e.get('t') else n)) ** e['x']['aps']
+            ok = 1 - (1 - ok) * (1 - u.get('fc', 0) / 100)
+        return ok / c, c
     def strike(s, u, e, pc, a=None, k=None, b=None, mag=0, name='', crit=False):
         """one hit with dice"""
         k = k or {}
@@ -194,6 +222,7 @@ class Battle:
             for w in s.A:
                 if w.get('memory', {}).get('on', 0) > 0: w['memory']['on'] = 0; s.log is None or s.say(f"The memory takes the hit of {v} for {e['n']} and is gone"); return v
         e['hp'] -= v; e['ail'].pop('sleep', None)
+        if e.get('cast') and u and (e['hp'] <= 0 or not e['cast']['ns'] and not (e.get('fc') and chance(e['fc']))): s.broken(e, 'a hit')
         if e['ally']: e['took'] = e.get('took', 0) + v
         else: e.setdefault('t', u['n'] if u else None)
         s.log is None or s.say(f"{u['n'] if u else 'Burn'}{name} -> {e['n']} {v}" + (f" ({max(0, e['hp'])}/{e['x']['mhp']})"))
@@ -210,6 +239,7 @@ class Battle:
                 if o: o[0]['burn'] = e['burn']; s.log is None or s.say(f"The burn jumps to {o[0]['n']}")
         return v
     def heal(s, u, t, k):
+        if s.on and k.get('cast') and s.begin(u, next(n for n, q in u['sk'].items() if q is k), k, t['n']): return
         c = s.cost(u, k)
         if t['hp'] <= 0: s.log is None or s.say(f"{t['n']} is down, a heal does nothing"); return
         lv = k.get('hl'); v = (u['x']['L'] + u['x']['s']['INT']) // 8 * (12 + 8 * (lv - 1)) if lv else k['heal']
@@ -220,7 +250,8 @@ class Battle:
         if t['ally']: t['hp'] = min(t['x']['mhp'], t['hp'] + v); s.log is None or s.say(f"{u['n']} heals {t['n']} +{v} ({t['hp']}/{t['x']['mhp']})")
         else: s.hurt(u, t, v // 2, ' Heal')
     def buff(s, u, t, name, k):
-        b = s.sparkb(u); u['sp'] -= s.cost(u, k); g = k.get('song'); new = dict(n=name, v={x: boost(v, b) for x, v in k.get('v', {}).items()}, left=boost(k['rd'], b) + 1)
+        if s.on and k.get('cast') and s.begin(u, name, k, '' if k.get('all') else t[0]['n']): return
+        b = s.sparkb(u); u['sp'] -= s.cost(u, k); s.cool(u, name, k); g = k.get('song'); new = dict(n=name, v={x: boost(v, b) for x, v in k.get('v', {}).items()}, left=boost(k['rd'], b) + 1)
         if k.get('wel'): new['wel'] = k['wel']
         if g:  # one song of a kind on a person, one song at a time from a singer
             new.update(song=g, by=u['n'])
@@ -232,7 +263,8 @@ class Battle:
     KINDS = ('bar', 'wall', 'cover', 'rise', 'mark', 'foe', 'ctl')
     def aid(s, u, name, k, t=None, e=None):
         """protecting, raising and weakening: t = the allies meant, e = the enemy meant"""
-        t = [w for w in t or [u] if w]; b = s.sparkb(u); rd = boost(k.get('rd', 1), b) + 1
+        if s.on and k.get('cast') and s.begin(u, name, k, e['n'] if e and {'mark', 'foe', 'ctl'} & set(k) else ', '.join(w['n'] for w in t or [u] if w)): return
+        s.cool(u, name, k); t = [w for w in t or [u] if w]; b = s.sparkb(u); rd = boost(k.get('rd', 1), b) + 1
         if 'rise' in k:
             w = next((w for w in t if w['hp'] <= 0), None)
             if not w: s.log is None or s.say(f"{name}: nobody lies there"); return
@@ -281,7 +313,7 @@ class Battle:
         if e['deb'][-1 if not old else e['deb'].index(old)]['slow']: e['ail']['slow'] = left
         s.log is None or s.say(f"{e['n']}: {name}")
     def use(s, u, e, name, k, a, n):
-        u['sp'] -= s.cost(u, k)
+        u['sp'] -= s.cost(u, k); s.cool(u, name, k)
         if a and n: a[1] -= n
         tg = [x for x in s.up(s.E) if abs(x['d'] - e['d']) <= k['area']] if k.get('area') else [e]
         for x in tg:
@@ -312,7 +344,7 @@ class Battle:
     def attack(s, u, e, name=None):
         """skill or normal attack, then the further normal attacks of the round"""
         k = u.get('sk', {}).get(name) if name else None
-        if e['d'] > u['rng'] and not (k and k.get('rng', 0) >= e['d']):
+        if e['d'] > u['rng'] and not (k and k.get('rng', 0) >= e['d']) and not u.get('now'):
             g = 10 if 'slow' not in u['ail'] else 5; e['d'] = max(u['rng'], e['d'] - g); s.log is None or s.say(f"{u['n']} walks to {e['n']} ({e['d']})")
             if e['d'] > u['rng']: return
             if u['rng'] <= 2: return
@@ -320,9 +352,10 @@ class Battle:
         if k:
             n = k.get('ar', k.get('n', 1)) if u.get('bow') else 0
             a = s.arrow(u, n) if n else None
-            if u['sp'] < s.cost(u, k) or 'silence' in u['ail'] or n and not a: s.log is None or s.say(f"{u['n']} can't use {name}"); k = None
+            if u['sp'] < s.cost(u, k) or 'silence' in u['ail'] or n and not a or s.on and u.get('cdn', {}).get(name, 0) > 0: s.log is None or s.say(f"{u['n']} can't use {name}"); k = None
         one = u.pop('one', 0)  # dragging: one skill or one shot
         if k and k.get('acts', 1) > (1 if one else u['x']['aps']): s.log is None or s.say(f"{u['n']} can't use {name} now, it needs {k['acts']} attacks"); k = None
+        if k and k.get('cast') and s.begin(u, name, k, e['n']): return
         if k: s.use(u, e, name, k, a, n); (one or s.normals(u, e, u['x']['aps'] - k.get('acts', 1)))
         elif one:
             a = s.arrow(u, 1) if u.get('bow') else None
@@ -360,23 +393,24 @@ class Battle:
         if nor * .9 >= e['hp']: return None
         top = nor; r = None
         for n, k in u.get('sk', {}).items():
-            if not (k.get('p') or k.get('flat')) or k.get('trap') or k.get('manual') or u['sp'] - s.cost(u, k) < (0 if u['hp'] < u['x']['mhp'] / 2 else u.get('keep', s.res)) * u['x']['msp']: continue
+            if not (k.get('p') or k.get('flat')) or k.get('trap') or k.get('manual') or u['sp'] - s.cost(u, k) < (0 if u['hp'] < u['x']['mhp'] / 2 else u.get('keep', s.res)) * u['x']['msp'] or k.get('cd') and u.get('cdn', {}).get(n, 0) > 0: continue
             q = k.get('acts', 1); w = max(1, s.val(u, e, k, a)) * k.get('n', 1)
             if q > u['x']['aps']: continue
             if 'top' in k: w *= s.hitc(u, e, k.get('hx', 1), k['top']) / s.hitc(u, e)
-            v = w + nor * (1 - q / u['x']['aps'])
+            f, c = s.worth(u, k) if k.get('cast') else (1, 0)
+            v = w + nor * (1 - q / u['x']['aps']) if not c else w * f + (nor if u.get('fc') else 0)
             if v > top * 1.02: top = v; r = n
         return r
     def wide(s, u, L, e, k):
         """the area skill that takes more HP from the whole group than the best move against one, or None"""
         if 'silence' in u['ail']: return None
         a = s.arrow(u, 1) if u.get('bow') else None; q = u.get('sk', {}).get(k) or {}
-        top = 1.1 * min(e['hp'], max(1, s.val(u, e, q, a)) * q.get('n', 1)); r = None
+        top = 1.1 * min(e['hp'], max(1, s.val(u, e, q, a)) * q.get('n', 1)) * (s.worth(u, q)[0] if q.get('cast') else 1); r = None
         for n, k in u.get('sk', {}).items():
-            if not k.get('area') or k.get('trap') or not (k.get('p') or k.get('flat')) or k.get('manual') == 2 or u['sp'] - s.cost(u, k) < (0 if u['hp'] < u['x']['mhp'] / 2 else u.get('keep', s.res)) * u['x']['msp']: continue
+            if not k.get('area') or k.get('trap') or not (k.get('p') or k.get('flat')) or k.get('manual') == 2 or u['sp'] - s.cost(u, k) < (0 if u['hp'] < u['x']['mhp'] / 2 else u.get('keep', s.res)) * u['x']['msp'] or k.get('cd') and u.get('cdn', {}).get(n, 0) > 0: continue
             a = s.arrow(u, k.get('ar', k.get('n', 1))) if u.get('bow') else None
             if u.get('bow') and not a: continue
-            far = max(u['rng'], k.get('rng', 0)); ar = k['area']; m = k.get('n', 1); W = [(x['d'], min(x['hp'], max(1, s.val(u, x, k, a)) * m)) for x in L]
+            far = max(u['rng'], k.get('rng', 0)); ar = k['area']; m = k.get('n', 1) * (s.worth(u, k)[0] if k.get('cast') else 1); W = [(x['d'], min(x['hp'], max(1, s.val(u, x, k, a)) * m)) for x in L]
             for t in L:
                 if t['d'] > far: continue
                 d = t['d']; v = sum(q for z, q in W if abs(z - d) <= ar)
@@ -398,7 +432,7 @@ class Battle:
             elif 'foe' in k or 'mark' in k:
                 e = max(L, key=lambda e: e['hp']); far = e['d'] > max(u['rng'], k.get('rng', 0), k.get('area', 0))
                 if far or 'mark' in k and (e.get('mark') or e['hp'] < e['x']['mhp'] * .25) or 'foe' in k and (e['boss'] or any(q['n'] == n for q in e.get('deb', [])) or max(map(hit, f)) < .1): continue
-                cd[n] = k.get('cd', 0) + 1; s.aid(u, n, k, None, e); return
+                s.aid(u, n, k, None, e); cd[n] = max(cd.get(n, 0), 1); return
     def auto(s, u):
         if u.get('r') == 'support':
             if u.get('busy', 1) > 1 and not chance(100 / u['busy']): return  # she walks between several fighters
@@ -436,6 +470,7 @@ class Battle:
             s.log is None or s.say(f"{u['n']} steps back {g}"); return
         k = u.get('sk', {}).get(name); al = {w['n']: w for w in s.A}; en = {e['n']: e for e in s.E}; en.update({e['n'].split()[-1]: e for e in s.E if len(s.E) > 1})
         if k and s.cost(u, k) > u['sp']: s.log is None or s.say(f"{u['n']} has not enough SP for {name}"); return
+        if k and s.on and u.get('cdn', {}).get(name, 0) > 0: s.log is None or s.say(f"{u['n']}: {name} is not ready yet"); return
         if k and ('hl' in k or 'heal' in k): s.heal(u, al.get(t) or en.get(t) or u, k); return
         if k and ('v' in k or 'wel' in k): s.buff(u, s.up(s.A) if k.get('all') else [al.get(t) or u], name, k); return
         if k and k.get('trap'):  # 'Trap', 'Trap>4' or 'Trap>5,4,3': up to three in one action
@@ -453,17 +488,21 @@ class Battle:
         L = s.up(s.A)
         if not L: return
         t = next((w for w in L if w['n'] == (over.get('t') or e.get('t'))), None) or R.choice([w for w in L if w.get('r') != 'support'] or L)
-        reach = e['rng']; st = 5 if 'slow' in e['ail'] else e['step']
+        reach = e['rng']; st = 5 if 'slow' in e['ail'] else e['step']; now = e.get('now')
         if over.get('wait'): return
-        if e['d'] > reach:
+        far = next((m for m in e['mv'] if m.get('rng', 0) >= e['d'] and (over.get('mv') == m['n'] or chance(m.get('p', 25 if e['mini'] else 10)))), None) if e['d'] > reach and not now else None  # a move that reaches farther than its bite
+        if e['d'] > reach and not far and not now:
             if 'root' in e['ail']: return
             d = max(min(reach, e['d']), e['d'] - st); e['d'] = d if not s.traps or e.get('fly') else s.trapped(e, e['d'], d)
             if e['hp'] <= 0 or any(e['ail'].get(q) for q in STOPS): return
             if e['d'] > reach: s.log is None or s.say(f"{e['n']} comes closer ({e['d']} steps)"); return
         for _ in range(e['x']['aps']):
             if t['hp'] <= 0 or e['hp'] <= 0: return
-            mv = next((m for m in e['mv'] if over.get('mv') == m['n']), None) or next((m for m in e['mv'] if chance(m.get('p', 25 if e['mini'] else 10))), None)
+            mv = far or next((m for m in e['mv'] if over.get('mv') == m['n']), None) or next((m for m in e['mv'] if chance(m.get('p', 25 if e['mini'] else 10))), None)
             if not mv: s.strike(e, t, 100); continue
+            if mv.get('cast') and s.on and not now:
+                if 'silence' in e['ail']: continue
+                e['cast'] = dict(n=mv['n'], t=t['n'], left=mv['cast'], of=mv['cast'], ns=int(bool(mv.get('nostop') or e['boss'] and not mv.get('stop')))); s.log is None or s.say(f"{e['n']} begins to cast {mv['n']} on {t['n']}, it goes off in round {s.n + mv['cast']}"); return
             got = 0; sv = t['x']['hd']
             if mv.get('pierce'): t['x']['hd'] = 0
             for w in (s.up(s.A) if mv.get('all') else [t]):
@@ -475,8 +514,9 @@ class Battle:
                 if not chance(rs): t['ail'][a] = mv.get('rd', 1) + (a not in STOPS); s.log is None or s.say(f"{t['n']}: {a}")
             if mv.get('drain') and e['hp'] > 0: e['hp'] = min(e['x']['mhp'], e['hp'] + int(got * mv['drain'] / 100))
             if mv.get('push'): e['d'] += mv['push']
+            if far or now: return
     def round(s, act=None, quick=None, over=None, spark=None, memory=None):
-        s.n += 1; act = act or {}; over = over or {}
+        s.n += 1; s.on = 1; act = act or {}; over = over or {}
         for u in s.up(s.A):
             u['hp'] = min(u['x']['mhp'], u['hp'] + u['x']['hpr']); u['sp'] = min(u['x']['msp'], u['sp'] + u['x']['spr'])
             if spark == u['n']: u['spark'].update(on=3, tot=3, left=u['spark'].get('cd', 30)); s.log is None or s.say(f"{u['n']}: Spark")
@@ -493,14 +533,31 @@ class Battle:
             if z:
                 u['ail'][z] -= 1; s.log is None or s.say(f"{u['n']} can't act ({z})")
                 if u['ail'][z] <= 0: del u['ail'][z]
+                if u.get('cast'): s.broken(u, z)
                 continue
-            if not u['ally']: s.monster(u, over.get(u['n'], {})); continue
+            c = u.get('cast')
+            if c and u['ally'] and act.get(u['n'], 'wait').partition('>')[0].strip() not in ('wait', '', c['n']): u.pop('cast'); c = None  # another order: she lets go of it
+            if c:
+                c['left'] -= 1; z = 'silence' in u['ail']
+                if z: s.broken(u, 'silence')
+                elif c['left'] <= 0:
+                    u.pop('cast'); u['now'] = 1
+                    if u['ally']: u['one'] = 1; s.order(u, c['n'] + '>' + c['t']); u.pop('one', None)
+                    else: s.monster(u, dict(mv=c['n'], t=c['t']))
+                    u.pop('now')
+                if z or c['left'] <= 0: c = None
+            if not u['ally']:
+                if c: s.log is None or s.say(f"{u['n']} is still casting {c['n']}")
+                else: s.monster(u, over.get(u['n'], {}))
+                continue
             if not s.up(s.E) and u['n'] not in act: continue
-            s.order(u, act[u['n']]) if u['n'] in act else s.auto(u)
+            if c: s.log is None or s.say(f"{u['n']} is still casting {c['n']}"); (u.get('fc') and s.up(s.E) and s.normals(u, min(s.up(s.E), key=lambda x: x['d']), u['x']['aps']))
+            else: s.order(u, act[u['n']]) if u['n'] in act else s.auto(u)
             m = u.get('memory', {})
             if m.get('on', 0) > 0 and s.up(s.E):
                 e = next((x for x in s.E if x['hp'] > 0 and x['n'] == act.get(u['n'], '').partition('>')[2].strip()), None) or min(s.up(s.E), key=lambda x: x['d'])
                 a = max([a for a in u.get('ar', []) if a[1] > 0] or [['', 0, '', 0]], key=lambda a: s.raw(u, e, m['p'], a, None, 0, 0)); g = dict(u, n='Memory'); s.strike(g, e, m['p'], a, b=0)
+        s.on = 0
         for u in s.A + s.E:
             if u['hp'] <= 0: continue
             if u.get('burn'): v = max(1, int(u['burn'][0] * mult('fire', u['x']['el']))); u['burn'][1] -= 1; s.hurt(None, u, v); (u['burn'][1] <= 0) and u.pop('burn', None)
@@ -542,6 +599,7 @@ def tick(u, n):
 
 def quick_fight(P, M, res=0, dist=20, cap=60, guard=0):
     b = Battle(P, M, dist, res); b.wide_ok = len(M) > 1; b.kite = 1
+    for u in P: u.pop('cast', None)
     if b.wide_ok:  # party roles: whoever fights close holds the group, the others shoot
         f = [u for u in P if u.get('r') != 'support' and u['hp'] > 0]; h = next((u for u in f if u.get('hold')), None) or (max([u for u in f if not u.get('bow')] or [None], key=lambda u: u['x']['mhp'] if u else 0) if len(f) > 1 else None)
         for e in M:
@@ -903,11 +961,11 @@ def pack(b): return dict(A=b.A, E=b.E, n=b.n, res=b.res, used=b.used, killed=[e[
 def unpack(o):
     b = Battle(o['A'], o['E'], res=o['res']); b.n = o['n']; b.used = o.get('used', []); b.traps = o.get('traps', []); b.killed = [e for e in b.E if e['n'] in o['killed']]; return b
 def view(b):
-    x = lambda u: ', '.join([f'{k} {v}' for k, v in u['ail'].items()] + [f"{q['n']} {q['left']}" for q in u['buffs']] + (['burning'] if u.get('burn') else []) + ([f"barrier {u['bar']['hp']} for {u['bar']['left']}"] if u.get('bar') else []) + ([f"wall {u['wall']['hits']} for {u['wall']['left']}"] if u.get('wall') else []) + ([f"covered by {u['cover']['by']} {u['cover']['left']}"] if u.get('cover') else []) + ([f"next hit x{u['mark']}"] if u.get('mark') else []) + [f"{q['n']} {q['left']}" for q in u.get('deb', [])])
+    x = lambda u: ', '.join([f'{k} {v}' for k, v in u['ail'].items()] + [f"{q['n']} {q['left']}" for q in u['buffs']] + (['burning'] if u.get('burn') else []) + ([f"barrier {u['bar']['hp']} for {u['bar']['left']}"] if u.get('bar') else []) + ([f"wall {u['wall']['hits']} for {u['wall']['left']}"] if u.get('wall') else []) + ([f"covered by {u['cover']['by']} {u['cover']['left']}"] if u.get('cover') else []) + ([f"next hit x{u['mark']}"] if u.get('mark') else []) + [f"{q['n']} {q['left']}" for q in u.get('deb', [])] + ([f"casting {u['cast']['n']}, {u['cast']['left']} to go"] if u.get('cast') else []) + [f'{q} ready in {n:.0f}' for q, n in u.get('cdn', {}).items() if n > 0])
     print(f'-- round {b.n}' + (' | traps: ' + ', '.join(f"{z['n']} {z['at']} steps away" for z in b.traps) if b.traps else ''))
     for u in b.A: print(f"{u['n']}: HP {int(u['hp'])}/{u['x']['mhp']} SP {int(u['sp'])}/{u['x']['msp']} ATK {u['x']['atk']} Hit {u['x']['hit']} {x(u)}" + (f" | Spark {u['spark'].get('on', 0)} rounds, ready in {u['spark'].get('left', 0):.0f} min" if 'spark' in u else '') + (f" | {u['ar'][0][0]} {u['ar'][0][1]}" if u.get('ar') else ''))
     for e in b.E:
-        t = e['x']; print(f"{e['n']}: HP {int(e['hp'])}/{t['mhp']} {x(e)}" + (f", {e['d']} steps" if e['hp'] > 0 else ', dead') + ' | widget ' + json.dumps([e['n'], f"{e['el']} · {e['size']} · {e['race']}", [int(e['hp']), t['mhp']], None, 'dead' if e['hp'] <= 0 else ', '.join(e['ail']), f"Lv {e['lv']}", [], e['d'], dict(d=[t['hd'], t['sd']], md=[t['hm'], t['sm']], el=e['el'], f=t['flee'])], ensure_ascii=False))
+        t = e['x']; print(f"{e['n']}: HP {int(e['hp'])}/{t['mhp']} {x(e)}" + (f", {e['d']} steps" if e['hp'] > 0 else ', dead') + ' | widget ' + json.dumps([e['n'], f"{e['el']} · {e['size']} · {e['race']}", [int(e['hp']), t['mhp']], None, 'dead' if e['hp'] <= 0 else ', '.join(list(e['ail']) + ['casting'] * bool(e.get('cast'))), f"Lv {e['lv']}", [['Cast', e['cast']['of'] - e['cast']['left'] + 1, e['cast']['of'], 'purple']] if e.get('cast') else [], e['d'], dict(d=[t['hd'], t['sd']], md=[t['hm'], t['sm']], el=e['el'], f=t['flee'])], ensure_ascii=False))
 def finish(S, b, J):
     P = b.A; sh = party_share(P)
     for z in b.traps: next(w for w in P if w['n'] == z['by'])['tr'] += 1
@@ -988,6 +1046,9 @@ def main(v):
         for q, ok in (('act', al), ('q', al), ('mob', {e['n'] for e in b.E})):
             for n in J.get(q) or {}:
                 if n not in ok: raise ValueError(f'{n} is not in this fight ({", ".join(ok)})')
+        for n, o in (J.get('act') or {}).items():
+            q = o.partition('>')[0].replace('drag', '').strip()
+            if al[n].get('cdn', {}).get(q, 0) > 0: raise ValueError(f"{q} is not ready, {al[n]['cdn'][q]:.0f} rounds left")
         for _ in range(J.get('n', 1)):
             if b.over(1): break
             if J.get('ar'): b.A[0]['ar'].sort(key=lambda a: a[0] != J['ar'])
