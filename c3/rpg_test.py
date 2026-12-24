@@ -138,7 +138,7 @@ def dragging():
 def jumping():
     k = []
     for x in ({}, {"jump": {"n": "Fly Wing", "have": 9999}}, {"jump": {"n": "Fly Wing", "have": 20}}, {"jump": {"sp": 10}}):
-        go('set', {"hero": dict(HERO, ar=[["Fire Arrow", 9 ** 6, "fire"]]), "party": [HEALER], "new": 1}); t = go('hunt', {"mob": ROWS[1], "h": 4, "enc": 0, "stoprare": 0, "group": 1, "seed": 4, **x}); k.append(int(re.search(r'\| (\d+) kills', t)[1])); n = re.search(r'JUMPS: (\d+)', t); same('jumps counted', bool(n), bool(x))
+        go('set', {"hero": dict(HERO, ar=[["Fire Arrow", 9 ** 6, "fire"]], add={"ATK": 5, "SP": 80, "HP": 2000}, hp=9999), "party": [HEALER], "new": 1}); t = go('hunt', {"mob": ROWS[1], "h": 4, "enc": 0, "stoprare": 0, "group": 1, "seed": 4, **x}); k.append(int(re.search(r'\| (\d+) kills', t)[1])); n = re.search(r'JUMPS: (\d+)', t); same('jumps counted', bool(n), bool(x))
         if x.get('jump', {}).get('have') == 20: same('wings used up', [int(n[1]), '["Fly Wing", 20, 0]' in t], [20, True])
     if not (k[1] > k[0] * 1.1 and k[3] > k[0]): raise AssertionError(f'jumping should be faster: {k}')
     try: go('hunt', {"mob": ROWS[1], "h": 1, "with": ["Healer"], "jump": {"sp": 10}})
