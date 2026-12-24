@@ -152,6 +152,36 @@ def support():
     except ValueError: pass
     else: raise AssertionError('a wrong name for stay should be refused')
     for f in os.listdir(D): os.remove(os.path.join(D, f))
+def helpers():
+    """songs, barriers, walls, cover, raising, weakening, holy ground, elements on weapons"""
+    S = {"Swift Song": {"c": 85, "rd": 46, "v": {"More": 30}, "all": 1, "song": "song"}, "Life Song": {"c": 85, "rd": 46, "v": {"HP%": 15, "Regen%": 1}, "all": 1, "song": "song"}, "Dance": {"c": 60, "rd": 46, "v": {"Save%": 15}, "all": 1, "song": "dance"},
+         "Barrier": {"c": 35, "bar": 30, "hits": 10, "rd": 24}, "Wall": {"c": 40, "wall": 3, "rd": 10}, "Rise": {"c": 60, "rise": 50}, "Mark": {"c": 10, "mark": 2, "rng": 20, "cd": 3}, "Swamp": {"c": 25, "foe": {"AGI%": -50, "DEX%": -50, "ATK%": -25, "aps": -1, "slow": 1}, "rng": 20, "rd": 3},
+         "Joke": {"c": 20, "ctl": "freeze", "ch": 100, "area": 30, "own": 100}, "Ground": {"c": 42, "v": {"HPr": 330}, "rd": 6, "all": 1, "use": "hurt"}, "Holy Water": {"c": 30, "wel": "holy", "rd": 36}, "Cover": {"c": 25, "cover": 1, "n": 5, "rd": 18}}
+    A = dict(copy.deepcopy(HEALER), lv=48, spf=8, st=[1, 1, 20, 60, 20, 1], sk=dict(S, Heal={"hl": 10, "c": 40, "over": 20})); K = dict(copy.deepcopy(KNIGHT), lv=48, st=[50, 30, 40, 1, 40, 1])
+    def new(rows=(ROWS[1],)):
+        b = rpg.Battle([rpg.live(K), rpg.live(A)], [rpg.mob(r) for r in rows], log=True); b.A[1]['x']['msp'] = b.A[1]['sp'] = 10 ** 6; b.A[0]['x']['fx'] = {}; return b, *b.A, b.E[0]
+    b, k, a, e = new(); h0 = k['x']['mhp']; m0 = k['x']['more']; b.order(a, 'Swift Song'); same('song', k['x']['more'] - m0, 30); b.order(a, 'Life Song'); same('one song at a time', [k['x']['more'] - m0, k['x']['mhp']], [0, h0 * 115 // 100]); b.order(a, 'Dance'); same('a singer has one voice', len(k['buffs']), 1)
+    a2 = rpg.live(dict(A, n='Second')); a2['sp'] = 999; b.A.append(a2); b.order(a2, 'Swift Song'); same('a song and a dance', sorted(q['n'] for q in k['buffs']), ['Dance', 'Swift Song']); same('skills cost less', b.cost(k, {'c': 100}), 85)
+    b, k, a, e = new(); e['x']['hit'] = 9999; e['rng'] = 2; b.order(a, 'Barrier>Knight'); same('barrier', k['bar']['hp'], k['x']['mhp'] * 30 // 100); h = k['hp']; same('the barrier takes it', [b.strike(e, k, 100), k['hp'], k['bar']['hits']], [0, h, 9])
+    b.hurt(e, k, k['bar']['hp'] + 7); same('the rest goes through', [h - k['hp'], 'bar' in k], [7, False]); b.order(a, 'Wall>Knight'); same('wall', [b.strike(e, k, 100) for _ in range(3)] + ['wall' in k, b.strike(e, k, 500) > 0], [0, 0, 0, False, True])
+    k['hp'] = k['x']['mhp'] - 1; b.heal(a, k, A['sk']['Heal']); same('too much heal', k['bar']['hp'], k['x']['mhp'] * 20 // 100); k.pop('bar'); b.order(a, 'Cover>Knight'); h = k['hp'], a['hp']; b.strike(e, k, 500); same('somebody else takes it', [k['hp'] == h[0], a['hp'] < h[1]], [True, True])
+    k['hp'] = 0; b.order(a, 'Heal>Knight'); same('a heal raises nobody', k['hp'], 0); b.order(a, 'Rise>Knight'); same('stands up', k['hp'], k['x']['mhp'] // 2); k.pop('cover')
+    k['x']['fx'] = {'Block': 100}; same('block', b.strike(e, k, 500), 0); k['x']['fx'] = {'Reflect': 50, 'Less%': 50}; k['hp'] = k['x']['mhp'] = 10 ** 6; h = e['hp'] = 10 ** 6; v = b.strike(e, k, 500); same('some comes back', h - e['hp'], v // 2)
+    b, k, a, e = new(); x = dict(e['x']); b.order(a, 'Swamp'); same('weaker', [e['x']['agi'], e['x']['flee'], e['x']['atk'], e['ail']['slow']], [5, x['flee'] - 4, x['atk'] - 15, 4])
+    for _ in range(4): b.round({'Knight': 'wait', 'Healer': 'wait'}, over={'Snake': {'wait': 1}})
+    same('as before', [e['x'][q] for q in ('agi', 'flee', 'atk', 'hit', 'aps')], [x[q] for q in ('agi', 'flee', 'atk', 'hit', 'aps')]); e['hp'] = e['x']['mhp'] = 10 ** 6; k['x']['hit'] = 9999; k['x']['crit'] = 0; v = [(b.order(a, 'Mark'), b.strike(k, e, 100, k={'sure': 1}), b.strike(k, e, 100, k={'sure': 1}))[1:] for _ in range(50)]
+    if not 1.9 < sum(p for p, q in v) / sum(q for p, q in v) < 2.1: raise AssertionError('the marked hit should do double')
+    b.order(a, 'Joke'); same('a joke freezes friends too', ['freeze' in e['ail'], 'freeze' in k['ail'], 'freeze' in a['ail']], [True, True, False]); e['x']['el'] = 'shadow'; v = b.raw(k, e, 100); b.order(a, 'Holy Water>Knight')
+    if not b.raw(k, e, 100) > v * 1.3: raise AssertionError('a holy weapon should hurt a shadow more')
+    F1 = dict(copy.deepcopy(HERO), lv=48, spf=6, sk=dict(HERO['sk'], **S, Stance={"c": 12, "rd": 60, "v": {"Block": 30}, "self": 1})); P = [rpg.live(HERO), rpg.live(F1)]; m0 = P[0]['x']['more']; o = rpg.upkeep(P); same('a singer who fights', [len(o), P[0]['x']['more'] - m0, P[0]['x']['fx'], P[1]['x']['fx']], [2, 30, {}, {'Block': 30}])
+    for w in (['Healer'], ['Healer', 'Knight']):  # everything at once in a real hunt and in a fight, nothing may break
+        go('set', {"hero": dict(HERO, lv=45, st=[1, 30, 5, 1, 60, 10], watk=120), "party": [dict(A, hp=9999, sp=9999), dict(K, at=.4, sk=dict(K['sk'], Heal={"hl": 3, "c": 10}, Stance={"c": 12, "rd": 60, "v": {"Block": 30, "HP%": 10}, "self": 1}))], "new": 1}); go('hunt', {"mob": ROWS[5], "h": 4, "with": w, "force": 1, "seed": 3}); Z = json.load(open(F))
+        for u in [Z['hero']] + Z['party']: same('not above the maximum', u.get('hp', 0) <= rpg.derive(u)['mhp'] and u.get('sp', 0) <= rpg.derive(u)['msp'], True); u['hp'] = u['sp'] = 9999
+        go('set', {"new": 1, **Z}); go('fight', {"mobs": [ROWS[5]] * 3, "with": w})
+        for n in list(S) + ['Heal>Hero']:
+            if 'battle' in json.load(open(F)): go('round', {"act": {"Healer": n}})
+        if 'battle' in json.load(open(F)): go('end')
+    for f in os.listdir(D): os.remove(os.path.join(D, f))
 def errors():
     go('set', {"hero": HERO, "party": [HEALER], "new": 1}); before = open(F).read()
     for c, o in (('hunt', {"mob": "| Snake | 18 |"}), ('hunt', {"mob": ROWS[1], "with": ["Nobody"]}), ('round', {}), ('set', {"party": [{"n": "X"}]})):
@@ -163,7 +193,7 @@ def errors():
 if __name__ == '__main__':
     n = int(sys.argv[1]) if len(sys.argv) > 1 else 60
     try:
-        fixed(); special(); forms(); falcon(); weather(); groups(); dragging(); jumping(); support(); errors(); i = -1
+        fixed(); special(); forms(); falcon(); weather(); groups(); dragging(); jumping(); support(); helpers(); errors(); i = -1
         for i in range(n): chaos(i)
     except Exception as e:
         import traceback; traceback.print_exc(); print('PROBLEM', '' if 'i' not in globals() else f'in random game {i}'); sys.exit(1)
