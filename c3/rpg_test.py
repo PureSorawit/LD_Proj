@@ -30,7 +30,7 @@ def fixed():
     x = rpg.derive(HEALER); same('healer', [x[k] for k in ('mhp', 'msp', 'matk', 'spr')], [137, 98, 49, 6])
     same('elements', [rpg.mult(a, b) for a, b in (('fire', 'earth'), ('fire', 'water'), ('fire', 'fire'), ('', 'ghost'), ('fire', 'undead'), ('wind', 'poison'), ('holy', 'shadow'), ('', 'earth'))], [1.5, .5, .25, .9, 1.25, 1.5, 1.5, 1])
     same('party EXP', [round(rpg.party_share([{'lv': 10}] * n), 2) for n in (1, 2, 3, 4)] + [round(rpg.party_share([{'lv': 10}, {'lv': l}]), 2) for l in (25, 28, 60)], [1, .6, .47, .4, .6, .42, .12])
-    same('level gap', [rpg.gapf(a, b) for a, b in ((10, 10), (20, 10), (30, 10), (10, 14), (10, 50))], [1, .5, 0, 1.2, 2])
+    same('level gap', [rpg.gapf(a, b) for a, b in ((10, 10), (20, 10), (30, 10), (10, 14), (10, 50))] + [rpg.gapf(10, 50, 1)], [1, .5, 0, 1.2, 1.75, 2])
     same('speed', [round(rpg.curve(r)) for r in (1, 2.5, 5, 8, 20)], [85, 51, 34, 17, 17])
     b = rpg.Battle([rpg.live(HERO)], [rpg.mob(ROWS[1])]); u = b.A[0]; same('normal hit', round(b.raw(u, b.E[0], 100, u['ar'][0]), 1), 119.3)
     u['spark']['on'] = 3; b.buff(u, [u], 'IC', HERO['sk']['Improve Concentration']); same('boosted buff', [u['x']['atk'], u['x']['hit'], u['sp'], u['buffs'][0]['left'] - 1], [94, 231, 107, 22])

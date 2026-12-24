@@ -458,11 +458,11 @@ def party_share(P, share=1):
     """part of a kill's EXP for each member: +20% per extra member, split evenly; every level of distance over 15 cuts it by 10%, down to a fifth"""
     n = len(P); over = max(u['lv'] for u in P) - min(u['lv'] for u in P) - 15
     return (1 + .2 * (n - 1)) / n * max(.2, 1 - .1 * max(0, over))
-def gapf(lv, ml):
+def gapf(lv, ml, special=0):  # +5% a level above, at most 15 levels for ordinary monsters, 20 for strong ones, mini-bosses and bosses
     g = lv - ml
-    return 0 if g >= 20 else .5 if g >= 10 else min(2, 1 - g * .05) if g < 0 else 1
+    return 0 if g >= 20 else .5 if g >= 10 else min(2 if special else 1.75, 1 - g * .05) if g < 0 else 1
 def gain(u, m, share, G):
-    f = gapf(u['lv'], m['lv']); b = m['exp'][0] * f * share if f else 1; j = m['exp'][1] * f * share if f else 1
+    f = gapf(u['lv'], m['lv'], m.get('strong') or m.get('mini') or m.get('boss') or m.get('special')); b = m['exp'][0] * f * share if f else 1; j = m['exp'][1] * f * share if f else 1
     G['b'] += b; G['j'] += j; u['exp'] = u.get('exp', 0) + b; u['jexp'] = u.get('jexp', 0) + j; up = 0
     while u['exp'] >= 200 * u['lv'] ** 2 and u['lv'] < 99: u['exp'] -= 200 * u['lv'] ** 2; G['pt'] += u['lv'] // 5 + 3; u['lv'] += 1; up = 1
     while u['jexp'] >= 150 * u['jlv'] ** 2 and u['jlv'] < u.get('jcap', 50): u['jexp'] -= 150 * u['jlv'] ** 2; u['jlv'] += 1; G['sk'] += 1
