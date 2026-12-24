@@ -73,7 +73,9 @@ def falcon():
     same('a flat hit ignores DEF', b.val(u, e, H['sk']['Bird']), 100); x = b.raw(u, e, 100); u.pop('bane'); y = b.raw(u, e, 100)
     if not 20 < x - y < 40: raise AssertionError(f'ATK against one race: {x - y}')
     for z in b.E: z['x']['mhp'] = z['hp'] = 10 ** 9; z['d'] = 10; z['x']['flee'] = 9999
-    u['x'].update(aps=1, more=0); n = u['ar'][0][1]; u['sp'] = 99; b.attack(u, e, 'Bird'); same('bird hits', [sum(' Bird -> ' in t for t in b.log), sum(' Falcon -> ' in t for t in b.log), n - u['ar'][0][1]], [10, 2, 0])
+    u['x'].update(aps=2, more=0, crit=100); n = u['ar'][0][1]; u['sp'] = 99; b.attack(u, e, 'Bird'); same('bird hits', [sum(' Bird -> ' in t for t in b.log), sum(' Falcon -> ' in t for t in b.log), n - u['ar'][0][1]], [10, 2, 1])
+    u['x']['crit'] = 100; b.log.clear(); u['x']['aps'] = 4; b.attack(u, e); same('one roll for each normal attack that hits', sum(' Falcon -> ' in t for t in b.log), 8); u['x']['crit'] = 0; b.log.clear(); b.attack(u, e); same('none for a miss', sum(' Falcon -> ' in t for t in b.log) // 2, sum('Hero -> ' in t for t in b.log))
+    e['x']['fx'] = {'Block': 100}; e['guard'] = 30; e['bar'] = dict(hp=10 ** 6, hits=99, left=9, phys=1); h = e['hp']; same('no guard and no barrier stops the falcon', [b.strike(u, e, 100, None, H['falcon']) > 40, e['hp'] < h, b.strike(u, e, 100, None, {'sure': 1}), e['guard']], [True, True, 0, 30])
 def chaos(i):
     r = random.Random(i); H, A, K = copy.deepcopy((HERO, HEALER, KNIGHT)); L = r.randint(1, 80)
     for u in (H, A, K): u.update(lv=max(1, L + r.randint(-20, 20)), jlv=r.randint(1, 50), exp=0, jexp=0, st=[r.randint(1, 70) for _ in range(6)])
@@ -182,6 +184,24 @@ def helpers():
             if 'battle' in json.load(open(F)): go('round', {"act": {"Healer": n}})
         if 'battle' in json.load(open(F)): go('end')
     for f in os.listdir(D): os.remove(os.path.join(D, f))
+def traps():
+    """laid, stepped on, picked up; by themselves in hunts only when they help"""
+    H = copy.deepcopy(HERO); H.update(lv=48, st=[1, 40, 5, 1, 70, 16], watk=150, tr=9); H['sk'] = {"Double Strafe": {"p": 190, "n": 2, "c": 12}, "Claymore": {"trap": 1, "p": 420, "el": "fire", "c": 15, "area": 5}, "Snare": {"trap": 1, "root": 5, "c": 12}, "Frost": {"trap": 1, "p": 100, "c": 10, "area": 3, "freeze": 100, "rd": 2}}; H['add']['SP'] = 300; H['ar'][0][1] = 90000
+    def new(rows=(ROWS[2],) * 2, d=14):
+        b = rpg.Battle([rpg.live(H)], [rpg.mob(x) for x in rows], dist=d, log=True)
+        for i, e in enumerate(b.E): e['n'] += str(i); e['d'] = d; e['step'] = 10; e['x']['mhp'] = e['hp'] = 10 ** 6
+        return b, b.A[0], b.E
+    b, u, E = new(); b.order(u, 'Claymore'); same('laid', [len(b.traps), b.traps[0]['at'], u['tr']], [1, 5, 8]); b.n = 1; b.trapped(E[0], 14, 4); same('all near it are hit, once', [e['hp'] < 10 ** 6 for e in E] + [len(b.traps)], [True, True, 0])
+    b, u, E = new(); b.order(u, 'Snare'); b.round({'Hero': 'wait'}); same('stands in the snare', [E[0]['d'], E[0]['ail'].get('root')], [5, 5]); same('the other one walks on', E[1]['d'], 4)
+    for _ in range(5): b.round({'Hero': 'wait'})
+    same('five rounds in all', E[0]['d'], 5); b.round({'Hero': 'wait'}); same('free again', E[0]['d'] < 5, True)
+    b, u, E = new(); E[0]['boss'] = True; b.order(u, 'Snare'); b.round({'Hero': 'wait'}); same('a boss is not caught', [E[0]['ail'].get('root'), len(b.traps)], [None, 0]); b, u, E = new(d=2); b.order(u, 'Snare'); b.n = 1; u['sk']['Charge'] = {'p': 100, 'c': 1, 'push': 10, 'sure': 1}; b.use(u, E[0], 'Charge', u['sk']['Charge'], u['ar'][0], 1); same('pushed into the trap', [E[0]['d'], E[0]['ail'].get('root')], [5, 6]); b, u, E = new(); b.order(u, 'Frost'); b.round({'Hero': 'wait'}); same('frozen on the trap', [E[0]['d'], 'freeze' in E[0]['ail']], [5, True])
+    b, u, E = new(); E[0]['fly'] = True; b.order(u, 'Snare'); b.round({'Hero': 'wait', 'x': 0}, over={E[1]['n']: {'wait': 1}}); same('what flies is not caught', [E[0]['d'], len(b.traps)], [4, 1]); b.order(u, 'Claymore>3,2,1'); same('three at once', len(b.traps), 3); b.order(u, 'back 10'); same('left behind', max(z['at'] for z in b.traps), 15)
+    q = rpg.live(H); q['lay'] = ['Claymore', 2]; m = rpg.mob(ROWS[1]); m['x']['mhp'] = m['hp'] = 1; rpg.quick_fight([q], [m]); same('unused ones are picked up', q['tr'], 9); big = "| Brute | 55 | 5,200 | 420 | 55 + 28 | 40 | earth, large, brute | 340 / 204 | aggressive | Tusk 45 |"
+    go('set', {"hero": dict(H, tr=500), "party": [], "new": 1}); t = go('hunt', {"mob": big, "h": 4, "enc": 0, "stoprare": 0, "force": 1, "seed": 2}); Z = json.load(open(F)); same('counted', ['TRAPS Hero' in t, Z['hero']['tr'] < 500, '["Trap", 500, ' in t], [True, True, True]); go('undo')
+    same('not on order', 'TRAPS' in go('hunt', {"mob": big, "h": 1, "enc": 0, "traps": 0, "force": 1}), False); go('set', {"hero": dict(H, tr=3), "party": [], "new": 1}); go('hunt', {"mob": big, "h": 2, "enc": 0, "stoprare": 0, "force": 1}); same('never below zero', json.load(open(F))['hero']['tr'] >= 0, True)
+    go('set', {"hero": dict(H, sp=9999, hp=9999), "party": [], "new": 1}); go('fight', {"mobs": [big]}); go('round', {"act": {"Hero": "Snare>4"}}); same('kept between rounds', json.load(open(F))['battle']['traps'][0]['at'], 4); go('end'); same('picked up at the end', json.load(open(F))['hero']['tr'], 9)
+    for f in os.listdir(D): os.remove(os.path.join(D, f))
 def errors():
     go('set', {"hero": HERO, "party": [HEALER], "new": 1}); before = open(F).read()
     for c, o in (('hunt', {"mob": "| Snake | 18 |"}), ('hunt', {"mob": ROWS[1], "with": ["Nobody"]}), ('round', {}), ('set', {"party": [{"n": "X"}]})):
@@ -193,7 +213,7 @@ def errors():
 if __name__ == '__main__':
     n = int(sys.argv[1]) if len(sys.argv) > 1 else 60
     try:
-        fixed(); special(); forms(); falcon(); weather(); groups(); dragging(); jumping(); support(); helpers(); errors(); i = -1
+        fixed(); special(); forms(); falcon(); weather(); groups(); dragging(); jumping(); support(); helpers(); traps(); errors(); i = -1
         for i in range(n): chaos(i)
     except Exception as e:
         import traceback; traceback.print_exc(); print('PROBLEM', '' if 'i' not in globals() else f'in random game {i}'); sys.exit(1)
