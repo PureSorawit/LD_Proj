@@ -75,7 +75,7 @@ def mob(m, name=None):
     still = bool(re.search(r"(does not|doesn't) (walk|move)", b))
     if q and ('shoot' in b or still): rng = wxr(int(q[1]))
     e = [int(num(re.match(r'[\d,]+', x.strip())[0])) for x in c[7].split('/')]
-    u = dict(n=name or kind, kind=kind, lv=L, hp=int(num(c[2])), el=el, size=size, race=race, exp=e, mini=bool(mini), boss=bool(m.get('boss')),
+    u = dict(n=name or kind, kind=kind, lv=L, hp=int(num(c[2])), el=el, size=size, race=race, exp=e, mini=bool(mini), boss=bool(m.get('boss')), special=bool(m.get('special')),
              still=still, wild='aggressive' in b, step=0 if still else 5 if 'slow walker' in b else 7 if 'slower than' in b else 20 if 'fast' in b else 10, rng=rng,
              drops=parse_drops(c[9]) + parse_drops(m.get('x', '')), mv=[m['mv']] if isinstance(m.get('mv'), dict) else m.get('mv', []),
              k=m.get('k', 0), ail={}, buffs=[], ally=0, grp=1 if still or mini or m.get('boss') else m.get('grp') or habit(b), crowd=(m.get('grp') or habit(b, 0)) >= 5, sc=m.get('sc', 0), hurt=0, cn=m.get('cn') or kind + ' Card', atk0=int(num(c[3])))
