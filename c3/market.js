@@ -63,26 +63,28 @@ return{p,id,sign,who,kind,hint,ri,lim,fr:!face&&o.s==day&&!big,lv:!face&&o.e==da
 function buyers(D,town,reg,n,day,h){const out=[];for(let p=0;p<n;p++){const o=owner(town+'B',p,day,1,5);if(!o)continue;const id='b'+p+'.'+o.k,r=RN(town+'#'+id),z=r();let x,N=1,why;
 if(z<.5){x=pickw(r,LOOT,x=>x.g.indexOf(reg)>=0?4:1);N=50+Math.floor(r()*8)*50;why=x.who}else if(z<.66){x=pickw(r,CARDS.filter(x=>x.p<100000),wt(reg))}else if(z<.8){x=one(r,of('uh').filter(x=>x.p<1000&&!/Scroll|Magnifier/.test(x.n)));N=10+Math.floor(r()*9)*5}else if(z<.9){x=pickw(r,GEAR,wt(reg));x={...x,n:x.b+' ('+x.s+' · '+x.d.replace(/; /g,', ')+')'}}else{x=one(r,of('m').filter(x=>x.p>=200));N=1+Math.floor(r()*5)}
 const f=1.1+r()*.4,left=N>1?Math.max(1,Math.ceil(N*(1-((day-o.s)*DAY+h)/((o.e-o.s+1)*DAY)*r()*.8))):1,got=(D.got||{})[id]||0;if(left-got<1)continue;
-const pay=x.p*f*swing(D,x);out.push({id,x,n:x.n,p:x.p<1000?Math.max(1,Math.round(pay)):nice(pay),c:left-got,who:(why||one(r,W.who))+(why?'':', '+one(r,W.want))+(o.e==day?', only today':'')})}return out}
+const pay=x.p*f*swing(D,x);out.push({id,no:'W'+(p+1),x,n:x.n,p:x.p<1000?Math.max(1,Math.round(pay)):nice(pay),c:left-got,who:(why||one(r,W.who))+(why?'':', '+one(r,W.want))+(o.e==day?', only today':'')})}return out}
 /* the whole market */
 function make(D){const T=TOWN[D.t]||['','odd odd odd',1],reg=T[0],day=D.day,h=Math.max(0,Math.min(11.9,(D.h==null?12:D.h)-OPEN)),big=D.big!=null?D.big:T[4]?day%T[4]==T[3]:0,F=D.faces||[],K=T[1].split(' ');
 let S=F.map((f,i)=>stall(D,D.t,reg,'F'+i,f[2]||'odd',f,day,h));K.forEach((k,p)=>S.push(stall(D,D.t,reg,p,k,null,day,h)));if(big)['card','odd','weapon','costume','food','trinket'].slice(0,Math.max(3,Math.round(K.length*.6))).forEach((k,i)=>S.push(stall(D,D.t,reg,'X'+i,k,null,day,h)));
-S=S.filter(s=>s&&(s.things.length||s.gone.length));const us={};S.forEach(s=>{if(us[s.sign]&&!s.p.length){const L=W['sign '+s.kind];s.sign=L.find(x=>!us[x])||s.sign}us[s.sign]=1});
-(D.add||[]).forEach((a,i)=>{const s=S[H(D.t+a[0])%S.length];s.things.push({id:'add'+i,x:{t:'q',b:a[0].replace(/ \(.*$/,''),w:a[2]||0,o:a[3]||null},n:a[0],p:a[1],c:1,old:0,mp:a[1],hint:a[4]})});
+/* a letter for each place: the same place keeps its letter, regular people come first. No W, that is the wanted side. D3 = the third thing at stall D */
+const AB='ABCDEFGHIJKLMNOPQRSTUVXYZ',LTR=i=>i<25?AB[i]:'A'+AB[i-25];const PL=F.map((f,i)=>'F'+i).concat(K.map((k,i)=>i),[0,1,2,3,4,5,6,7,8,9].map(i=>'X'+i));
+S=S.filter(s=>s&&(s.things.length||s.gone.length));S.forEach(s=>{s.L=LTR(PL.indexOf(s.p));s.things.forEach(t=>{t.no=s.L+(+t.id.split('.')[2]+1)})});const us={};S.forEach(s=>{if(us[s.sign]&&!s.p.length){const L=W['sign '+s.kind];s.sign=L.find(x=>!us[x])||s.sign}us[s.sign]=1});
+(D.add||[]).forEach((a,i)=>{const s=S[H(D.t+a[0])%S.length];s.things.push({no:s.L+(7+i),id:'add'+i,x:{t:'q',b:a[0].replace(/ \(.*$/,''),w:a[2]||0,o:a[3]||null},n:a[0],p:a[1],c:1,old:0,mp:a[1],hint:a[4]})});
 return{S,B:buyers(D,D.t,reg,T[2]+(big?2:0),day,h),big,h}}
 const JOB={Novice:'N',Swordman:'S',Knight:'S',Crusader:'S',Merchant:'M',Blacksmith:'M',Alchemist:'M',Archer:'A',Hunter:'A',Bard:'A',Dancer:'A',Acolyte:'C',Priest:'C',Monk:'C',Mage:'G',Wizard:'G',Sage:'G',Thief:'T',Assassin:'T',Rogue:'T'};
 const no=(D,x)=>{if(x.t!='g')return null;const j=JOB[D.job]||'A';if(!(x.j=='*'||x.j=='-'&&j!='N'||x.j.indexOf(j)>=0))return'not for '+(D.job=='Swordman'?'Swordmen':(D.job||'Archer')+'s');return x.lv>(D.lv||1)?'needs Base Lv '+x.lv:null};
 /* the call for trade.js */
 function build(D){const m=make(D),buy=[],stalls=[],own=D.own||{},O=b=>{const v=own[b];return Array.isArray(v)?v:[v||0,0]},talk=[];
-m.S.forEach((s,i)=>{const c=[];s.things.forEach(t=>{const o=t.x.o?{...t.x.o}:null,z=no(D,t.x);if(o&&z)o.no=z;c.push(t.p);const w=O(t.x.b);buy.push([t.n,t.p,t.c,w[0],t.x.t=='a'&&D.aw===0?0:t.x.w,o,null,null,t.hint||null,w[1],i])});
-s.gone.sort((a,b)=>b[2]-a[2]);stalls.push({n:s.sign,w:s.who,h:s.hint,i:ICON[s.kind],l:LABEL[s.kind],fr:s.fr?1:0,lv:s.lv?1:0,g:s.gone.map(g=>[g[0],'to '+g[1]+', '+clock(g[2])])});
+m.S.forEach((s,i)=>{const c=[];s.things.forEach(t=>{const o=t.x.o?{...t.x.o}:null,z=no(D,t.x);if(o&&z)o.no=z;c.push(t.p);const w=O(t.x.b);buy.push([t.n,t.p,t.c,w[0],t.x.t=='a'&&D.aw===0?0:t.x.w,o,null,null,t.hint||null,w[1],i,t.no])});
+s.gone.sort((a,b)=>b[2]-a[2]);stalls.push({id:s.L,n:s.sign,w:s.who,h:s.hint,i:ICON[s.kind],l:LABEL[s.kind],fr:s.fr?1:0,lv:s.lv?1:0,g:s.gone.map(g=>[g[0],'to '+g[1]+', '+clock(g[2])])});
 s.gone.forEach(g=>talk.push([g[2],clock(g[2])+' · '+g[0]+' sold at “'+s.sign+'”, to '+g[1]]))});
 talk.sort((a,b)=>b[0]-a[0]);const n=m.S.filter(s=>s.fr).length,l=m.S.filter(s=>s.lv).length;
-const sell=m.B.map(q=>{const w=O(q.x.b),k=(D.keep||{})[q.x.b];return[q.n,q.p,w[0],q.x.w,q.c,q.who,k==null?0:k,null,w[1]]});
+const sell=m.B.map(q=>{const w=O(q.x.b),k=(D.keep||{})[q.x.b];return[q.n,q.p,w[0],q.x.w,q.c,q.who,k==null?0:k,null,w[1],q.no]});
 return{shop:'Rare market: '+D.t+(m.big?', big market day':''),buy,sell,bl:'For sale',wl:'Wanted',hg:true,gm:D.gm,cg:D.cg,tg:null,wear:D.wear,stalls,talk:talk.slice(0,4).map(x=>x[1]).concat(D.talk||[]),day:(n?n+(n>1?' new stalls':' new stall')+' today':'')+(n&&l?' · ':'')+(l?l+(l>1?' stalls leave':' stall leaves')+' tonight':'')}}
 G.RM=D=>G.TR(build(D));G.RM.make=make;G.RM.build=build;
 if(typeof module!='undefined'&&typeof process!='undefined'){module.exports={make,build,TXT,TOWN,CARDS,GEAR,FAR,GOODS,LOOT};if(require.main===module){const a=process.argv[2]||'';if(a=='dump')process.stdout.write(TXT);else{const D=JSON.parse(a),m=make(D);
-console.log('GM ONLY. '+D.t+', day '+D.day+', '+(D.h==null?12:D.h)+' h'+(m.big?', big market day':'')+'. id | thing | price (market price) | pieces | days on the stall');
-m.S.forEach(s=>{console.log('\n"'+s.sign+'" '+s.who+', '+LABEL[s.kind]+(s.fr?', NEW today':'')+(s.lv?', leaves tonight':'')+'. Why: '+RSN[s.ri][3]+'. Goes down at most '+Math.round(s.lim)+'%');s.things.forEach(t=>console.log('  '+[t.id,t.n,t.p+'z ('+t.mp+')',t.c,t.old].join(' | ')));s.gone.forEach(g=>console.log('  sold today '+clock(g[2])+': '+g[0]+' to '+g[1]))});
-console.log('\nWANTED');m.B.forEach(q=>console.log('  '+[q.id,q.n,q.p+'z ('+q.x.p+')',q.c,q.who].join(' | ')))}}}
+console.log('GM ONLY. '+D.t+', day '+D.day+', '+(D.h==null?12:D.h)+' h'+(m.big?', big market day':'')+'. number | id for got | thing | price (market price) | pieces | days on the stall');
+m.S.forEach(s=>{console.log('\n'+s.L+' "'+s.sign+'" '+s.who+', '+LABEL[s.kind]+(s.fr?', NEW today':'')+(s.lv?', leaves tonight':'')+'. Why: '+RSN[s.ri][3]+'. Goes down at most '+Math.round(s.lim)+'%');s.things.forEach(t=>console.log('  '+t.no+' | '+[t.id,t.n,t.p+'z ('+t.mp+')',t.c,t.old].join(' | ')));s.gone.forEach(g=>console.log('  sold today '+clock(g[2])+': '+g[0]+' to '+g[1]))});
+console.log('\nWANTED');m.B.forEach(q=>console.log('  '+q.no+' | '+[q.id,q.n,q.p+'z ('+q.x.p+')',q.c,q.who].join(' | ')))}}}
 })(typeof window!='undefined'?window:globalThis);
