@@ -31,7 +31,7 @@ def fixed():
     same('elements', [rpg.mult(a, b) for a, b in (('fire', 'earth'), ('fire', 'water'), ('fire', 'fire'), ('', 'ghost'), ('fire', 'undead'), ('wind', 'poison'), ('holy', 'shadow'), ('', 'earth'))], [1.5, .5, .25, .9, 1.25, 1.5, 1.5, 1])
     same('party EXP', [round(rpg.party_share([{'lv': 10}] * n), 2) for n in (1, 2, 3, 4)] + [round(rpg.party_share([{'lv': 10}, {'lv': l}]), 2) for l in (25, 28, 60)], [1, .6, .47, .4, .6, .42, .12])
     same('level gap', [rpg.gapf(a, b) for a, b in ((10, 10), (20, 10), (30, 10), (10, 14), (10, 50))], [1, .5, 0, 1.2, 2])
-    same('speed', [round(rpg.curve(r)) for r in (1, 2.5, 5, 8, 20)], [100, 60, 40, 20, 20])
+    same('speed', [round(rpg.curve(r)) for r in (1, 2.5, 5, 8, 20)], [85, 51, 34, 17, 17])
     b = rpg.Battle([rpg.live(HERO)], [rpg.mob(ROWS[1])]); u = b.A[0]; same('normal hit', round(b.raw(u, b.E[0], 100, u['ar'][0]), 1), 119.3)
     u['spark']['on'] = 3; b.buff(u, [u], 'IC', HERO['sk']['Improve Concentration']); same('boosted buff', [u['x']['atk'], u['x']['hit'], u['sp'], u['buffs'][0]['left'] - 1], [94, 231, 107, 22])
     h = rpg.live(HEALER); u['hp'] = 1; u['x']['mhp'] = 999; b.heal(h, u, HEALER['sk']['Heal']); same('heal', [u['hp'], h['sp']], [261, 70])
@@ -95,7 +95,7 @@ def weather():
     for f in os.listdir(D): os.remove(os.path.join(D, f))
 def groups():
     m = rpg.mob(ROWS[1]); same('habit', [rpg.mob(ROWS[i])['grp'] for i in (1, 2, 3, 4, 6)] + [rpg.mob({"row": ROWS[1], "grp": 6})['grp'], rpg.habit('passive, others of its kind help it')], [3, 4, 1, 1, 1, 6, 6])
-    same('gathered', max(e['d'] for e in rpg.gang(m, 6)) - min(e['d'] for e in rpg.gang(m, 6)) <= 3, True); same('limit', [rpg.limit(rpg.mob({"row": ROWS[1], "grp": g, "sc": c})) for g, c in ((3, 0), (6, 0), (6, 1))], [200, 240, 120])
+    same('gathered', max(e['d'] for e in rpg.gang(m, 6)) - min(e['d'] for e in rpg.gang(m, 6)) <= 3, True); same('limit', [rpg.limit(rpg.mob({"row": ROWS[1], "grp": g, "sc": c})) for g, c in ((3, 0), (6, 0), (6, 1))], [170, 200, 100])
     H = copy.deepcopy(HERO); H.update(lv=40, st=[1, 40, 1, 1, 70, 13], watk=120, hdef=112); H['add'].update(HP=900); H['sk']['Arrow Shower'].update(p=250, area=5); H['ar'][0][1] = 20000; x = {"row": ROWS[1], "grp": 6}
     b = rpg.Battle([rpg.live(H)], rpg.gang(rpg.mob(x), 4)); u = b.A[0]; same('area skill for a group', b.wide(u, b.E, b.E[0], None)[0], 'Arrow Shower'); same('five arrows are needed', (u.update(ar=[['Arrow', 4, '']]), b.wide(u, b.E, b.E[0], None))[1], None)
     k = []
@@ -113,6 +113,16 @@ def dragging():
     go('set', {"hero": H, "party": [], "new": 1}); go('fight', {"mobs": [slow] * 3, "d": 20}); d0 = json.load(open(F))['battle']['E'][0]['d']; n0 = json.load(open(F))['battle']['A'][0]['ar'][0][1]
     t = go('round', {"act": {"Hero": "drag Arrow Shower>A"}, "mob": {f"Ogre {x}": {"wait": 1} for x in 'ABC'}}); S = json.load(open(F))['battle']
     if "can't step back" not in t: same('drag', [S['E'][0]['d'] >= d0 + 10, n0 - S['A'][0]['ar'][0][1]], [True, 5])
+    for f in os.listdir(D): os.remove(os.path.join(D, f))
+def jumping():
+    k = []
+    for x in ({}, {"jump": {"n": "Fly Wing", "have": 9999}}, {"jump": {"n": "Fly Wing", "have": 20}}, {"jump": {"sp": 10}}):
+        go('set', {"hero": dict(HERO, ar=[["Fire Arrow", 9 ** 6, "fire"]]), "party": [HEALER], "new": 1}); t = go('hunt', {"mob": ROWS[1], "h": 4, "enc": 0, "stoprare": 0, "group": 1, "seed": 4, **x}); k.append(int(re.search(r'\| (\d+) kills', t)[1])); n = re.search(r'JUMPS: (\d+)', t); same('jumps counted', bool(n), bool(x))
+        if x.get('jump', {}).get('have') == 20: same('wings used up', [int(n[1]), '["Fly Wing", 20, 0]' in t], [20, True])
+    if not (k[1] > k[0] * 1.1 and k[3] > k[0]): raise AssertionError(f'jumping should be faster: {k}')
+    try: go('hunt', {"mob": ROWS[1], "h": 1, "with": ["Healer"], "jump": {"sp": 10}})
+    except ValueError: pass
+    else: raise AssertionError('jumping away from the healer should be refused')
     for f in os.listdir(D): os.remove(os.path.join(D, f))
 def support():
     A = copy.deepcopy(HEALER); A['sk']['Blessing'] = {"c": 60, "rd": 44, "v": {"STR": 9, "INT": 9, "DEX": 9}}; A['sk']['Hymn'] = {"c": 40, "rd": 100, "all": 1, "v": {"SPr%": 100}}; A['sk']['Big'] = {"c": 900, "rd": 2, "all": 1, "v": {"ATK": 99}}
@@ -134,7 +144,7 @@ def errors():
 if __name__ == '__main__':
     n = int(sys.argv[1]) if len(sys.argv) > 1 else 60
     try:
-        fixed(); special(); weather(); groups(); dragging(); support(); errors(); i = -1
+        fixed(); special(); weather(); groups(); dragging(); jumping(); support(); errors(); i = -1
         for i in range(n): chaos(i)
     except Exception as e:
         import traceback; traceback.print_exc(); print('PROBLEM', '' if 'i' not in globals() else f'in random game {i}'); sys.exit(1)

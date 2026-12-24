@@ -7,6 +7,7 @@ R = random.Random()
 FILE = os.environ.get('RPG_STATE', 'state.json')
 WHEEL = {'fire': 'earth', 'earth': 'wind', 'wind': 'water', 'water': 'fire'}
 CURVE = [(1, 100), (2.5, 60), (5, 40), (8, 20), (1e9, 20)]  # average rounds per kill -> kills per hour, straight lines between
+PACE = .85  # everybody's kills an hour, one number to make long hunts faster or slower
 STAT = ['STR', 'AGI', 'VIT', 'INT', 'DEX', 'LUK']
 STOPS = ('stun', 'freeze', 'sleep')
 WX = {}  # conditions of the day, from the state: element percents, rng = steps, strong = 1 in N, scene and danger percent
@@ -388,13 +389,13 @@ def quick_fight(P, M, res=0, dist=20, cap=60, guard=0):
 # ---------------------------------------------------------------- checks
 def curve(r):
     for (a, x), (b, y) in zip(CURVE, CURVE[1:]):
-        if r <= b: return x + (y - x) * (max(r, a) - a) / (b - a)
+        if r <= b: return PACE * (x + (y - x) * (max(r, a) - a) / (b - a))
 def group_time(r, g, m):
     """seconds for one fight and the search before it: r rounds against g monsters. Gathering costs time, long fights too"""
-    return 3600 / curve(r) + ((12 if m['grp'] >= 5 else 18) * (g - 1) + 20 * max(0, r - 8) if g > 1 else 0)
+    return 3600 / curve(r) + (((12 if m['grp'] >= 5 else 18) * (g - 1) + 20 * max(0, r - 8)) / PACE if g > 1 else 0)
 def limit(m):
     """kills an hour one place gives, for everybody together"""
-    return (240 if m['grp'] >= 5 else 200) / (2 if m['sc'] else 1)
+    return (200 if m['grp'] >= 5 else 170) / (2 if m['sc'] else 1)
 def styles(P, m, order=None, res=None, danger=0):
     """[(monsters at once, kills an hour with rests, grade, loss, fall)], the one to take first. order: None = the fastest safe one, 1 = one by one, 4 = groups of 4, 'groups' = the best group"""
     f = [u for u in P if u.get('r') != 'support']; H = len(P) > len(f); area = any(k.get('area') and k.get('manual') != 2 for u in f for k in u.get('sk', {}).values()); out = []
@@ -511,6 +512,9 @@ def upkeep(P, part=.6):
                 u['x'] = derive(u)
         if spent: h.setdefault('add', {}); h['add']['SPr'] = h['add'].get('SPr', 0) - round(spent); h['x'] = derive(h)
     return out
+def jumped(sec, rounds, sc):
+    """seconds from kill to kill when she jumps (Fly Wing, Teleport) instead of walking on: 40% of the search is saved, 60% where the monster is scarce"""
+    f = rounds * 5; return f + max(0, sec - f) * (.4 if sc else .6)
 def hunt(S, J):
     m0 = mob(J['mob']); W = [S['hero']] + [u for u in S.get('party', []) if u['n'] in J.get('with', [])]; P = [live(u) for u in W]
     me = P[0]; F = [u for u in P if u.get('r') != 'support']; H = [u for u in P if u.get('r') == 'support']
@@ -542,9 +546,13 @@ def hunt(S, J):
         for h in H: h['busy'] = 1 if stay else len(F)
         if H and len(F) > 1: print('SPREAD: ' + ', '.join(h['n'] for h in H) + (f' stays with {stay}' if stay else ' stays in the middle and goes to whoever needs help'))
     else: Gs = [P]
+    jump = dict(J['jump']) if J.get('jump') else None
+    if jump:
+        if any(any(u is me for u in q) and len(q) > 1 for q in Gs): raise ValueError('a jump takes only the hero along: jump alone or with fighters who spread out, and no supporter beside the hero')
+        jump.update(left=jump.get('have', 10 ** 9), used=0)
     ordg = J.get('group'); picks = []
     for q in Gs:
-        o = styles(q, m0, ordg, J.get('res'), J.get('danger')); picks.append(o[0][0]); g = max(g, o[0][2]) if o[0][0] > 1 else g
+        o = styles(q, m0, 1 if jump and q[0] is me else ordg, J.get('res'), J.get('danger')); picks.append(o[0][0]); g = max(g, o[0][2]) if o[0][0] > 1 else g
         if len(o) > 1 or o[0][0] > 1 or ordg == 'groups': print('STYLE ' + q[0]['n'] + ': ' + ('one by one' if o[0][0] == 1 else f'groups of {o[0][0]}') + ' | ' + ', '.join(f"{'one by one' if a == 1 else a} {b:.0f} an hour, costs {l:.0%}" for a, b, _, l, _ in sorted(o)) + (' | no group is safe' if ordg == 'groups' and o[0][0] == 1 else ''))
     if isinstance(ordg, (int, float)) and ordg > m0['grp']: print(f"No more than {m0['grp']} of this kind can be gathered here")
     res = J['res'] if 'res' in J else [0, 1 / 3, .5, .5][max(g, 2 if J.get('danger') else 0)]
@@ -596,6 +604,10 @@ def hunt(S, J):
                 if grade(q, s, x)[0] >= (2 if not H else 3): walk.append(s['n']); c['t'] += 300; continue
                 size = 1; M = [s] + [copy.deepcopy(m) for _ in range(x)]
             for u in q: u['took'] = 0
+            hop = jump and c['P'][0] is me and jump['left'] > 0 and (not jump.get('sp') or me['sp'] >= jump['sp'] + min([2 * k['c'] for k in me.get('sk', {}).values() if 'p' in k and not k.get('manual')] or [0]))  # two attack skills stay possible
+            if hop:
+                jump['left'] -= 1; jump['used'] += 1; me['sp'] -= jump.get('sp', 0)
+                if m0.get('wild') and len(M) == 1 and not M[0].get('strong') and chance(5): M = gang(m0, 2); size = 2  # lands between two
             h0 = [u['hp'] for u in fs]; b = quick_fight(q, M, res, 20, guard=.25); c['k'] += len(b.killed)
             for u in fs: low[u['n']] = min(low[u['n']], u['hp'] / u['x']['mhp'])
             rare = None
@@ -609,7 +621,7 @@ def hunt(S, J):
                     used += weight(n, J.get('w', {})) / (N if J.get('split', 1) else 1)
                     if (p <= .5 or n.endswith(' Card')) and n not in had: rare = n; had.add(n)
             bad = [u for u, h in zip(fs, h0) if h - u['hp'] > u['x']['mhp'] / 3 and u['hp'] < u['x']['mhp'] / 3]
-            sec = 3600 * size / kph; idle = max(0, sec / 5 - b.n); c['t'] += max(sec, b.n * 5)
+            sec = 3600 * size / kph; sec = jumped(sec, b.n, m0['sc']) if hop else sec; idle = max(0, sec / 5 - b.n); c['t'] += max(sec, b.n * 5)
             if not b.over(): brk = f"{', '.join(u['n'] for u in fs if u['hp'] < u['x']['mhp'] * .25)} got away from a fight at a quarter of the HP"; break
             if any(u['hp'] <= 0 for u in fs): brk = 'SOMEBODY FELL: ' + ', '.join(u['n'] for u in fs if u['hp'] <= 0); break
             recover(c, idle, 1)
@@ -645,6 +657,7 @@ def hunt(S, J):
     S['hero']['pts'] = S['hero'].get('pts', 0) + G[me['n']]['pt']; S['hero']['skp'] = S['hero'].get('skp', 0) + G[me['n']]['sk']
     tm = f"{int(hrs)} h {int(hrs * 60 % 60)} min"; kills = sum(K.values())
     print(f"STOP: {stop} after {tm} | {kills} kills, {kills / max(.01, hrs):.0f} an hour | {mode}{'' if max(picks) == 1 else ', groups of ' + '/'.join(map(str, picks))}, SP kept {res:.0%} | rests {rest / 60:.0f} min | Spark x{sparks} | lowest HP " + ', '.join(f"{a} {v:.0%}" for a, v in low.items()))
+    if jump: print(f"JUMPS: {jump['used']}" + (f", {jump['left']} left" if 'have' in jump else ''))
     if ev: print('EVENTS: ' + '; '.join(ev))
     if walk: print('WALKED ROUND (too strong): ' + ', '.join(walk))
     if n > 1: print('ALL LOOT: ' + ', '.join(f'{k} {v}' for k, v in D.items()))
@@ -658,7 +671,7 @@ def hunt(S, J):
         bars=[['Base EXP', int(me['exp']), 200 * me['lv'] ** 2, 'amber', int(G[me['n']]['b'])], ['Job EXP', int(me['jexp']), 150 * me['jlv'] ** 2, 'blue', int(G[me['n']]['j'])]],
         kills=[[k, v] + (['strong one'] if k != m0['kind'] else []) for k, v in K.items()],
         drops=[['[!' + slots(k) + ']' if k in rr else slots(k), v, up(k), None] + ([pr[k]] if k in pr else []) for k, v in dr],
-        res=[['HP', a[2], int(me['hp']), me['x']['mhp']], ['SP', a[3], int(me['sp']), me['x']['msp']]] + ars + [[q['n'] + ('' if q['who'] == me['n'] else f" ({q['who']})"), q['have'], q['left']] for q in pots],
+        res=[['HP', a[2], int(me['hp']), me['x']['mhp']], ['SP', a[3], int(me['sp']), me['x']['msp']]] + ars + ([[jump.get('n', 'Fly Wing'), jump['have'], jump['left']]] if jump and 'have' in jump else []) + [[q['n'] + ('' if q['who'] == me['n'] else f" ({q['who']})"), q['have'], q['left']] for q in pots],
         party=[[u['n'], [b0[u['n']][2], int(u['hp']), u['x']['mhp']], f"Base Lv {b0[u['n']][0]}" + (f" → {u['lv']}" if u['lv'] != b0[u['n']][0] else '') + f", Job Lv {b0[u['n']][1]}" + (f" → {u['jlv']}" if u['jlv'] != b0[u['n']][1] else ''), ''] for u in P[1:]],
         stop=stop, n=[])) + ')')
     print(f"HERO now: Base Lv {me['lv']} EXP {int(me['exp']):,} / {200 * me['lv'] ** 2:,}, Job Lv {me['jlv']} EXP {int(me['jexp']):,} / {150 * me['jlv'] ** 2:,}, new stat points {G[me['n']]['pt']}, new skill points {G[me['n']]['sk']}")
