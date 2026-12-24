@@ -11,24 +11,26 @@ const ic=(n,c)=>{const p=String(n).split(':');return '<i class="ti ti-'+E(p[0])+
 const C=[['t','To do','list-check:amber'],['m','Mysteries','zoom-question:purple'],['p','Promises','heart-handshake:pink'],['w','People','users:blue'],['l','Places','map-pin:teal'],['s','Story','book:brown'],['n','My notes','pencil:gray']].concat(D.x||[]).filter(c=>(D[c[0]]||[]).length);
 const NOW=+D.day||0,SN=D.soon==null?3:D.soon,PG=D.pg||12,A=[];
 C.forEach(c=>(D[c[0]]||[]).forEach(r=>A.push({c:c[0],t:r[0],d:+r[1]||0,x:[].concat(r[2]||[]),g:r[3]||'',i:r[4]||c[2]})));
+if(A.some(x=>x.d==-2))C.push(['_h','Finished','archive:green']);
+const H=()=>F=='_h';
 let F=C.length?C[0][0]:'',Q='',op=null,more={},fold={};
 const live=x=>x.d>=0;
-const tag=x=>x.d==-2?'<span class="tg g">answered</span>':x.c=='m'&&x.d!=-1&&x.x.length?'<span class="tg">'+x.x.length+(x.x.length==1?' clue':' clues')+'</span>':x.d>0?(k=>'<span class="tg'+(k<=SN?' s':'')+'">'+(k<0?'late':k==0?'today':k==1?'tomorrow':'day '+x.d+', in '+k+' days')+'</span>')(x.d-NOW):'';
-const row=i=>{const x=A[i],o=op===i;return '<div class="rw"><button class="tt" data-t="'+i+'" aria-expanded="'+o+'">'+ic(x.i)+'<span class="n">'+E(x.t)+'</span>'+tag(x)+ic('chevron-'+(o?'up':'down'),'cv')+'</button>'+(o?'<div class="dd">'+(x.x.length>1?'<ul>'+x.x.map(l=>'<li>'+E(l)+'</li>').join('')+'</ul>':E(x.x[0]||''))+'<div class="ac"><button class="b" data-a="ask" data-i="'+i+'">'+ic('message-circle:blue')+'Tell me more ↗</button>'+(x.c!='s'&&x.d!=-2?'<button class="b" data-a="'+(x.d==-1?'back':'off')+'" data-i="'+i+'">'+ic((x.d==-1?'arrow-back-up':'clock-pause')+':gray')+(x.d==-1?'Bring back ↗':'Set aside ↗')+'</button>':'')+'</div></div>':'')+'</div>'};
+const tag=x=>x.d==-2?'<span class="tg g">'+(x.c=='m'?'answered':'done')+'</span>':x.c=='m'&&x.d!=-1&&x.x.length?'<span class="tg">'+x.x.length+(x.x.length==1?' clue':' clues')+'</span>':x.d>0?(k=>'<span class="tg'+(k<=SN?' s':'')+'">'+(k<0?'late':k==0?'today':k==1?'tomorrow':'day '+x.d+', in '+k+' days')+'</span>')(x.d-NOW):'';
+const row=i=>{const x=A[i],o=op===i;return '<div class="rw"><button class="tt" data-t="'+i+'" aria-expanded="'+o+'">'+ic(x.i)+'<span class="n">'+E(x.t)+'</span>'+tag(x)+ic('chevron-'+(o?'up':'down'),'cv')+'</button>'+(o?'<div class="dd">'+(x.x.length>1?'<ul>'+x.x.map(l=>'<li>'+E(l)+'</li>').join('')+'</ul>':E(x.x[0]||''))+'<div class="ac"><button class="b" data-a="ask" data-i="'+i+'">'+ic('message-circle:blue')+'Tell me more ↗</button>'+((x.c=='t'||x.c=='p')&&x.d!=-2?'<button class="b" data-a="done" data-i="'+i+'">'+ic('check:green')+'Finished ↗</button>':'')+(x.c!='s'&&(x.d!=-2||x.c!='m')?'<button class="b" data-a="'+(x.d<0?'back':'off')+'" data-i="'+i+'">'+ic((x.d<0?'arrow-back-up':'clock-pause')+':gray')+(x.d<0?'Bring back ↗':'Set aside ↗')+'</button>':'')+'</div></div>':'')+'</div>'};
 el.innerHTML='<div class="top">'+E(D.h||'Journal · day '+NOW)+'</div><input type="text" id="jnq" placeholder="Search the journal" aria-label="Search the journal"><div class="fb"></div><div class="ls"></div><div class="nt"><input type="text" id="jnn" placeholder="Write a note for yourself" aria-label="Write a note for yourself"><button class="b" data-a="note">Save note ↗</button></div><div class="er" aria-live="polite" aria-atomic="true"></div>';
 const q=el.querySelector('#jnq'),nn=el.querySelector('#jnn'),B=el.querySelector('.fb'),L=el.querySelector('.ls'),R=el.querySelector('.er');
-function draw(){B.innerHTML=C.map(c=>'<button class="b" data-f="'+c[0]+'" aria-pressed="'+(!Q&&F==c[0])+'">'+ic(c[2])+E(c[1])+' '+A.filter(x=>x.c==c[0]&&live(x)).length+'</button>').join('');
-const all=A.map((x,i)=>i).filter(i=>Q?(A[i].t+' '+A[i].x.join(' ')+' '+A[i].g).toLowerCase().indexOf(Q)>=0:A[i].c==F);let on=Q?all:all.filter(i=>live(A[i]));
-if(!Q&&F!='s')on=on.map((i,k)=>[i,k]).sort((a,b)=>(A[a[0]].d||1e9)-(A[b[0]].d||1e9)||a[1]-b[1]).map(p=>p[0]);
-if(!Q){const gs=[];on.forEach(i=>{if(gs.indexOf(A[i].g)<0)gs.push(A[i].g)});on=gs.reduce((a,g)=>a.concat(on.filter(i=>A[i].g==g)),[])}
-const key=Q?'?':F,n=more[key]?on.length:PG;let h='',lg='';on.slice(0,n).forEach(i=>{const g=Q?(C.find(c=>c[0]==A[i].c)||[])[1]:A[i].g;if(g!=lg){lg=g;if(g)h+='<div class="gr">'+E(g)+'</div>'}h+=row(i)});
+function draw(){B.innerHTML=C.map(c=>'<button class="b" data-f="'+c[0]+'" aria-pressed="'+(!Q&&F==c[0])+'">'+ic(c[2])+E(c[1])+' '+A.filter(x=>c[0]=='_h'?x.d==-2:x.c==c[0]&&live(x)).length+'</button>').join('');
+const all=A.map((x,i)=>i).filter(i=>Q?(A[i].t+' '+A[i].x.join(' ')+' '+A[i].g).toLowerCase().indexOf(Q)>=0:H()?A[i].d==-2:A[i].c==F);let on=Q||H()?all:all.filter(i=>live(A[i]));
+if(!Q&&F!='s'&&!H())on=on.map((i,k)=>[i,k]).sort((a,b)=>(A[a[0]].d||1e9)-(A[b[0]].d||1e9)||a[1]-b[1]).map(p=>p[0]);
+if(!Q&&!H()){const gs=[];on.forEach(i=>{if(gs.indexOf(A[i].g)<0)gs.push(A[i].g)});on=gs.reduce((a,g)=>a.concat(on.filter(i=>A[i].g==g)),[])}
+const key=Q?'?':F,n=more[key]?on.length:PG;let h='',lg='';on.slice(0,n).forEach(i=>{const g=Q||H()?(C.find(c=>c[0]==A[i].c)||[])[1]:A[i].g;if(g!=lg){lg=g;if(g)h+='<div class="gr">'+E(g)+'</div>'}h+=row(i)});
 if(on.length>n)h+='<div style="margin-top:6px"><button class="b" data-m="1">Show all '+on.length+'</button></div>';
-if(!Q)[[-2,'Answered and done'],[-1,'Set aside']].forEach(z=>{const f=all.filter(i=>A[i].d==z[0]);if(!f.length)return;const o=fold[F+z[0]];h+='<div class="rw"><button class="tt" data-z="'+z[0]+'" aria-expanded="'+!!o+'"><span class="n" style="color:var(--text-secondary)">'+z[1]+' ('+f.length+')</span>'+ic('chevron-'+(o?'up':'down'),'cv')+'</button></div>'+(o?f.map(row).join(''):'')});
+if(!Q&&!H())[[-1,'Set aside']].forEach(z=>{const f=all.filter(i=>A[i].d==z[0]);if(!f.length)return;const o=fold[F+z[0]];h+='<div class="rw"><button class="tt" data-z="'+z[0]+'" aria-expanded="'+!!o+'"><span class="n" style="color:var(--text-secondary)">'+z[1]+' ('+f.length+')</span>'+ic('chevron-'+(o?'up':'down'),'cv')+'</button></div>'+(o?f.map(row).join(''):'')});
 L.innerHTML=h||'<div class="em">'+(Q?'Nothing found':'Nothing here yet')+'</div>'}
 q.oninput=()=>{Q=q.value.trim().toLowerCase();op=null;draw()};nn.oninput=()=>{R.textContent=''};
 const note=()=>{const v=nn.value.trim();if(!v){R.textContent='Write something first';return}sendPrompt('[Journal note: '+v+']')};nn.onkeydown=e=>{if(e.key=='Enter'){e.preventDefault();note()}};
 el.onclick=e=>{const b=e.target.closest('button');if(!b)return;const t=b.dataset;let k='';
-if(t.a=='note')return note();if(t.a)return sendPrompt({ask:'[Journal: what do I know about "',off:'[Journal: set aside "',back:'[Journal: bring back "'}[t.a]+A[+t.i].t+'"'+(t.a=='ask'?'?]':']'));
+if(t.a=='note')return note();if(t.a)return sendPrompt({ask:'[Journal: what do I know about "',done:'[Journal: finished "',off:'[Journal: set aside "',back:'[Journal: bring back "'}[t.a]+A[+t.i].t+'"'+(t.a=='ask'?'?]':']'));
 if(t.f){F=t.f;Q='';q.value='';op=null;k='[data-f="'+F+'"]'}else if(t.m){more[Q?'?':F]=1}else if(t.z){fold[F+t.z]=!fold[F+t.z];k='[data-z="'+t.z+'"]'}else if(t.t){op=op===+t.t?null:+t.t;k='[data-t="'+t.t+'"]'}
 draw();const y=k&&el.querySelector(k);if(y&&!e.detail)y.focus()};
 draw()};
