@@ -110,7 +110,7 @@ BG({h:'Bag',gm:500,wt:[120,2000],ah:120,r:[['Arrow',600,.1,'plain','a'],['Red Po
 ```js wiki.js
 WK({h:'Bestiary',lv:15,kc:{Wolf:15},met:{Wolf:{lv:25,el:'earth',sz:'medium',rc:'brute',pl:'north road',w:'Hunts in packs.'},'Lamp Eater':{lv:12,el:'wind',sz:'small',rc:'insect',pl:'old mine',w:'Not from the game.'}},nt:{Wolf:'Not alone again.'},b:[['Elements',['Water beats fire, fire beats earth, earth beats wind, wind beats water.']]]});
 ```
-**Menu.** Entry: `[label, small text, the order it sends, right text, blocked because, icon]`.
+**Menu.** Entry: `[label, small text, the order it sends, right text, blocked because, icon, details]`. `details` (optional): a longer text that opens on a tap, with the order button inside (its word: `b`). Section: `[title, entries, note]`. With more than 11 entries in two or more sections every section becomes a tab by itself; `tabs:1` or `tabs:0` decides, `tab:1` opens the second one. A blocked entry shows its small text and the reason.
 ```js menu.js
 MN({h:'Travel desk',s:[['Services',[['Open storage','one use','I open my storage.','10z','','package'],['Warp to the capital','','I pay 800z for the warp to the capital.','800z','Not enough money','map-pin']]]]});
 ```
