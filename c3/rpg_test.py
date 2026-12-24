@@ -220,6 +220,15 @@ def casting():
     e['cast'] = dict(n='Fire', t='Mage', left=1, of=1, ns=1); b.strike(u, e, 100, k={'sure': 1}); same('a boss goes on', 'cast' in e, True)
     go('set', {"hero": dict(M, hp=9999, sp=9999, rng=99), "party": [], "new": 1}); go('fight', {"mobs": [dict(row=ROWS[1], hp=300)], "d": 60}); t = go('round', {"act": {"Hero" if 0 else "Mage": "Bolt>Snake"}}); same('shown', 'casting Bolt' in t, True); go('round', {"n": 5}); go('hunt', {"mob": ROWS[1], "h": 2, "enc": 0}) if 'battle' not in json.load(open(F)) else go('end')
     for f in os.listdir(D): os.remove(os.path.join(D, f))
+def items():
+    """quick items that last some rounds, and a helper who takes no EXP"""
+    b = rpg.Battle([rpg.live(HERO)], [rpg.mob(ROWS[1])], dist=60); u = b.A[0]; a, h = u['x']['atk'], u['x']['hpr']; b.round({'Hero': 'wait'}, {'Hero': {"n": "Tonic", "v": {"ATK": 20, "Regen%": 2}, "wel": "holy", "rd": 3}}); same('works', [u['x']['atk'] - a, u['x']['hpr'] - h, u['x']['wel'], u['buffs'][-1]['left']], [20, u['x']['mhp'] * 2 // 100, 'holy', 2])
+    for _ in range(2): b.round({'Hero': 'wait'})
+    same('over', [u['x']['atk'], u['x']['wel']], [a, None]); u['spark']['on'] = 3; b.round({'Hero': 'wait'}, {'Hero': {"n": "Tonic", "v": {"ATK": 20, "Regen%": 2}, "rd": 10}}); same('boosted', [u['buffs'][-1]['v'], u['buffs'][-1]['left']], [{"ATK": 20, "Regen%": 3}, 18])
+    out = []
+    for g in ([], [dict(copy.deepcopy(KNIGHT), n='Shade', guest=1, hold=1)]): go('set', {"hero": HERO, "party": g, "new": 1}); go('fight', {"mobs": [dict(row=ROWS[0], hp=1)], "with": [u['n'] for u in g]}); go('round', {"n": 9}); out.append(json.load(open(F))['hero']['exp'])
+    same('a helper takes no EXP', out[0], out[1])
+    for f in os.listdir(D): os.remove(os.path.join(D, f))
 def errors():
     go('set', {"hero": HERO, "party": [HEALER], "new": 1}); before = open(F).read()
     for c, o in (('hunt', {"mob": "| Snake | 18 |"}), ('hunt', {"mob": ROWS[1], "with": ["Nobody"]}), ('round', {}), ('set', {"party": [{"n": "X"}]})):
@@ -231,7 +240,7 @@ def errors():
 if __name__ == '__main__':
     n = int(sys.argv[1]) if len(sys.argv) > 1 else 60
     try:
-        fixed(); special(); forms(); falcon(); weather(); groups(); dragging(); jumping(); support(); helpers(); traps(); casting(); errors(); i = -1
+        fixed(); special(); forms(); falcon(); weather(); groups(); dragging(); jumping(); support(); helpers(); traps(); casting(); items(); errors(); i = -1
         for i in range(n): chaos(i)
     except Exception as e:
         import traceback; traceback.print_exc(); print('PROBLEM', '' if 'i' not in globals() else f'in random game {i}'); sys.exit(1)

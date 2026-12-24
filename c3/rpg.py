@@ -526,6 +526,8 @@ class Battle:
                 if q.get('hp'): v = int(q['hp'] * (100 + 2 * u['x']['s']['VIT']) / 100); v = boost(v, s.sparkb(u)); u['hp'] = min(u['x']['mhp'], u['hp'] + v); s.log is None or s.say(f"{u['n']} uses {q['n']} +{v} HP")
                 if q.get('sp'): v = int(q['sp'] * (100 + u['x']['s']['INT']) / 100); v = boost(v, s.sparkb(u)); u['sp'] = min(u['x']['msp'], u['sp'] + v); s.log is None or s.say(f"{u['n']} uses {q['n']} +{v} SP")
                 for c in q.get('cure', []): u['ail'].pop(c, None)
+                if q.get('v') or q.get('wel'):  # a potion, scroll or candy that works for `rd` rounds; a boost makes it last longer and give more HP and SP back
+                    b = s.sparkb(u); u['buffs'] = [w for w in u['buffs'] if w['n'] != q['n']] + [dict(n=q['n'], v={x: boost(v, b) if x in ('Regen%', 'HPr', 'SPr') else v for x, v in q.get('v', {}).items()}, left=boost(q.get('rd', 1), b), **({'wel': q['wel']} if q.get('wel') else {}))]; u['x'] = derive(u); s.log is None or s.say(f"{u['n']} uses {q['n']}")
                 if q.get('more'): drink(u, dict(q, h=q.get('h', 2) * (100 + s.sparkb(u)) / 100)); s.log is None or s.say(f"{u['n']} drinks {q['n']}")
         for u in sorted(s.up(s.A) + s.up(s.E), key=lambda x: (-x['x']['agi'], not x['ally'])):
             if u['hp'] <= 0: continue
@@ -967,7 +969,7 @@ def view(b):
     for e in b.E:
         t = e['x']; print(f"{e['n']}: HP {int(e['hp'])}/{t['mhp']} {x(e)}" + (f", {e['d']} steps" if e['hp'] > 0 else ', dead') + ' | widget ' + json.dumps([e['n'], f"{e['el']} · {e['size']} · {e['race']}", [int(e['hp']), t['mhp']], None, 'dead' if e['hp'] <= 0 else ', '.join(list(e['ail']) + ['casting'] * bool(e.get('cast'))), f"Lv {e['lv']}", [['Cast', e['cast']['of'] - e['cast']['left'] + 1, e['cast']['of'], 'purple']] if e.get('cast') else [], e['d'], dict(d=[t['hd'], t['sd']], md=[t['hm'], t['sm']], el=e['el'], f=t['flee'])], ensure_ascii=False))
 def finish(S, b, J):
-    P = b.A; sh = party_share(P)
+    P = [u for u in b.A if not u.get('guest')]; sh = party_share(P)  # guest: a called helper, takes no EXP and is gone after the fight
     for z in b.traps: next(w for w in P if w['n'] == z['by'])['tr'] += 1
     D = {}; G = {u['n']: dict(b=0, j=0, pt=0, sk=0) for u in P}
     for e in b.killed:
