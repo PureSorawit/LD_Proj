@@ -60,6 +60,7 @@ PT({h:'Spend points',sp:10,stats:[['STR',1,99,'carry weight'],['AGI',11,99,'dodg
 ```js record.js
 RC({name:'Hero',cls:'Archer',rank:11,jlv:5,sub:'Harbor town',money:1411,hp:[124,124],mp:[32,32],wt:[427,2030],bars:[['Base EXP',12450,24200,'amber']],stats:[['STR',1],['AGI',11],['VIT',1],['INT',1],['DEX',20],['LUK',10]],rows:[['Combat',[['{i:sword:red} ATK','57'],['{i:target:blue} Hit','211']]]],sk:[['Archer',[['Double Shot','1/10','SP 12','Two arrows, each 100%.',null,'arrows-right:blue']]]],gear:[['Weapon','Bow','ATK 30',[],0,'bow:brown']],bag:[['Item',[['Red Potion',3,7,'heals 45 HP']]]],party:[['Friend','Fighter',[288,288],[46,46],'fine','Lv 18']],quests:[['Ten shells','The button maker',[4,10],'45z','']],n:['No points to spend']});
 ```
+**Money.** Sums in `z` get a small gold coin (Tabler `circle-letter-z`, #C98A12) in every window by themselves: prices, the purse, totals. Not in long texts and not on percent buttons.
 **Plus and minus** (trade, bag, points, crafting): a tap moves one step, Shift makes bigger steps, Ctrl or Cmd jumps to all or none. In trade and bag, holding the button speeds up.
 **Skill tree.** Group: `[name, icon, skills]`. Skill: `{n:name, l:level, m:max (0 = no limit), k:'active', t:text or levels, i:icon, need:[[skill, level]], cap:text at the top level, buy:0 for skills that cost no points, pr:'practice 2/10', how:note}`. `kp`: unspent points; leave it out to only look. Put a skill next to the one it needs: a line joins them.
 ```js tree.js
