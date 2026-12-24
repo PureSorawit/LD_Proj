@@ -65,13 +65,14 @@ def chaos(i):
     if v: m['mv'] = v
     o = {"mob": m, "with": w, "h": r.choice([.5, 2, 8]), "days": r.choice([1, 1, 3]), "force": r.randint(0, 1), "danger": r.randint(0, 1), "seed": i}
     if r.random() < .4: o['mode'] = r.choice(['spread', 'together'])
+    if r.random() < .6: o['group'] = r.choice([1, 2, 5, 'groups'])
     if r.random() < .3: o['ar'] = ['Arrow']
     if r.random() < .2: o['wt'] = [1500, 2030]
     if r.random() < .2: o['share'] = 0
     if r.random() < .3: o['pot'] = {"n": "Speed Potion", "have": r.randint(0, 6), "more": 20, "h": 2}
     go('set', {"hero": H, "party": [A, K], "wx": r.choice([{}, {"fire": -10, "wind": 10}, {"rng": -5}, {"strong": 200, "scene": 15, "danger": 5}])}); t = go('hunt', o); S = json.load(open(F))
     q = re.search(r'\| (\d+) kills, (\d+) an hour', t)
-    if q and int(q[1]) > 30 and int(q[2]) > 215: raise AssertionError('too many kills: ' + t[:300])
+    if q and int(q[1]) > 30 and int(q[2]) > 320: raise AssertionError('too many kills: ' + t[:300])
     if 'HR(' in t: json.loads(re.search(r'HR\((.*)\)\n', t)[1])
     for u in [S['hero']] + S['party']:
         x = rpg.derive(u)
@@ -92,6 +93,18 @@ def weather():
     same('rain, fire', round(hit({"fire": -10}, 'fire') / hit({}, 'fire'), 3), .9); same('rain, wind', round(hit({"wind": 10}, 'wind') / hit({}, 'wind'), 3), 1.1); same('rain, plain arrow', hit({"fire": -10}, ''), hit({}, ''))
     a, c = b({}).A[0]['rng'], b({"rng": -5}).A[0]['rng']; same('fog', c, max(10, a - 5)); same('no conditions left', b({}).A[0]['rng'], a)
     for f in os.listdir(D): os.remove(os.path.join(D, f))
+def groups():
+    m = rpg.mob(ROWS[1]); same('habit', [rpg.mob(ROWS[i])['grp'] for i in (1, 2, 3, 4, 6)] + [rpg.mob({"row": ROWS[1], "grp": 6})['grp'], rpg.habit('passive, others of its kind help it')], [3, 4, 1, 1, 1, 6, 6])
+    same('gathered', max(e['d'] for e in rpg.gang(m, 6)) - min(e['d'] for e in rpg.gang(m, 6)) <= 3, True); same('limit', [rpg.limit(rpg.mob({"row": ROWS[1], "grp": g, "sc": c})) for g, c in ((3, 0), (6, 0), (6, 1))], [200, 300, 150])
+    H = copy.deepcopy(HERO); H.update(lv=40, st=[1, 40, 1, 1, 70, 13], watk=120, hdef=112); H['add'].update(HP=900); H['sk']['Arrow Shower'].update(p=250, area=5); H['ar'][0][1] = 20000; x = {"row": ROWS[1], "grp": 6}
+    b = rpg.Battle([rpg.live(H)], rpg.gang(rpg.mob(x), 4)); u = b.A[0]; same('area skill for a group', b.wide(u, b.E, b.E[0], None)[0], 'Arrow Shower'); same('five arrows are needed', (u.update(ar=[['Arrow', 4, '']]), b.wide(u, b.E, b.E[0], None))[1], None)
+    k = []
+    for g in (1, None, 3):
+        go('set', {"hero": H, "party": [], "new": 1}); t = go('hunt', {"mob": x, "h": 4, "enc": 0, "stoprare": 0, "seed": 5, **({"group": g} if g else {})}); k.append(int(re.search(r'\| (\d+) kills', t)[1])); same(f'style {g}', 'groups of' in t, g != 1)
+    if not k[0] * 1.05 < k[1] < k[0] * 3.1: raise AssertionError(f'groups against one by one: {k}')
+    go('set', {"hero": H, "party": [], "new": 1}); same('goal in groups', '| 50 kills' in go('hunt', {"mob": x, "h": 4, "enc": 0, "stoprare": 0, "group": 4, "goal": 50, "strong": 10 ** 9}), True)
+    b = rpg.quick_fight([rpg.live(H), rpg.live(KNIGHT)], rpg.gang(rpg.mob(ROWS[2]), 3), cap=0); same('who holds the group', {e['t'] for e in b.E}, {'Knight'})
+    for f in os.listdir(D): os.remove(os.path.join(D, f))
 def errors():
     go('set', {"hero": HERO, "party": [HEALER], "new": 1}); before = open(F).read()
     for c, o in (('hunt', {"mob": "| Snake | 18 |"}), ('hunt', {"mob": ROWS[1], "with": ["Nobody"]}), ('round', {}), ('set', {"party": [{"n": "X"}]})):
@@ -103,7 +116,7 @@ def errors():
 if __name__ == '__main__':
     n = int(sys.argv[1]) if len(sys.argv) > 1 else 60
     try:
-        fixed(); special(); weather(); errors(); i = -1
+        fixed(); special(); weather(); groups(); errors(); i = -1
         for i in range(n): chaos(i)
     except Exception as e:
         import traceback; traceback.print_exc(); print('PROBLEM', '' if 'i' not in globals() else f'in random game {i}'); sys.exit(1)

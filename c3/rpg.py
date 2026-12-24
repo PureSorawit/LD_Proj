@@ -77,11 +77,21 @@ def mob(m, name=None):
     u = dict(n=name or kind, kind=kind, lv=L, hp=int(num(c[2])), el=el, size=size, race=race, exp=e, mini=bool(mini), boss=bool(m.get('boss')),
              still=still, wild='aggressive' in b, step=0 if still else 5 if 'slow walker' in b else 20 if 'fast' in b else 10, rng=rng,
              drops=parse_drops(c[9]) + parse_drops(m.get('x', '')), mv=[m['mv']] if isinstance(m.get('mv'), dict) else m.get('mv', []),
-             k=m.get('k', 0), ail={}, buffs=[], ally=0, sc=m.get('sc', 0), hurt=0, cn=m.get('cn') or kind + ' Card', atk0=int(num(c[3])))
+             k=m.get('k', 0), ail={}, buffs=[], ally=0, grp=1 if still or mini or m.get('boss') else m.get('grp') or habit(b), sc=m.get('sc', 0), hurt=0, cn=m.get('cn') or kind + ' Card', atk0=int(num(c[3])))
     ag = int(num(c[5])); dx = math.ceil(L / 2)
     u['x'] = dict(mhp=u['hp'], msp=0, atk=u['atk0'], matk=u['atk0'], hd=df[0], sd=df[1] if len(df) > 1 else 0, hm=L // 2, sm=L // 4, hit=175 + L + dx, flee=100 + L + ag,
                   crit=0, aps=1 + ag // 30, more=0, agi=ag, el=el, L=L, s=dict(zip(STAT, [0, ag, 0, 0, dx, 0])))
     return u
+
+def habit(b):
+    """the biggest group one can gather of this kind, from its behavior text; `grp` in the monster goes first"""
+    return 6 if re.search(r'of its kind help|pack|camp|in lines', b) else 4 if 'aggressive' in b else 3
+def gang(m, n):
+    """n monsters of one kind, gathered: they come close together"""
+    L = [copy.deepcopy(m) for _ in range(n)]
+    if n > 1:
+        for i, e in enumerate(L): e['d'] = 20 + i % 3
+    return L
 
 def parse_drops(t):
     o = []
@@ -101,7 +111,7 @@ def stronger(m, kind=None):
 # ---------------------------------------------------------------- one battle, round by round
 class Battle:
     def __init__(s, allies, mobs, dist=None, res=0, log=False, arrows=None, near=1):
-        s.A = allies; s.E = mobs; s.res = res; s.log = [] if log else None; s.n = 0; s.near = near; s.killed = []; s.heals = 0; s.used = []
+        s.A = allies; s.E = mobs; s.res = res; s.log = [] if log else None; s.n = 0; s.near = near; s.killed = []; s.heals = 0; s.used = []; s.wide_ok = 0
         for i, e in enumerate(s.E):
             if 'd' not in e: e['d'] = (dist if dist is not None else 20) + (0 if e.get('fixd') else 5 * i)
     def say(s, t):
@@ -225,6 +235,20 @@ class Battle:
             v = max(1, s.raw(u, e, k['p'], a, k.get('el'), k.get('mag', 0))) * k.get('n', 1) + nor * (1 - 1 / u['x']['aps'])
             if v > top * 1.02: top = v; r = n
         return r
+    def wide(s, u, L, e, k):
+        """the area skill that takes more HP from the whole group than the best move against one, or None"""
+        if 'silence' in u['ail']: return None
+        a = s.arrow(u, 1) if u.get('bow') else None; q = u.get('sk', {}).get(k) or {}
+        top = 1.1 * min(e['hp'], max(1, s.raw(u, e, q.get('p', 100), a, q.get('el'), q.get('mag', 0))) * q.get('n', 1)); r = None
+        for n, k in u.get('sk', {}).items():
+            if not k.get('area') or 'p' not in k or k.get('manual') == 2 or u['sp'] - s.cost(u, k) < (0 if u['hp'] < u['x']['mhp'] / 2 else u.get('keep', s.res)) * u['x']['msp']: continue
+            a = s.arrow(u, k.get('ar', k.get('n', 1))) if u.get('bow') else None
+            if u.get('bow') and not a: continue
+            for t in L:
+                if t['d'] > max(u['rng'], k.get('rng', 0)): continue
+                v = sum(min(x['hp'], max(1, s.raw(u, x, k['p'], a, k.get('el'), k.get('mag', 0))) * k.get('n', 1)) for x in L if abs(x['d'] - t['d']) <= k['area'])
+                if v > top: top = v; r = n, t
+        return r
     def auto(s, u):
         if u.get('r') == 'support':
             for n, k in u.get('sk', {}).items():
@@ -233,7 +257,10 @@ class Battle:
                     if w: s.heal(u, min(w, key=lambda x: x['hp'] / x['x']['mhp']), k); return
             return
         L = s.up(s.E)
-        if L: e = min(L, key=lambda x: (x['d'] > u['rng'], x['hp'] if x['d'] <= u['rng'] else x['d'])); s.attack(u, e, s.best(u, e))
+        if L:
+            e = min(L, key=lambda x: (x['d'] > u['rng'], x['hp'] if x['d'] <= u['rng'] else x['d'])); k = s.best(u, e); w = s.wide(u, L, e, k) if s.wide_ok and len(L) > 1 else None
+            if w: s.attack(u, w[1], w[0])
+            else: s.attack(u, e, k)
     def order(s, u, o):
         """'Skill>A', 'shoot>A', 'wait', 'back 10', 'Heal>Name'"""
         name, _, t = o.partition('>'); name = name.strip(); t = t.strip()
@@ -330,7 +357,11 @@ def tick(u, n):
             u[k]['left'] = max(0, u[k].get('left', 0) - n / 12)
 
 def quick_fight(P, M, res=0, dist=20, cap=60, guard=0):
-    b = Battle(P, M, dist, res)
+    b = Battle(P, M, dist, res); b.wide_ok = len(M) > 1
+    if b.wide_ok:  # party roles: whoever fights close holds the group, the others shoot
+        f = [u for u in P if u.get('r') != 'support' and u['hp'] > 0]; h = next((u for u in f if u.get('hold')), None) or (max([u for u in f if not u.get('bow')] or [None], key=lambda u: u['x']['mhp'] if u else 0) if len(f) > 1 else None)
+        for e in M:
+            if h: e['t'] = h['n']
     while not b.over() and b.n < cap and not (guard and any(u['hp'] < u['x']['mhp'] * guard for u in P if u.get('r') != 'support')): b.round()
     return b
 
@@ -338,27 +369,52 @@ def quick_fight(P, M, res=0, dist=20, cap=60, guard=0):
 def curve(r):
     for (a, x), (b, y) in zip(CURVE, CURVE[1:]):
         if r <= b: return x + (y - x) * (max(r, a) - a) / (b - a)
-def pace(P, m, res, sc, n=120):
+def group_time(r, g, m):
+    """seconds for one fight and the search before it: r rounds against g monsters. Gathering costs time, long fights too"""
+    return 3600 / curve(r) + ((12 if m['grp'] >= 5 else 18) * (g - 1) + 20 * max(0, r - 8) if g > 1 else 0)
+def limit(m):
+    """kills an hour one place gives, for everybody together"""
+    return (300 if m['grp'] >= 5 else 200) / (2 if m['sc'] else 1)
+def styles(P, m, order=None, res=None, danger=0):
+    """[(monsters at once, kills an hour with rests, grade, loss, fall)], the one to take first. order: None = the fastest safe one, 1 = one by one, 4 = groups of 4, 'groups' = the best group"""
+    f = [u for u in P if u.get('r') != 'support']; H = len(P) > len(f); area = any(k.get('area') and k.get('manual') != 2 for u in f for k in u.get('sk', {}).values()); out = []
+    top = m['grp']; L = [min(top, max(1, int(order)))] if isinstance(order, (int, float)) else [1] if top < 2 or not area and order != 'groups' else list(range(1, top + 1))
+    for g in L:
+        if g == 1: gr, l, q = grade(P, m)
+        else:
+            l, q, w = risk(P, m, res=.33, n=300, size=g); gr = 1 if l <= 1 / 3 and q <= .02 else 2 if H and q <= .001 else 3
+            if gr == 1 and H and risk(f, m, n=200, size=g)[1] > .02: gr = 2
+            if len(L) > 1 and (q > .002 or l > .6 if H else l > .25 or q > .002 or w > .02): break  # by herself she takes only groups that are clearly safe
+        rs = res if res is not None else [0, 1 / 3, .5, .5][max(gr, 2 if danger else 0)]
+        k, r = pace([dict(u) for u in P], m, rs, m['sc'], 40 if g > 1 else 60, g); t = 3600 * g / k; u = max(f, key=lambda u: u['x']['mhp'] / u['x']['hpr'])
+        if not H: t += max(0, l * u['x']['mhp'] - u['x']['hpr'] * t / 5) / (2 * u['x']['hpr']) * 5
+        out.append((g, min(3600 * g / t, limit(m)), gr, l, q))
+    c = [o for o in out if o[0] > 1 or order != 'groups'] or out; one = out[0]
+    c = [o for o in c if o[2] < (2 if order is None and one[2] < 2 else 3)] or c[:1]
+    b = max(c, key=lambda o: o[1])
+    if order is None and b[0] > 1 and one[0] == 1 and b[1] < one[1] * 1.05: b = one
+    return [b] + [o for o in out if o is not b]
+def pace(P, m, res, sc, n=120, g=1):
     """kills per hour: average rounds per kill at the speed the SP recovery allows"""
     P = [live(u) for u in P]; kph = 60
     for u in P: u['sp'] = u['x']['msp'] * max(res, .2); u['fix'] = dict(u.get('fix', {}), mhp=10 ** 7); u['buffs'] = []; u['x']['mhp'] = 10 ** 7; u.pop('memory', None)
     for step in range(4):
-        r = 0; sec = 3600 / kph * (2 if sc else 1); N = n * (1 + step)
+        r = 0; sec = 3600 * g / kph * (2 if sc else 1); N = n * (1 + step)
         for _ in range(N):
             for u in P: u['hp'] = u['x']['mhp']; u['ail'] = {}; u.pop('spark', None)
-            ar = [copy.deepcopy(u.get('ar')) for u in P]; b = quick_fight(P, [copy.deepcopy(m)], res); r += b.n
+            ar = [copy.deepcopy(u.get('ar')) for u in P]; b = quick_fight(P, gang(m, g), res); r += b.n
             for u, a in zip(P, ar):
                 if a: u['ar'] = a
                 u['sp'] = min(u['x']['msp'], u['sp'] + u['x']['spr'] * max(0, sec / 5 - b.n))
-        kph = (kph + curve(r / N)) / 2 if step < 3 else curve(r / N)
+        now = curve(r / N) if g == 1 else 3600 * g / group_time(r / N, g, m); kph = (kph + now) / 2 if step < 3 else now
     return kph / (2 if sc else 1), r / N
-def risk(P, m, res=.33, n=500, extra=0):
+def risk(P, m, res=.33, n=500, extra=0, size=1):
     """average loss of one fight in parts of max HP for the weakest fighter, and how often somebody falls (starts at 50 to 100% HP, at 70 to 100% with a healer)"""
     P = [u if 'x' in u else live(u) for u in P]; loss = fall = 0; worst = 0
     for _ in range(n):
         Q = copy.deepcopy(P); h = R.uniform(.7 if any(u.get('r') == 'support' for u in P) else .5, 1)
         for u in Q: u['hp'] = int(u['x']['mhp'] * h); u['ail'] = {}; u['took'] = 0; u.pop('spark', None); u['sp'] = u['x']['msp'] * R.uniform(max(.35, res), 1)
-        E = [copy.deepcopy(m)] + [copy.deepcopy(m) for _ in range(extra)]; quick_fight(Q, E, res)
+        E = gang(m, size) if size > 1 else [copy.deepcopy(m)] + [copy.deepcopy(m) for _ in range(extra)]; quick_fight(Q, E, res)
         f = [u for u in Q if u.get('r') != 'support']; l = max(u['took'] / u['x']['mhp'] for u in f); loss += l; worst += l > 1 / 3; fall += any(u['hp'] <= 0 for u in f)
     return loss / n, fall / n, worst / n
 def grade(P, m, extra=0):
@@ -433,16 +489,20 @@ def hunt(S, J):
     if len(F) == 1: mode = 'alone'
     g = max(x[0] for x in G1.values()) if mode == 'spread' else allg[0]
     print(f"CHECK {m0['n']}: {WORD[g]}; " + '; '.join(f"{n} loses {x[1]:.0%} per fight, falls {x[2]:.1%}" for n, x in (G1.items() if mode == 'spread' else {'party': allg}.items())))
-    if g == 3 and not J.get('force'): print('NOT STARTED: too strong for a time skip. Ask the player, or send "force":1'); return
-    res = J['res'] if 'res' in J else [0, 1 / 3, .5, .5][max(g, 2 if J.get('danger') else 0)]
-    if mode == 'spread':
-        weak = w0 if H else None; Gs = [[u] + (H if u is weak else []) for u in F]
+    if mode == 'spread': weak = w0 if H else None; Gs = [[u] + (H if u is weak else []) for u in F]
     else: Gs = [P]
+    ordg = J.get('group'); picks = []
+    for q in Gs:
+        o = styles(q, m0, ordg, J.get('res'), J.get('danger')); picks.append(o[0][0]); g = max(g, o[0][2]) if o[0][0] > 1 else g
+        if len(o) > 1 or o[0][0] > 1 or ordg == 'groups': print('STYLE ' + q[0]['n'] + ': ' + ('one by one' if o[0][0] == 1 else f'groups of {o[0][0]}') + ' | ' + ', '.join(f"{'one by one' if a == 1 else a} {b:.0f} an hour, costs {l:.0%}" for a, b, _, l, _ in sorted(o)) + (' | no group is safe' if ordg == 'groups' and o[0][0] == 1 else ''))
+    if isinstance(ordg, (int, float)) and ordg > m0['grp']: print(f"No more than {m0['grp']} of this kind can be gathered here")
+    res = J['res'] if 'res' in J else [0, 1 / 3, .5, .5][max(g, 2 if J.get('danger') else 0)]
+    if g == 3 and not J.get('force'): print('NOT STARTED: too strong for a time skip. Ask the player, or send "force":1'); return
     if mode == 'spread' and 'res' not in J:
         for u in F: u['keep'] = [0, 1 / 3, .5, .5][max(G1[u['n']][0], 2 if J.get('danger') else 0)]
     hb = Battle(P, [copy.deepcopy(m0)])
     # rest line: the player's own, else half, or enough for two and a half hits when that is more
-    line = lambda u: u['x']['mhp'] * (J['rest'] / 100 if 'rest' in J else max(.5, min(.8, 2.5 * hb.raw(hb.E[0], u, 100) / u['x']['mhp'])))
+    line = lambda u: u['x']['mhp'] * (J['rest'] / 100 if 'rest' in J else max(.5, min(.8, (2.5 if max(picks) == 1 else 1.2 * max(picks)) * hb.raw(hb.E[0], u, 100) / u['x']['mhp'])))
     # alone: when normal shots only would be risky, she waits for the SP of two skills before the next fight
     need = {}
     for u in F:
@@ -450,7 +510,7 @@ def hunt(S, J):
         need[u['n']] = min(u['x']['msp'] * .6, 2 * min(kk)) if kk and not (H and u in [P, Gs[0], Gs[-1]][0 if mode != 'spread' else 1 if H[0] in Gs[0] else 2]) and risk([dict(u, sk={})], m0, n=200)[0] > .08 else 0
     days = J.get('days', 1); T = J.get('h', 8) * 3600; stop = 'time is over'; D = {}; K = {}; ev = []; G = {u['n']: dict(b=0, j=0, pt=0, sk=0) for u in P}
     b0 = {u['n']: (u['lv'], u['jlv'], u['hp'], u['sp']) for u in P}; ar0 = {a[0]: a[1] for a in me.get('ar', [])}; had = set(J.get('had', [])) | set(S.get('had', [])) | {'Fly Wing'}
-    k0 = m0['k']; cardseen = J.get('card', 0); wt = J.get('wt'); used = 0; rest = 0; walk = []; cap = 200 / (2 if m0['sc'] else 1); low = {u['n']: 1 for u in F}; sparks = 0
+    k0 = m0['k']; cardseen = J.get('card', 0); wt = J.get('wt'); used = 0; rest = 0; walk = []; cap = limit(m0); low = {u['n']: 1 for u in F}; sparks = 0
     pots = J.get('pot', []); pots = [dict(q, who=q.get('who', me['n']), left=q['have']) for q in ([pots] if isinstance(pots, dict) else pots)]
     for q in pots:
         if q['who'] not in [u['n'] for u in F]: raise ValueError(f"{q['who']} is no fighter in this hunt")
@@ -463,7 +523,7 @@ def hunt(S, J):
                 hh = min(4, T / 3600 - 4 * i); e = encounter(hh, J.get('danger'))
                 if e == 'minor event': ev.append(f'day {day + 1}, part {i + 1}: minor event')
                 elif e: end = int((4 * i + R.random() * hh) * 3600); half = e; break
-        C = [dict(P=q, t=0, k=0, key=None) for q in Gs]; brk = None
+        C = [dict(P=q, t=0, k=0, key=None, g=z) for q, z in zip(Gs, picks)]; brk = None
         while not brk:
             c = min(C, key=lambda x: x['t'])
             if c['t'] >= end: break
@@ -472,18 +532,18 @@ def hunt(S, J):
                 u = next((u for u in fs if u['n'] == q['who']), None)
                 if u and q['left'] > 0 and T - c['t'] > 1800 and not any(b.get('long') for b in u['buffs']): drink(u, q); q['left'] -= 1
             key = tuple((u['lv'], next((a[0] for a in u.get('ar', []) if a[1] > 4), ''), any(b.get('long') for b in u['buffs'])) for u in fs)
-            if key != c['key']: c['key'] = key; c['kph'], c['r'] = pace([dict(u, buffs=[b for b in u['buffs'] if b.get('long')]) for u in c['P']], m0, res, m0['sc'])
+            if key != c['key']: c['key'] = key; c['kph'], c['r'] = pace([dict(u, buffs=[b for b in u['buffs'] if b.get('long')]) for u in c['P']], m0, res, m0['sc'], 120 if c['g'] == 1 else 40, c['g'])
             tot = sum(x.get('kph', 0) for x in C); kph = c['kph'] * min(1, cap / tot if tot else 1)
             if fs[0] is me and me.get('bow') and not any(a[1] > 0 for a in me['ar']): brk = 'no arrows left'; break
             sp = me.get('spark')
             if c['P'][0] is me and sp and sp.get('left', 0) <= 0 and J.get('spark', J.get('h', 8) >= 2) and T - c['t'] > 3600: sp.update(on=3, tot=3, left=sp.get('cd', 30)); sparks += 1
             w = [u for u in fs if u['sp'] < need[u['n']] and u['x']['spr'] > 0]
             if w: n = max(math.ceil((need[u['n']] - u['sp']) / (2 * u['x']['spr'])) for u in w); recover(c, n, 2); c['t'] += n * 5; rest += n * 5
-            m = copy.deepcopy(m0); q = c['P']; M = [m]
-            if m['lv'] >= 10 and not m['mini'] and R.random() < 1 / J.get('strong', WX.get('strong', 300)):
+            m = copy.deepcopy(m0); q = c['P']; size = max(1, min(c['g'], J.get('goal', 10 ** 9) - K.get(m0['kind'], 0))); M = gang(m0, size)
+            if m['lv'] >= 10 and not m['mini'] and R.random() < size / J.get('strong', WX.get('strong', 300)):
                 s = stronger(m); q = P if mode != 'alone' else c['P']; x = 3 if s['strong'] == 'Ringleader' else 0
                 if grade(q, s, x)[0] >= (2 if not H else 3): walk.append(s['n']); c['t'] += 300; continue
-                M = [s] + [copy.deepcopy(m) for _ in range(x)]
+                size = 1; M = [s] + [copy.deepcopy(m) for _ in range(x)]
             for u in q: u['took'] = 0
             h0 = [u['hp'] for u in fs]; b = quick_fight(q, M, res, 20, guard=.25); c['k'] += len(b.killed)
             for u in fs: low[u['n']] = min(low[u['n']], u['hp'] / u['x']['mhp'])
@@ -498,7 +558,7 @@ def hunt(S, J):
                     used += weight(n, J.get('w', {})) / (N if J.get('split', 1) else 1)
                     if (p <= .5 or n.endswith(' Card')) and n not in had: rare = n; had.add(n)
             bad = [u for u, h in zip(fs, h0) if h - u['hp'] > u['x']['mhp'] / 3 and u['hp'] < u['x']['mhp'] / 3]
-            sec = 3600 / kph; idle = max(0, sec / 5 - b.n); c['t'] += max(sec, b.n * 5)
+            sec = 3600 * size / kph; idle = max(0, sec / 5 - b.n); c['t'] += max(sec, b.n * 5)
             if not b.over(): brk = f"{', '.join(u['n'] for u in fs if u['hp'] < u['x']['mhp'] * .25)} got away from a fight at a quarter of the HP"; break
             if any(u['hp'] <= 0 for u in fs): brk = 'SOMEBODY FELL: ' + ', '.join(u['n'] for u in fs if u['hp'] <= 0); break
             recover(c, idle, 1)
@@ -533,7 +593,7 @@ def hunt(S, J):
     S['had'] = sorted(had)
     S['hero']['pts'] = S['hero'].get('pts', 0) + G[me['n']]['pt']; S['hero']['skp'] = S['hero'].get('skp', 0) + G[me['n']]['sk']
     tm = f"{int(hrs)} h {int(hrs * 60 % 60)} min"; kills = sum(K.values())
-    print(f"STOP: {stop} after {tm} | {kills} kills, {kills / max(.01, hrs):.0f} an hour | {mode}, SP kept {res:.0%} | rests {rest / 60:.0f} min | Spark x{sparks} | lowest HP " + ', '.join(f"{a} {v:.0%}" for a, v in low.items()))
+    print(f"STOP: {stop} after {tm} | {kills} kills, {kills / max(.01, hrs):.0f} an hour | {mode}{'' if max(picks) == 1 else ', groups of ' + '/'.join(map(str, picks))}, SP kept {res:.0%} | rests {rest / 60:.0f} min | Spark x{sparks} | lowest HP " + ', '.join(f"{a} {v:.0%}" for a, v in low.items()))
     if ev: print('EVENTS: ' + '; '.join(ev))
     if walk: print('WALKED ROUND (too strong): ' + ', '.join(walk))
     if n > 1: print('ALL LOOT: ' + ', '.join(f'{k} {v}' for k, v in D.items()))
@@ -542,7 +602,7 @@ def hunt(S, J):
     lvs = [[q, x, y] for q, x, y in (('Base Lv', a[0], z['lv']), ('Job Lv', a[1], z['jlv'])) if x != y]
     dr = sorted(mine.items(), key=lambda q: -q[1]); rr = {n_ for n_, p, _ in table(m0) if p <= .5 and n_ != 'Fly Wing'}
     ars = [['' + x[0], ar0[x[0]], x[1]] for x in me.get('ar', []) if ar0.get(x[0]) != x[1]]
-    print('HR(' + J_(dict(h=f"{m0['kind']} hunt", me=[me['n'], me.get('job', ''), me['lv'], me['jlv']],
+    print('HR(' + J_(dict(h=f"{m0['kind']} hunt" + ('' if picks[0] == 1 else f", in groups of {picks[0]}"), me=[me['n'], me.get('job', ''), me['lv'], me['jlv']],
         cards=[['Time', tm, ''], ['Kills', str(kills), f"{kills / max(.01, hrs):.0f} an hour"], ['Base EXP', f"{G[me['n']]['b']:,.0f}", ''], ['Job EXP', f"{G[me['n']]['j']:,.0f}", '']], lv=lvs,
         bars=[['Base EXP', int(me['exp']), 200 * me['lv'] ** 2, 'amber', int(G[me['n']]['b'])], ['Job EXP', int(me['jexp']), 150 * me['jlv'] ** 2, 'blue', int(G[me['n']]['j'])]],
         kills=[[k, v] + (['strong one'] if k != m0['kind'] else []) for k, v in K.items()],
@@ -614,6 +674,8 @@ def main(v):
             x = derive(u); print(f"{u['n']} Lv {u['lv']}/{u['jlv']}: HP {min(u.get('hp', 1e9), x['mhp'])}/{x['mhp']} SP {min(u.get('sp', 1e9), x['msp'])}/{x['msp']} ATK {x['atk']} MATK {x['matk']} DEF {x['hd']}+{x['sd']} MDEF {x['hm']}+{x['sm']} Hit {x['hit']} Flee {x['flee']} Crit {x['crit']}% attacks {x['aps']} ({x['more']:.0f}% for one more) back per round {x['hpr']} HP {x['spr']} SP")
     elif c == 'check':
         m = mob(J['mob']); Q = [live(u) for u in P if u is P[0] or u['n'] in J.get('with', [])]; g = grade(Q, m, J.get('more', 0)); k, r = pace([dict(u) for u in Q], m, [0, 1 / 3, .5, .5][g[0]], m['sc'])
+        if 'group' in J:
+            for a, b, w, l, f in sorted(styles(Q, m, J['group'] or None)): print(f"{'one by one' if a == 1 else f'groups of {a}'}: {WORD[w]}, costs {l:.0%}, {b:.0f} kills an hour with rests")
         print(f"{m['n']}: {WORD[g[0]]}. A fight costs {g[1]:.0%} of max HP, somebody falls in {g[2]:.1%}. {r:.1f} rounds each, {k:.0f} kills an hour"); return
     elif c == 'hunt': hunt(S, J)
     elif c == 'fight':
