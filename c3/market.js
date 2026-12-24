@@ -105,7 +105,7 @@ s.gone.sort((a,b)=>b[2]-a[2]);stalls.push({id:s.L,n:s.sign,w:s.who,h:s.hint,i:IC
 s.gone.forEach(g=>talk.push([g[2],clock(g[2])+' · '+g[0]+' sold at “'+s.sign+'”, to '+g[1]]))});
 talk.sort((a,b)=>b[0]-a[0]);const n=m.S.filter(s=>s.fr).length,l=m.S.filter(s=>s.lv).length;
 const sell=m.B.map(q=>{const w=O(q.x.b),k=(D.keep||{})[q.x.b];return[q.n,q.p,w[0],q.x.w,q.c,q.who,k==null?0:k,null,w[1],q.no,q.lv?1:0,KD(q.x)]});
-return{shop:'Rare market: '+D.t+(m.big?', big market day':''),buy,sell,bl:'For sale',wl:'Wanted',hg:true,view:D.view,gm:D.gm,cg:D.cg,tg:null,wear:D.wear,stalls,talk:talk.slice(0,4).map(x=>x[1]).concat(D.talk||[]),day:(n?n+(n>1?' new stalls':' new stall')+' today':'')+(n&&l?' · ':'')+(l?l+(l>1?' stalls leave':' stall leaves')+' tonight':'')}}
+return{shop:'Rare market: '+D.t+(m.big?', big market day':''),buy,sell,bl:'For sale',wl:'Wanted',hg:true,view:D.view,gm:D.gm,cg:D.cg,tg:null,wear:D.wear,job:D.job||'Archer',stalls,talk:talk.slice(0,4).map(x=>x[1]).concat(D.talk||[]),day:(n?n+(n>1?' new stalls':' new stall')+' today':'')+(n&&l?' · ':'')+(l?l+(l>1?' stalls leave':' stall leaves')+' tonight':'')}}
 G.RM=D=>G.TR(build(D));G.RM.make=make;G.RM.build=build;
 if(typeof module!='undefined'&&typeof process!='undefined'){module.exports={make,build,TXT,TOWN,CARDS,GEAR,FAR,GOODS,LOOT};if(require.main===module){const a=process.argv[2]||'';if(a=='dump')process.stdout.write(TXT);else{const D=JSON.parse(a),m=make(D);
 console.log('GM ONLY. '+D.t+', day '+D.day+', '+(D.h==null?12:D.h)+' h'+(m.big?', big market day':'')+'. number | id for got | thing | price (market price) | pieces | days on the stall');
