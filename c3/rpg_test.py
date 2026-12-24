@@ -67,6 +67,13 @@ def forms():
     if not .17 < three / 3000 < .23: raise AssertionError(f'third hit {three / 3000:.0%}')
     u['one'] = 1; b.log.clear(); b.attack(u, e, 'Aimed')
     if 'needs 2 attacks' not in b.log[0] or len(b.log) != 2: raise AssertionError(f'form while dragging: {b.log}')
+def falcon():
+    H = copy.deepcopy(HERO); H['sk'] = {"Bird": {"flat": 100, "n": 5, "c": 10, "area": 3, "ar": 0}}; H['falcon'] = {"p": 100, "n": 2, "flat": 50}; H['bane'] = {"brute": 40}
+    b = rpg.Battle([rpg.live(H)], [rpg.mob(ROWS[1]), rpg.mob(ROWS[4])], log=True); u, e, w = b.A[0], b.E[0], b.E[1]
+    same('a flat hit ignores DEF', b.val(u, e, H['sk']['Bird']), 100); x = b.raw(u, e, 100); u.pop('bane'); y = b.raw(u, e, 100)
+    if not 20 < x - y < 40: raise AssertionError(f'ATK against one race: {x - y}')
+    for z in b.E: z['x']['mhp'] = z['hp'] = 10 ** 9; z['d'] = 10; z['x']['flee'] = 9999
+    u['x'].update(aps=1, more=0); n = u['ar'][0][1]; u['sp'] = 99; b.attack(u, e, 'Bird'); same('bird hits', [sum(' Bird -> ' in t for t in b.log), sum(' Falcon -> ' in t for t in b.log), n - u['ar'][0][1]], [10, 2, 0])
 def chaos(i):
     r = random.Random(i); H, A, K = copy.deepcopy((HERO, HEALER, KNIGHT)); L = r.randint(1, 80)
     for u in (H, A, K): u.update(lv=max(1, L + r.randint(-20, 20)), jlv=r.randint(1, 50), exp=0, jexp=0, st=[r.randint(1, 70) for _ in range(6)])
@@ -156,7 +163,7 @@ def errors():
 if __name__ == '__main__':
     n = int(sys.argv[1]) if len(sys.argv) > 1 else 60
     try:
-        fixed(); special(); forms(); weather(); groups(); dragging(); jumping(); support(); errors(); i = -1
+        fixed(); special(); forms(); falcon(); weather(); groups(); dragging(); jumping(); support(); errors(); i = -1
         for i in range(n): chaos(i)
     except Exception as e:
         import traceback; traceback.print_exc(); print('PROBLEM', '' if 'i' not in globals() else f'in random game {i}'); sys.exit(1)

@@ -127,9 +127,13 @@ class Battle:
     def raw(s, u, e, pc, a=None, el=None, mag=0, b=None):
         x = u['x']; t = e['x']; el = el or (a[2] if a and len(a) > 2 and a[2] else None) or (u.get('wel') if not a else None)
         b = s.sparkb(u) if b is None else b
-        base = (x['matk'] if mag else x['atk'] + (a[3] if a and len(a) > 3 else 0)) * pc / 100 * mult(el, t['el'] if not e.get('armel') else e['armel']) * (100 + b) / 100 * (100 + WX.get((el or '-').lower(), 0)) / 100
+        base = (x['matk'] if mag else x['atk'] + (a[3] if a and len(a) > 3 else 0) + u.get('bane', {}).get(e.get('race'), 0)) * pc / 100 * mult(el, t['el'] if not e.get('armel') else e['armel']) * (100 + b) / 100 * (100 + WX.get((el or '-').lower(), 0)) / 100
         if e.get('k', 0) >= 500 and u['ally']: base *= 1.05
         return base * (1000 + t['hm']) / (1000 + 10 * t['hm']) - t['sm'] if mag else base * (4000 + t['hd']) / (4000 + 10 * t['hd']) - t['sd']
+    def val(s, u, e, k, a=None, b=None):
+        """one hit of a skill row; flat = a fixed number that ignores DEF and always hits (falcon, traps)"""
+        if k.get('flat'): return k['flat'] * mult(k.get('el'), e['x']['el'] if not e.get('armel') else e['armel']) * (100 + (s.sparkb(u) if b is None else b)) / 100
+        return s.raw(u, e, k.get('p', 100), a, k.get('el'), k.get('mag', 0), b)
     def hitc(s, u, e, extra=1, top=95):
         h = (u['x']['hit'] - (25 if 'blind' in u['ail'] else 0)) - (e['x']['flee'] - (25 if 'blind' in e['ail'] else 0))
         return max(5, min(top, max(5, h) * extra))
@@ -143,11 +147,11 @@ class Battle:
         k = k or {}
         if e['hp'] <= 0: return 0
         cr = crit and chance(u['x']['crit'])
-        sure = k.get('sure') or u.get('first') and b is None and s.once(u, 'first')
+        sure = k.get('sure') or k.get('flat') or u.get('first') and b is None and s.once(u, 'first')
         if not cr and not mag and not sure and not chance(s.hitc(u, e, k.get('hx', 1), k.get('top', 95))): s.say(f"{u['n']}{name} misses {e['n']}"); return 0
         if cr:
             sv = e['x']['hd'], e['x']['sd']; e['x']['hd'] = e['x']['sd'] = 0; v = s.raw(u, e, pc, a, k.get('el'), 0, b) * 1.4; e['x']['hd'], e['x']['sd'] = sv
-        else: v = s.raw(u, e, pc, a, k.get('el'), mag, b)
+        else: v = s.val(u, e, k, a, b) if k.get('flat') else s.raw(u, e, pc, a, k.get('el'), mag, b)
         v = max(1, int(v * R.uniform(.9, 1.1)))
         if e.get('guard'): v = max(1, int(v * e.pop('guard') / 100))
         if e.get('ward') and s.once(e, 'ward'): v = max(1, int(v * e['ward'] / 100))
@@ -236,6 +240,11 @@ class Battle:
             a = s.arrow(u, 1) if u.get('bow') else None
             if a: a[1] -= 1; s.strike(u, e, 100, a, crit=True)
         else: s.normals(u, e, u['x']['aps'])
+        f = u.get('falcon')  # the bird strikes by itself after a round in which its owner attacked
+        if f and s.up(s.E) and chance(f['p']):
+            y = e if e['hp'] > 0 else min(s.up(s.E), key=lambda x: x['d'])
+            for x in [z for z in s.up(s.E) if abs(z['d'] - y['d']) <= f['area']] if f.get('area') else [y]:
+                for _ in range(f.get('n', 1)): s.strike(u, x, 100, None, f, name=' ' + f.get('nm', 'Falcon'))
     def best(s, u, e):
         """the single target skill that helps most now, or None for a normal attack"""
         if 'silence' in u['ail']: return None
@@ -244,8 +253,8 @@ class Battle:
         if nor * .9 >= e['hp']: return None
         top = nor; r = None
         for n, k in u.get('sk', {}).items():
-            if 'p' not in k or k.get('manual') or u['sp'] - s.cost(u, k) < (0 if u['hp'] < u['x']['mhp'] / 2 else u.get('keep', s.res)) * u['x']['msp']: continue
-            q = k.get('acts', 1); w = max(1, s.raw(u, e, k['p'], a, k.get('el'), k.get('mag', 0))) * k.get('n', 1)
+            if not (k.get('p') or k.get('flat')) or k.get('manual') or u['sp'] - s.cost(u, k) < (0 if u['hp'] < u['x']['mhp'] / 2 else u.get('keep', s.res)) * u['x']['msp']: continue
+            q = k.get('acts', 1); w = max(1, s.val(u, e, k, a)) * k.get('n', 1)
             if q > u['x']['aps']: continue
             if 'top' in k: w *= s.hitc(u, e, k.get('hx', 1), k['top']) / s.hitc(u, e)
             v = w + nor * (1 - q / u['x']['aps'])
@@ -255,14 +264,14 @@ class Battle:
         """the area skill that takes more HP from the whole group than the best move against one, or None"""
         if 'silence' in u['ail']: return None
         a = s.arrow(u, 1) if u.get('bow') else None; q = u.get('sk', {}).get(k) or {}
-        top = 1.1 * min(e['hp'], max(1, s.raw(u, e, q.get('p', 100), a, q.get('el'), q.get('mag', 0))) * q.get('n', 1)); r = None
+        top = 1.1 * min(e['hp'], max(1, s.val(u, e, q, a)) * q.get('n', 1)); r = None
         for n, k in u.get('sk', {}).items():
-            if not k.get('area') or 'p' not in k or k.get('manual') == 2 or u['sp'] - s.cost(u, k) < (0 if u['hp'] < u['x']['mhp'] / 2 else u.get('keep', s.res)) * u['x']['msp']: continue
+            if not k.get('area') or not (k.get('p') or k.get('flat')) or k.get('manual') == 2 or u['sp'] - s.cost(u, k) < (0 if u['hp'] < u['x']['mhp'] / 2 else u.get('keep', s.res)) * u['x']['msp']: continue
             a = s.arrow(u, k.get('ar', k.get('n', 1))) if u.get('bow') else None
             if u.get('bow') and not a: continue
             for t in L:
                 if t['d'] > max(u['rng'], k.get('rng', 0)): continue
-                v = sum(min(x['hp'], max(1, s.raw(u, x, k['p'], a, k.get('el'), k.get('mag', 0))) * k.get('n', 1)) for x in L if abs(x['d'] - t['d']) <= k['area'])
+                v = sum(min(x['hp'], max(1, s.val(u, x, k, a)) * k.get('n', 1)) for x in L if abs(x['d'] - t['d']) <= k['area'])
                 if v > top: top = v; r = n, t
         return r
     def auto(s, u):
