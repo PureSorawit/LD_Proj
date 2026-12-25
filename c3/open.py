@@ -31,7 +31,7 @@ E1 = [('2x Enriched Elunium or Oridecon, your choice (refine chance +15%)', 5000
 E2 = [('3x Party Blessing or Party Increase AGI Scroll, your choice (Lv 10, the whole party, no SP)', 7500), ('3x Tool Dealer Bell (a tool dealer with a cart comes in 10 minutes)', 4500), ('2x Helper Scroll (a helper stands in front of you for 10 minutes)', 6000), ('3x Transformation Scroll (20 minutes in the shape of a monster you have beaten)', 6000),
       ('Yggdrasil Berry (all HP and SP)', 6000), ('5x Oridecon or Elunium, your choice', 6200)]
 G1 = [('Fenrir Chain [1] (accessory, Base Lv 30: gives Teleport Lv 1, 5% chance for one more attack each round)', 60000),
-      ("Survivor's Orb (head low, Base Lv 20: gives Hiding Lv 1, all damage +2%, casts 3% faster)", 32000),
+      ("Survivor's Orb (head low, Base Lv 20: gives Hiding Lv 1, all damage +2%)", 32000),
       ('Tengu Scroll (head low, Base Lv 20: ranged damage +3%, each hit: 3% chance to get 5% of it back as HP)', 38000),
       ('Black Feather Hat (head top, DEF 15, Base Lv 25: DEX +2, every kill gives 3 SP)', 35000),
       ('Mysterious Muffler [1] (cloak, DEF 25, MDEF 5, weight 10, Base Lv 25: max HP and SP +5%, every kill gives 2 SP, 10% faster walking)', 45000),
