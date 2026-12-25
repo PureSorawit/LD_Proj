@@ -1197,7 +1197,9 @@ def main(v):
         for n, g in (J.get('big') or {}).items():  # changes a big monster in the middle of the fight: cold water {"acts": 1}, noise {"away": {...}}
             e = next((e for e in b.E if e['n'] == n), None)
             if not e: raise ValueError(f'{n} is not in this fight')
-            e.setdefault('big', {}).update(g)
+            e.setdefault('big', {}).update({k: v for k, v in g.items() if k not in ('aps', 'mv')})
+            if 'aps' in g: e['x']['aps'] = g['aps']  # attacks a round
+            if 'mv' in g: e['mv'] = [g['mv']] if isinstance(g['mv'], dict) else g['mv'] or []  # another special move, 0 = none
         auto = [dict(q, used=0) for q in ([J['auto']] if isinstance(J.get('auto'), dict) else J.get('auto') or [])]
         for i in range(J.get('n', 1)):
             if b.over(1): break

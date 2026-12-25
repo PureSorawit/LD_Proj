@@ -211,7 +211,7 @@ Python 3, no packages, one file. It rolls hunts and fights by fixed rules, so th
 **Big monsters** (raids, a story boss): `"boss":1` and `"big":{...}` in the monster, every part is optional:
 - `"asleep":3` = it does nothing in the first 3 rounds. `"away":{"every":8,"rd":2}` = after that something pulls it away for 2 rounds, every 8 rounds. `"back":50` = in all these rounds everything does 50% more to it. `"acts":2` = it moves and attacks twice a round.
 - `"shell":{"at":50,"rd":2,"to":33}` = once, below 50% HP, only 33% of the damage goes through for 2 rounds. `"call":{"at":50,"row":"| Beetle | ...","n":6,"d":10}` = once, below 50% HP, six helpers 10 steps away.
-- In the middle of the fight: `round '{"big":{"King":{"acts":1}}}'` changes it.
+- In the middle of the fight: `round '{"big":{"King":{"aps":1,"mv":0}}}'` changes it: here one attack a round and no special move any more; every part above can be changed too.
 - Several rounds in one order with potions: `round '{"n":10,"auto":{"n":"White Potion","hp":325,"have":12,"at":55}}'` = whoever falls below 55% HP drinks, 12 at most in all; it takes the quick action.
 
 **Casting times and cooldowns.**
