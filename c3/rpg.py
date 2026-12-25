@@ -1231,7 +1231,14 @@ def main(v):
             with open(name + '.tmp', 'w', encoding='utf8') as f: f.write(text)
             os.replace(name + '.tmp', name)
 if __name__ == '__main__':
-    try: main(sys.argv[1:])
+    # everything is printed at the end: a reader that stops early (head) must never stop the saving
+    import io, contextlib
+    out = io.StringIO(); bad = 0
+    try:
+        with contextlib.redirect_stdout(out): main(sys.argv[1:])
     except Exception as e:
-        if os.environ.get('RPG_DEBUG'): raise
-        print(f'ERROR, nothing was changed: {type(e).__name__}: {e}. Check the names and the table row.'); sys.exit(1)
+        if os.environ.get('RPG_DEBUG'): sys.stdout.write(out.getvalue()); raise
+        out.write(f'ERROR, nothing was changed: {type(e).__name__}: {e}. Check the names and the table row.\n'); bad = 1
+    try: sys.stdout.write(out.getvalue()); sys.stdout.flush()
+    except BrokenPipeError: os.dup2(os.open(os.devnull, os.O_WRONLY), sys.stdout.fileno())
+    sys.exit(bad)
