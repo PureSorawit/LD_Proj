@@ -575,6 +575,19 @@ class Battle:
             if mv.get('drain') and e['hp'] > 0: e['hp'] = min(e['x']['mhp'], e['hp'] + int(got * mv['drain'] / 100))
             if mv.get('push'): e['d'] += mv['push']
             if far or now: return
+    def recall(s, u, act):
+        """the helper shoots every round, also while the hero is stunned or asleep"""
+        m = u.get('memory', {})
+        if m.get('on', 0) > 0 and s.up(s.E):
+            # n = arrows a round, two = each at another enemy when there is one, pure = ignores DEF, sure = can't miss, hits = blows it takes for others, cd = minutes
+            goal = next((x for x in s.E if x['hp'] > 0 and x['n'] == act.get(u['n'], '').partition('>')[2].strip()), None); hit = []
+            for _ in range(m.get('n', 1)):
+                L = [x for x in s.up(s.E) if not m.get('two') or x['n'] not in hit] or s.up(s.E)
+                if not L: break
+                e = goal if goal in L else min(L, key=lambda x: x['d']); hit.append(e['n']); sv = e['x']['hd'], e['x']['sd']
+                if m.get('pure'): e['x']['hd'] = e['x']['sd'] = 0
+                a = max([a for a in u.get('ar', []) if a[1] > 0] or [['', 0, '', 0]], key=lambda a: s.raw(u, e, m['p'], a, None, 0, 0)); g = dict(u, n='Memory'); s.strike(g, e, m['p'], a, {'sure': 1} if m.get('sure') else None, b=0)
+                if m.get('pure'): e['x']['hd'], e['x']['sd'] = sv
     def round(s, act=None, quick=None, over=None, spark=None, memory=None):
         s.n += 1; s.on = 1; act = act or {}; over = over or {}
         for u in s.up(s.A):
@@ -596,6 +609,7 @@ class Battle:
                 u['ail'][z] -= 1; s.log is None or s.say(f"{u['n']} can't act ({z})")
                 if u['ail'][z] <= 0: del u['ail'][z]
                 if u.get('cast'): s.broken(u, z)
+                if u['ally']: s.recall(u, act)
                 continue
             c = u.get('cast')
             if c and u['ally'] and act.get(u['n'], 'wait').partition('>')[0].strip() not in ('wait', '', c['n']): u.pop('cast'); c = None  # another order: she lets go of it
@@ -615,17 +629,7 @@ class Battle:
             if not s.up(s.E) and u['n'] not in act: continue
             if c: s.log is None or s.say(f"{u['n']} is still casting {c['n']}"); (u.get('fc') and s.up(s.E) and s.normals(u, min(s.up(s.E), key=lambda x: x['d']), u['x']['aps']))
             else: s.order(u, act[u['n']]) if u['n'] in act else s.auto(u)
-            m = u.get('memory', {})
-            if m.get('on', 0) > 0 and s.up(s.E):
-                # n = arrows a round, two = each at another enemy when there is one, pure = ignores DEF, sure = can't miss, hits = blows it takes for others, cd = minutes
-                goal = next((x for x in s.E if x['hp'] > 0 and x['n'] == act.get(u['n'], '').partition('>')[2].strip()), None); hit = []
-                for _ in range(m.get('n', 1)):
-                    L = [x for x in s.up(s.E) if not m.get('two') or x['n'] not in hit] or s.up(s.E)
-                    if not L: break
-                    e = goal if goal in L else min(L, key=lambda x: x['d']); hit.append(e['n']); sv = e['x']['hd'], e['x']['sd']
-                    if m.get('pure'): e['x']['hd'] = e['x']['sd'] = 0
-                    a = max([a for a in u.get('ar', []) if a[1] > 0] or [['', 0, '', 0]], key=lambda a: s.raw(u, e, m['p'], a, None, 0, 0)); g = dict(u, n='Memory'); s.strike(g, e, m['p'], a, {'sure': 1} if m.get('sure') else None, b=0)
-                    if m.get('pure'): e['x']['hd'], e['x']['sd'] = sv
+            s.recall(u, act)
         s.on = 0
         for u in s.A + s.E:
             if u['hp'] <= 0: continue

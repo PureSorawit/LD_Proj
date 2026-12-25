@@ -274,6 +274,7 @@ def memory():
     b = run({'cd': 90}); same('its own cooldown', round(b.A[0]['memory']['left']), 90); same('one arrow', len(got(b)), 1); same('the old cooldown', round(run({}).A[0]['memory']['left']), 120)
     b = run({'n': 2, 'two': 1}); same('two arrows, two enemies', sorted(x.split()[2] for x in got(b)), ['S0', 'S1']); same('one enemy gets both', len(got(run({'n': 2, 'two': 1}, 1))), 2)
     b = run({'p': 1400, 'rd': 1, 'pure': 1, 'sure': 1}, 1, 3); same('one single arrow', len(got(b)), 1); same('DEF is back', [b.E[0]['x']['hd'], b.E[0]['x']['sd']], [18, 9])
+    b = run({}, 1); b.A[0]['ail']['stun'] = 1; b.log = []; b.round(); same('she shoots while the hero is stunned', [len(got(b)), any("can't act" in x for x in b.log)], [1, True])
     b = run({'hits': 3}, 1); u = b.A[0]; u['hp'] = 5; n = 0
     while u['memory']['on'] > 0: b.hurt(b.E[0], u, 999); n += 1
     same('three blows', [n, u['hp']], [3, 5])
