@@ -265,8 +265,8 @@ def titles():
     for f in os.listdir(D__): os.remove(os.path.join(D__, f))
 def memory():
     """the helper out of the past: cooldown, two arrows, one pure arrow, several blows taken"""
-    def run(m, k=2, rounds=1, **z):
-        b = rpg.Battle([rpg.live(dict(copy.deepcopy(HERO), memory=dict(dict(p=240, rd=6, left=0), **m)))], [dict(rpg.mob(ROWS[1]), n='S%d' % i) for i in range(k)]); b.log = []
+    def run(m, k=2, rounds=1):
+        b = rpg.Battle([rpg.live(dict(copy.deepcopy(HERO), memory=dict(dict(p=240, rd=6, left=0, sure=1), **m)))], [dict(rpg.mob(ROWS[1]), n='S%d' % i) for i in range(k)]); b.log = []
         for e in b.E: e['hp'] = e['x']['mhp'] = 10 ** 6; e['x']['flee'] = -999
         for i in range(rounds): b.round({'Hero': 'wait'}, memory='Hero' if not i else None)
         return b
