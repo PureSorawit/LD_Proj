@@ -158,9 +158,11 @@ TT({h:'Choose a blessing',c:[['Warm Hands','','',['Cold hurts you less.',[['snow
 ## Less to write: lib.js
 Load `lib.js` before `map.js`, `tree.js`, `points.js`, `record.js` or `wiki.js`, and a call needs only what is new: the library holds monster numbers, towns with their hunting places and ways, skill texts, gear places and plain facts about monsters. What the call sends itself always goes first (monsters and facts by name, towns by id, places by name). Without `lib.js` everything works as before.
 
+**When the story changes something** (map): `add:[[town, place, monster, level, 1 = not many or 2 = rare]]`, `gone:[[town, place, monster]]`, `shut:[[town, place, why]]` ('' opens it again); other numbers for a kind by `mo:{Name:{...}}`. **Skills that change or are new:** `own:{Name:{g:group, k, m, t, cap, i}}` adds or changes a skill; a name that the library doesn't know stands under "New", so nothing gets lost.
+
 **Skills:** `lv:{name: level or [level, "8/20"]}`, `pick:{name: 0}`, `how:{name: text}`; own groups of the call come behind (tree) or in front (status). **Status:** empty gear places come by themselves. **Points:** a skill row is `[name, level]`.
 ```js lib.js tree.js
-ST({h:'Skills',kp:1,lv:{"Owl's Eye":10,'Double Strafe':10,'Arrow Shower':3,'Basic Skill':9,'Potion Brewing':[4,'8/20']},pick:{'Double Strafe':0},how:{'Double Strafe':'Another way to use it'},g:[['Only yours','sparkles:coral',[{n:'Spark',l:2,m:0,buy:0,i:'sparkles:coral',t:'Everything is stronger for 3 rounds.'}]]]});
+ST({h:'Skills',kp:1,own:{Mining:{g:'Life skills, grow by practice',buy:0,t:['finds ore in {}% of the tries',[50,140]]},'Arrow Shower':{t:['SP 15 · {}% to all, now without a push',[160,250]]}},lv:{Mining:[2,'1/10'],'Odd Skill':1,"Owl's Eye":10,'Double Strafe':10,'Arrow Shower':3,'Basic Skill':9,'Potion Brewing':[4,'8/20']},pick:{'Double Strafe':0},how:{'Double Strafe':'Another way to use it'},g:[['Only yours','sparkles:coral',[{n:'Spark',l:2,m:0,buy:0,i:'sparkles:coral',t:'Everything is stronger for 3 rounds.'}]]]});
 ```
 ```js lib.js record.js
 RC({name:'Hero',cls:'Archer',rank:41,jlv:38,money:1411,hp:[124,124],mp:[32,32],tab:'skills',lv:{"Owl's Eye":10,'Double Strafe':10,'Improve Concentration':6,'Cooking':[1,'1/5']},pick:{'Double Strafe':0},sk:[['Own',[['Spark','2','Ready','Everything is stronger.',null,'sparkles:coral']]]],gear:[['Gear',[['Weapon','Long Bow','ATK 30',[],1,'bow:brown'],['Armor','Mantle','DEF 40',[],1]]]]});
@@ -169,7 +171,7 @@ RC({name:'Hero',cls:'Archer',rank:41,jlv:38,money:1411,hp:[124,124],mp:[32,32],t
 PT({h:'Spend points',kp:2,skills:[["Owl's Eye",9],['Arrow Shower',3],['Trail Sense',0]]});
 ```
 ```js lib.js map.js
-MP({day:12,at:'payon',lv:41,gm:500,me:{atk:212,hit:302,aps:2.08,sk:[['Double Strafe',199,2,12]],spr:2,wsk:[['Arrow Shower',189,1,15,5]]},ar:[['Fire Arrow',8300,'fire'],['Arrow',2400,'']],kc:{Boa:620},t:[{id:'payon',w:['The guild master'],p:[['Evening market','shop','bows']]},{id:'prontera',wp:800}]});
+MP({day:12,at:'payon',lv:41,gm:500,me:{atk:212,hit:302,aps:2.08,sk:[['Double Strafe',199,2,12]],spr:2,wsk:[['Arrow Shower',189,1,15,5]]},ar:[['Fire Arrow',8300,'fire'],['Arrow',2400,'']],kc:{Boa:620},t:[{id:'payon',w:['The guild master'],p:[['Evening market','shop','bows']]},{id:'prontera',wp:800}],add:[['payon','Past the creek','Wolf',45,1]],gone:[['payon','Willow grove','Elder Willow']],shut:[['payon','The hills','']]});
 ```
 ```js wikidata.js lib.js wiki.js
 WK({h:'Bestiary',lv:41,kc:{Wolf:15},open:'Yoyo',met:{Wolf:{lv:45,el:'earth',sz:'medium',rc:'brute',pl:'north road',w:'Hunts in packs.'},Yoyo:{w:'Throws nuts.'}}});

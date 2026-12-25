@@ -43,7 +43,10 @@ b:[["Elements",["Water beats fire, fire beats earth, earth beats wind, wind beat
 gear:{Gear:["Head, top","Head, middle","Head, low","Armor","Weapon","Shield","Cloak","Shoes","Accessory 1","Accessory 2"],Costume:["Head, top","Head, middle","Head, low","Cloak"],Shadow:["Armor","Weapon","Shield","Shoes","Earring","Pendant"],Unique:["Unique 1"]}};
 (function(L){const cp=x=>JSON.parse(JSON.stringify(x));
 /* skill groups from levels: lv {name: level or [level, "8/20"]}, pick {name: 0}, how {name: text}. A skill that costs no points shows only when it has a level */
-L.groups=D=>L.gr.map(g=>[g[0],g[1],g[2].filter(n=>D.lv[n]!=null||L.sk[n].buy!==0).map(n=>{const v=[].concat(D.lv[n]==null?0:D.lv[n]),x=Object.assign(cp(L.sk[n]),{n:n,l:v[0]});if(v[1])x.pr='practice '+v[1];if((D.pick||{})[n]!=null)x.pick=D.pick[n];if((D.how||{})[n])x.how=D.how[n];return x})]).filter(g=>g[2].length);
+L.groups=D=>{const own=D.own||{},K=n=>Object.assign(cp(L.sk[n]||{}),own[n]||{}),one=n=>{const v=[].concat(D.lv[n]==null?0:D.lv[n]),x=Object.assign(K(n),{n:n,l:v[0]});if(x.t==null)x.t='';if(v[1])x.pr='practice '+v[1];if((D.pick||{})[n]!=null)x.pick=D.pick[n];if((D.how||{})[n])x.how=D.how[n];return x},all=L.gr.reduce((q,g)=>q.concat(g[2]),[]);
+/* what the library doesn't know is never lost: own {name: {g: group, k, m, t, cap, ...}} adds or changes a skill, and without a group it stands under "New" */
+const G=L.gr.map(g=>[g[0],g[1],g[2].filter(n=>!(own[n]||{}).g&&(D.lv[n]!=null||K(n).buy!==0)).map(one)]);
+Object.keys(D.lv).concat(Object.keys(own)).filter((n,i,q)=>q.indexOf(n)==i&&((own[n]||{}).g||!all.includes(n))).forEach(n=>{const w=(own[n]||{}).g||'New';let g=G.find(g=>g[0]==w);if(!g)G.push(g=[w,'sparkles:amber',[]]);g[2].push(one(n))});return G.filter(g=>g[2].length)};
 /* tree.js: lv instead of g; g may add groups */
 L.tree=D=>D.lv?Object.assign({},D,{g:L.groups(D).concat(D.g||[])}):D;
 /* record.js: lv instead of the skill rows, empty gear places by themselves */
@@ -54,6 +57,8 @@ return o};
 /* points.js: a skill row [name, level] gets the rest */
 L.points=D=>D.skills?Object.assign({},D,{skills:D.skills.map(r=>{const x=L.sk[r[0]];return r.length>2||!x?r:[r[0],r[1],x.m||10,x.k||'passive',x.up||null,Array.isArray(x.t)?x.t:[x.t],x.i,x.cap]})}):D;
 /* map.js: known monsters, towns and ways; the call adds or replaces by id, places by name */
-L.map=D=>{const T=cp(L.tw);(D.t||[]).forEach(t=>{const o=T.find(x=>x.id==t.id);if(!o)return T.push(t);const P=(t.p||[]).concat((o.p||[]).filter(p=>!(t.p||[]).some(q=>q[0]==p[0])));Object.assign(o,t);if(P.length)o.p=P});return Object.assign({sea:L.sea,r:L.r},D,{t:T,mo:Object.assign(cp(L.mo),D.mo||{})})};
+L.map=D=>{const T=cp(L.tw);(D.t||[]).forEach(t=>{const o=T.find(x=>x.id==t.id);if(!o)return T.push(t);const P=(t.p||[]).concat((o.p||[]).filter(p=>!(t.p||[]).some(q=>q[0]==p[0])));Object.assign(o,t);if(P.length)o.p=P});
+/* the story moves things: add [town, place, monster, level, 1 not many | 2 rare], gone [town, place, monster], shut [town, place, why; '' = open again] */
+const at=(t,p)=>{const o=T.find(x=>x.id==t)||{};return (o.p||[]).find(q=>q[0]==p)},no=[];(D.gone||[]).forEach(g=>{const q=at(g[0],g[1]);if(q&&(q[3]||[]).some(m=>m[0]==g[2]))q[3]=q[3].filter(m=>m[0]!=g[2]);else no.push(g)});(D.add||[]).forEach(g=>{const q=at(g[0],g[1]);if(q)q[3]=(q[3]||[]).filter(m=>m[0]!=g[2]).concat([g.slice(2)]);else no.push(g)});(D.shut||[]).forEach(g=>{const q=at(g[0],g[1]);if(q)q[4]=g[2]||'';else no.push(g)});if(no.length)console.warn('map: no such place or monster',JSON.stringify(no));return Object.assign({sea:L.sea,r:L.r},D,{t:T,mo:Object.assign(cp(L.mo),D.mo||{})})};
 /* wiki.js: met is added to or replaced by name */
 L.wiki=D=>{const M=cp(L.met);Object.keys(D.met||{}).forEach(n=>{M[n]=Object.assign(M[n]||{},D.met[n])});return Object.assign({b:L.b},D,{met:M})}})(window.C3);
