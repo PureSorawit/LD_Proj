@@ -239,6 +239,11 @@ def cards():
         b = rpg.Battle([rpg.live(dict(copy.deepcopy(HERO), add=add, hdef=0))], [rpg.clone(e)], dist=d); return b.raw(b.E[0], b.A[0], 300, None, k.get('el'), k.get('mag', 0))
     same('less from a race, a size, an element', [r2(took({k: 30}, m, q) / took({}, m, q)) for k, q in (('Less brute', {}), ('Less medium', {}), ('Less neutral', {}), ('Less earth', {}), ('Less earth', {'el': 'earth'}), ('Less neutral', {'el': 'earth'}), ('Less close', {}), ('Less magic', {'mag': 1}))], [.7, .7, .7, 1, .7, 1, .7, .7])
     same('100% less does nothing at all', took({'Less fire': 100}, m, {'el': 'fire'}), 0)
+    # on foot: only the strongest source counts, a cart takes something off, half of the search is walking
+    wk = lambda add, *b: rpg.derive(dict(copy.deepcopy(HERO), add=add, buffs=[dict(n='x', v=v, left=9) for v in b]))['walk']
+    same('faster on foot, the strongest counts', [wk({}), wk({'Walk': 10}), wk({'Walk': 10}, {'Walk': 25}), wk({'Walk': 30}, {'Walk': 25}), wk({'Walk': -45}, {'Walk': 25}), wk({'STR': 1}, {'ATK': 1})], [0, 10, 25, 30, -20, 0])
+    q = rpg.mob(ROWS[1]); same('the time between two fights', [rpg.group_time(1, 1, q, 0), round(rpg.group_time(1, 1, q, 25), 3)], [3600 / rpg.curve(1), round(3600 / rpg.curve(1) - (3600 / rpg.curve(1) - 5) * .1, 3)])
+    b = rpg.Battle([rpg.live(dict(copy.deepcopy(HERO), add={'Walk': 25}))], [rpg.clone(q)]); u = b.A[0]; n = [b.legs(u), b.legs(u, 1)]; u['ail']['slow'] = 2; same('steps a round', n + [b.legs(u)], [12, 12.5, 6])
     same('less from arrows', r2(took({'Less ranged': 35}, rpg.mob(ROWS[5])) / took({}, rpg.mob(ROWS[5]))), .65); same('the other way round', r2(took({'Less brute': -20}, m) / took({}, m)), 1.2)
     H = dict(copy.deepcopy(HERO), add={'Skill Double Strafe': 5}); u = rpg.live(rpg.live(H)); same('one skill, counted once', [u['sk']['Double Strafe']['p'], u['sk']['Charge Arrow']['p'], H['sk']['Double Strafe']['p']], [126, 150, 120])
     H = dict(copy.deepcopy(HERO), add={'Inflict poison': 100, 'Thorn stun': 100, 'Resist silence': 100}); b = rpg.Battle([rpg.live(H)], [rpg.mob({'row': ROWS[1], 'mv': {'n': 'Dust', 'st': 'silence', 'p': 100}})]); u, e = b.A[0], b.E[0]; e['hp'] = 10 ** 6; e['x']['hit'] = 9999; u['hp'] = u['x']['mhp'] = 10 ** 6

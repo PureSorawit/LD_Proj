@@ -11,7 +11,7 @@ PACE = .85  # everybody's kills an hour, one number to make long hunts faster or
 STAT = ['STR', 'AGI', 'VIT', 'INT', 'DEX', 'LUK']
 STOPS = ('stun', 'freeze', 'sleep')
 FX = ('Dmg%', 'First%', 'CritDmg%', 'Save%', 'Dodge', 'Block', 'Reflect', 'Less%', 'Regen%', 'Heal%', 'Item%', 'ItemSP%')  # what songs, shields and stances change besides the plain numbers
-PLAIN = {'ATK', 'MATK', 'DEF', 'SDEF', 'MDEF', 'SMDEF', 'Hit', 'Flee', 'Crit', 'HP', 'SP', 'HP%', 'SP%', 'HPr', 'SPr', 'HPr%', 'SPr%', 'More', 'Cast', 'Cool', 'NoStop', 'Stats%', 'EXP%', 'JobEXP%', 'Drop%', 'Kills%', 'Rest%'} | set(FX) | set(STAT)
+PLAIN = {'ATK', 'MATK', 'DEF', 'SDEF', 'MDEF', 'SMDEF', 'Hit', 'Flee', 'Crit', 'HP', 'SP', 'HP%', 'SP%', 'HPr', 'SPr', 'HPr%', 'SPr%', 'More', 'Cast', 'Cool', 'NoStop', 'Stats%', 'EXP%', 'JobEXP%', 'Drop%', 'Kills%', 'Rest%', 'Walk'} | set(FX) | set(STAT)
 TAGS = ('More', 'Less', 'Skill', 'Inflict', 'Resist', 'Thorn', 'Crit', 'EXP', 'SP', 'Loot', 'Drain')  # 'More small', 'Less insect', 'Skill Double Strafe', 'Inflict poison', 'Resist poison', 'Thorn stun': cards and gear, in percent. 'Crit undead', 'EXP undead', 'SP dragon' (SP for each kill), 'Loot Jellopy' or 'Loot plant>Blue Herb' (chance at each kill), 'Drain 3' = 3% chance to get so many percent of a hit back as HP
 ROUNDS = {'stun': 1, 'freeze': 1, 'sleep': 2, 'poison': 3, 'silence': 2, 'blind': 2, 'root': 1, 'slow': 2}  # how long a status from a card or a weapon lasts on an enemy
 RACES = {'formless', 'undead', 'brute', 'plant', 'insect', 'fish', 'demon', 'demihuman', 'angel', 'dragon'}
@@ -21,6 +21,8 @@ wxr = lambda n: max(min(n, 10), n + WX.get('rng', 0))
 num = lambda s: float(str(s).replace(',', ''))
 chance = lambda pc: R.random() * 100 < pc
 boost = lambda v, b: int(v * (100 + b) // 100)
+WALK = .5  # this part of the time between two fights is walking, the rest is looking round and picking up
+stride = lambda a, b: a + b if a * b <= 0 else max(a, b) if a > 0 else min(a, b)  # 'Walk': percent faster (or slower) on foot. Only the strongest one counts, a slower one (a cart) is taken off
 
 def clone(x): return marshal.loads(marshal.dumps(x))  # plain data only (dicts, lists, numbers, texts): many times faster than copy.deepcopy
 
@@ -66,7 +68,7 @@ def derive(u):
     a = dict(u.get('add', {}))
     for b in more:
         for k, v in b.items():
-            if k not in s: a[k] = a.get(k, 0) + v
+            if k not in s: a[k] = stride(a.get(k, 0), v) if k == 'Walk' else a.get(k, 0) + v
     L = u['lv']; g = lambda k: a.get(k, 0)
     if a.get('Stats%'): s = {k: max(1, v * (100 + a['Stats%']) // 100) for k, v in s.items()}  # weak after a fall
     base = (s['DEX'] + s['STR'] // 5) if u.get('bow') else (s['STR'] + s['DEX'] // 5)
@@ -85,14 +87,14 @@ def derive(u):
     d['spr'] = int((1 + d['msp'] // 100 + s['INT'] // 6) * (100 + g('SPr%')) / 100) + g('SPr')
     d['aps'] = min(5, 1 + s['AGI'] // 30); d['more'] = (s['AGI'] % 30) * 1.5 + g('More') if d['aps'] < 5 else 0
     d['quick'] = (s['DEX'] * 2 + s['INT'] >= 150) + (s['DEX'] * 2 + s['INT'] >= 300) - g('Cast'); d['cool'] = g('Cool'); d['ns'] = g('NoStop')  # casts shorter by so many rounds, cooldowns, hits don't stop a cast
-    d['agi'] = s['AGI']; d['el'] = u.get('el', 'neutral'); d['L'] = L; d['tag'] = tagged(a)
+    d['walk'] = g('Walk'); d['agi'] = s['AGI']; d['el'] = u.get('el', 'neutral'); d['L'] = L; d['tag'] = tagged(a)
     return d
 
 def auras(P):
     """what one gives to everybody who is there, himself too ("aura": a title, a banner). Two different people add up"""
     au = {}
     for u in P:
-        for k, v in (u.get('aura') or {}).items(): au[k] = au.get(k, 0) + v
+        for k, v in (u.get('aura') or {}).items(): au[k] = stride(au.get(k, 0), v) if k == 'Walk' else au.get(k, 0) + v
     for u in P:
         u.pop('au', None)
         if au: u['au'] = dict(au)
@@ -433,16 +435,23 @@ class Battle:
             if u.get('bow') and not a: s.log is None or s.say(f"{u['n']} has no arrows"); return
             if a: a[1] -= 1
             s.strike(u, e, 100, a, name='', crit=True) and s.bird(u, e)
+    def legs(s, u, exact=0): v = (100 + u['x'].get('walk', 0)) / (20 if 'slow' in u['ail'] else 10); return v if exact else max(1, int(v))  # steps a round
+    def pays(s, u, e, L, k):
+        """slow monsters are always dragged. One of normal speed (only for whoever walks 25% faster) alone only when standing still would cost more than a quarter of the HP: dragging is safer, but slower"""
+        if len(L) > 1 or 'slow' in e['ail'] or e['step'] <= 8: return True
+        a = s.arrow(u, 1); q = u['sk'][k] if k else {}
+        d = max(max(1, s.raw(u, e, 100, a)) * s.hitc(u, e) * u['x']['aps'], max(1, s.val(u, e, q, a)) * s.hitc(u, e, q.get('hx', 1), q.get('top', 95)) * q.get('n', 1) if k else 0) / 100
+        return e['hp'] / max(1, d) * max(1, s.raw(e, u, 100)) * s.hitc(e, u) / 100 * e['x']['aps'] > min(u['x']['mhp'] / 4, u['hp'] / 2)
     def drag(s, u):
-        """walk away and shoot: every living enemy ends 10 steps farther off, but no further shots this round. One time in ten something is in the way"""
+        """walk away and shoot: every living enemy ends 10 steps farther off (more for whoever walks faster), but no further shots this round. One time in ten something is in the way"""
         if chance(10): s.log is None or s.say(f"{u['n']} can't step back, something is in the way"); return 0
-        for e in s.up(s.E) + s.traps: e['d' if 'd' in e else 'at'] += 10
+        for e in s.up(s.E) + s.traps: e['d' if 'd' in e else 'at'] += s.legs(u)
         s.log is None or s.say(f"{u['n']} walks away and shoots"); return 1
     def attack(s, u, e, name=None):
         """skill or normal attack, then the further normal attacks of the round"""
         k = u.get('sk', {}).get(name) if name else None
         if e['d'] > u['rng'] and not (k and k.get('rng', 0) >= e['d']) and not u.get('now'):
-            g = 10 if 'slow' not in u['ail'] else 5; e['d'] = max(u['rng'], e['d'] - g); s.log is None or s.say(f"{u['n']} walks to {e['n']} ({e['d']})")
+            e['d'] = max(u['rng'], e['d'] - s.legs(u)); s.log is None or s.say(f"{u['n']} walks to {e['n']} ({e['d']})")
             if e['d'] > u['rng']: return
             if u['rng'] <= 2: return
         n = 0
@@ -546,8 +555,8 @@ class Battle:
         if L:
             e = min(L, key=lambda x: (x['d'] > u['rng'], x['hp'] if x['d'] <= u['rng'] else x['d'])); k = s.best(u, e); w = s.wide(u, L, e, k) if s.wide_ok and len(L) > 1 else None
             near = min(L, key=lambda x: x['d'])
-            if s.kite and u.get('bow') and e['d'] <= u['rng'] - 10 and all((x['step'] < 10 or 'slow' in x['ail']) and x['rng'] <= 5 for x in L) and near['d'] - near['step'] <= near['rng'] and not {'slow', 'root'} & set(u['ail']) and all(v is u or v.get('bow') or v.get('r') == 'support' for v in s.up(s.A)):
-                if near['hp'] > max(1, s.raw(u, near, 100, s.arrow(u, 1))) * u['x']['aps'] or len(L) > 1: u['one'] = s.drag(u)
+            if s.kite and u.get('bow') and e['d'] <= u['rng'] - s.legs(u) and all(s.legs(u, 1) >= 1.25 * (5 if 'slow' in x['ail'] else x['step']) and x['rng'] <= 5 for x in L) and near['d'] - near['step'] <= near['rng'] and not {'slow', 'root'} & set(u['ail']) and all(v is u or v.get('bow') or v.get('r') == 'support' for v in s.up(s.A)):
+                if (near['hp'] > max(1, s.raw(u, near, 100, s.arrow(u, 1))) * u['x']['aps'] or len(L) > 1) and s.pays(u, near, L, k): u['one'] = s.drag(u)
             if w: s.attack(u, w[1], w[0])
             else: s.attack(u, e, k)
             u.pop('one', 0)
@@ -748,9 +757,10 @@ def quick_fight(P, M, res=0, dist=20, cap=60, guard=0):
 def curve(r):
     for (a, x), (b, y) in zip(CURVE, CURVE[1:]):
         if r <= b: return PACE * (x + (y - x) * (max(r, a) - a) / (b - a))
-def group_time(r, g, m):
-    """seconds for one fight and the search before it: r rounds against g monsters. Gathering costs time, long fights too"""
-    return 3600 / curve(r) + (((12 if m['crowd'] else 18) * (g - 1) + 20 * max(0, r - 8)) / PACE if g > 1 else 0)
+def group_time(r, g, m, w=0):
+    """seconds for one fight and the search before it: r rounds against g monsters. Gathering costs time, long fights too. w = percent faster on foot"""
+    t = 3600 / curve(r) + (((12 if m['crowd'] else 18) * (g - 1) + 20 * max(0, r - 8)) / PACE if g > 1 else 0)
+    return t - max(0, t - 5 * r) * WALK * (1 - 100 / (100 + w)) if w else t
 def limit(m):
     """kills an hour one place gives, for everybody together"""
     return (200 if m['crowd'] else 170) / (2 if m['sc'] else 1)
@@ -775,7 +785,7 @@ def styles(P, m, order=None, res=None, danger=0):
     return [b] + [o for o in out if o is not b]
 def pace(P, m, res, sc, n=120, g=1):
     """kills per hour: average rounds per kill at the speed the SP recovery allows"""
-    P = [live(u) for u in P]; kph = 60
+    P = [live(u) for u in P]; kph = 60; w = min([u['x']['walk'] for u in P if u.get('r') != 'support'] or [0])  # together: as fast as the slowest one
     for u in P: u['sp'] = u['x']['msp'] * max(res, .2); u['fix'] = dict(u.get('fix', {}), mhp=10 ** 7); u['buffs'] = []; u['x']['mhp'] = 10 ** 7; u.pop('memory', None)
     for step in range(4):
         r = 0; sec = 3600 * g / kph * (2 if sc else 1); N = n * (1 + step)
@@ -786,7 +796,7 @@ def pace(P, m, res, sc, n=120, g=1):
                 if a: u['ar'] = a
                 if z: u['tr'] = z
                 u['sp'] = min(u['x']['msp'], u['sp'] + u['x']['spr'] * max(0, sec / 5 - b.n))
-        now = curve(r / N) if g == 1 else 3600 * g / group_time(r / N, g, m); kph = (kph + now) / 2 if step < 3 else now
+        now = curve(r / N) if g == 1 and not w else 3600 * g / group_time(r / N, g, m, w); kph = (kph + now) / 2 if step < 3 else now
     return kph / (2 if sc else 1), r / N
 def risk(P, m, res=.33, n=500, extra=0, size=1, stop=1e9):
     """average loss of one fight in parts of max HP for the weakest fighter, and how often somebody falls (starts at 50 to 100% HP, at 70 to 100% with a healer). stop = more falls than this and the answer is no whatever comes: 150 fights are enough then"""
@@ -894,7 +904,7 @@ def upkeep(P, part=.6):
     """what the supporters keep running on the whole party in a long hunt: buffs {c, v, rd, all}, in the order of the row, for at most `part` of the SP that comes back"""
     out = []; F = [u for u in P if u.get('r') != 'support']; have = set(); kinds = set()
     def give(u, k):
-        for q, v in k.get('v', {}).items(): d = u.setdefault('bon' if q in STAT else 'add', {}); d[q] = d.get(q, 0) + v
+        for q, v in k.get('v', {}).items(): d = u.setdefault('bon' if q in STAT else 'add', {}); d[q] = stride(d.get(q, 0), v) if q == 'Walk' else d.get(q, 0) + v
         if k.get('wel'): u['endow'] = k['wel']
         u['x'] = derive(u)
     # fighters: a singer who fights keeps one song up for everybody, "self":1 = a stance or a quickening for himself
@@ -1168,7 +1178,7 @@ def main(v):
             miss = [k for k in ('n', 'lv', 'jlv', 'st', 'hpf', 'spf') if k not in u]
             if miss: raise ValueError(f"{u.get('n')}: missing {miss}")
             fields(u.get('add'), u['n']); fields(u.get('aura'), u['n'] + ', aura'); [fields(k.get('v'), f"{u['n']}, {n}") for n, k in u.get('sk', {}).items()]
-            x = derive(u); print(f"{u['n']} Lv {u['lv']}/{u['jlv']}: HP {min(u.get('hp', 1e9), x['mhp'])}/{x['mhp']} SP {min(u.get('sp', 1e9), x['msp'])}/{x['msp']} ATK {x['atk']} MATK {x['matk']} DEF {x['hd']}+{x['sd']} MDEF {x['hm']}+{x['sm']} Hit {x['hit']} Flee {x['flee']} Crit {x['crit']}% attacks {x['aps']} ({x['more']:.0f}% for one more) back per round {x['hpr']} HP {x['spr']} SP")
+            x = derive(u); print(f"{u['n']} Lv {u['lv']}/{u['jlv']}: HP {min(u.get('hp', 1e9), x['mhp'])}/{x['mhp']} SP {min(u.get('sp', 1e9), x['msp'])}/{x['msp']} ATK {x['atk']} MATK {x['matk']} DEF {x['hd']}+{x['sd']} MDEF {x['hm']}+{x['sm']} Hit {x['hit']} Flee {x['flee']} Crit {x['crit']}% attacks {x['aps']} ({x['more']:.0f}% for one more) back per round {x['hpr']} HP {x['spr']} SP" + (f" on foot {x['walk']:+.0f}%" if x['walk'] else ''))
             if u.get('aura'): print(f"  {u['n']} gives everybody who is with him or her: " + ', '.join(f'{k} {v:+}' for k, v in u['aura'].items()))
     elif c == 'check':
         m = mob(J['mob']); Q = [live(u) for u in P if u is P[0] or u['n'] in J.get('with', [])]; print(*upkeep(Q), sep='\n') if J.get('upkeep', 1) and len(Q) > 1 else 0; g = grade(Q, m, J.get('more', 0)); k, r = pace([dict(u) for u in Q], m, [0, 1 / 3, .5, .5][g[0]], m['sc'])
