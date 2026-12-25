@@ -190,7 +190,8 @@ class Battle:
         base = (x['matk'] if mag else x['atk'] + (a[3] if a and len(a) > 3 else 0) + (u['bane'].get(e.get('race'), 0) if 'bane' in u else 0)) * pc / 100 * mult(el, 'water' if 'freeze' in e['ail'] else t['el']) * (100 + b) / 100 * ((100 + WX.get((el or '-').lower(), 0)) / 100 if WX else 1.0)
         if e.get('k', 0) >= 500 and u['ally']: base *= 1.05
         r = base * (1000 + t['hm']) / (1000 + 10 * t['hm']) - t['sm'] if mag else base * (4000 + t['hd']) / (4000 + 10 * t['hd']) - t['sd']
-        return r * s.vs(u, e, el, mag) if r > 0 and (x.get('tag') or t.get('tag')) else r
+        if not (x.get('tag') or t.get('tag')): return r
+        g = s.vs(u, e, el, mag); return 0.0 if g == 0 else r * g if r > 0 else r  # 0 = 100% less: it does nothing at all
     def val(s, u, e, k, a=None, b=None):
         """one hit of a skill row; flat = a fixed number that ignores DEF and always hits (falcon, traps)"""
         if k.get('flat'): return k['flat'] * mult(k.get('el'), 'water' if 'freeze' in e['ail'] else e['x']['el']) * (100 + (s.sparkb(u) if b is None else b)) / 100
@@ -248,6 +249,7 @@ class Battle:
         if cr:
             sv = e['x']['hd'], e['x']['sd']; e['x']['hd'] = e['x']['sd'] = 0; v = s.raw(u, e, pc, a, k.get('el'), 0, b) * 1.4 * (100 + s.fx(u, 'CritDmg%')) / 100; e['x']['hd'], e['x']['sd'] = sv
         else: v = s.val(u, e, k, a, b) if k.get('flat') else s.raw(u, e, pc, a, k.get('el'), mag, b)
+        if v == 0: s.log is None or s.say(f"{u['n']}{name} does nothing to {e['n']}"); return 0
         if u['ally']:
             q = 100 + s.fx(u, 'Dmg%')
             if s.fx(u, 'First%') and u['n'] not in e.setdefault('hitby', []): e['hitby'].append(u['n']); q += s.fx(u, 'First%')
