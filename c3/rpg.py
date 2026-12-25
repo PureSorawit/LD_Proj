@@ -296,7 +296,9 @@ class Battle:
                 m = w.get('memory', {})
                 if m.get('on', 0) > 0:
                     m['took'] = m.get('took', 0) + 1; gone = m['took'] >= m.get('hits', 1); m['on'] = 0 if gone else m['on']
-                    s.log is None or s.say(f"The memory takes the hit of {v} for {e['n']}" + (' and is gone' if gone else f" ({m['hits'] - m['took']} more)")); return v
+                    s.log is None or s.say(f"The memory takes the hit of {v} for {e['n']}" + (' and is gone' if gone else f" ({m['hits'] - m['took']} more)"))
+                    if m.get('mend'): e['hp'] = min(e['x']['mhp'], e['hp'] + e['x']['mhp'] * m['mend'] // 100)
+                    return v
         e['hp'] -= v; e['ail'].pop('sleep', None)
         if 'big' in e and e['hp'] > 0: s.stage(e)
         if e.get('cast') and u and (e['hp'] <= 0 or not e['cast']['ns'] and not (e.get('fc') and chance(e['fc']))): s.broken(e, 'a hit')
@@ -612,13 +614,15 @@ class Battle:
         m = u.get('memory', {})
         if m.get('on', 0) > 0 and s.up(s.E):
             # n = arrows a round, two = each at another enemy when there is one, pure = ignores DEF, sure = can't miss, hits = blows it takes for others, cd = minutes
-            goal = next((x for x in s.E if x['hp'] > 0 and x['n'] == act.get(u['n'], '').partition('>')[2].strip()), None); hit = []
-            for _ in range(m.get('n', 1)):
+            # again = a kill lets it shoot once more, once a round; stun = percent, the target loses its next action (not bosses); mend = percent of max HP back for whom it saves
+            goal = next((x for x in s.E if x['hp'] > 0 and x['n'] == act.get(u['n'], '').partition('>')[2].strip()), None); hit = []; more = m.get('again', 0)
+            for i in range(m.get('n', 1) + more):
+                if i >= m.get('n', 1) and not any(x['hp'] <= 0 for x in s.E if x['n'] in hit): break
                 L = [x for x in s.up(s.E) if not m.get('two') or x['n'] not in hit] or s.up(s.E)
                 if not L: break
                 e = goal if goal in L else min(L, key=lambda x: x['d']); hit.append(e['n']); sv = e['x']['hd'], e['x']['sd']
                 if m.get('pure'): e['x']['hd'] = e['x']['sd'] = 0
-                a = max([a for a in u.get('ar', []) if a[1] > 0] or [['', 0, '', 0]], key=lambda a: s.raw(u, e, m['p'], a, None, 0, 0)); g = dict(u, n='Memory'); s.strike(g, e, m['p'], a, {'sure': 1} if m.get('sure') else None, b=0)
+                a = max([a for a in u.get('ar', []) if a[1] > 0] or [['', 0, '', 0]], key=lambda a: s.raw(u, e, m['p'], a, None, 0, 0)); g = dict(u, n='Memory'); s.strike(g, e, m['p'], a, {q: m[q] for q in ('sure', 'stun') if m.get(q)} or None, b=0)
                 if m.get('pure'): e['x']['hd'], e['x']['sd'] = sv
     def round(s, act=None, quick=None, over=None, spark=None, memory=None):
         s.n += 1; s.on = 1; act = act or {}; over = over or {}
