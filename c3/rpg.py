@@ -158,7 +158,7 @@ def stronger(m, kind=None):
 # ---------------------------------------------------------------- one battle, round by round
 class Battle:
     def __init__(s, allies, mobs, dist=None, res=0, log=False, arrows=None, near=1):
-        s.A = allies; s.E = mobs; s.res = res; s.log = [] if log else None; s.n = 0; s.near = near; s.killed = []; s.heals = 0; s.used = []; s.traps = []; s.wide_ok = s.kite = s.on = s.stops = 0
+        s.A = allies; s.E = mobs; s.res = res; s.log = [] if log else None; s.n = 0; s.near = near; s.killed = []; s.hearth = any(w.get('spark', {}).get('share') for w in allies); s.heals = 0; s.used = []; s.traps = []; s.wide_ok = s.kite = s.on = s.stops = 0
         for i, e in enumerate(s.E):
             if 'd' not in e: e['d'] = (dist if dist is not None else 20) + (0 if e.get('fixd') else 5 * i)
     def say(s, t):  # called as 's.log is None or s.say(...)': no text is built when nobody reads it
@@ -169,6 +169,11 @@ class Battle:
             if a[1] >= need: return a
         return None
     def sparkb(s, u): q = u.get('spark'); return q['b'] if q and q.get('on', 0) > 0 else 0
+    def warmth(s, u):  # `share`: while the boost of a friend runs, everybody on that side gets a part of it, in percent
+        for w in s.A:
+            q = w.get('spark')
+            if q and w is not u and q.get('share') and q.get('on', 0) > 0 and w['hp'] > 0: return q['b'] * q['share'] // 100
+        return 0
     def sureb(s, u): return bool(s.sparkb(u) and u['spark'].get('sure'))  # while the boost runs her hits can't miss
     def vs(s, u, e, el, mag):
         """what cards and gear say about this pair: 'More' of the attacker, 'Less' of the target. Different words multiply"""
@@ -181,7 +186,7 @@ class Battle:
     # expected damage of one hit, before the hit roll
     def raw(s, u, e, pc, a=None, el=None, mag=0, b=None):
         x = u['x']; t = e['x']; el = el or (a[2] if a and len(a) > 2 and a[2] else None) or x.get('wel') or (u.get('wel') if not a else None)
-        b = s.sparkb(u) if b is None else b
+        if b is None: b = s.sparkb(u) or (s.warmth(u) if s.hearth and u['ally'] else 0)
         base = (x['matk'] if mag else x['atk'] + (a[3] if a and len(a) > 3 else 0) + (u['bane'].get(e.get('race'), 0) if 'bane' in u else 0)) * pc / 100 * mult(el, 'water' if 'freeze' in e['ail'] else t['el']) * (100 + b) / 100 * ((100 + WX.get((el or '-').lower(), 0)) / 100 if WX else 1.0)
         if e.get('k', 0) >= 500 and u['ally']: base *= 1.05
         r = base * (1000 + t['hm']) / (1000 + 10 * t['hm']) - t['sm'] if mag else base * (4000 + t['hd']) / (4000 + 10 * t['hd']) - t['sd']
@@ -247,6 +252,7 @@ class Battle:
             if s.fx(u, 'First%') and u['n'] not in e.setdefault('hitby', []): e['hitby'].append(u['n']); q += s.fx(u, 'First%')
             v *= q / 100 * (e.pop('mark', 1) if not e['ally'] else 1)
         else: v *= (100 - s.fx(e, 'Less%')) / 100
+        if u['ally'] and b is None and e.get('burn') and s.sparkb(u) and u['spark'].get('hot'): v *= 1 + u['spark']['hot'] / 100  # `hot`: boosted hits on what burns
         v = max(1, int(v * R.uniform(.9, 1.1)))
         if e.get('guard') and not misc: v = max(1, int(v * e.pop('guard') / 100))
         if e.get('ward') and not misc and s.once(e, 'ward'): v = max(1, int(v * e['ward'] / 100))
@@ -259,7 +265,14 @@ class Battle:
                 for st, pc in ((u if q == 'Inflict' else e)['x'].get('tag') or {}).get(q, {}).items():
                     if z['hp'] > 0 and not z['ally'] and not (z['boss'] and (st in STOPS or st in ('root', 'slow'))) and chance(pc): z['ail'][st] = max(z['ail'].get(st, 0), ROUNDS[st] + (st not in STOPS)); s.log is None or s.say(f"{z['n']}: {st}")
         if v and close and s.fx(e, 'Reflect') and u['hp'] > 0: s.hurt(e, u, max(1, v * s.fx(e, 'Reflect') // 100), ' Reflect')
-        if s.sparkb(u) and u['spark'].get('burn') and e['hp'] > 0 and b is None: e['burn'] = [max(1, v * u['spark']['burn'] // 100), 3]
+        if s.sparkb(u) and u['spark'].get('burn') and e['hp'] > 0 and b is None: 
+            f = max(1, v * u['spark']['burn'] // 100); q = u['spark']
+            if q.get('stack'): e['burns'] = ((e.get('burns') or []) if e.get('burn') else [])[-(q['stack'] - 1):] + [f]; f = sum(e['burns'])  # `stack`: the last burns add up
+            e['burn'] = [f, 3]
+            if q.get('spread'):  # `spread`: `many` more enemies within so many steps catch fire
+                o = sorted([x for x in s.up(s.E) if x is not e and abs(x['d'] - e['d']) <= q['spread']], key=lambda x: (x.get('burn') or [0])[0])[:q.get('many', 1)]
+                for x in o: x['burn'] = [max(f, (x.get('burn') or [0])[0]), 3]
+                if o: s.log is None or s.say(f"{', '.join(x['n'] for x in o)}: fire")
         for st in STOPS if k else ():
             if k.get(st) and e['hp'] > 0 and not e['boss'] if not e['ally'] else False:
                 if chance(k[st]): e['ail'][st] = k.get('rd', 1); s.log is None or s.say(f"{e['n']}: {st}")
@@ -292,7 +305,7 @@ class Battle:
                 sp = w.get('spark', {})
                 if sp.get('on', 0) > 0 and sp['tot'] < 6: sp['on'] += 1; sp['tot'] += 1
             if e.get('burn') and any(w.get('spark', {}).get('jump') for w in s.A):
-                o = [x for x in s.up(s.E) if abs(x['d'] - e['d']) <= 3]
+                o = [x for x in s.up(s.E) if abs(x['d'] - e['d']) <= max(3, *(w['spark'].get('reach', 3) for w in s.A if w.get('spark')))]
                 if o: o[0]['burn'] = e['burn']; s.log is None or s.say(f"The burn jumps to {o[0]['n']}")
         return v
     def heal(s, u, t, k):
@@ -301,7 +314,7 @@ class Battle:
         if t['hp'] <= 0: s.log is None or s.say(f"{t['n']} is down, a heal does nothing"); return
         lv = k.get('hl'); v = (u['x']['L'] + u['x']['s']['INT']) // 8 * (12 + 8 * (lv - 1)) if lv else k['heal']
         v = int(v * (100 + s.fx(u, 'Heal%')) / 100)
-        v = boost(v, s.sparkb(u)); u['sp'] -= c; s.heals += 1
+        v = boost(v, s.sparkb(u) or (s.warmth(u) if s.hearth else 0)); u['sp'] -= c; s.heals += 1
         if t['ally'] and k.get('over') and t['hp'] + v > t['x']['mhp']:  # what is too much becomes a small barrier
             q = min(int(t['hp'] + v - t['x']['mhp']), t['x']['mhp'] * k['over'] // 100)
             if q > t.get('bar', {}).get('hp', 0): t['bar'] = dict(hp=q, hits=99, left=k.get('ord', 3) + 1)
@@ -639,7 +652,11 @@ class Battle:
                 if q not in STOPS:
                     u['ail'][q] -= 1
                     if u['ail'][q] <= 0: del u['ail'][q]
-            if u['ally']: tick(u, 1); continue
+            if u['ally']:
+                q = u.get('spark')
+                if q and q.get('on', 0) > 0 and q.get('warm'):  # `warm`: percent of max HP for everybody on that side, each round
+                    for w in s.up(s.A): w['hp'] = min(w['x']['mhp'], w['hp'] + w['x']['mhp'] * q['warm'] // 100)
+                tick(u, 1); continue
             for q in list(u.get('deb', [])):
                 q['left'] -= 1
                 if q['left'] <= 0:
