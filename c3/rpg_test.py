@@ -285,6 +285,28 @@ def memory():
     b = run({'hits': 3}, 1); u = b.A[0]; u['hp'] = 5; n = 0
     while u['memory']['on'] > 0: b.hurt(b.E[0], u, 999); n += 1
     same('three blows', [n, u['hp']], [3, 5])
+def last_ones():
+    """big monsters, healing potions, drain, and what cards do per race"""
+    BIG = "| Beetle King | 40 | 100,000 | 200 | 20 + 10 | 20 | fire, large, insect | 100 / 80 | aggressive | Shell 1 |"; LIT = "| Beetle | 10 | 100 | 10 | 1 + 1 | 5 | neutral, small, insect | 10 / 8 | aggressive | Shell 50 |"
+    g = dict(asleep=2, acts=2, back=50, away=dict(every=4, rd=1), shell=dict(at=50, rd=2, to=30), call=dict(at=50, row=LIT, n=6, d=10))
+    def big(): return rpg.Battle([rpg.live(copy.deepcopy(HERO))], [rpg.mob(dict(row=BIG, boss=1, big=g))], 1, log=True)
+    b = big(); e = b.E[0]; e['d'] = 1; got = []
+    for i in range(10): b.A[0]['x']['mhp'] = b.A[0]['hp'] = 10 ** 6; b.log = []; b.round({'Hero': 'wait'}); got.append(sum(' Hero' in x for x in b.log if x.startswith(e['n']) and 'comes' not in x))
+    same('asleep, awake twice a round, away', got[:2] + [got[5], got[9], got[2]], [0, 0, 0, 0, 2])
+    b = big(); e, u = b.E[0], b.A[0]; e['hp'] = 50010; h = lambda: [e.__setitem__('burn', None), b.strike(u, e, 100, k={'sure': 1})][1]; a = h(); n = [len(b.E), bool(e.get('shut'))]; c = [h() for _ in range(60)]
+    e['quiet'] = 1; e['shut'] = 0; q = [h() for _ in range(60)]; e['quiet'] = 0; r = [h() for _ in range(60)]; av = lambda L: sum(L) / 60
+    same('six helpers and a shell, once', n + [len(b.E)], [7, True, 7]); same('the shell takes 70%', round(av(c) / av(r), 1), .3); same('half more while it looks away', round(av(q) / av(r), 1), 1.5)
+    e['shut'] = 3; [b.round({'Hero': 'wait'}) for _ in range(3)]; same('it opens again', e['shut'], 0)
+    k = dict(copy.deepcopy(KNIGHT), hp=100, add={'Drain 100': 50, 'Crit insect': 200}); u = rpg.live(k); b = rpg.Battle([u], [rpg.mob(BIG)], 1, log=True); v = b.strike(u, b.E[0], 100, k={'sure': 1}, crit=True); same('drain and a sure crit', [u['hp'], 'CRIT' in b.log[-1]], [100 + v // 2, True])
+    G = lambda a: (lambda u, g: (rpg.gain(u, rpg.mob(BIG), 1, g), round(g['b']))[1])(dict(copy.deepcopy(HERO), lv=40, add=a), dict(b=0, j=0, pt=0, sk=0)); same('EXP for one race', [G({}), G({'EXP insect': 10}), G({'EXP undead': 10})], [100, 110, 100])
+    u = rpg.live(dict(copy.deepcopy(HERO), sp=10, add={'SP insect': 4, 'SP dragon': 9, 'Loot Jellopy': 50, 'Loot insect>Honey': 100, 'Loot plant>Herb': 100})); b = rpg.Battle([u], [rpg.mob(LIT)]); b.hurt(u, b.E[0], 999); same('SP for one race', u['sp'], 14)
+    D = {}; [rpg.carded([u], b.E[0], D) for _ in range(400)]; same('what cards drop', [D['Honey'], 150 < D['Jellopy'] < 250, 'Herb' in D], [400, True, False])
+    u = rpg.live(dict(copy.deepcopy(KNIGHT), sk={'Guard': {'c': 1, 'guard': 25}, 'Rip': {'p': 100, 'c': 1, 'rip': 100}})); b = rpg.Battle([u], [rpg.mob(BIG)], 1); e = b.E[0]; f = lambda k: sum(b.strike(u, e, 100, k=dict(k, sure=1)) for _ in range(40)) / 40; y = f({}); z = []
+    for _ in range(40): b.order(u, 'Guard'); b.strike(e, u, 1, k={'sure': 1}); u['hp'] = u['x']['mhp']; u['sp'] = 99; z.append(b.strike(u, e, 100, k={'rip': 100, 'sure': 1}))
+    same('twice as strong after a guard, once', [round(sum(z) / 40 / y, 1), round(f({'rip': 100}) / y, 1)], [2.0, 1.0])
+    go('set', {"hero": dict(copy.deepcopy(HERO), st=[1, 20, 1, 1, 30, 5], hp=60), "party": [], "new": 1}); o = go('hunt', {"mob": LIT.replace('| 100 | 10 | 1 + 1', '| 900 | 40 | 1 + 1'), "h": 2, "force": 1, "hard": 0, "enc": 0, "heal": {"n": "Red Potion", "hp": 45, "have": 7, "at": 90}, "seed": 4}); ('--p' in sys.argv) and print(o); same('potions in a hunt', 'POTIONS: Red Potion 7 used, 0 left' in o, True)
+    go('set', {"hero": dict(copy.deepcopy(HERO), hp=5), "party": [], "new": 1}); go('fight', {"mobs": [dict(row=BIG, n='King', boss=1, d=20, big=dict(asleep=9))]}); o = go('round', {"n": 2, "auto": {"n": "Red Potion", "hp": 45, "have": 1, "at": 90}, "big": {"King": {"acts": 1}}}); same('potions in a fight', 'POTIONS: Red Potion 1 used, 0 left' in o, True)
+    for f_ in os.listdir(D__): os.remove(os.path.join(D__, f_))
 def errors():
     go('set', {"hero": HERO, "party": [HEALER], "new": 1}); before = open(F).read()
     for c, o in (('hunt', {"mob": "| Snake | 18 |"}), ('hunt', {"mob": ROWS[1], "with": ["Nobody"]}), ('round', {}), ('set', {"party": [{"n": "X"}]})):
@@ -296,7 +318,7 @@ def errors():
 if __name__ == '__main__':
     n = int(sys.argv[1]) if len(sys.argv) > 1 else 60
     try:
-        fixed(); special(); forms(); falcon(); weather(); groups(); dragging(); jumping(); support(); helpers(); traps(); casting(); items(); cards(); titles(); memory(); errors(); i = -1
+        fixed(); special(); forms(); falcon(); weather(); groups(); dragging(); jumping(); support(); helpers(); traps(); casting(); items(); cards(); titles(); memory(); last_ones(); errors(); i = -1
         for i in range(n): chaos(i)
     except Exception as e:
         import traceback; traceback.print_exc(); print('PROBLEM', '' if 'i' not in globals() else f'in random game {i}'); sys.exit(1)

@@ -181,6 +181,7 @@ Python 3, no packages, one file. It rolls hunts and fights by fixed rules, so th
 **The same fields in the windows:** `flat` works in battle moves (`{flat:120, n:5}`) and in the map (skill row 5th field, area row 6th field `{flat:120}`). battle move `{p:235, n:2, acts:2, hx:1.2, top:100, ex:20}`, map skill row `['Aimed Shot',235,2,12,{acts:2,hx:1.2,top:100,ex:20}]`.
 **Dragging:** whoever has a bow walks away from slower monsters ("slow walker", or "walks slower than a person" = 7 steps a round) and shoots: 10 steps farther off, but only one skill or one shot in that round; one time in ten something is in the way. By itself in hunts, when no close fighter holds the group. In a fight: `"act":{"Hero":"drag Arrow Shower>A"}`.
 **Jumping:** `"jump":{"n":"Fly Wing","have":40}` = one wing a kill, at most 40; `"jump":{"sp":10}` = a teleport skill for 10 SP. It saves 40% of the search between two fights (60% where the monster is scarce), works one by one only and never with a supporter beside the hero. Aggressive monsters: one jump in twenty lands between two of them.
+**Healing potions in a hunt:** `"heal":{"n":"White Potion","hp":325,"have":20}` = drunk instead of sitting down to rest, at most 20; `"at":60` = below 60% HP (without it the normal rest line), `"who":"Friend"` = only for one. The report shows before and after. Only when the player allows it.
 **Pace:** `PACE` at the top makes all hunts faster or slower (0.85 now); `CV` in `map.js` holds the same numbers.
 **Supporters** (`r:"support"`): spread out, she stays in the middle and goes to whoever needs her: with three fighters she helps each of them in one round out of three. When somebody would be in danger then, she stays with the weakest; `"stay":"Friend"` decides it by hand. In a hunt she keeps her buffs up by herself (skills with `c`, `v`, `rd`; `all:1` = one cast for everybody), in the order of her row, for at most 60% of the SP that comes back; the others count from the strongest attacker down. So don't add these buffs to `bon` by hand (`"upkeep":0` = off).
 
@@ -191,6 +192,7 @@ Python 3, no packages, one file. It rolls hunts and fights by fixed rules, so th
 - `"Inflict poison":5` = chance with every weapon hit (stun, freeze, sleep, poison, silence, blind, root, slow), `"Thorn stun":6` = chance on whoever hits this person, `"Resist poison":30` = 30% less often, 100 = never.
 - `"Heal%":10` own heals, `"Item%"` and `"ItemSP%"` potions and food. `"EXP%"`, `"JobEXP%"` for this person, `"Drop%"`, `"Kills%"` (hunts) and `"Rest%"` (`pass` with `sit`) for the hero. `"Stats%":-10` = all stats lower; whoever is raised by `rise` gets it by himself for 720 rounds.
 - `"aura":{"DEF":5}` on a person (beside `add`) = everybody who is there has it, he too, as long as he is with them. Two different people add up. Put it only there, never into `add` as well.
+- `"Crit undead":7` = crit chance against one race (size, element, kind). `"EXP undead":10` = more EXP from them. `"SP dragon":3` = SP for each kill of them (`ksp` counts for every kill). `"Loot Jellopy":20` = each kill 20% for this thing, `"Loot plant>Blue Herb":3` = only from plants. `"Drain 3":5` = 3% chance to get 5% of a hit back as HP.
 - `el` of a person = the element of the armor. A frozen monster counts as water. A name that no rule reads is refused by `set`.
 
 **Songs, barriers and the rest.** (In `map.js`, `up:{atk, hit, aps, spr}` in a `pa` row counts for everybody, for a fighter who sings too.) Skill rows, all with `c` = SP and `rd` = rounds, all usable by order in a fight (`"Healer":"Barrier>Knight"`, several names with commas):
@@ -202,8 +204,15 @@ Python 3, no packages, one file. It rolls hunts and fights by fixed rules, so th
 - `"cover":1,"n":5` = the user takes the hits of up to 5 others. `"rise":50` = a fallen ally stands up with 50% HP; with `"whole":1` with full HP and without the weak hour. `"guard":30` = the next weapon hit on the user does 30%. `"pull":1` beside `foe` = the enemy turns on the user.
 - `"mark":2,"cd":3` = the next hit on this enemy does double. `"foe":{"AGI%":-50,"DEX%":-50,"Flee":-25,"Hit":-10,"ATK%":-25,"MATK%":-40,"DEF%":-30,"aps":-1,"slow":1}` = an enemy gets weaker, with `area` all near it, `ch` = chance; mini-bosses half as long, bosses not (`"boss":1` = bosses too). `"ctl":"freeze","ch":35,"area":10,"own":5` = holds enemies, `own` = chance for each friend. `rng` = reach.
 - A supporter uses barrier, wall, `foe` and `mark` by herself when it is worth it, and keeps half of her SP for heals; `manual:1` = only by order. Songs, `ctl`, `cover` and `rise` are only by order in a fight. A fighter with a heal uses it by himself with `"at":0.4` in his own row (= below 40% HP).
+- `"rip":30` on a skill = 30% more when it is used within 2 rounds after a guarded hit.
 - `"phys":1` on a barrier = only against weapons: magic, falcon and traps wear it off but go through.
 - Not in the engine: damage of holy ground to undead. The GM counts it.
+
+**Big monsters** (raids, a story boss): `"boss":1` and `"big":{...}` in the monster, every part is optional:
+- `"asleep":3` = it does nothing in the first 3 rounds. `"away":{"every":8,"rd":2}` = after that something pulls it away for 2 rounds, every 8 rounds. `"back":50` = in all these rounds everything does 50% more to it. `"acts":2` = it moves and attacks twice a round.
+- `"shell":{"at":50,"rd":2,"to":33}` = once, below 50% HP, only 33% of the damage goes through for 2 rounds. `"call":{"at":50,"row":"| Beetle | ...","n":6,"d":10}` = once, below 50% HP, six helpers 10 steps away.
+- In the middle of the fight: `round '{"big":{"King":{"acts":1}}}'` changes it.
+- Several rounds in one order with potions: `round '{"n":10,"auto":{"n":"White Potion","hp":325,"have":12,"at":55}}'` = whoever falls below 55% HP drinks, 12 at most in all; it takes the quick action.
 
 **Casting times and cooldowns.**
 - `"cast":1` in a skill row: it starts on her turn and goes off at the beginning of her next turn, before she acts again (`"cast":2` = one turn later). Until then she does nothing else. DEX x 2 + INT of 150 or more makes every cast 1 shorter, 300 or more 2 shorter; 0 = at once. SP, arrows and the cooldown are only used when it goes off.
