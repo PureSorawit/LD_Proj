@@ -22,7 +22,7 @@ with sync_playwright() as p:
         files = files.split()
         for w in (360, 720):
             pg = b.new_page(viewport=dict(width=w, height=900)); err = []; pg.on('pageerror', lambda e: err.append('ERROR ' + str(e)[:160]))
-            ids = 'cc tr bt rc pt st hr mn eb pn tt jn ca mp wk bg ac mk hm'.split(); run = lambda: None
+            ids = 'cc tr bt rc pt st hr mn eb pn tt jn ca mp wk bg ac mk hm au'.split(); run = lambda: None
             def load():
                 pg.set_content('<style>' + CSS + '</style>' + (f'<style>{open(ICON).read()}</style>' if ICON else '') + ''.join(f'<div id="{i}"></div>' for i in ids) + '<script>window.sent=[];window.sendPrompt=t=>sent.push(t)</script>')
                 for f in files: pg.add_script_tag(path=os.path.join(H, f))
