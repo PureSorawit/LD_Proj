@@ -268,6 +268,16 @@ Python 3, no packages, one file. It rolls hunts and fights by fixed rules, so th
 
 **Test it** after every change: `python3 rpg_test.py` (about a minute) must end with ALL OK. It checks fixed numbers, errors, undo and random games.
 
+## Checking a save: save.py
+`python3 save.py SAVE.md party.json` reads the text of a save and compares its numbers before it is stored. party.json = the block that `rpg.py set @party.json` gets. It needs rpg.py beside it, and market.js and node for the weights. It changes nothing.
+- It says **WRONG** for every sum that does not add up, **NOT CHECKED** for every line it could not find, and only then ALL OK. Exit code 0 = all fine, 1 = wrong, 2 = something was not found.
+- What it compares: own points + bonus = total; stat points given by the level = spent + left, for everybody; skill points; EXP and what the next level needs; HP, SP, ATK, MATK, DEF, MDEF, Hit, Flee, Crit by the formulas of rpg.py; DEF of the worn pieces added up, gear that grows with the level too; arrows; the most that can be carried; the money.
+- The lines, by their words: `Base Lv 15 (EXP 14,019 / 45,000)`, `HP 100 / 171`, `Stats: STR 1 + 0 = 1, ...`, `Unspent: 1 stat points, 2 skill points`, `ATK 85. MATK 15. DEF 48 + 9. ...`, `Zeny: 1,250z`, `Carry: about 700 / 2,230` and `carry +200` for a skill, `Weapon: ... (ATK 40 + 5 = 45) ... (DEF 20 +1 per 5 base levels = 23)`, `Arrows: Fire 1,400, ...`, `Bag: Red Potion 5, ...`, `Storage: ...`, `500 reached: Boa 620`, a companion: `Name, ... unspent 4. Max HP 137`.
+- **Money book**: `Zeny book: 1,000 -200 (warp) +450 (loot) = 1,250`. It begins with the amount of the last save, so a forgotten sale or purchase shows.
+- After a good check it remembers the save (save_last.json in the folder): the next check in the same place says when kills, levels or EXP went down, and lists what changed in bag, storage and arrows.
+- It does not know the weight of worn gear, so of the weight carried it only sees when the bag alone is too heavy.
+- After a change: `python3 save_test.py` puts in mistakes on purpose and must say ALL OK.
+
 ## What to change in a copy
 - The six stats, their rising cost and every preview formula are written into `points.js` (`ro`, `der`). Another rule system needs its own formulas there.
 - The damage formula, the hit chance and the element chart are in `battle.js` (`est`, `mul`, `BEAT`). They must match what the GM rolls, or the estimate is wrong.
