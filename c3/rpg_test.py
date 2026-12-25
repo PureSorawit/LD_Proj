@@ -239,6 +239,13 @@ def cards():
         b = rpg.Battle([rpg.live(dict(copy.deepcopy(HERO), add=add, hdef=0))], [rpg.clone(e)], dist=d); return b.raw(b.E[0], b.A[0], 300, None, k.get('el'), k.get('mag', 0))
     same('less from a race, a size, an element', [r2(took({k: 30}, m, q) / took({}, m, q)) for k, q in (('Less brute', {}), ('Less medium', {}), ('Less neutral', {}), ('Less earth', {}), ('Less earth', {'el': 'earth'}), ('Less neutral', {'el': 'earth'}), ('Less close', {}), ('Less magic', {'mag': 1}))], [.7, .7, .7, 1, .7, 1, .7, .7])
     same('100% less does nothing at all', took({'Less fire': 100}, m, {'el': 'fire'}), 0)
+    ar = lambda el, at: (lambda b: round(rpg.onto(at, b.A[0]), 2))(rpg.Battle([rpg.live(dict(copy.deepcopy(HERO), el=el))], [rpg.clone(m)]))
+    same('an armor with an element does what its text says', [ar('fire', x) for x in ('fire', 'water', 'earth', 'wind', '')] + [ar('undead', x) for x in ('holy', 'fire', 'shadow', 'poison')] + [ar('poison', 'poison'), ar('poison', 'wind')], [.25, 1.5, 1, 1, 1, 1.25, 1.25, 1, 1, .25, 1.5])
+    qk = lambda dex, n, **a: rpg.derive(dict(copy.deepcopy(HERO), st=[1, 1, 1, n, dex, 1], bon={}, add=a))['quick']
+    same('casts in percent', [qk(75, 1), qk(74, 1), qk(75, 1, **{'Cast%': 25}), qk(94, 1, **{'Cast%': 25}), qk(68, 1, **{'Cast%': -10}), qk(99, 99), qk(99, 99, **{'Cast%': 25})], [1, 0, 0, 1, 1, 1, 1])
+    f = __import__('io').StringIO()
+    with __import__('contextlib').redirect_stdout(f): [rpg.trip(dict(days=3, who={'Hero': 60, 'Friend': None})) for _ in range(300)]
+    j = [(float(a), int(b)) for a, b in re.findall(r'TRIP: ([\d.]+) days.*?Hero used (\d+)', f.getvalue())]; same('a journey with jumps', [len(j), max(b for a, b in j) <= 60, min(a for a, b in j) == 2.1, all(2.1 <= a <= 3 for a, b in j), 40 < sum(b for a, b in j) / 300 < 60], [300] + [True] * 4)
     # on foot: only the strongest source counts, a cart takes something off, half of the search is walking
     wk = lambda add, *b: rpg.derive(dict(copy.deepcopy(HERO), add=add, buffs=[dict(n='x', v=v, left=9) for v in b]))['walk']
     same('faster on foot, the strongest counts', [wk({}), wk({'Walk': 10}), wk({'Walk': 10}, {'Walk': 25}), wk({'Walk': 30}, {'Walk': 25}), wk({'Walk': -45}, {'Walk': 25}), wk({'STR': 1}, {'ATK': 1})], [0, 10, 25, 30, -20, 0])

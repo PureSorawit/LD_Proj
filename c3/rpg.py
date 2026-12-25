@@ -11,7 +11,7 @@ PACE = .85  # everybody's kills an hour, one number to make long hunts faster or
 STAT = ['STR', 'AGI', 'VIT', 'INT', 'DEX', 'LUK']
 STOPS = ('stun', 'freeze', 'sleep')
 FX = ('Dmg%', 'First%', 'CritDmg%', 'Save%', 'Dodge', 'Block', 'Reflect', 'Less%', 'Regen%', 'Heal%', 'Item%', 'ItemSP%')  # what songs, shields and stances change besides the plain numbers
-PLAIN = {'ATK', 'MATK', 'DEF', 'SDEF', 'MDEF', 'SMDEF', 'Hit', 'Flee', 'Crit', 'HP', 'SP', 'HP%', 'SP%', 'HPr', 'SPr', 'HPr%', 'SPr%', 'More', 'Cast', 'Cool', 'NoStop', 'Stats%', 'EXP%', 'JobEXP%', 'Drop%', 'Kills%', 'Rest%', 'Walk'} | set(FX) | set(STAT)
+PLAIN = {'ATK', 'MATK', 'DEF', 'SDEF', 'MDEF', 'SMDEF', 'Hit', 'Flee', 'Crit', 'HP', 'SP', 'HP%', 'SP%', 'HPr', 'SPr', 'HPr%', 'SPr%', 'More', 'Cast', 'Cast%', 'Cool', 'NoStop', 'Stats%', 'EXP%', 'JobEXP%', 'Drop%', 'Kills%', 'Rest%', 'Walk'} | set(FX) | set(STAT)
 TAGS = ('More', 'Less', 'Skill', 'Inflict', 'Resist', 'Thorn', 'Crit', 'EXP', 'SP', 'Loot', 'Drain')  # 'More small', 'Less insect', 'Skill Double Strafe', 'Inflict poison', 'Resist poison', 'Thorn stun': cards and gear, in percent. 'Crit undead', 'EXP undead', 'SP dragon' (SP for each kill), 'Loot Jellopy' or 'Loot plant>Blue Herb' (chance at each kill), 'Drain 3' = 3% chance to get so many percent of a hit back as HP
 ROUNDS = {'stun': 1, 'freeze': 1, 'sleep': 2, 'poison': 3, 'silence': 2, 'blind': 2, 'root': 1, 'slow': 2}  # how long a status from a card or a weapon lasts on an enemy
 RACES = {'formless', 'undead', 'brute', 'plant', 'insect', 'fish', 'demon', 'demihuman', 'angel', 'dragon'}
@@ -37,6 +37,11 @@ def mult(a, t):
     if WHEEL.get(a) == t: return 1.5
     if WHEEL.get(t) == a: return .5
     return 1.5 if {a, t} == {'holy', 'shadow'} else 1
+
+def onto(a, e):
+    """the same for a real target. An armor that counts as an element does only what its text says: that element 75% less, its enemy more, nothing else less"""
+    if 'freeze' in e['ail']: return mult(a, 'water')
+    t = e['x']['el']; m = mult(a, t); return max(1, m) if e.get('ally') and (a or '').lower() != t else m
 
 # ---------------------------------------------------------------- units
 def fields(v, who=''):
@@ -86,7 +91,7 @@ def derive(u):
     d['hpr'] = int((1 + d['mhp'] // 200 + s['VIT'] // 5) * (100 + g('HPr%')) / 100) + g('HPr') + d['mhp'] * g('Regen%') // 100
     d['spr'] = int((1 + d['msp'] // 100 + s['INT'] // 6) * (100 + g('SPr%')) / 100) + g('SPr')
     d['aps'] = min(5, 1 + s['AGI'] // 30); d['more'] = (s['AGI'] % 30) * 1.5 + g('More') if d['aps'] < 5 else 0
-    d['quick'] = (s['DEX'] * 2 + s['INT'] >= 150) + (s['DEX'] * 2 + s['INT'] >= 300) - g('Cast'); d['cool'] = g('Cool'); d['ns'] = g('NoStop')  # casts shorter by so many rounds, cooldowns, hits don't stop a cast
+    q = s['DEX'] * 2 + s['INT']; n = 1.5 * (100 + g('Cast%')); d['quick'] = (q >= n) + (q >= 2 * n) - g('Cast'); d['cool'] = g('Cool'); d['ns'] = g('NoStop')  # casts shorter by so many rounds, cooldowns, hits don't stop a cast
     d['walk'] = g('Walk'); d['agi'] = s['AGI']; d['el'] = u.get('el', 'neutral'); d['L'] = L; d['tag'] = tagged(a)
     return d
 
@@ -189,14 +194,14 @@ class Battle:
     def raw(s, u, e, pc, a=None, el=None, mag=0, b=None):
         x = u['x']; t = e['x']; el = el or (a[2] if a and len(a) > 2 and a[2] else None) or x.get('wel') or (u.get('wel') if not a else None)
         if b is None: b = s.sparkb(u) or (s.warmth(u) if s.hearth and u['ally'] else 0)
-        base = (x['matk'] if mag else x['atk'] + (a[3] if a and len(a) > 3 else 0) + (u['bane'].get(e.get('race'), 0) if 'bane' in u else 0)) * pc / 100 * mult(el, 'water' if 'freeze' in e['ail'] else t['el']) * (100 + b) / 100 * ((100 + WX.get((el or '-').lower(), 0)) / 100 if WX else 1.0)
+        base = (x['matk'] if mag else x['atk'] + (a[3] if a and len(a) > 3 else 0) + (u['bane'].get(e.get('race'), 0) if 'bane' in u else 0)) * pc / 100 * onto(el, e) * (100 + b) / 100 * ((100 + WX.get((el or '-').lower(), 0)) / 100 if WX else 1.0)
         if e.get('k', 0) >= 500 and u['ally']: base *= 1.05
         r = base * (1000 + t['hm']) / (1000 + 10 * t['hm']) - t['sm'] if mag else base * (4000 + t['hd']) / (4000 + 10 * t['hd']) - t['sd']
         if not (x.get('tag') or t.get('tag')): return r
         g = s.vs(u, e, el, mag); return 0.0 if g == 0 else r * g if r > 0 else r  # 0 = 100% less: it does nothing at all
     def val(s, u, e, k, a=None, b=None):
         """one hit of a skill row; flat = a fixed number that ignores DEF and always hits (falcon, traps)"""
-        if k.get('flat'): return k['flat'] * mult(k.get('el'), 'water' if 'freeze' in e['ail'] else e['x']['el']) * (100 + (s.sparkb(u) if b is None else b)) / 100
+        if k.get('flat'): return k['flat'] * onto(k.get('el'), e) * (100 + (s.sparkb(u) if b is None else b)) / 100
         return s.raw(u, e, k.get('p', 100), a, k.get('el'), k.get('mag', 0), b)
     def hitc(s, u, e, extra=1, top=95):
         h = (u['x']['hit'] - (25 if 'blind' in u['ail'] else 0)) - (e['x']['flee'] - (25 if 'blind' in e['ail'] else 0))
@@ -691,7 +696,7 @@ class Battle:
             if u.get('shut'): u['shut'] -= 1
             if u.get('rip'): u['rip'] -= 1
             if u['hp'] <= 0: continue
-            if u.get('burn'): v = max(1, int(u['burn'][0] * mult('fire', u['x']['el']))); u['burn'][1] -= 1; s.hurt(None, u, v); (u['burn'][1] <= 0) and u.pop('burn', None)
+            if u.get('burn'): v = max(1, int(u['burn'][0] * onto('fire', u))); u['burn'][1] -= 1; s.hurt(None, u, v); (u['burn'][1] <= 0) and u.pop('burn', None)
             if 'poison' in u['ail'] and u['hp'] > 0: s.hurt(None, u, max(1, u['x']['mhp'] // 50), ' (poison)')
             for q in list(u['ail']):
                 if q not in STOPS:
@@ -896,6 +901,28 @@ def weight(n, W): return W[n] if n in W else 7 if 'Potion' in n else 3 if HERB.s
 def encounter(h, danger=0):
     f = min(1, h / 4); x = R.random() * 100; s, d = (20, 8) if danger else (WX.get('scene', 12), WX.get('danger', 3))
     return 'REAL DANGER' if x < d * f else 'SCENE' if x < (d + s) * f else 'minor event' if x < (d + s + 35) * f else ''
+def trip(J, S={}):
+    """a journey on foot with jumps (Fly Wing, Teleport), one roll for each half day of the way: 1 to 19 jumps for everybody (10 on average), and that part takes 30% less time. Nobody goes ahead: when one has too few left, all walk this part. days = the way on foot, faster walking already in; who = {name: wings at most, or null for a skill}.
+    Everybody lands alone: in each part each one has a 5% chance (`den`) to come down among 2 to 4 monsters. `mob` = an aggressive kind that lives there (none = a harmless land): they act once before the next jump takes her away"""
+    d = J['days']; W = {k: [v, 0] for k, v in J['who'].items()}; n = math.ceil(d * 2 - 1e-9); T = 0; out = []; den = J.get('den', 5) if J.get('mob') else 0; P = {u['n']: u for u in [S.get('hero') or {'n': ''}] + S.get('party', [])}; stop = ''
+    for i in range(n):
+        f = min(1, d * 2 - i); q = {k: max(1, round(R.randint(1, 19) * f)) for k in W}; ok = all(v[0] is None or v[0] - v[1] >= q[k] for k, v in W.items())
+        bad = []
+        if ok:
+            for k in W: W[k][1] += q[k]
+            for k in W:
+                if not chance(den * f): continue
+                if k not in P: raise ValueError(f'{k} is not in the state: set first')
+                u = live(dict(P[k], hp=1e9)); M = [mob(J['mob']) for _ in range(R.randint(2, 4))]; b = Battle([u], M)
+                for e in M:
+                    e['d'] = 1; u['hp'] > 0 and b.monster(e, {})
+                hold = any(u['ail'].get(x) for x in STOPS); out_ = W[k][0] is None or W[k][0] > W[k][1]; W[k][1] += out_ and u['hp'] > 0 and not hold
+                bad.append(f"{k} lands among {len(M)} {M[0]['kind']}: HP {max(0, u['hp'])}/{u['x']['mhp']}, " + ('FALLEN, alone' if u['hp'] <= 0 else "can't act, play it" if hold else 'jumps away' if out_ else 'no jump left, play it'))
+                if not bad[-1].endswith('away'): stop = bad[-1]
+        z = R.random() * 100; e = encounter(4 * f) if ok else next((w for x, w in ((3, 'REAL DANGER'), (15, 'SCENE'), (40, 'minor event')) if z < x * f), ''); T += f * (.7 if ok else 1) / 2
+        out.append(f"part {i + 1}: " + (', '.join(f'{k} {v} jumps' for k, v in q.items()) if ok else 'on foot, not enough jumps left') + ''.join(' | ' + x for x in bad) + (f' | {e}' if e else '') + f' | {T:.1f} days so far')
+        if stop: out.append(f'STOP: {stop}'); break
+    print(*out, sep='\n'); print(f"TRIP: {T:.1f} days instead of {d:g} | " + ', '.join(f"{k} used {v[1]}" + (f", {v[0] - v[1]} left" if v[0] is not None else f" ({v[1] * J.get('sp', 10)} SP)") for k, v in W.items()))
 def recover(c, rounds, k0):
     for u in c['P']:
         k = k0 / u.get('busy', 1)
@@ -1158,6 +1185,7 @@ def main(v):
         for _ in range(J.get('n', 1)): drops(m, D)
         print(D or 'nothing'); return
     S = json.load(open(FILE, encoding='utf8')) if os.path.exists(FILE) else {}
+    if c == 'trip': trip(J, S); return
     if c == 'undo': os.replace(FILE + '.old', FILE); print('back to the state before the last order'); return
     old = json.dumps(S, ensure_ascii=False)
     if c == 'set':
@@ -1236,7 +1264,7 @@ def main(v):
             for q in ('spark', 'memory'):
                 if q in u: u[q]['left'] = 0 if f else max(0, round(u[q].get('left', 0) - n / 12))
             print(f"{u['n']}: HP {u['hp']}, SP {u['sp']}")
-    else: print(__doc__ + '\nset show check hunt fight round end pass loot roll enc road try undo'); return
+    else: print(__doc__ + '\nset show check hunt fight round end pass loot roll enc road trip try undo'); return
     if J.get('dry'): print('(dry run, nothing kept)'); return
     if c != 'show':
         new = json.dumps(S, ensure_ascii=False); json.loads(new)
