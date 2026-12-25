@@ -310,6 +310,7 @@ class Battle:
             if e['ally']: s.log is None or s.say(f"{e['n']} HAS FALLEN"); return v
             s.killed.append(e); s.log is None or s.say(f"{e['n']} is dead")
             if u and u.get('ksp'): u['sp'] = min(u['x']['msp'], u['sp'] + u['ksp'])
+            if u and u.get('khp'): u['hp'] = min(u['x']['mhp'], u['hp'] + u['khp'])
             if u and (u['x'].get('tag') or {}).get('SP'): u['sp'] = min(u['x']['msp'], u['sp'] + sum(z for w, z in u['x']['tag']['SP'].items() if suits(w, e, e['x']['el'], u, 0, u['lv'])))
             for w in s.A:
                 sp = w.get('spark', {})
