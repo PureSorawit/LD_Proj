@@ -278,6 +278,13 @@ Python 3, no packages, one file. It rolls hunts and fights by fixed rules, so th
 - It does not know the weight of worn gear, so of the weight carried it only sees when the bag alone is too heavy.
 - After a change: `python3 save_test.py` puts in mistakes on purpose and must say ALL OK.
 
+## Less typing: quick.py
+When the files of a campaign lie in the shell's folder as text (in a Claude project: `/mnt/project/`, read only), scripts can take the numbers from there. Then nobody has to write them out again. quick.py only reads.
+- `python3 quick.py load` takes the block `{"new":1, ...}` out of REF_WIDGETS_HUNT, writes party.json, fills rpg.py with it and runs save.py over CAMPAIGN. About 0.2 seconds.
+- `python3 quick.py hunt` prints the finished call of the map window, "where to hunt", best money first: level, attack, skills with what gear adds, ammo, kills, money, wings, companions, warp prices. Copy it as it is. Options: `at=payon sort=z until='tomorrow until evening' pin=HASH delta=FILE` (FILE = a newer save text, its money and kills go first).
+- Other folder or file names: give the beginning, `python3 quick.py load my/folder/prefix_`.
+- To look something up: `grep -n "Yellow Herb" /mnt/project/*.md | cut -c1-300` brings only the lines that are needed.
+
 ## What to change in a copy
 - The six stats, their rising cost and every preview formula are written into `points.js` (`ro`, `der`). Another rule system needs its own formulas there.
 - The damage formula, the hit chance and the element chart are in `battle.js` (`est`, `mul`, `BEAT`). They must match what the GM rolls, or the estimate is wrong.
