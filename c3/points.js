@@ -1,4 +1,4 @@
-window.PT=function(D){
+window.PT=function(D){if(window.C3)D=C3.points(D);
 if(!document.getElementById('pt-css')){const se=document.createElement('style');se.id='pt-css';se.textContent='.pt{font-size:14px;padding:4px 0;color:var(--text-primary);line-height:1.5}.pt .top{min-height:32px;display:flex;align-items:center;padding-right:48px;font-size:13px;color:var(--text-secondary)}'
 +'.pt .sec{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:500;padding:4px 10px;border-radius:var(--radius);margin:8px 0 2px;background:var(--bg-accent);color:var(--text-accent)}.pt .sec .lf{margin-left:auto;font-weight:400;font-size:12px;white-space:nowrap}'
 +'.pt .row{display:flex;gap:10px;align-items:center;padding:4px 0;line-height:1.4;border-bottom:0.5px solid var(--border)}.pt .tx{flex:1;min-width:0;overflow-wrap:anywhere}.pt .ef{font-size:12px;color:var(--text-secondary)}'

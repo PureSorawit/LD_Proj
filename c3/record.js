@@ -1,4 +1,4 @@
-window.RC=function(D){
+window.RC=function(D){if(window.C3)D=C3.record(D);
 if(!document.getElementById('rc-css')){const se=document.createElement('style');se.id='rc-css';se.textContent='.rc{font-size:13px;padding:4px 0;color:var(--text-primary);line-height:1.5}'
 +'.rc .top{min-height:32px;display:flex;flex-direction:column;justify-content:center;padding-right:48px}.rc .nm{font-size:16px;font-weight:500}.rc .sub{font-size:12px;color:var(--text-secondary)}'
 +'.rc .chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.rc .chip{display:inline-flex;align-items:center;gap:6px;font-size:12px;padding:3px 9px;border:0.5px solid var(--border-strong);border-radius:var(--radius);background:var(--surface-2)}.rc .chip .k{color:var(--text-secondary)}.rc .chip b{font-weight:500}'

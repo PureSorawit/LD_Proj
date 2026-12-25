@@ -40,6 +40,7 @@ The little loop waits until the file has loaded, and says so when it does not. R
 | `panels.js` | `PN(null, D)` · `pn` | any read-only table | simple and small |
 | `traits.js` | `TT(D)` · `tt` | pick one of several cards | main idea first, then one fact per row; the first tap marks a card, the second one ("Yes, this one") sends it. `h` = the line on top, third field of a card = the word above its name, with `cfg:{path:{Memory:['ghost','#7F77DD']}}` for its icon |
 
+| `lib.js` | `C3` · no div | things that never change: monster numbers, skill texts, towns, gear places | loaded before a window, it makes the call three to five times shorter |
 | `check.py` | command line, needs Playwright | draws every example of this guide on a phone and on a wide screen, presses every button once | finds errors, things too wide, arrows in number boxes and button text off the middle, in under a minute |
 | `rpg.py`, `rpg_test.py` | command line, no div | the rules in code: hunts, fights round by round, danger checks, dice | the GM only gives orders and reads the result; see "The rules engine" |
 
@@ -152,6 +153,26 @@ PN(null,{h:'Monsters met',s:[['Forest',['Name','Lv','Element'],[['Bear',29,'{i:m
 **Pick a card.** Effect: `[main idea, [[icon, label, text, color], …], example]`. Colors here are hex values.
 ```js traits.js
 TT({h:'Choose a blessing',c:[['Warm Hands','','',['Cold hurts you less.',[['snowflake','Cold damage','−30%','#378ADD']],'A 100 damage ice hit does 70.']],['Long Stride','','',['You walk faster.',[['run','Speed','+20%','#1D9E75']],'']]]});
+```
+
+## Less to write: lib.js
+Load `lib.js` before `map.js`, `tree.js`, `points.js`, `record.js` or `wiki.js`, and a call needs only what is new: the library holds monster numbers, towns with their hunting places and ways, skill texts, gear places and plain facts about monsters. What the call sends itself always goes first (monsters and facts by name, towns by id, places by name). Without `lib.js` everything works as before.
+
+**Skills:** `lv:{name: level or [level, "8/20"]}`, `pick:{name: 0}`, `how:{name: text}`; own groups of the call come behind (tree) or in front (status). **Status:** empty gear places come by themselves. **Points:** a skill row is `[name, level]`.
+```js lib.js tree.js
+ST({h:'Skills',kp:1,lv:{"Owl's Eye":10,'Double Strafe':10,'Arrow Shower':3,'Basic Skill':9,'Potion Brewing':[4,'8/20']},pick:{'Double Strafe':0},how:{'Double Strafe':'Another way to use it'},g:[['Only yours','sparkles:coral',[{n:'Spark',l:2,m:0,buy:0,i:'sparkles:coral',t:'Everything is stronger for 3 rounds.'}]]]});
+```
+```js lib.js record.js
+RC({name:'Hero',cls:'Archer',rank:41,jlv:38,money:1411,hp:[124,124],mp:[32,32],tab:'skills',lv:{"Owl's Eye":10,'Double Strafe':10,'Improve Concentration':6,'Cooking':[1,'1/5']},pick:{'Double Strafe':0},sk:[['Own',[['Spark','2','Ready','Everything is stronger.',null,'sparkles:coral']]]],gear:[['Gear',[['Weapon','Long Bow','ATK 30',[],1,'bow:brown'],['Armor','Mantle','DEF 40',[],1]]]]});
+```
+```js lib.js points.js
+PT({h:'Spend points',kp:2,skills:[["Owl's Eye",9],['Arrow Shower',3],['Trail Sense',0]]});
+```
+```js lib.js map.js
+MP({day:12,at:'payon',lv:41,gm:500,me:{atk:212,hit:302,aps:2.08,sk:[['Double Strafe',199,2,12]],spr:2,wsk:[['Arrow Shower',189,1,15,5]]},ar:[['Fire Arrow',8300,'fire'],['Arrow',2400,'']],kc:{Boa:620},t:[{id:'payon',w:['The guild master'],p:[['Evening market','shop','bows']]},{id:'prontera',wp:800}]});
+```
+```js wikidata.js lib.js wiki.js
+WK({h:'Bestiary',lv:41,kc:{Wolf:15},open:'Yoyo',met:{Wolf:{lv:45,el:'earth',sz:'medium',rc:'brute',pl:'north road',w:'Hunts in packs.'},Yoyo:{w:'Throws nuts.'}}});
 ```
 
 ## The rules engine: rpg.py
