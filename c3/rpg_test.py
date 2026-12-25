@@ -247,11 +247,21 @@ def cards():
     b.order(k, 'Guard'); x = [b.strike(e, k, 100, k={'sure': 1}) for _ in range(2)]; same('guard, one hit', .2 < x[0] / x[1] < .32, True); b.order(k, 'Provoke>Snake'); same('it turns on him', e['t'], 'Knight'); d = h['x']['s']['DEX']; h['hp'] = 0; b.order(k, 'Rise>Hero'); same('weak after a fall', h['x']['s']['DEX'], d * 9 // 10)
     G = lambda a: (lambda u, g: (rpg.gain(u, rpg.mob(ROWS[1]), 1, g), [round(g['b']), round(g['j'])])[1])(dict(copy.deepcopy(HERO), lv=18, add=a), dict(b=0, j=0, pt=0, sk=0)); same('bonus EXP', [G({}), G({'EXP%': 50}), G({'JobEXP%': 100})], [[118, 70], [177, 105], [118, 140]])
     D = {}; rpg.R.seed(3); [rpg.drops(rpg.mob(ROWS[1]), D, 100) for _ in range(4000)]; same('twice the drops', 1800 < D['Meat'] < 2200, True)
-    for a in ({'Les brute': 3}, {'Inflict sneeze': 5}, {'Luck': 1}):
+    for a in ({'Les brute': 3}, {'Inflict sneeze': 5}, {'Luck': 1}, {'More above ten': 5}):
         try: go('set', {"hero": dict(HERO, add=a), "party": [], "new": 1})
         except ValueError: continue
         raise AssertionError(f'{a} should have been refused')
     go('set', {"hero": dict(HERO, st=[1, 34, 6, 1, 60, 20], lv=40, watk=120, add={'HP': 900, 'Less brute': 30, 'More medium': 15, 'Skill Double Strafe': 5, 'Kills%': 2, 'EXP%': 3, 'Inflict stun': 5, 'Dodge': 5}), "party": [], "new": 1}); same('in a hunt', 'HR(' in go('hunt', {"mob": ROWS[2], "h": 2, "enc": 0, "force": 1}), True); go('fight', {"mobs": [ROWS[1]] * 2}); go('round', {"n": 3, "spark": 0})
+    for f in os.listdir(D__): os.remove(os.path.join(D__, f))
+def titles():
+    """a bonus by the level gap, a bonus one person gives to everybody, and a leaf that leaves nobody weak"""
+    m = rpg.mob(ROWS[1]); L = m['lv']; raw = lambda add, lv: (lambda b: b.raw(b.A[0], b.E[0], 100, b.A[0]['ar'][1]))(rpg.Battle([rpg.live(dict(copy.deepcopy(HERO), add=add, lv=lv))], [rpg.clone(m)]))
+    same('stronger against what is 10 levels above', [round(raw({'More above 10': 5}, v) / raw({}, v), 2) for v in (L - 11, L - 10, L - 9, L + 5)], [1.05, 1.05, 1, 1])
+    def took(add, lv): b = rpg.Battle([rpg.live(dict(copy.deepcopy(HERO), add=add, lv=lv, hdef=0))], [rpg.clone(m)], dist=1); return b.raw(b.E[0], b.A[0], 300)
+    same('less from what is 10 levels above', [round(took({'Less above 10': 50}, v) / took({}, v), 2) for v in (L - 10, L - 9)], [.5, 1])
+    H, K = copy.deepcopy(HERO), dict(copy.deepcopy(KNIGHT), aura={'DEF': 5, 'Flee': 3}); a = rpg.derive(H); rpg.auras([H, K]); b = rpg.derive(H); same('one gives, both have it', [b['hd'] - a['hd'], b['flee'] - a['flee'], rpg.derive(K)['hd'] - rpg.derive(KNIGHT)['hd']], [5, 3, 5]); rpg.auras([H]); same('gone without him', rpg.derive(H)['hd'], a['hd'])
+    go('set', {"hero": HERO, "party": [K], "new": 1}); out = go('fight', {"mobs": [ROWS[1]], "with": ['Knight']}); S = json.load(open(F, encoding='utf8')); same('in a fight', [u['au']['DEF'] for u in S['battle']['A']], [5, 5]); go('fight', {"mobs": [ROWS[1]]}); S = json.load(open(F, encoding='utf8')); same('alone again', 'au' in S['battle']['A'][0], False)
+    b = rpg.Battle([rpg.live(dict(K, sk={'Leaf': {'c': 0, 'rise': 50, 'whole': 1}})), rpg.live(HERO)], [rpg.mob(ROWS[1])]); k, h = b.A; d = h['x']['s']['DEX']; h['hp'] = 0; b.order(k, 'Leaf>Hero'); same('up with full HP and not weak', [h['hp'], h['x']['s']['DEX']], [h['x']['mhp'], d])
     for f in os.listdir(D__): os.remove(os.path.join(D__, f))
 def errors():
     go('set', {"hero": HERO, "party": [HEALER], "new": 1}); before = open(F).read()
@@ -264,7 +274,7 @@ def errors():
 if __name__ == '__main__':
     n = int(sys.argv[1]) if len(sys.argv) > 1 else 60
     try:
-        fixed(); special(); forms(); falcon(); weather(); groups(); dragging(); jumping(); support(); helpers(); traps(); casting(); items(); cards(); errors(); i = -1
+        fixed(); special(); forms(); falcon(); weather(); groups(); dragging(); jumping(); support(); helpers(); traps(); casting(); items(); cards(); titles(); errors(); i = -1
         for i in range(n): chaos(i)
     except Exception as e:
         import traceback; traceback.print_exc(); print('PROBLEM', '' if 'i' not in globals() else f'in random game {i}'); sys.exit(1)

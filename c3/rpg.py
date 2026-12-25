@@ -41,7 +41,7 @@ def fields(v, who=''):
     """refuses a bonus that no rule reads, so that no card or potion works only on paper"""
     for k in v or {}:
         q, _, w = k.partition(' ')
-        if k not in PLAIN and not (w and q in TAGS and (q not in ('Inflict', 'Resist', 'Thorn') or w in ROUNDS or q == 'Resist')): raise ValueError(f'{who}: the engine does not know the bonus "{k}"')
+        if k not in PLAIN and not (w and q in TAGS and (q not in ('Inflict', 'Resist', 'Thorn') or w in ROUNDS or q == 'Resist')) or w.startswith('above') and not re.fullmatch(r'above \d+', w): raise ValueError(f'{who}: the engine does not know the bonus "{k}"')
 def tagged(a):
     d = {}
     for k, v in a.items():
@@ -49,8 +49,9 @@ def tagged(a):
             q, _, w = k.partition(' ')
             if q in TAGS: w = w if q == 'Skill' or w.lower() in WORDS else w.lower().rstrip('s'); w = w if q == 'Skill' else w.lower(); d.setdefault(q, {})[w] = d.get(q, {}).get(w, 0) + v
     return d
-def suits(w, m, el, u, mag):
-    """does a word of a card fit: m = the monster it is about, el = its element or that of its attack, u = who attacks"""
+def suits(w, m, el, u, mag, own=0):
+    """does a word of a card fit: m = the monster it is about, el = its element or that of its attack, u = who attacks, own = level of the one who wears it"""
+    if w.startswith('above '): return m['lv'] - own >= int(w[6:])
     if w in ('ranged', 'close', 'magic'): far = u['rng'] > 5 or not u['ally'] and u.get('d', 0) > 5; return w == 'magic' if mag else w == ('ranged' if far else 'close')
     if w == 'boss': return bool(m.get('boss') or m.get('mini'))
     return w in (m.get('race'), m.get('size'), el) or w not in WORDS and w in m.get('kind', '').lower().split()
@@ -58,12 +59,13 @@ def suits(w, m, el, u, mag):
 def derive(u):
     """all numbers of a hero, companion or human enemy from stats, gear and running buffs"""
     s = dict(zip(STAT, u['st']))
-    for src in [u.get('bon', {})] + [b['v'] for b in u.get('buffs', [])]:
+    more = [b['v'] for b in u.get('buffs', [])] + [u.get('au') or {}]  # au = what the others in the party give (their "aura")
+    for src in [u.get('bon', {})] + more:
         for k, v in src.items():
             if k in s: s[k] += v
     a = dict(u.get('add', {}))
-    for b in u.get('buffs', []):
-        for k, v in b['v'].items():
+    for b in more:
+        for k, v in b.items():
             if k not in s: a[k] = a.get(k, 0) + v
     L = u['lv']; g = lambda k: a.get(k, 0)
     if a.get('Stats%'): s = {k: max(1, v * (100 + a['Stats%']) // 100) for k, v in s.items()}  # weak after a fall
@@ -85,6 +87,15 @@ def derive(u):
     d['quick'] = (s['DEX'] * 2 + s['INT'] >= 150) + (s['DEX'] * 2 + s['INT'] >= 300) - g('Cast'); d['cool'] = g('Cool'); d['ns'] = g('NoStop')  # casts shorter by so many rounds, cooldowns, hits don't stop a cast
     d['agi'] = s['AGI']; d['el'] = u.get('el', 'neutral'); d['L'] = L; d['tag'] = tagged(a)
     return d
+
+def auras(P):
+    """what one gives to everybody who is there, himself too ("aura": a title, a banner). Two different people add up"""
+    au = {}
+    for u in P:
+        for k, v in (u.get('aura') or {}).items(): au[k] = au.get(k, 0) + v
+    for u in P:
+        u.pop('au', None)
+        if au: u['au'] = dict(au)
 
 def live(u):
     u = clone(u); u.setdefault('buffs', []); u['x'] = derive(u); u['ally'] = 1
@@ -163,9 +174,9 @@ class Battle:
         """what cards and gear say about this pair: 'More' of the attacker, 'Less' of the target. Different words multiply"""
         f = 1
         for w, v in u['x'].get('tag', {}).get('More', {}).items():
-            if suits(w, e, e['x']['el'], u, mag): f *= 1 + v / 100
+            if suits(w, e, e['x']['el'], u, mag, u['lv']): f *= 1 + v / 100
         for w, v in e['x'].get('tag', {}).get('Less', {}).items():
-            if suits(w, u, (el or 'neutral').lower(), u, mag): f *= max(0, 1 - v / 100)
+            if suits(w, u, (el or 'neutral').lower(), u, mag, e['lv']): f *= max(0, 1 - v / 100)
         return f
     # expected damage of one hit, before the hit roll
     def raw(s, u, e, pc, a=None, el=None, mag=0, b=None):
@@ -312,7 +323,7 @@ class Battle:
         if 'rise' in k:
             w = next((w for w in t if w['hp'] <= 0), None)
             if not w: s.log is None or s.say(f"{name}: nobody lies there"); return
-            u['sp'] -= s.cost(u, k); w['ail'] = {}; w.pop('burn', None); w['buffs'] = [q for q in w['buffs'] if q['n'] != 'Weak after a fall'] + [dict(n='Weak after a fall', v={'Stats%': -10}, left=720)]; w['x'] = derive(w); w['hp'] = max(1, min(w['x']['mhp'], w['x']['mhp'] * boost(k['rise'], b) // 100)); s.log is None or s.say(f"{u['n']}: {w['n']} stands up again ({w['hp']}/{w['x']['mhp']})"); return
+            u['sp'] -= s.cost(u, k); w['ail'] = {}; w.pop('burn', None); w['buffs'] = [q for q in w['buffs'] if q['n'] != 'Weak after a fall'] + ([] if k.get('whole') else [dict(n='Weak after a fall', v={'Stats%': -10}, left=720)]); w['x'] = derive(w); w['hp'] = max(1, min(w['x']['mhp'], w['x']['mhp'] * (100 if k.get('whole') else boost(k['rise'], b)) // 100)); s.log is None or s.say(f"{u['n']}: {w['n']} stands up again ({w['hp']}/{w['x']['mhp']})"); return
         if {'mark', 'foe', 'ctl'} & set(k):
             if not e: return
             if e['d'] > max(u['rng'], k.get('rng', 0), k.get('area', 0)): s.log is None or s.say(f"{e['n']} is too far away for {name}"); return
@@ -1068,12 +1079,15 @@ def main(v):
     for n in J.get('with', []):
         if n not in [u['n'] for u in P]: raise ValueError(f'{n} is not in the party')
     if c in ('round', 'end') and 'battle' not in S: raise ValueError('no fight is running')
+    if c in ('check', 'hunt', 'fight'): auras([u for u in P if u is P[0] or u['n'] in J.get('with', [])])
+    elif c in ('set', 'show', 'pass'): [auras([u]) for u in P]
     if c in ('set', 'show'):
         for u in P:
             miss = [k for k in ('n', 'lv', 'jlv', 'st', 'hpf', 'spf') if k not in u]
             if miss: raise ValueError(f"{u.get('n')}: missing {miss}")
-            fields(u.get('add'), u['n']); [fields(k.get('v'), f"{u['n']}, {n}") for n, k in u.get('sk', {}).items()]
+            fields(u.get('add'), u['n']); fields(u.get('aura'), u['n'] + ', aura'); [fields(k.get('v'), f"{u['n']}, {n}") for n, k in u.get('sk', {}).items()]
             x = derive(u); print(f"{u['n']} Lv {u['lv']}/{u['jlv']}: HP {min(u.get('hp', 1e9), x['mhp'])}/{x['mhp']} SP {min(u.get('sp', 1e9), x['msp'])}/{x['msp']} ATK {x['atk']} MATK {x['matk']} DEF {x['hd']}+{x['sd']} MDEF {x['hm']}+{x['sm']} Hit {x['hit']} Flee {x['flee']} Crit {x['crit']}% attacks {x['aps']} ({x['more']:.0f}% for one more) back per round {x['hpr']} HP {x['spr']} SP")
+            if u.get('aura'): print(f"  {u['n']} gives everybody who is with him or her: " + ', '.join(f'{k} {v:+}' for k, v in u['aura'].items()))
     elif c == 'check':
         m = mob(J['mob']); Q = [live(u) for u in P if u is P[0] or u['n'] in J.get('with', [])]; print(*upkeep(Q), sep='\n') if J.get('upkeep', 1) and len(Q) > 1 else 0; g = grade(Q, m, J.get('more', 0)); k, r = pace([dict(u) for u in Q], m, [0, 1 / 3, .5, .5][g[0]], m['sc'])
         if 'group' in J:
