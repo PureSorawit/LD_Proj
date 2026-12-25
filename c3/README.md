@@ -38,7 +38,7 @@ The little loop waits until the file has loaded, and says so when it does not. R
 | `calendar.js` | `CA(D)` · `ca` | what is on which day: next days and a calendar of 30 days | finished, tell me more, a date of one's own |
 | `menu.js` | `MN(D)` · `mn` | service desk or quest board, one tap = one order | entries can be blocked with a reason |
 | `panels.js` | `PN(null, D)` · `pn` | any read-only table | simple and small |
-| `traits.js` | `TT(D)` · `tt` | pick one of several cards | main idea first, then one fact per row |
+| `traits.js` | `TT(D)` · `tt` | pick one of several cards | main idea first, then one fact per row; the first tap marks a card, the second one ("Yes, this one") sends it. `h` = the line on top, third field of a card = the word above its name, with `cfg:{path:{Memory:['ghost','#7F77DD']}}` for its icon |
 
 | `check.py` | command line, needs Playwright | draws every example of this guide on a phone and on a wide screen, presses every button once | finds errors, things too wide, arrows in number boxes and button text off the middle, in under a minute |
 | `rpg.py`, `rpg_test.py` | command line, no div | the rules in code: hunts, fights round by round, danger checks, dice | the GM only gives orders and reads the result; see "The rules engine" |
