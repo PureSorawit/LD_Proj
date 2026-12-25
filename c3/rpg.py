@@ -274,7 +274,10 @@ class Battle:
             if v <= 0: return 0
         if e['ally'] and e['hp'] - v <= 0:
             for w in s.A:
-                if w.get('memory', {}).get('on', 0) > 0: w['memory']['on'] = 0; s.log is None or s.say(f"The memory takes the hit of {v} for {e['n']} and is gone"); return v
+                m = w.get('memory', {})
+                if m.get('on', 0) > 0:
+                    m['took'] = m.get('took', 0) + 1; gone = m['took'] >= m.get('hits', 1); m['on'] = 0 if gone else m['on']
+                    s.log is None or s.say(f"The memory takes the hit of {v} for {e['n']}" + (' and is gone' if gone else f" ({m['hits'] - m['took']} more)")); return v
         e['hp'] -= v; e['ail'].pop('sleep', None)
         if e.get('cast') and u and (e['hp'] <= 0 or not e['cast']['ns'] and not (e.get('fc') and chance(e['fc']))): s.broken(e, 'a hit')
         if e['ally']: e['took'] = e.get('took', 0) + v
@@ -577,7 +580,7 @@ class Battle:
         for u in s.up(s.A):
             u['hp'] = min(u['x']['mhp'], u['hp'] + u['x']['hpr']); u['sp'] = min(u['x']['msp'], u['sp'] + u['x']['spr'])
             if spark == u['n']: ignite(u); s.log is None or s.say(f"{u['n']}: Spark")
-            if memory == u['n']: u['memory'].update(on=u['memory']['rd'], left=120); s.log is None or s.say('Memory stands beside ' + u['n'])
+            if memory == u['n']: u['memory'].update(on=u['memory']['rd'], left=u['memory'].get('cd', 120), took=0); s.log is None or s.say('Memory stands beside ' + u['n'])
             q = (quick or {}).get(u['n'])
             if q:
                 if q.get('hp'): v = int(q['hp'] * (100 + 2 * u['x']['s']['VIT']) / 100 * (100 + s.fx(u, 'Item%')) / 100); v = boost(v, s.sparkb(u)); u['hp'] = min(u['x']['mhp'], u['hp'] + v); s.log is None or s.say(f"{u['n']} uses {q['n']} +{v} HP")
@@ -614,8 +617,15 @@ class Battle:
             else: s.order(u, act[u['n']]) if u['n'] in act else s.auto(u)
             m = u.get('memory', {})
             if m.get('on', 0) > 0 and s.up(s.E):
-                e = next((x for x in s.E if x['hp'] > 0 and x['n'] == act.get(u['n'], '').partition('>')[2].strip()), None) or min(s.up(s.E), key=lambda x: x['d'])
-                a = max([a for a in u.get('ar', []) if a[1] > 0] or [['', 0, '', 0]], key=lambda a: s.raw(u, e, m['p'], a, None, 0, 0)); g = dict(u, n='Memory'); s.strike(g, e, m['p'], a, b=0)
+                # n = arrows a round, two = each at another enemy when there is one, pure = ignores DEF, sure = can't miss, hits = blows it takes for others, cd = minutes
+                goal = next((x for x in s.E if x['hp'] > 0 and x['n'] == act.get(u['n'], '').partition('>')[2].strip()), None); hit = []
+                for _ in range(m.get('n', 1)):
+                    L = [x for x in s.up(s.E) if not m.get('two') or x['n'] not in hit] or s.up(s.E)
+                    if not L: break
+                    e = goal if goal in L else min(L, key=lambda x: x['d']); hit.append(e['n']); sv = e['x']['hd'], e['x']['sd']
+                    if m.get('pure'): e['x']['hd'] = e['x']['sd'] = 0
+                    a = max([a for a in u.get('ar', []) if a[1] > 0] or [['', 0, '', 0]], key=lambda a: s.raw(u, e, m['p'], a, None, 0, 0)); g = dict(u, n='Memory'); s.strike(g, e, m['p'], a, {'sure': 1} if m.get('sure') else None, b=0)
+                    if m.get('pure'): e['x']['hd'], e['x']['sd'] = sv
         s.on = 0
         for u in s.A + s.E:
             if u['hp'] <= 0: continue

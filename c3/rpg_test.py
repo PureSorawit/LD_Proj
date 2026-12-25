@@ -263,6 +263,20 @@ def titles():
     go('set', {"hero": HERO, "party": [K], "new": 1}); out = go('fight', {"mobs": [ROWS[1]], "with": ['Knight']}); S = json.load(open(F, encoding='utf8')); same('in a fight', [u['au']['DEF'] for u in S['battle']['A']], [5, 5]); go('fight', {"mobs": [ROWS[1]]}); S = json.load(open(F, encoding='utf8')); same('alone again', 'au' in S['battle']['A'][0], False)
     b = rpg.Battle([rpg.live(dict(K, sk={'Leaf': {'c': 0, 'rise': 50, 'whole': 1}})), rpg.live(HERO)], [rpg.mob(ROWS[1])]); k, h = b.A; d = h['x']['s']['DEX']; h['hp'] = 0; b.order(k, 'Leaf>Hero'); same('up with full HP and not weak', [h['hp'], h['x']['s']['DEX']], [h['x']['mhp'], d])
     for f in os.listdir(D__): os.remove(os.path.join(D__, f))
+def memory():
+    """the helper out of the past: cooldown, two arrows, one pure arrow, several blows taken"""
+    def run(m, k=2, rounds=1, **z):
+        b = rpg.Battle([rpg.live(dict(copy.deepcopy(HERO), memory=dict(dict(p=240, rd=6, left=0), **m)))], [dict(rpg.mob(ROWS[1]), n='S%d' % i) for i in range(k)]); b.log = []
+        for e in b.E: e['hp'] = e['x']['mhp'] = 10 ** 6; e['x']['flee'] = -999
+        for i in range(rounds): b.round({'Hero': 'wait'}, memory='Hero' if not i else None)
+        return b
+    got = lambda b: [x for x in b.log if x.startswith('Memory ->')]
+    b = run({'cd': 90}); same('its own cooldown', round(b.A[0]['memory']['left']), 90); same('one arrow', len(got(b)), 1); same('the old cooldown', round(run({}).A[0]['memory']['left']), 120)
+    b = run({'n': 2, 'two': 1}); same('two arrows, two enemies', sorted(x.split()[2] for x in got(b)), ['S0', 'S1']); same('one enemy gets both', len(got(run({'n': 2, 'two': 1}, 1))), 2)
+    b = run({'p': 1400, 'rd': 1, 'pure': 1, 'sure': 1}, 1, 3); same('one single arrow', len(got(b)), 1); same('DEF is back', [b.E[0]['x']['hd'], b.E[0]['x']['sd']], [18, 9])
+    b = run({'hits': 3}, 1); u = b.A[0]; u['hp'] = 5; n = 0
+    while u['memory']['on'] > 0: b.hurt(b.E[0], u, 999); n += 1
+    same('three blows', [n, u['hp']], [3, 5])
 def errors():
     go('set', {"hero": HERO, "party": [HEALER], "new": 1}); before = open(F).read()
     for c, o in (('hunt', {"mob": "| Snake | 18 |"}), ('hunt', {"mob": ROWS[1], "with": ["Nobody"]}), ('round', {}), ('set', {"party": [{"n": "X"}]})):
@@ -274,7 +288,7 @@ def errors():
 if __name__ == '__main__':
     n = int(sys.argv[1]) if len(sys.argv) > 1 else 60
     try:
-        fixed(); special(); forms(); falcon(); weather(); groups(); dragging(); jumping(); support(); helpers(); traps(); casting(); items(); cards(); titles(); errors(); i = -1
+        fixed(); special(); forms(); falcon(); weather(); groups(); dragging(); jumping(); support(); helpers(); traps(); casting(); items(); cards(); titles(); memory(); errors(); i = -1
         for i in range(n): chaos(i)
     except Exception as e:
         import traceback; traceback.print_exc(); print('PROBLEM', '' if 'i' not in globals() else f'in random game {i}'); sys.exit(1)
