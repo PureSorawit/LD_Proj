@@ -2,7 +2,7 @@
 """Self test for rpg.py: fixed numbers first, then random heroes, monsters and orders. python3 rpg_test.py [rounds]
 Prints ALL OK or the exact problem. Run it after every change."""
 import sys, os, json, copy, random, re, io, contextlib, tempfile
-D = tempfile.mkdtemp(); F = os.path.join(D, 'state.json'); os.environ['RPG_STATE'] = F
+D = D__ = tempfile.mkdtemp(); F = os.path.join(D, 'state.json'); os.environ['RPG_STATE'] = F
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import rpg
 HERO = {"n": "Hero", "job": "Archer", "lv": 15, "jlv": 12, "exp": 14019, "jexp": 7618, "st": [1, 14, 1, 1, 23, 10], "bon": {"DEX": 10, "INT": 1}, "hpf": .5, "spf": 2, "bow": 1, "watk": 45, "hdef": 75, "hmdef": 3, "add": {"ATK": 5, "SP": 80},
         "sk": {"Double Strafe": {"p": 120, "n": 2, "c": 12}, "Charge Arrow": {"p": 150, "c": 15, "push": 10}, "Arrow Shower": {"p": 160, "c": 15, "area": 3, "push": 3, "ar": 5, "manual": 1}, "Improve Concentration": {"c": 25, "v": {"AGI": 3, "DEX": 3}, "rd": 12}},
@@ -174,7 +174,7 @@ def helpers():
     for _ in range(4): b.round({'Knight': 'wait', 'Healer': 'wait'}, over={'Snake': {'wait': 1}})
     same('as before', [e['x'][q] for q in ('agi', 'flee', 'atk', 'hit', 'aps')], [x[q] for q in ('agi', 'flee', 'atk', 'hit', 'aps')]); e['hp'] = e['x']['mhp'] = 10 ** 6; k['x']['hit'] = 9999; k['x']['crit'] = 0; v = [(b.order(a, 'Mark'), b.strike(k, e, 100, k={'sure': 1}), b.strike(k, e, 100, k={'sure': 1}))[1:] for _ in range(50)]
     if not 1.9 < sum(p for p, q in v) / sum(q for p, q in v) < 2.1: raise AssertionError('the marked hit should do double')
-    b.order(a, 'Joke'); same('a joke freezes friends too', ['freeze' in e['ail'], 'freeze' in k['ail'], 'freeze' in a['ail']], [True, True, False]); e['x']['el'] = 'shadow'; v = b.raw(k, e, 100); b.order(a, 'Holy Water>Knight')
+    b.order(a, 'Joke'); same('a joke freezes friends too', ['freeze' in e['ail'], 'freeze' in k['ail'], 'freeze' in a['ail']], [True, True, False]); e['x']['el'] = 'shadow'; e['ail'].pop('freeze'); v = b.raw(k, e, 100); b.order(a, 'Holy Water>Knight')
     if not b.raw(k, e, 100) > v * 1.3: raise AssertionError('a holy weapon should hurt a shadow more')
     F1 = dict(copy.deepcopy(HERO), lv=48, spf=6, sk=dict(HERO['sk'], **S, Stance={"c": 12, "rd": 60, "v": {"Block": 30}, "self": 1})); P = [rpg.live(HERO), rpg.live(F1)]; m0 = P[0]['x']['more']; o = rpg.upkeep(P); same('a singer who fights', [len(o), P[0]['x']['more'] - m0, P[0]['x']['fx'], P[1]['x']['fx']], [2, 30, {}, {'Block': 30}])
     for w in (['Healer'], ['Healer', 'Knight']):  # everything at once in a real hunt and in a fight, nothing may break
@@ -229,6 +229,30 @@ def items():
     for g in ([], [dict(copy.deepcopy(KNIGHT), n='Shade', guest=1, hold=1)]): go('set', {"hero": HERO, "party": g, "new": 1}); go('fight', {"mobs": [dict(row=ROWS[0], hp=1)], "with": [u['n'] for u in g]}); go('round', {"n": 9}); out.append(json.load(open(F))['hero']['exp'])
     same('a helper takes no EXP', out[0], out[1])
     for f in os.listdir(D): os.remove(os.path.join(D, f))
+def cards():
+    """race, element, size, one skill, statuses from cards, and what a boost level brings"""
+    m, f = rpg.mob(ROWS[1]), rpg.mob(ROWS[3]); r2 = lambda x: round(x, 2)
+    raw = lambda add, e, **k: (lambda b: b.raw(b.A[0], b.E[0], 100, b.A[0]['ar'][1]))(rpg.Battle([rpg.live(dict(copy.deepcopy(HERO), add=add, **k))], [rpg.clone(e)]))
+    same('more against a race, a size, an element, a name', [r2(raw({k: 20}, e) / raw({}, e)) for k, e in (('More brute', m), ('More brutes', m), ('More medium', m), ('More earth', m), ('More snake', m), ('More ranged', m), ('More small', m), ('More small', f), ('More boss', rpg.mob(ROWS[6])))], [1.2] * 6 + [1] + [1.2] * 2)
+    same('two words multiply', r2(raw({'More brute': 20, 'More medium': 10}, m) / raw({}, m)), 1.32)
+    def took(add, e, k={}, d=1, **z):
+        b = rpg.Battle([rpg.live(dict(copy.deepcopy(HERO), add=add, hdef=0))], [rpg.clone(e)], dist=d); return b.raw(b.E[0], b.A[0], 300, None, k.get('el'), k.get('mag', 0))
+    same('less from a race, a size, an element', [r2(took({k: 30}, m, q) / took({}, m, q)) for k, q in (('Less brute', {}), ('Less medium', {}), ('Less neutral', {}), ('Less earth', {}), ('Less earth', {'el': 'earth'}), ('Less neutral', {'el': 'earth'}), ('Less close', {}), ('Less magic', {'mag': 1}))], [.7, .7, .7, 1, .7, 1, .7, .7])
+    same('less from arrows', r2(took({'Less ranged': 35}, rpg.mob(ROWS[5])) / took({}, rpg.mob(ROWS[5]))), .65); same('the other way round', r2(took({'Less brute': -20}, m) / took({}, m)), 1.2)
+    H = dict(copy.deepcopy(HERO), add={'Skill Double Strafe': 5}); u = rpg.live(rpg.live(H)); same('one skill, counted once', [u['sk']['Double Strafe']['p'], u['sk']['Charge Arrow']['p'], H['sk']['Double Strafe']['p']], [126, 150, 120])
+    H = dict(copy.deepcopy(HERO), add={'Inflict poison': 100, 'Thorn stun': 100, 'Resist silence': 100}); b = rpg.Battle([rpg.live(H)], [rpg.mob({'row': ROWS[1], 'mv': {'n': 'Dust', 'st': 'silence', 'p': 100}})]); u, e = b.A[0], b.E[0]; e['hp'] = 10 ** 6; e['x']['hit'] = 9999; u['hp'] = u['x']['mhp'] = 10 ** 6
+    b.strike(u, e, 100, k={'sure': 1}); same('poison from a card', e['ail'].get('poison'), 4); e['d'] = 1; b.monster(e, {}); same('who hits her is stunned, silence never works', [e['ail'].get('stun'), u['ail']], [1, {}]); e['ail']['freeze'] = 1; same('ice counts as water', b.raw(u, e, 100, u['ar'][0]) < b.raw(u, e, 100, u['ar'][1]), True)
+    H = copy.deepcopy(HERO); H['spark'].update(sure=1, back=10); b = rpg.Battle([rpg.live(H)], [rpg.mob(ROWS[1])]); u, e = b.A[0], b.E[0]; e['hp'] = 10 ** 7; e['x']['flee'] = 9999; u['hp'] = u['sp'] = 20; rpg.ignite(u); same('back at the start', [u['hp'], u['sp']], [20 + u['x']['mhp'] // 10, 20 + u['x']['msp'] // 10]); same('no miss while it burns', all(b.strike(u, e, 100) for _ in range(200)), True); same('Memory can miss', sum(b.strike(u, e, 100, b=0) > 0 for _ in range(200)) < 40, True); u['spark']['on'] = 0; same('and after it as before', sum(b.strike(u, e, 100) > 0 for _ in range(200)) < 40, True)
+    K = dict(copy.deepcopy(KNIGHT), sk={'Guard': {'c': 1, 'guard': 25}, 'Provoke': {'c': 1, 'foe': {'ATK%': 10}, 'rd': 6, 'pull': 1, 'rng': 20}, 'Rise': {'c': 1, 'rise': 50}}); b = rpg.Battle([rpg.live(K), rpg.live(HERO)], [rpg.mob(ROWS[1])]); k, h, e = b.A[0], b.A[1], b.E[0]; k['hp'] = k['x']['mhp'] = 10 ** 6; e['x']['atk'] = 10 ** 4
+    b.order(k, 'Guard'); x = [b.strike(e, k, 100, k={'sure': 1}) for _ in range(2)]; same('guard, one hit', .2 < x[0] / x[1] < .32, True); b.order(k, 'Provoke>Snake'); same('it turns on him', e['t'], 'Knight'); d = h['x']['s']['DEX']; h['hp'] = 0; b.order(k, 'Rise>Hero'); same('weak after a fall', h['x']['s']['DEX'], d * 9 // 10)
+    G = lambda a: (lambda u, g: (rpg.gain(u, rpg.mob(ROWS[1]), 1, g), [round(g['b']), round(g['j'])])[1])(dict(copy.deepcopy(HERO), lv=18, add=a), dict(b=0, j=0, pt=0, sk=0)); same('bonus EXP', [G({}), G({'EXP%': 50}), G({'JobEXP%': 100})], [[118, 70], [177, 105], [118, 140]])
+    D = {}; rpg.R.seed(3); [rpg.drops(rpg.mob(ROWS[1]), D, 100) for _ in range(4000)]; same('twice the drops', 1800 < D['Meat'] < 2200, True)
+    for a in ({'Les brute': 3}, {'Inflict sneeze': 5}, {'Luck': 1}):
+        try: go('set', {"hero": dict(HERO, add=a), "party": [], "new": 1})
+        except ValueError: continue
+        raise AssertionError(f'{a} should have been refused')
+    go('set', {"hero": dict(HERO, st=[1, 34, 6, 1, 60, 20], lv=40, watk=120, add={'HP': 900, 'Less brute': 30, 'More medium': 15, 'Skill Double Strafe': 5, 'Kills%': 2, 'EXP%': 3, 'Inflict stun': 5, 'Dodge': 5}), "party": [], "new": 1}); same('in a hunt', 'HR(' in go('hunt', {"mob": ROWS[2], "h": 2, "enc": 0, "force": 1}), True); go('fight', {"mobs": [ROWS[1]] * 2}); go('round', {"n": 3, "spark": 0})
+    for f in os.listdir(D__): os.remove(os.path.join(D__, f))
 def errors():
     go('set', {"hero": HERO, "party": [HEALER], "new": 1}); before = open(F).read()
     for c, o in (('hunt', {"mob": "| Snake | 18 |"}), ('hunt', {"mob": ROWS[1], "with": ["Nobody"]}), ('round', {}), ('set', {"party": [{"n": "X"}]})):
@@ -240,7 +264,7 @@ def errors():
 if __name__ == '__main__':
     n = int(sys.argv[1]) if len(sys.argv) > 1 else 60
     try:
-        fixed(); special(); forms(); falcon(); weather(); groups(); dragging(); jumping(); support(); helpers(); traps(); casting(); items(); errors(); i = -1
+        fixed(); special(); forms(); falcon(); weather(); groups(); dragging(); jumping(); support(); helpers(); traps(); casting(); items(); cards(); errors(); i = -1
         for i in range(n): chaos(i)
     except Exception as e:
         import traceback; traceback.print_exc(); print('PROBLEM', '' if 'i' not in globals() else f'in random game {i}'); sys.exit(1)
