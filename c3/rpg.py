@@ -304,7 +304,7 @@ class Battle:
         if e['ally'] and e['hp'] - v <= 0:
             for w in s.A:
                 m = w.get('memory', {})
-                if m.get('on', 0) > 0 and e is not w and e.get('at', 3) > m.get('near', 10): s.log is None or s.say(f"{e['n']} is {e['at']} steps away, too far for the memory"); continue
+                if m.get('on', 0) > 0 and apart(e, w) > m.get('near', 10): s.log is None or s.say(f"{e['n']} is {apart(e, w)} steps away from the memory, too far"); continue
                 if m.get('on', 0) > 0:
                     m['took'] = m.get('took', 0) + 1; gone = m['took'] >= m.get('hits', 1); m['on'] = 0 if gone else m['on']
                     s.log is None or s.say(f"The memory takes the hit of {v} for {e['n']}" + (' and is gone' if gone else f" ({m['hits'] - m['took']} more)"))
@@ -1219,19 +1219,26 @@ def moves(b, u):
     if u['ally']: o = dict(w=0 if stop or 'root' in u['ail'] else b.legs(u), r=u['rng'], aps=a, m=round(x['more']))
     else: o = dict(w=0 if stop or 'root' in u['ail'] else 5 if 'slow' in u['ail'] and u['step'] else u['step'], r=u['rng'], aps=a, st=int(u['still']))
     return {k: v for k, v in o.items() if v or k in ('w', 'aps')}
+def apart(u, h):
+    """steps between somebody and the helper of h. Places on one line: the hero 0, plus = towards the enemies, minus = behind; the helper stands beside the hero until she is sent somewhere"""
+    return abs((0 if u is h else u.get('at', 3)) - h.get('memory', {}).get('at', 0))
 def place(b, J):
-    """how many steps each friend stands from the hero, {"at": {"Friend": 14}}: stays until it is changed, 3 when nobody says anything"""
+    """where friends and the helper stand, {"at": {"Friend": 14, "Healer": -6, "Memory": 8}}: stays until it is changed, 3 when nobody says anything"""
+    h = b.A[0]
+    if J.get('memory') and 'memory' in h: h['memory']['at'] = 0
     for n, d in (J.get('at') or {}).items():
-        u = next((u for u in b.A[1:] if u['n'] == n), None)
-        if not u: raise ValueError(f'{n} is not with the hero in this fight')
+        u = h['memory'] if n == 'Memory' and 'memory' in h else next((u for u in b.A[1:] if u['n'] == n), None)
+        if u is None: raise ValueError(f'{n} is not with the hero in this fight')
         u['at'] = int(d)
 def view(b):
     near = b.A[0].get('memory', {}).get('near', 10)
     x = lambda u: ', '.join([f'{k} {v}' for k, v in u['ail'].items()] + [f"{q['n']} {q['left']}" for q in u['buffs']] + (['burning'] if u.get('burn') else []) + ([f"barrier {u['bar']['hp']} for {u['bar']['left']}"] if u.get('bar') else []) + ([f"wall {u['wall']['hits']} for {u['wall']['left']}"] if u.get('wall') else []) + ([f"covered by {u['cover']['by']} {u['cover']['left']}"] if u.get('cover') else []) + ([f"next hit x{u['mark']}"] if u.get('mark') else []) + [f"{q['n']} {q['left']}" for q in u.get('deb', [])] + ([f"casting {u['cast']['n']}, {u['cast']['left']} to go"] if u.get('cast') else []) + [f'{q} ready in {n:.0f}' for q, n in u.get('cdn', {}).items() if n > 0])
     print(f'-- round {b.n}' + (' | traps: ' + ', '.join(f"{z['n']} {z['at']} steps away" for z in b.traps) if b.traps else ''))
     for u in b.A: print(f"{u['n']}: HP {int(u['hp'])}/{u['x']['mhp']} SP {int(u['sp'])}/{u['x']['msp']} ATK {u['x']['atk']} Hit {u['x']['hit']} {x(u)}" + (f" | Spark {u['spark'].get('on', 0)} rounds, ready in {u['spark'].get('left', 0):.0f} min" if 'spark' in u else '') + (f" | {u['ar'][0][0]} {u['ar'][0][1]}" if u.get('ar') else '')
-        + ' | widget ' + json.dumps([u['n'], u.get('job', ''), [int(u['hp']), u['x']['mhp']], [int(u['sp']), u['x']['msp']], 'fallen' if u['hp'] <= 0 else ', '.join(list(u['ail']) + ['casting'] * bool(u.get('cast'))), f"Lv {u['lv']}", [['Cast', u['cast']['of'] - u['cast']['left'] + 1, u['cast']['of'], 'purple']] if u.get('cast') else [], None if u is b.A[0] else u.get('at', 3), dict(moves(b, u), b=[[q['n'], q['left']] for q in u['buffs'] if not q.get('long')], **({'far': 1} if u is not b.A[0] and 'memory' in b.A[0] and u.get('at', 3) > near else {}))], ensure_ascii=False))
-    h = b.A[0]; print('widget me ' + json.dumps(dict(atk=h['x']['atk'], matk=h['x']['matk'], hit=h['x']['hit'], **({'vs': {k[5:]: v for k, v in h['add'].items() if k.startswith('More ')}} if any(k.startswith('More ') for k in h.get('add', {})) else {}), **({'pair': h['pair']} if h.get('pair') else {})), ensure_ascii=False))
+        + ' | widget ' + json.dumps([u['n'], u.get('job', ''), [int(u['hp']), u['x']['mhp']], [int(u['sp']), u['x']['msp']], 'fallen' if u['hp'] <= 0 else ', '.join(list(u['ail']) + ['casting'] * bool(u.get('cast'))), f"Lv {u['lv']}", [['Cast', u['cast']['of'] - u['cast']['left'] + 1, u['cast']['of'], 'purple']] if u.get('cast') else [], None if u is b.A[0] else abs(u.get('at', 3)), dict(moves(b, u), b=[[q['n'], q['left']] for q in u['buffs'] if not q.get('long')], **({'far': 1} if 'memory' in b.A[0] and apart(u, b.A[0]) > near else {}))], ensure_ascii=False))
+    h = b.A[0]; m = h.get('memory', {})
+    if m.get('on', 0) > 0: print(f"Memory: {m['on']} rounds, {m.get('hits', 1) - m.get('took', 0)} blows left, stands {abs(m.get('at', 0)) or 1} steps from {h['n']}")
+    print('widget me ' + json.dumps(dict(atk=h['x']['atk'], matk=h['x']['matk'], hit=h['x']['hit'], **({'vs': {k[5:]: v for k, v in h['add'].items() if k.startswith('More ')}} if any(k.startswith('More ') for k in h.get('add', {})) else {}), **({'pair': h['pair']} if h.get('pair') else {})), ensure_ascii=False))
     for e in b.E:
         t = e['x']; print(f"{e['n']}: HP {int(e['hp'])}/{t['mhp']} {x(e)}" + (f", {e['d']} steps" if e['hp'] > 0 else ', dead') + ' | widget ' + json.dumps([e['n'], f"{e['el']} · {e['size']} · {e['race']}", [int(e['hp']), t['mhp']], None, 'dead' if e['hp'] <= 0 else ', '.join(list(e['ail']) + ['casting'] * bool(e.get('cast'))), f"Lv {e['lv']}", [['Cast', e['cast']['of'] - e['cast']['left'] + 1, e['cast']['of'], 'purple']] if e.get('cast') else [], e['d'], dict(d=[t['hd'], t['sd']], md=[t['hm'], t['sm']], el=e['el'], f=t['flee'], **moves(b, e))], ensure_ascii=False))
 def finish(S, b, J):

@@ -314,6 +314,7 @@ def memory():
     same('three blows', [n, u['hp']], [3, 5])
     b = run({'hits': 3}, 1); f = rpg.live(dict(copy.deepcopy(HERO), n='Friend')); b.A.append(f); f['hp'] = 5; rpg.place(b, {'at': {'Friend': 10}}); b.hurt(b.E[0], f, 999); same('a friend ten steps away is saved', f['hp'], 5)
     rpg.place(b, {'at': {'Friend': 11}}); b.hurt(b.E[0], f, 999); same('eleven steps are too far', f['hp'] <= 0, True)
+    f['hp'] = 5; rpg.place(b, {'at': {'Friend': 25, 'Memory': 18}}); b.hurt(b.E[0], f, 999); same('counted from where the helper stands', f['hp'], 5); u = b.A[0]; u['hp'] = 5; b.hurt(b.E[0], u, 999); same('then the hero is too far', u['hp'] <= 0, True)
     b = run({'hits': 2, 'mend': 10}, 1); u = b.A[0]; u['hp'] = 5; b.hurt(b.E[0], u, 9999); same('some HP back for the one it saves', u['hp'], 5 + u['x']['mhp'] // 10)
     b = run({'again': 1}, 3, 0); [e.update(hp=1) for e in b.E]; b.round({'Hero': 'wait'}, memory='Hero'); same('a kill lets it shoot once more', sum(e['hp'] <= 0 for e in b.E), 2); b.A[0]['memory'].update(stun=100); b.E.append(dict(rpg.mob(ROWS[1]), n='Last')); e = b.E[-1]; e.update(hp=10 ** 6, d=3); e['x'] = dict(e['x'], mhp=10 ** 6); [x.update(hp=0) for x in b.E[:-1]]; b.log = []; b.round({'Hero': 'wait'}); same('its arrow stops the next action', any('stun' in x for x in b.log), True)
 def last_ones():
