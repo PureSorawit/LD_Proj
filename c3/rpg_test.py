@@ -346,6 +346,9 @@ def timed():
     c, _ = run(use=[{"n": "Bubble Gum", "h": 1, "have": 9, "v": {"Drop%": 200}}]); same('a gum for each hour', left(c, 'Bubble Gum')[1:], [9, 5])
     f = lambda t: sum(q[1] for q in json.loads(re.search(r'HR\((.*)\)\n', t)[1])['drops'] if 'Fly Wing' not in q[0]); same('more drops', f(c) > f(a) * 1.15, True)
     d, _ = run(use={"n": "Converter", "h": .5, "have": 3, "wel": "fire"}); same('a converter for each half hour, until they are gone', left(d, 'Converter')[1:], [3, 0])
+    M = {"n": "Battle Manual", "h": 10, "have": 1, "v": {"EXP%": 200}}; e, E_ = run(use=[M]); same('no long one for a short hunt', left(e, 'Battle Manual')[1:], [1, 1])
+    e, E_ = run(use=[dict(M, now=1)]); same('but on his word', left(e, 'Battle Manual')[1:], [1, 0]); same('and it says what is left', 'STILL WORKING: Battle Manual' in e and '"on":6.0' in e, True)
+    e, E_ = run(use=[dict(M, have=0, on=6)]); same('it works on in the next hunt', ex(E_) > ex(A_) and '"on":2.0' in e, True)
     try: run(use={"n": "Gum", "h": 1, "have": 1, "who": "Nobody", "v": {}})
     except Exception: pass
     else: raise AssertionError('nobody took a gum')

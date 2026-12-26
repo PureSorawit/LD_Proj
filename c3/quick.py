@@ -2,11 +2,12 @@
 """Saves typing: takes the numbers of a campaign out of its own files. It reads only, and never writes into them.
 python3 quick.py load [DIR]                 party.json from the block in the files, rpg.py filled with it, and the save checked
 python3 quick.py hunt [DIR] [option=value]  the finished call of the map window: where to hunt, best money first
-Options of hunt: at=harbor  sort=l (l money + luck, z sure money, e EXP)  until='until evening'  pin=HASH  delta=FILE (a newer save text; its numbers go first)
+Options of hunt: at=harbor (without it: the town in the line of the save that says where she is)  sort=l (l money + luck, z sure money, e EXP)  until='until evening'  pin=HASH  delta=FILE (a newer save text; its numbers go first)
 DIR = the folder and beginning of the file names, normally /mnt/project/claude_ . Guide: c3/README.md, "Less typing"."""
 import sys, os, re, json
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import rpg, save
-WARP = {'prontera': {'geffen': 800, 'payon': 800, 'morroc': 1200}, 'payon': {'prontera': 800, 'geffen': 900}}  # price from where to where
+WARP = {'prontera': {'geffen': 800, 'payon': 800, 'morroc': 1200}, 'payon': {'prontera': 800, 'geffen': 900}, 'morroc': {'prontera': 1200}, 'geffen': {'prontera': 800, 'payon': 900}}  # price from where to where
+here = lambda l: next((t for t in ('morroc', 'payon', 'geffen', 'alberta', 'izlude', 'aldebaran', 'prontera') if t in l.lower()), 'prontera')  # the town named in the line that says where she is
 read = lambda d, n: open(d + n + '.md', encoding='utf8').read()
 waiting = lambda d: 'Merge due: no' not in read(d, 'SAVE_DELTA').replace('**', '')  # a save that is not merged yet
 
@@ -41,7 +42,7 @@ def hunt(d, o):
     P = party(d); T = read(d, 'CAMPAIGN').replace('**', '')
     N = open(o['delta'], encoding='utf8').read().replace('**', '') if o.get('delta') else read(d, 'SAVE_DELTA').replace('**', '') if waiting(d) else ''
     first = lambda *rx: next((q[1] for r in rx for t in (N, T) for q in [re.search(r, t)] if q), None)
-    h = P['hero']; rpg.auras([h]); x = rpg.derive(h); a, w = skills(h); at = o.get('at') or 'prontera'
+    h = P['hero']; rpg.auras([h]); x = rpg.derive(h); a, w = skills(h); at = o.get('at') or here(first(r'(Day \d+, about[^\n]*)', r'([Dd]ay \d+[^\n]*)') or '')
     kc = dict(save.check(T, P)[4]['kills']); kc.update(save.check(N, P)[4]['kills'] if N else {})
     me = dict(atk=x['atk'], hit=x['hit'], aps=round(x['aps'] + x['more'] / 100, 2), ksp=h.get('ksp', 0), vs={k[5:]: v for k, v in h.get('add', {}).items() if k.startswith('More ')}, sk=a, spr=x['spr'], wsk=w)
     pa = []
