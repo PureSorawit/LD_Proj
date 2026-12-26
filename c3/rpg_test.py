@@ -336,6 +336,19 @@ def last_ones():
     go('set', {"hero": dict(copy.deepcopy(HERO), st=[1, 20, 1, 1, 30, 5], hp=60), "party": [], "new": 1}); o = go('hunt', {"mob": LIT.replace('| 100 | 10 | 1 + 1', '| 900 | 40 | 1 + 1'), "h": 2, "force": 1, "hard": 0, "enc": 0, "heal": {"n": "Red Potion", "hp": 45, "have": 7, "at": 90}, "seed": 4}); ('--p' in sys.argv) and print(o); same('potions in a hunt', 'POTIONS: Red Potion 7 used, 0 left' in o, True)
     go('set', {"hero": dict(copy.deepcopy(HERO), hp=5), "party": [], "new": 1}); go('fight', {"mobs": [dict(row=BIG, n='King', boss=1, d=20, big=dict(asleep=9))]}); o = go('round', {"n": 2, "auto": {"n": "Red Potion", "hp": 45, "have": 1, "at": 90}, "big": {"King": {"acts": 1, "aps": 1, "mv": 0}}}); same('potions in a fight', 'POTIONS: Red Potion 1 used, 0 left' in o, True); e = json.load(open(F, encoding='utf8'))['battle']['E'][0]; same('slower in the middle of a fight', [e['x']['aps'], e['mv'], e['big']['acts']], [1, [], 1])
     for f_ in os.listdir(D__): os.remove(os.path.join(D__, f_))
+def timed():
+    """things that work for a time, also in hunts: a manual, gum, a converter"""
+    def run(**x):
+        go('set', {"hero": dict(copy.deepcopy(HERO), ar=[["Arrow", 9 ** 6]], hp=9999), "party": [], "new": 1}); t = go('hunt', {"mob": ROWS[1], "h": 4, "enc": 0, "stoprare": 0, "group": 1, "seed": 4, "force": 1, **x}); S = json.load(open(F)); return t, S
+    left = lambda t, n: next(q for q in json.loads(re.search(r'HR\((.*)\)\n', t)[1])['res'] if q[0] == n)
+    a, A_ = run(); b, B_ = run(use=[{"n": "Battle Manual", "h": 4, "have": 2, "v": {"EXP%": 200}}]); ex = lambda S: sum(200 * 0 + S['hero'][k] for k in ('lv', 'jlv'))
+    same('more EXP', ex(B_) > ex(A_), True); same('one manual for four hours', left(b, 'Battle Manual')[1:], [2, 1])
+    c, _ = run(use=[{"n": "Bubble Gum", "h": 1, "have": 9, "v": {"Drop%": 200}}]); same('a gum for each hour', left(c, 'Bubble Gum')[1:], [9, 5])
+    f = lambda t: sum(q[1] for q in json.loads(re.search(r'HR\((.*)\)\n', t)[1])['drops'] if 'Fly Wing' not in q[0]); same('more drops', f(c) > f(a) * 1.15, True)
+    d, _ = run(use={"n": "Converter", "h": .5, "have": 3, "wel": "fire"}); same('a converter for each half hour, until they are gone', left(d, 'Converter')[1:], [3, 0])
+    try: run(use={"n": "Gum", "h": 1, "have": 1, "who": "Nobody", "v": {}})
+    except Exception: pass
+    else: raise AssertionError('nobody took a gum')
 def errors():
     go('set', {"hero": HERO, "party": [HEALER], "new": 1}); before = open(F).read()
     for c, o in (('hunt', {"mob": "| Snake | 18 |"}), ('hunt', {"mob": ROWS[1], "with": ["Nobody"]}), ('round', {}), ('set', {"party": [{"n": "X"}]})):
@@ -347,7 +360,7 @@ def errors():
 if __name__ == '__main__':
     n = int(sys.argv[1]) if len(sys.argv) > 1 else 60
     try:
-        fixed(); special(); forms(); falcon(); weather(); groups(); dragging(); jumping(); support(); helpers(); traps(); casting(); items(); cards(); titles(); memory(); last_ones(); errors(); i = -1
+        fixed(); special(); forms(); falcon(); weather(); groups(); dragging(); jumping(); support(); helpers(); traps(); casting(); items(); cards(); titles(); memory(); last_ones(); timed(); errors(); i = -1
         for i in range(n): chaos(i)
     except Exception as e:
         import traceback; traceback.print_exc(); print('PROBLEM', '' if 'i' not in globals() else f'in random game {i}'); sys.exit(1)

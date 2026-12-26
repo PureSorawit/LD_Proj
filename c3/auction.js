@@ -30,7 +30,7 @@ const WHO=['a guild master with a list','a rich house from the hill','a dealer w
 const nice=v=>{const s=v<10000?100:v<100000?500:v<1e6?1000:10000;return Math.round(v/s)*s};
 const one=(r,L)=>L[Math.floor(r()*L.length)],as=x=>{const c=x.t=='c',m=c&&x.n.match(/\((.*)\)$/);return{k:c?'card':'gear',b:x.b,d:c?m[1]:x.s+' · '+x.d.replace(/; /g,', '),p:x.p,lv:x.lv||0,j:x.j||'*'}};
 function raw(town,day,kind,skip){const r=RN('auction|'+town+'|'+day),out=[],has=b=>skip.has(b)||out.some(q=>q.b==b);
-const card=M.CARDS.filter(x=>x.p>=35000),gear=M.GEAR.filter(x=>x.p>=28000&&x.x!='o'&&!/^M?ATK \d+; [a-z -]+(, two hands)?$/.test(x.d)),star=M.FAR.filter(x=>x.p>=200000),far=M.FAR.filter(x=>x.p>=60000&&x.p<200000);
+const card=M.CARDS.filter(x=>x.p>=35000),gear=M.GEAR.filter(x=>x.p>=28000&&x.x!='o'&&!/^M?ATK \d+; [a-z -]+(, two hands)?$/.test(x.d)),star=M.FAR.filter(x=>x.p>=200000&&!(x.on>day)),far=M.FAR.filter(x=>x.p>=60000&&x.p<200000&&!(x.on>day));
 for(const k of PLAN[kind]||PLAN.big){let q;for(let i=0;i<99;i++){if(k=='stack'){const s=one(r,STACK);q={k,b:s[1]+' '+s[0],d:s[3],p:s[1]*s[2]}}else if(k=='odd'){const s=one(r,ODD);q={k,b:s[0],d:s[2],p:s[1]}}else{const x=one(r,{card,gear,star,far}[k]);q=as(x);q.p=nice(q.p*M.rise(day,x))}if(!has(q.b))break}out.push(q)}
 return out.sort((a,b)=>a.p-b.p)}
 /* others who want a lot: 2 to 5 people, each with a limit of 60 to 120% of the normal price */

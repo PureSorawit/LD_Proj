@@ -769,6 +769,7 @@ def drink(u, q):
     """a speed potion: chance for one more normal attack, `h` hours; a new one takes the place of the old one"""
     u['buffs'] = [b for b in u['buffs'] if 'More' not in b['v']] + [dict(n=q['n'], v={'More': q['more']}, left=int(q.get('h', 2) * 720), long=1)]; u['x'] = derive(u)
 
+def bufv(u, k): return sum(b['v'].get(k, 0) for b in u.get('buffs', []))
 def tick(u, n):
     """n rounds pass for buffs, Spark and Memory"""
     ch = False
@@ -908,14 +909,14 @@ def gain(u, m, share, G):
     elif m.get('strong') or m.get('special'): f = max(f, .5)
     b = m['exp'][0] * f * share if f else 1; j = m['exp'][1] * f * share if f else 1
     q = u.get('add', {}); z = tagged(q).get('EXP') if q else None; z = sum(v for w, v in z.items() if suits(w, m, m['x']['el'], u, 0, u['lv'])) if z else 0
-    b *= (100 + q.get('EXP%', 0) + z) / 100; j *= (100 + q.get('EXP%', 0) + z + q.get('JobEXP%', 0)) / 100
+    z += bufv(u, 'EXP%'); b *= (100 + q.get('EXP%', 0) + z) / 100; j *= (100 + q.get('EXP%', 0) + z + q.get('JobEXP%', 0) + bufv(u, 'JobEXP%')) / 100
     G['b'] += b; G['j'] += j; u['exp'] = u.get('exp', 0) + b; u['jexp'] = u.get('jexp', 0) + j; up = 0
     while u['exp'] >= 200 * u['lv'] ** 2 and u['lv'] < 99: u['exp'] -= 200 * u['lv'] ** 2; G['pt'] += u['lv'] // 5 + 3; u['lv'] += 1; up = 1
     while u['jexp'] >= 150 * u['jlv'] ** 2 and u['jlv'] < u.get('jcap', 50): u['jexp'] -= 150 * u['jlv'] ** 2; u['jlv'] += 1; G['sk'] += 1
     if up and 'x' in u: u['x'] = derive(u); u['hp'] = u['x']['mhp']; u['sp'] = u['x']['msp']
     return up
 # worth more than 30,000 between people: at the lowest chance these drop at .05% and not .1% (not from mini-bosses and bosses). The same list as DEAR in market.js
-DEAR = set(("Harpy Card|Kaho Card|Deleter Card|Alicel Card|Aliot Card|Breeze Card|Remover Card|Kavach Icarus Card|Errende Ebecee Card|Wickebine Tres Card|Eremes Guile Card|Cecil Damon Card|Kathryne Keyron Card|Margaretha Sorin Card|Howard Alt-Eisen Card|Seyren Windsor Card|Lady Solace Card|Ferus Card|Acidus Card|Frus Card|Incubus Card|Succubus Card|Gust Bow [2/2]|Earth Bow [2/2]|Odin's Blessing [1]|"
+DEAR = set(("Metaling Card|Porcellio Card|Noxious Card|Obsidian Card|Alice Card|Harpy Card|Kaho Card|Deleter Card|Alicel Card|Aliot Card|Breeze Card|Remover Card|Kavach Icarus Card|Errende Ebecee Card|Wickebine Tres Card|Eremes Guile Card|Cecil Damon Card|Kathryne Keyron Card|Margaretha Sorin Card|Howard Alt-Eisen Card|Seyren Windsor Card|Lady Solace Card|Ferus Card|Acidus Card|Frus Card|Incubus Card|Succubus Card|Gust Bow [2/2]|Earth Bow [2/2]|Odin's Blessing [1]|"
     + 'Abysmal Knight Card|Alarm Card|Alligator Card|Andre Card|Archer Skeleton Card|Argiope Card|Assaulter Card|Baby Hatii Card|Baphomet Jr. Card|Bathory Card|Creamy Card|Deviruchi Card|Dragon Tail Card|Dustiness Card|Elder Willow Card|Evil Druid Card|Frilldora Card|Greatest General Card|Heater Card|High Orc Card|Horn Card|Hunter Fly Card|Hydra Card|Injustice Card|Jakk Card|Joker Card|Khalitzburg Card|Majoruros Card|Mantis Card|Marc Card|Matyr Card|Medusa Card|Minorous Card|Mobster Card|Nightmare Card|Nine Tail Card|Orc Baby Card|Pasana Card|Peco Peco Card|Permeter Card|Phen Card|Pirate Skeleton Card|Raydric Card|Rideword Card|Side Winder Card|Skeleton Worker Card|Soldier Skeleton Card|Solider Card|Verit Card|Whisper Card|Yoyo Card|Zerom Card|Zombie Prisoner Card|'
     + "Apple of Archer|Arbalest [2/2]|Arc Wand [2/2]|Battle Hook|Bible [2/2]|Blue Bow [2/2]|Book [2/3]|Bow Thimble|Burning Bow [2/2]|Buster [2/2]|Chain Mail [1]|Chain [2/3]|Claw [2/2]|Claymore [2/2]|Curved Sword [2/2]|Desert Leather Armor [1]|Desert Leather Robe [1]|Desert Leather Suits [1]|Falken Blitz [2/2]|Flamberge [2/2]|Frozen Bow [2/2]|Full Plate [1]|Gentleman's Staff [2/3]|Glaive [2/3]|Guitar [1/1]|Gumoongoh [2/2]|Harp [2/2]|Healing Staff|Hunter Bow [1/1]|Jur [2/3]|Katar [2/2]|Lightning Bow [2/2]|Lucius's Fierce Armor [1]|Magician Hat|Mirror Shield [1]|Nepenthes Bow [2/2]|Ninja Suit|Partizan [2/2]|Prisoner's Chain [2/2]|Quiet Greaves [1]|Rante Whip [1/1]|Reed Sceptre [2/2]|Renown Archer's Gloves|Rider Insignia [1]|Saint's Robe [1]|Saphien's Armor [1]|Shield [1]|Stiletto [2/3]|Sword Mace [1/1]|Tail Whip [2/2]|Thunder Hammer [2/3]|Tights [1]|Tsurugi [2/2]|Two-Handed Sword [2/2]|Vecer Axe [2/2]").split('|'))
 def table(m):
@@ -1076,6 +1077,10 @@ def hunt(S, J):
     beat = set()
     k0 = m0['k']; cardseen = J.get('card', 0); wt = J.get('wt'); used = 0; rest = 0; walk = []; cap = limit(m0); low = {u['n']: 1 for u in F}; sparks = 0
     pots = J.get('pot', []); pots = [dict(q, who=q.get('who', me['n']), left=q['have']) for q in ([pots] if isinstance(pots, dict) else pots)]
+    timed = J.get('use', []); timed = [dict(q, who=q.get('who', me['n']), left=q['have']) for q in ([timed] if isinstance(timed, dict) else timed)]  # {n, h, have, v or wel}: works `h` hours, taken again when it ends, never for less than half of its time
+    for q in timed:
+        if q['who'] not in [u['n'] for u in F]: raise ValueError(f"{q['who']} is no fighter in this hunt")
+        fields(q.get('v'), q['n'])
     cures = J.get('heal', []); cures = [dict(q, used=0) for q in ([cures] if isinstance(cures, dict) else cures)]  # {n, hp, have, at}: drunk instead of sitting down, only when the player allows it
     for q in pots:
         if q['who'] not in [u['n'] for u in F]: raise ValueError(f"{q['who']} is no fighter in this hunt")
@@ -1095,8 +1100,11 @@ def hunt(S, J):
             fs = [u for u in c['P'] if u.get('r') != 'support']
             for q in pots:
                 u = next((u for u in fs if u['n'] == q['who']), None)
-                if u and q['left'] > 0 and T - c['t'] > 1800 and not any(b.get('long') for b in u['buffs']): drink(u, q); q['left'] -= 1
-            key = tuple((u['lv'], next((a[0] for a in u.get('ar', []) if a[1] > 4), ''), any(b.get('long') for b in u['buffs']), bool(u.get('tr'))) for u in fs)
+                if u and q['left'] > 0 and T - c['t'] > 1800 and not any('More' in b['v'] for b in u['buffs']): drink(u, q); q['left'] -= 1
+            for q in timed:
+                u = next((u for u in fs if u['n'] == q['who']), None)
+                if u and q['left'] > 0 and T - c['t'] >= q['h'] * 1800 and not any(b['n'] == q['n'] for b in u['buffs']): u['buffs'].append(dict(n=q['n'], v=dict(q.get('v', {})), left=int(q['h'] * 720), long=1, **({'wel': q['wel']} if q.get('wel') else {}))); u['x'] = derive(u); q['left'] -= 1
+            key = tuple((u['lv'], next((a[0] for a in u.get('ar', []) if a[1] > 4), ''), tuple(sorted(b['n'] for b in u['buffs'] if b.get('long') and ('More' in b['v'] or b.get('wel')))), bool(u.get('tr'))) for u in fs)
             if key != c['key']: c['key'] = key; c['kph'], c['r'] = pace([dict(u, buffs=[b for b in u['buffs'] if b.get('long')]) for u in c['P']], m0, res, m0['sc'], 120 if c['g'] == 1 else 40, c['g']); c['kph'] *= 1 + (me.get('add', {}).get('Kills%', 0) if any(u is me for u in c['P']) else 0) / 100
             tot = sum(x.get('kph', 0) for x in C); kph = c['kph'] * min(1, cap / tot if tot else 1)
             if fs[0] is me and me.get('bow') and not any(a[1] > 0 for a in me['ar']): brk = 'no arrows left'; break
@@ -1123,7 +1131,7 @@ def hunt(S, J):
                 nm = d['n'] if d.get('strong') else m0['kind']; K[nm] = K.get(nm, 0) + 1; m0['k'] += 1
                 for u in P if not far else fs:
                     gain(u, d, party_share(P, J.get('also', 0)) if not far else 1 / len(fs), G[u['n']])
-                nd = drops(d, D, me.get('add', {}).get('Drop%', 0)) + carded(fs, d, D)
+                nd = drops(d, D, me.get('add', {}).get('Drop%', 0) + sum(bufv(u, 'Drop%') for u in fs) / len(fs)) + carded(fs, d, D)
                 if m0['k'] == 2000 and not cardseen and k0 < 2000 and not D.get(m0['cn']): D[m0['cn']] = 1; nd.append((m0['cn'], .1))
                 for n, p in nd:
                     used += weight(n, J.get('w', {})) / (N if J.get('split', 1) else 1)
@@ -1188,7 +1196,7 @@ def hunt(S, J):
         bars=[['Base EXP', int(me['exp']), 200 * me['lv'] ** 2, 'amber', int(G[me['n']]['b'])], ['Job EXP', int(me['jexp']), 150 * me['jlv'] ** 2, 'blue', int(G[me['n']]['j'])]],
         kills=[[k, v] + (['strong one'] if k != m0['kind'] else []) for k, v in K.items()],
         drops=[['[!' + slots(k) + ']' if k in rr else slots(k), v, up(k), None] + ([pr[k]] if k in pr else []) for k, v in dr],
-        res=[['HP', a[2], int(me['hp']), me['x']['mhp']], ['SP', a[3], int(me['sp']), me['x']['msp']]] + ars + ([[jump.get('n', 'Fly Wing'), jump['have'], jump['left']]] if jump and 'have' in jump else []) + [['Trap' + ('' if a_ == me['n'] else f' ({a_})'), b_, c_] for a_, b_, c_ in trs] + [[q['n'] + ('' if q['who'] == me['n'] else f" ({q['who']})"), q['have'], q['left']] for q in pots] + [[q['n'], q['have'], q['have'] - q['used']] for q in cures if q['used']],
+        res=[['HP', a[2], int(me['hp']), me['x']['mhp']], ['SP', a[3], int(me['sp']), me['x']['msp']]] + ars + ([[jump.get('n', 'Fly Wing'), jump['have'], jump['left']]] if jump and 'have' in jump else []) + [['Trap' + ('' if a_ == me['n'] else f' ({a_})'), b_, c_] for a_, b_, c_ in trs] + [[q['n'] + ('' if q['who'] == me['n'] else f" ({q['who']})"), q['have'], q['left']] for q in pots + timed] + [[q['n'], q['have'], q['have'] - q['used']] for q in cures if q['used']],
         party=[[u['n'], [b0[u['n']][2], int(u['hp']), u['x']['mhp']], f"Base Lv {b0[u['n']][0]}" + (f" → {u['lv']}" if u['lv'] != b0[u['n']][0] else '') + f", Job Lv {b0[u['n']][1]}" + (f" → {u['jlv']}" if u['jlv'] != b0[u['n']][1] else ''), ''] for u in P[1:]],
         stop=stop, n=[])) + ')')
     print(f"HERO now: Base Lv {me['lv']} EXP {int(me['exp']):,} / {200 * me['lv'] ** 2:,}, Job Lv {me['jlv']} EXP {int(me['jexp']):,} / {150 * me['jlv'] ** 2:,}, new stat points {G[me['n']]['pt']}, new skill points {G[me['n']]['sk']}")
