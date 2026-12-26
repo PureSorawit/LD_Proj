@@ -8,7 +8,7 @@ DIR = the folder and beginning of the file names, normally /mnt/project/claude_ 
 import sys, os, re, json, glob, io, copy, time, contextlib, subprocess, multiprocessing
 H = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import rpg, save
-WARP = {'prontera': {'geffen': 800, 'payon': 800, 'morroc': 1200}, 'payon': {'prontera': 800, 'geffen': 900}, 'morroc': {'prontera': 1200}, 'geffen': {'prontera': 800, 'payon': 900}}  # price from where to where
+WARP = {'prontera': {'geffen': 800, 'payon': 800, 'morroc': 1200, 'aldebaran': 1000}, 'payon': {'prontera': 800, 'geffen': 900}, 'morroc': {'prontera': 1200}, 'geffen': {'prontera': 800, 'payon': 900}}  # price from where to where
 here = lambda l: next((t for t in ('morroc', 'payon', 'geffen', 'alberta', 'izlude', 'aldebaran', 'prontera') if t in l.lower()), 'prontera')  # the town named in the line that says where she is
 read = lambda d, n: open(d + n + '.md', encoding='utf8').read()
 waiting = lambda d: 'Merge due: no' not in read(d, 'SAVE_DELTA').replace('**', '')  # a save that is not merged yet
