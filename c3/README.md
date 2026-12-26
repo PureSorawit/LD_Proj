@@ -206,6 +206,7 @@ Python 3, no packages, one file. It rolls hunts and fights by fixed rules, so th
 | `set '{"hero":{...},"party":[...]}'` | writes heroes and companions; a later `set` changes only the fields it names (a companion is replaced as a whole). Shows all derived numbers: compare them with the save once |
 | `show` | derived numbers of everybody |
 | `check '{"mob":ROW,"with":["Friend"]}'` | how dangerous, rounds per kill, kills per hour. `"more":1` = two at once. `"group":0` = also compares one by one with groups |
+| `threat '{"mob":ROW,"with":["Friend"]}'` | how many of a kind, noticed how late, are a real danger: about 3 of 10 fights go wrong for whoever only stands and attacks (`"goal":30`), and nobody falls in the first round. Takes HP, SP and the boost as they are now, without items, traps or the helper. The line TAKE says the best number; `"n":4,"d":10` tests one case, `"plus":[ROW]` adds others to the group, `{"row":ROW,"strong":"Swift"}` a strong one. Changes nothing |
 | `hunt '{"mob":ROW,"h":8,"with":[...]}'` | a whole hunt; prints the reason it stopped and a ready `HR({...})` call for the hunt report |
 | `fight '{"mobs":[ROW,ROW],"d":20,"with":[...]}'` | starts a fight; names are "Wolf A", "Wolf B" |
 | `round '{"act":{"Hero":"Double Strafe>A"}}'` | plays a round (`"n":3` = three). Who has no order acts by himself. At the end it gives EXP and drops |

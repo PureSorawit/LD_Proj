@@ -953,8 +953,30 @@ HERB = re.compile(r'(Red|Green|Blue|Yellow|White) Herb');
 def weight(n, W): return W[n] if n in W else 7 if 'Potion' in n else 3 if HERB.search(n) else 1
 
 # ---------------------------------------------------------------- hunt
+def threat(P, J):
+    """how many of a kind, noticed how late, are a real danger for whoever only stands and attacks: about 3 of 10 such fights end with somebody down (`goal`), and nobody falls in the first round. The land picks the kind, this only counts"""
+    n = J.get('tries', 120); goal = J.get('goal', 30); best = None; mk = lambda o: stronger(mob(o), o['strong']) if isinstance(o, dict) and o.get('strong') else mob(o); D = [J['d']] if 'd' in J else [3, 10, 18]
+    for c in ([J['n']] if 'n' in J else range(1, J.get('max', 8) + 1)):
+        hard = 1
+        for d in D:
+            fall = me = first = 0; left = after = 0
+            for _ in range(n):
+                Q = [live(u) for u in clone(P)]; [u.pop('memory', None) for u in Q]; E = [mk(J['mob']) for _ in range(c)] + [mk(o) for o in J.get('plus', [])]
+                for e in E: e['d'] = d
+                b = Battle(Q, E, d, 0); len(Q) > 1 and b.ready(); h = Q[0]; sp = 'spark' in h and h['spark'].get('left', 0) <= 0 and J.get('spark', 1)
+                while not b.over(1) and b.n < 60:
+                    b.round(spark=h['n'] if sp and b.n == 0 else None)
+                    if b.n == 1: first += any(u['hp'] <= 0 for u in Q); after += max(0, h['hp']) / h['x']['mhp']
+                fall += any(u['hp'] <= 0 for u in Q); me += h['hp'] <= 0; left += max(0, h['hp']) / h['x']['mhp']
+            r = [100 * x / n for x in (fall, me, first, left, after)]; print(f"{c}, {d} steps away: somebody falls {r[0]:.0f}%, {P[0]['n']} {r[1]:.0f}%, in the first round {r[2]:.0f}%, HP left at the end {r[3]:.0f}%, after one round {r[4]:.0f}%")
+            if r[2] < 1 and r[0] <= goal + 15 and (best is None or abs(r[0] - goal) <= abs(best[2] - goal)): best = (c, d, r[0])
+            hard = hard and (r[0] > goal + 15 or r[2] >= 1)
+            if r[0] < 1: break  # farther away is only easier
+        if hard: break
+    if 'n' in J: return
+    print('TAKE: ' + (f'{best[0]}, noticed at {best[1]} steps ({best[2]:.0f}%)' + (', weaker than a real danger: keep it so, never raise their numbers' if best[2] < goal - 20 else '') if best else 'none, one alone is too strong to fight: a thing to see, hide from or go round'))
 def encounter(h, danger=0):
-    f = min(1, h / 4); x = R.random() * 100; s, d = (20, 8) if danger else (WX.get('scene', 12), WX.get('danger', 3))
+    f = min(1, h / 4); x = R.random() * 100; s, d = (20, 15) if danger else (WX.get('scene', 12), WX.get('danger', 5))
     return 'REAL DANGER' if x < d * f else 'SCENE' if x < (d + s) * f else 'minor event' if x < (d + s + 35) * f else ''
 def trip(J, S={}):
     """a journey on foot with jumps (Fly Wing, Teleport), one roll for each half day of the way: 1 to 19 jumps for everybody (10 on average), and that part takes 30% less time. Nobody goes ahead: when one has too few left, all walk this part. days = the way on foot, faster walking already in; who = {name: wings at most, or null for a skill}.
@@ -1290,11 +1312,11 @@ def main(v):
             elif k != 'new': S[k] = x
     WX.clear(); WX.update(S.get('wx') or {})
     P = [S['hero']] + S.get('party', []) if 'hero' in S else []
-    if not P and c in ('check', 'hunt', 'fight', 'pass'): raise ValueError('no hero yet, use set first')
+    if not P and c in ('check', 'hunt', 'fight', 'pass', 'threat'): raise ValueError('no hero yet, use set first')
     for n in J.get('with', []):
         if n not in [u['n'] for u in P]: raise ValueError(f'{n} is not in the party')
     if c in ('round', 'end') and 'battle' not in S: raise ValueError('no fight is running')
-    if c in ('check', 'hunt', 'fight'): auras([u for u in P if u is P[0] or u['n'] in J.get('with', [])])
+    if c in ('check', 'hunt', 'fight', 'threat'): auras([u for u in P if u is P[0] or u['n'] in J.get('with', [])])
     elif c in ('set', 'show', 'pass'): [auras([u]) for u in P]
     if c in ('set', 'show'):
         for u in P:
@@ -1308,6 +1330,7 @@ def main(v):
         if 'group' in J:
             for a, b, w, l, f in sorted(styles(Q, m, J['group'] or None)): print(f"{'one by one' if a == 1 else f'groups of {a}'}: {WORD[w]}, costs {l:.0%}, {b:.0f} kills an hour with rests")
         print(f"{m['n']}: {WORD[g[0]]}. A fight costs {g[1]:.0%} of max HP, somebody falls in {g[2]:.1%}. {r:.1f} rounds each, {k:.0f} kills an hour"); return
+    elif c == 'threat': threat([u for u in P if u is P[0] or u['n'] in J.get('with', [])], J); return
     elif c == 'hunt': hunt(S, J)
     elif c == 'fight':
         E = []

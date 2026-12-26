@@ -358,6 +358,11 @@ def timed():
     try: run(use={"n": "Gum", "h": 1, "have": 1, "who": "Nobody", "v": {}})
     except Exception: pass
     else: raise AssertionError('nobody took a gum')
+def threats():
+    """how strong a real danger is: counts and distance only, nothing in the state changes"""
+    go('set', {"hero": copy.deepcopy(HERO), "party": [], "new": 1}); before = open(F).read(); o = go('threat', {"mob": ROWS[2], "seed": 3, "tries": 60}); same('a danger is weighed', ['TAKE: ' in o, open(F).read() == before], [True, True])
+    o = go('threat', {"mob": BIG, "n": 1, "d": 3, "tries": 20, "seed": 3}); same('one case', ['TAKE' in o, o.count('steps away')], [False, 1])
+    rpg.WX.clear(); rpg.R.seed(1); k = [sum(rpg.encounter(4, d) == 'REAL DANGER' for _ in range(20000)) / 200 for d in (0, 1)]; same('how often', [4.5 < k[0] < 5.5, 14 < k[1] < 16], [True, True])
 def errors():
     go('set', {"hero": HERO, "party": [HEALER], "new": 1}); before = open(F).read()
     for c, o in (('hunt', {"mob": "| Snake | 18 |"}), ('hunt', {"mob": ROWS[1], "with": ["Nobody"]}), ('round', {}), ('set', {"party": [{"n": "X"}]})):
@@ -369,7 +374,7 @@ def errors():
 if __name__ == '__main__':
     n = int(sys.argv[1]) if len(sys.argv) > 1 else 60
     try:
-        fixed(); special(); forms(); falcon(); weather(); groups(); dragging(); jumping(); support(); helpers(); traps(); casting(); items(); cards(); titles(); memory(); last_ones(); timed(); errors(); i = -1
+        fixed(); special(); forms(); falcon(); weather(); groups(); dragging(); jumping(); support(); helpers(); traps(); casting(); items(); cards(); titles(); memory(); last_ones(); timed(); threats(); errors(); i = -1
         for i in range(n): chaos(i)
     except Exception as e:
         import traceback; traceback.print_exc(); print('PROBLEM', '' if 'i' not in globals() else f'in random game {i}'); sys.exit(1)
