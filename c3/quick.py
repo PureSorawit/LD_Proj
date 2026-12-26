@@ -14,8 +14,8 @@ read = lambda d, n: open(d + n + '.md', encoding='utf8').read()
 waiting = lambda d: 'Merge due: no' not in read(d, 'SAVE_DELTA').replace('**', '')  # a save that is not merged yet
 
 def party(d):
-    q = re.search(r'```json\n(\{"new":\s*1.*?)\n```', read(d, 'REF_WIDGETS_HUNT'), re.S)
-    if not q: raise ValueError('no block {"new":1,...} in REF_WIDGETS_HUNT')
+    q = next((q for n in ('STATE', 'REF_WIDGETS_HUNT') if os.path.exists(d + n + '.md') for q in [re.search(r'```json\n(\{"new":\s*1.*?)\n```', read(d, n), re.S)] if q), None)
+    if not q: raise ValueError('no block {"new":1,...} in STATE')
     return json.loads(q[1])
 
 def load(d):

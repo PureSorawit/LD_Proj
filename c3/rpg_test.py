@@ -333,6 +333,7 @@ def last_ones():
     same('six helpers and a shell, once', n + [len(b.E)], [7, True, 7]); same('the shell takes 70%', round(av(c) / av(r), 1), .3); same('half more while it looks away', round(av(q) / av(r), 1), 1.5)
     e['shut'] = 3; [b.round({'Hero': 'wait'}) for _ in range(3)]; same('it opens again', e['shut'], 0)
     k = dict(copy.deepcopy(KNIGHT), hp=100, add={'Drain 100': 50, 'Crit insect': 200}); u = rpg.live(k); b = rpg.Battle([u], [rpg.mob(BIG)], 1, log=True); v = b.strike(u, b.E[0], 100, k={'sure': 1}, crit=True); same('drain and a sure crit', [u['hp'], 'CRIT' in b.log[-1]], [100 + v // 2, True])
+    k = dict(copy.deepcopy(KNIGHT), sp=5, add={'DrainSP 100': 2}); u = rpg.live(k); b = rpg.Battle([u], [rpg.mob(BIG)], 1, log=True); b.strike(u, b.E[0], 100, k={'sure': 1}); same('SP from a hit', u['sp'], 7)
     G = lambda a: (lambda u, g: (rpg.gain(u, rpg.mob(BIG), 1, g), round(g['b']))[1])(dict(copy.deepcopy(HERO), lv=40, add=a), dict(b=0, j=0, pt=0, sk=0)); same('EXP for one race', [G({}), G({'EXP insect': 10}), G({'EXP undead': 10})], [100, 110, 100])
     u = rpg.live(dict(copy.deepcopy(HERO), sp=10, add={'SP insect': 4, 'SP dragon': 9, 'Loot Jellopy': 50, 'Loot insect>Honey': 100, 'Loot plant>Herb': 100})); b = rpg.Battle([u], [rpg.mob(LIT)]); b.hurt(u, b.E[0], 999); same('SP for one race', u['sp'], 14)
     D = {}; [rpg.carded([u], b.E[0], D) for _ in range(400)]; same('what cards drop', [D['Honey'], 150 < D['Jellopy'] < 250, 'Herb' in D], [400, True, False])

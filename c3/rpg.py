@@ -12,7 +12,7 @@ STAT = ['STR', 'AGI', 'VIT', 'INT', 'DEX', 'LUK']
 STOPS = ('stun', 'freeze', 'sleep')
 FX = ('Dmg%', 'First%', 'CritDmg%', 'Save%', 'Dodge', 'Block', 'Reflect', 'Less%', 'Regen%', 'Heal%', 'Item%', 'ItemSP%')  # what songs, shields and stances change besides the plain numbers
 PLAIN = {'ATK', 'MATK', 'DEF', 'SDEF', 'MDEF', 'SMDEF', 'Hit', 'Flee', 'Crit', 'HP', 'SP', 'HP%', 'SP%', 'HPr', 'SPr', 'HPr%', 'SPr%', 'More', 'Cast', 'Cast%', 'Cool', 'NoStop', 'Stats%', 'EXP%', 'JobEXP%', 'Drop%', 'Kills%', 'Rest%', 'Walk'} | set(FX) | set(STAT)
-TAGS = ('More', 'Less', 'Skill', 'Inflict', 'Resist', 'Thorn', 'Crit', 'EXP', 'SP', 'Loot', 'Drain')  # 'More small', 'Less insect', 'Skill Double Strafe', 'Inflict poison', 'Resist poison', 'Thorn stun': cards and gear, in percent. 'Crit undead', 'EXP undead', 'SP dragon' (SP for each kill), 'Loot Jellopy' or 'Loot plant>Blue Herb' (chance at each kill), 'Drain 3' = 3% chance to get so many percent of a hit back as HP
+TAGS = ('More', 'Less', 'Skill', 'Inflict', 'Resist', 'Thorn', 'Crit', 'EXP', 'SP', 'Loot', 'Drain', 'DrainSP')  # 'DrainSP 5' = 5% chance per weapon hit for so many SP; 'More small', 'Less insect', 'Skill Double Strafe', 'Inflict poison', 'Resist poison', 'Thorn stun': cards and gear, in percent. 'Crit undead', 'EXP undead', 'SP dragon' (SP for each kill), 'Loot Jellopy' or 'Loot plant>Blue Herb' (chance at each kill), 'Drain 3' = 3% chance to get so many percent of a hit back as HP
 ROUNDS = {'stun': 1, 'freeze': 1, 'sleep': 2, 'poison': 3, 'silence': 2, 'blind': 2, 'root': 1, 'slow': 2}  # how long a status from a card or a weapon lasts on an enemy
 RACES = {'formless', 'undead', 'brute', 'plant', 'insect', 'fish', 'demon', 'demihuman', 'angel', 'dragon'}
 WORDS = RACES | {'small', 'medium', 'large', 'fire', 'water', 'earth', 'wind', 'holy', 'shadow', 'ghost', 'poison', 'neutral', 'boss', 'ranged', 'close', 'magic'}
@@ -48,7 +48,7 @@ def fields(v, who=''):
     """refuses a bonus that no rule reads, so that no card or potion works only on paper"""
     for k in v or {}:
         q, _, w = k.partition(' ')
-        if k not in PLAIN and not (w and q in TAGS and (q not in ('Inflict', 'Resist', 'Thorn') or w in ROUNDS or q == 'Resist')) or w.startswith('above') and not re.fullmatch(r'above \d+', w) or q == 'Drain' and w and not w.isdigit(): raise ValueError(f'{who}: the engine does not know the bonus "{k}"')
+        if k not in PLAIN and not (w and q in TAGS and (q not in ('Inflict', 'Resist', 'Thorn') or w in ROUNDS or q == 'Resist')) or w.startswith('above') and not re.fullmatch(r'above \d+', w) or q in ('Drain', 'DrainSP') and w and not w.isdigit(): raise ValueError(f'{who}: the engine does not know the bonus "{k}"')
 def tagged(a):
     d = {}
     for k, v in a.items():
@@ -276,6 +276,8 @@ class Battle:
         if v and not mag and not misc and u['hp'] > 0:
             for w, z in (u['x'].get('tag') or {}).get('Drain', {}).items():
                 if chance(int(w)): u['hp'] = min(u['x']['mhp'], u['hp'] + v * z // 100)
+            for w, z in (u['x'].get('tag') or {}).get('DrainSP', {}).items():
+                if chance(int(w)): u['sp'] = min(u['x']['msp'], u['sp'] + z)
         if v and not mag and not misc and b is None:
             for q, z in (('Inflict', e), ('Thorn', u)):
                 for st, pc in ((u if q == 'Inflict' else e)['x'].get('tag') or {}).get(q, {}).items():
