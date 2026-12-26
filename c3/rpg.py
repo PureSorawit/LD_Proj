@@ -165,7 +165,7 @@ def stronger(m, kind=None):
 # ---------------------------------------------------------------- one battle, round by round
 class Battle:
     def __init__(s, allies, mobs, dist=None, res=0, log=False, arrows=None, near=1):
-        s.A = allies; s.E = mobs; s.res = res; s.log = [] if log else None; s.n = 0; s.near = near; s.killed = []; s.hearth = any(w.get('spark', {}).get('share') for w in allies); s.heals = 0; s.used = []; s.traps = []; s.wide_ok = s.kite = s.on = s.stops = 0
+        s.A = allies; s.E = mobs; s.res = res; s.log = [] if log else None; s.n = 0; s.near = near; s.killed = []; s.hearth = any(w.get('spark', {}).get('share') for w in allies); s.heals = 0; s.used = []; s.traps = []; s.wide_ok = s.kite = s.on = s.stops = s.care = 0
         for i, e in enumerate(s.E):
             if 'd' not in e: e['d'] = (dist if dist is not None else 20) + (0 if e.get('fixd') else 5 * i)
     def say(s, t):  # called as 's.log is None or s.say(...)': no text is built when nobody reads it
@@ -196,6 +196,7 @@ class Battle:
         if b is None: b = s.sparkb(u) or (s.warmth(u) if s.hearth and u['ally'] else 0)
         base = (x['matk'] if mag else x['atk'] + (a[3] if a and len(a) > 3 else 0) + (u['bane'].get(e.get('race'), 0) if 'bane' in u else 0)) * pc / 100 * onto(el, e) * (100 + b) / 100 * ((100 + WX.get((el or '-').lower(), 0)) / 100 if WX else 1.0)
         if e.get('k', 0) >= 500 and u['ally']: base *= 1.05
+        if a and u.get('pair'): base *= 1 + u['pair'].get(a[0], 0) / 100  # `pair`: {"Hunting Arrow": 50} = this arrow does so much more with the bow that is worn now
         r = base * (1000 + t['hm']) / (1000 + 10 * t['hm']) - t['sm'] if mag else base * (4000 + t['hd']) / (4000 + 10 * t['hd']) - t['sd']
         if not (x.get('tag') or t.get('tag')): return r
         g = s.vs(u, e, el, mag); return 0.0 if g == 0 else r * g if r > 0 else r  # 0 = 100% less: it does nothing at all
@@ -544,6 +545,29 @@ class Battle:
                 e = max(L, key=lambda e: e['hp']); far = e['d'] > max(u['rng'], k.get('rng', 0), k.get('area', 0))
                 if far or 'mark' in k and (e.get('mark') or e['hp'] < e['x']['mhp'] * .25) or 'foe' in k and (e['boss'] or any(q['n'] == n for q in e.get('deb', [])) or max(map(hit, f)) < .1): continue
                 s.aid(u, n, k, None, e); cd[n] = max(cd.get(n, 0), 1); return
+    def lasting(s, u):
+        """the buffs a supporter keeps up by herself in a played fight: [(name, row, for whom)]. Not songs, not what only works for some rounds. "me":1 in the row = on herself too"""
+        F = [w for w in s.up(s.A) if w.get('r') != 'support']
+        return [(n, k, (s.up(s.A) if k.get('all') else sorted(F, key=lambda w: -w['x']['atk']) + ([u] if k.get('me') else []))) for n, k in u.get('sk', {}).items() if (k.get('v') or k.get('wel')) and k.get('rd', 0) >= 20 and not (k.get('manual') or k.get('use') or k.get('song'))]
+    def ready(s):
+        """before the door is opened: everybody has them already, the first one given is the oldest. Costs no SP, it came back long ago"""
+        s.care = 1
+        for u in s.up(s.A):
+            if u.get('r') != 'support': continue
+            i = 0
+            for n, k, T in s.lasting(u):
+                for w in [T] if k.get('all') else [[w] for w in T]:
+                    i += 1
+                    for x in w:
+                        if any(q['n'] == n for q in x['buffs']): continue
+                        full = x['sp'] >= x['x']['msp']; x['buffs'].append(dict(n=n, v=dict(k.get('v', {})), left=max(3, k['rd'] - i), **({'wel': k['wel']} if k.get('wel') else {}))); x['x'] = derive(x); x['sp'] = x['x']['msp'] if full else x['sp']
+    def renew(s, u):
+        """one buff that is missing or ends within two rounds, as long as the SP for two heals stay"""
+        c = min([q['c'] for q in u.get('sk', {}).values() if 'hl' in q or 'heal' in q] or [0])
+        for n, k, T in s.lasting(u) if s.care else ():
+            w = [x for x in T if next((q['left'] for q in x['buffs'] if q['n'] == n), 0) <= 2]
+            if w and u['sp'] - s.cost(u, k) >= 2 * c and not u.get('cdn', {}).get(n, 0) > 0: s.buff(u, T if k.get('all') else w[:1], n, k); return True
+        return False
     def auto(s, u):
         if u.get('r') == 'support':
             if u.get('busy', 1) > 1 and not chance(100 / u['busy']): return  # she walks between several fighters
@@ -551,7 +575,7 @@ class Battle:
                 if ('hl' in k or 'heal' in k) and u['sp'] >= s.cost(u, k) and 'silence' not in u['ail']:
                     w = [x for x in s.up(s.A) if x['hp'] < x['x']['mhp'] * u.get('at', .65)]
                     if w: s.heal(u, min(w, key=lambda x: x['hp'] / x['x']['mhp']), k); return
-            if 'silence' not in u['ail']: s.help(u)
+            if 'silence' not in u['ail'] and not s.renew(u): s.help(u)
             return
         if u.get('at') and 'silence' not in u['ail']:  # a fighter who can heal does it in need
             k = next((k for k in u.get('sk', {}).values() if 'hl' in k or 'heal' in k), None); w = [x for x in s.up(s.A) if x['hp'] < x['x']['mhp'] * u['at']]
@@ -573,7 +597,8 @@ class Battle:
             elif {'slow', 'root'} & set(u['ail']): s.log is None or s.say(f"{u['n']} can't walk away now")
             else: u['one'] = s.drag(u)
             name = name[4:].strip() or 'shoot'
-        if name in ('wait', ''): return
+        if name in ('wait', '') and s.care and u.get('r') == 'support': s.auto(u); return  # a supporter who has no order of her own looks after heals and buffs
+        if name in ('wait', '', 'still'): return
         if name.startswith('back'):
             g = int((name.split() + ['10'])[1])
             for e in s.up(s.E): e['d'] += g
@@ -851,15 +876,18 @@ def trapping(P, m, base, res=None, danger=0):
 WORD = ['easy', 'fine, take care', 'fine only with the healer', 'too strong']
 
 # ---------------------------------------------------------------- EXP and drops
-def party_share(P, share=1):
-    """part of a kill's EXP for each member: +20% per extra member, split evenly; every level of distance over 15 cuts it by 10%, down to a fifth"""
-    n = len(P); over = max(u['lv'] for u in P) - min(u['lv'] for u in P) - 15
+def party_share(P, also=0):
+    """part of a kill's EXP for each member: +20% per extra member, split evenly; every level of distance over 15 cuts it by 10%, down to a fifth. also = more people who are there and take their share, but are not in the engine"""
+    n = len(P) + also; over = max(u['lv'] for u in P) - min(u['lv'] for u in P) - 15
     return (1 + .2 * (n - 1)) / n * max(.2, 1 - .1 * max(0, over))
 def gapf(lv, ml, special=0):  # +5% a level above, at most 15 levels for ordinary monsters, 20 for strong ones, mini-bosses and bosses
     g = lv - ml
     return 0 if g >= 20 else .5 if g >= 10 else min(2 if special else 1.75, 1 - g * .05) if g < 0 else 1
 def gain(u, m, share, G):
-    f = gapf(u['lv'], m['lv'], m.get('strong') or m.get('mini') or m.get('boss') or m.get('special')); b = m['exp'][0] * f * share if f else 1; j = m['exp'][1] * f * share if f else 1
+    f = gapf(u['lv'], m['lv'], m.get('strong') or m.get('mini') or m.get('boss') or m.get('special'))
+    if m.get('mini') or m.get('boss'): f = max(f, 1)  # however far below: bosses always full, strong and named ones never under half
+    elif m.get('strong') or m.get('special'): f = max(f, .5)
+    b = m['exp'][0] * f * share if f else 1; j = m['exp'][1] * f * share if f else 1
     q = u.get('add', {}); z = tagged(q).get('EXP') if q else None; z = sum(v for w, v in z.items() if suits(w, m, m['x']['el'], u, 0, u['lv'])) if z else 0
     b *= (100 + q.get('EXP%', 0) + z) / 100; j *= (100 + q.get('EXP%', 0) + z + q.get('JobEXP%', 0)) / 100
     G['b'] += b; G['j'] += j; u['exp'] = u.get('exp', 0) + b; u['jexp'] = u.get('jexp', 0) + j; up = 0
@@ -950,7 +978,7 @@ def upkeep(P, part=.6):
         free = h['x']['spr'] * part; spent = 0; sang = 0
         for n, k in h.get('sk', {}).items():
             if not (k.get('v') or k.get('wel')) or not k.get('rd') or n in have or k.get('manual') or k.get('use') or k.get('song') and (sang or k['song'] in kinds): continue
-            one = k['c'] / k['rd']; T = F if k.get('all') else sorted(F, key=lambda u: -u['x']['atk'])[:int((free - spent) / one + 1e-9)]
+            one = k['c'] / k['rd']; T = F if k.get('all') else (sorted(F, key=lambda u: -u['x']['atk']) + ([h] if k.get('me') else []))[:int((free - spent) / one + 1e-9)]
             if not T or (one if k.get('all') else one * len(T)) > free - spent + 1e-9: continue
             spent += one if k.get('all') else one * len(T); have.add(n)
             if k.get('song'): sang = 1; kinds.add(k['song'])
@@ -967,7 +995,7 @@ def hunt(S, J):
     if J.get('ar'): bagar = me['ar']; me['ar'] = sorted([a for a in bagar if a[0] in J['ar']], key=lambda a: J['ar'].index(a[0]))
     for u in F:
         if J.get('skills') == 0: u['sk'] = {}
-    N = len(P); far = J.get('share', 1) == 0; share = party_share(P)
+    N = len(P); far = J.get('share', 1) == 0; share = party_share(P, J.get('also', 0))
     ups = upkeep(P) if J.get('upkeep', 1) else []
     if ups: print('SUPPORT: ' + '; '.join(ups))
     G1 = {}
@@ -1069,7 +1097,7 @@ def hunt(S, J):
             for d in b.killed:
                 nm = d['n'] if d.get('strong') else m0['kind']; K[nm] = K.get(nm, 0) + 1; m0['k'] += 1
                 for u in P if not far else fs:
-                    gain(u, d, party_share(P) if not far else 1 / len(fs), G[u['n']])
+                    gain(u, d, party_share(P, J.get('also', 0)) if not far else 1 / len(fs), G[u['n']])
                 nd = drops(d, D, me.get('add', {}).get('Drop%', 0)) + carded(fs, d, D)
                 if m0['k'] == 2000 and not cardseen and k0 < 2000 and not D.get(m0['cn']): D[m0['cn']] = 1; nd.append((m0['cn'], .1))
                 for n, p in nd:
@@ -1077,7 +1105,8 @@ def hunt(S, J):
                     if (p <= .5 or n.endswith(' Card')) and n not in had: rare = n; had.add(n)
             bad = [u for u, h in zip(fs, h0) if h - u['hp'] > u['x']['mhp'] / 3 and u['hp'] < u['x']['mhp'] / 3]
             sec = 3600 * size / kph; sec = jumped(sec, b.n, m0['sc']) if hop else sec; idle = max(0, sec / 5 - b.n); c['t'] += max(sec, b.n * 5)
-            if not b.over(): brk = f"{', '.join(u['n'] for u in fs if u['hp'] < u['x']['mhp'] * .25)} got away from a fight at a quarter of the HP"; break
+            low4 = [u['n'] for u in q if u.get('r') != 'support' and u['hp'] < u['x']['mhp'] * .25]
+            if not b.over() and low4: brk = f"{', '.join(low4)} got away from a fight at a quarter of the HP"; break
             if any(u['hp'] <= 0 for u in fs): brk = 'SOMEBODY FELL: ' + ', '.join(u['n'] for u in fs if u['hp'] <= 0); break
             recover(c, idle, 1)
             for h in c['P']:
@@ -1141,17 +1170,25 @@ def hunt(S, J):
     for u in P[1:]: print(f"{u['n']} now: Base Lv {u['lv']} EXP {int(u['exp']):,}, Job Lv {u['jlv']} EXP {int(u['jexp']):,}, new points {G[u['n']]['pt']} / {G[u['n']]['sk']}, HP {int(u['hp'])}, SP {int(u['sp'])}")
 
 # ---------------------------------------------------------------- fight, played round by round
-def pack(b): return dict(A=b.A, E=b.E, n=b.n, res=b.res, used=b.used, killed=[e['n'] for e in b.killed], traps=b.traps)
+def pack(b): return dict(care=b.care, A=b.A, E=b.E, n=b.n, res=b.res, used=b.used, killed=[e['n'] for e in b.killed], traps=b.traps)
 def unpack(o):
-    b = Battle(o['A'], o['E'], res=o['res']); b.n = o['n']; b.used = o.get('used', []); b.traps = o.get('traps', []); b.killed = [e for e in b.E if e['n'] in o['killed']]; return b
+    b = Battle(o['A'], o['E'], res=o['res']); b.n = o['n']; b.care = o.get('care', 0); b.used = o.get('used', []); b.traps = o.get('traps', []); b.killed = [e for e in b.E if e['n'] in o['killed']]; return b
+def moves(b, u):
+    """what the panel shows of everybody: w = steps a round, r = reach, aps = attacks a round, m = percent for one more, st = never walks"""
+    x = u['x']; stop = any(u['ail'].get(q) for q in STOPS); a = 0 if stop else x['aps'] * (u.get('big') or {}).get('acts', 1)
+    if u['ally']: o = dict(w=0 if stop or 'root' in u['ail'] else b.legs(u), r=u['rng'], aps=a, m=round(x['more']))
+    else: o = dict(w=0 if stop or 'root' in u['ail'] else 5 if 'slow' in u['ail'] and u['step'] else u['step'], r=u['rng'], aps=a, st=int(u['still']))
+    return {k: v for k, v in o.items() if v or k in ('w', 'aps')}
 def view(b):
     x = lambda u: ', '.join([f'{k} {v}' for k, v in u['ail'].items()] + [f"{q['n']} {q['left']}" for q in u['buffs']] + (['burning'] if u.get('burn') else []) + ([f"barrier {u['bar']['hp']} for {u['bar']['left']}"] if u.get('bar') else []) + ([f"wall {u['wall']['hits']} for {u['wall']['left']}"] if u.get('wall') else []) + ([f"covered by {u['cover']['by']} {u['cover']['left']}"] if u.get('cover') else []) + ([f"next hit x{u['mark']}"] if u.get('mark') else []) + [f"{q['n']} {q['left']}" for q in u.get('deb', [])] + ([f"casting {u['cast']['n']}, {u['cast']['left']} to go"] if u.get('cast') else []) + [f'{q} ready in {n:.0f}' for q, n in u.get('cdn', {}).items() if n > 0])
     print(f'-- round {b.n}' + (' | traps: ' + ', '.join(f"{z['n']} {z['at']} steps away" for z in b.traps) if b.traps else ''))
-    for u in b.A: print(f"{u['n']}: HP {int(u['hp'])}/{u['x']['mhp']} SP {int(u['sp'])}/{u['x']['msp']} ATK {u['x']['atk']} Hit {u['x']['hit']} {x(u)}" + (f" | Spark {u['spark'].get('on', 0)} rounds, ready in {u['spark'].get('left', 0):.0f} min" if 'spark' in u else '') + (f" | {u['ar'][0][0]} {u['ar'][0][1]}" if u.get('ar') else ''))
+    for u in b.A: print(f"{u['n']}: HP {int(u['hp'])}/{u['x']['mhp']} SP {int(u['sp'])}/{u['x']['msp']} ATK {u['x']['atk']} Hit {u['x']['hit']} {x(u)}" + (f" | Spark {u['spark'].get('on', 0)} rounds, ready in {u['spark'].get('left', 0):.0f} min" if 'spark' in u else '') + (f" | {u['ar'][0][0]} {u['ar'][0][1]}" if u.get('ar') else '')
+        + ' | widget ' + json.dumps([u['n'], u.get('job', ''), [int(u['hp']), u['x']['mhp']], [int(u['sp']), u['x']['msp']], 'fallen' if u['hp'] <= 0 else ', '.join(list(u['ail']) + ['casting'] * bool(u.get('cast'))), f"Lv {u['lv']}", [['Cast', u['cast']['of'] - u['cast']['left'] + 1, u['cast']['of'], 'purple']] if u.get('cast') else [], None, dict(moves(b, u), b=[[q['n'], q['left']] for q in u['buffs'] if not q.get('long')])], ensure_ascii=False))
+    h = b.A[0]; print('widget me ' + json.dumps(dict(atk=h['x']['atk'], matk=h['x']['matk'], hit=h['x']['hit'], **({'vs': {k[5:]: v for k, v in h['add'].items() if k.startswith('More ')}} if any(k.startswith('More ') for k in h.get('add', {})) else {}), **({'pair': h['pair']} if h.get('pair') else {})), ensure_ascii=False))
     for e in b.E:
-        t = e['x']; print(f"{e['n']}: HP {int(e['hp'])}/{t['mhp']} {x(e)}" + (f", {e['d']} steps" if e['hp'] > 0 else ', dead') + ' | widget ' + json.dumps([e['n'], f"{e['el']} · {e['size']} · {e['race']}", [int(e['hp']), t['mhp']], None, 'dead' if e['hp'] <= 0 else ', '.join(list(e['ail']) + ['casting'] * bool(e.get('cast'))), f"Lv {e['lv']}", [['Cast', e['cast']['of'] - e['cast']['left'] + 1, e['cast']['of'], 'purple']] if e.get('cast') else [], e['d'], dict(d=[t['hd'], t['sd']], md=[t['hm'], t['sm']], el=e['el'], f=t['flee'])], ensure_ascii=False))
+        t = e['x']; print(f"{e['n']}: HP {int(e['hp'])}/{t['mhp']} {x(e)}" + (f", {e['d']} steps" if e['hp'] > 0 else ', dead') + ' | widget ' + json.dumps([e['n'], f"{e['el']} · {e['size']} · {e['race']}", [int(e['hp']), t['mhp']], None, 'dead' if e['hp'] <= 0 else ', '.join(list(e['ail']) + ['casting'] * bool(e.get('cast'))), f"Lv {e['lv']}", [['Cast', e['cast']['of'] - e['cast']['left'] + 1, e['cast']['of'], 'purple']] if e.get('cast') else [], e['d'], dict(d=[t['hd'], t['sd']], md=[t['hm'], t['sm']], el=e['el'], f=t['flee'], **moves(b, e))], ensure_ascii=False))
 def finish(S, b, J):
-    P = [u for u in b.A if not u.get('guest')]; sh = party_share(P)  # guest: a called helper, takes no EXP and is gone after the fight
+    P = [u for u in b.A if not u.get('guest')]; sh = party_share(P, J.get('also', S.get('battle', {}).get('also', 0)))  # guest: a called helper, takes no EXP and is gone after the fight
     for z in b.traps: next(w for w in P if w['n'] == z['by'])['tr'] += 1
     D = {}; G = {u['n']: dict(b=0, j=0, pt=0, sk=0) for u in P}
     for e in b.killed:
@@ -1224,7 +1261,8 @@ def main(v):
                 if 'd' in o: e['d'] = o['d']
                 if 'hp' in o: e['hp'] = o['hp']
             E.append(e)
-        b = Battle([live(u) for u in P if u is P[0] or u['n'] in J.get('with', [])], E, J.get('d', 20), J.get('res', 0)); S['battle'] = pack(b); view(b)
+        b = Battle([live(u) for u in P if u is P[0] or u['n'] in J.get('with', [])], E, J.get('d', 20), J.get('res', 0)); J.get('buffs', 1) and b.ready(); S['battle'] = pack(b); view(b)
+        if J.get('also'): S['battle']['also'] = J['also']
     elif c == 'round':
         b = unpack(S['battle']); b.log = []; al = {u['n']: u for u in b.A}
         for q in ('spark', 'memory'):
@@ -1253,7 +1291,7 @@ def main(v):
                 if q and u['n'] not in (J.get('q') or {}): J['q'] = dict(J.get('q') or {}, **{u['n']: {'n': q['n'], 'hp': q['hp']}}); q['used'] += 1
             if J.get('ar'): b.A[0]['ar'].sort(key=lambda a: a[0] != J['ar'])
             b.round(J.get('act'), J.get('q'), J.get('mob'), J.get('spark'), J.get('memory')); J['spark'] = J['memory'] = J['q'] = None
-        print('\n'.join(b.log)); [print(f"POTIONS: {q['n']} {q['used']} used, {q['have'] - q['used']} left") for q in auto]; view(b); S['battle'] = pack(b)
+        print('\n'.join(b.log)); [print(f"POTIONS: {q['n']} {q['used']} used, {q['have'] - q['used']} left") for q in auto]; view(b); S['battle'] = dict(pack(b), **({'also': S['battle']['also']} if S['battle'].get('also') else {}))
         if b.over(1) and any(u['hp'] > 0 for u in b.A): finish(S, b, J)
     elif c == 'end': finish(S, unpack(S['battle']), J)
     elif c == 'pass':

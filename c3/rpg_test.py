@@ -154,6 +154,13 @@ def support():
     try: go('hunt', dict(o, stay='Nobody'))
     except ValueError: pass
     else: raise AssertionError('a wrong name for stay should be refused')
+    A['add'] = {'SP': 3000}; A['sk']['Quick'] = {"c": 10, "rd": 30, "me": 1, "v": {"AGI": 10, "Walk": 25}}; del A['sk']['Hymn'], A['sk']['Big']; go('set', {"hero": HERO, "party": [A, KNIGHT], "new": 1})
+    go('fight', {"mobs": [dict(row=ROWS[1], d=99)], "with": ["Healer", "Knight"], "also": 2}); L = lambda: {u['n']: {q['n']: q['left'] for q in u['buffs']} for u in json.load(open(F))['battle']['A']}; z = L()
+    same('ready before the fight', [sorted(z['Hero']), sorted(z['Knight']), sorted(z['Healer'])], [['Blessing', 'Quick'], ['Blessing', 'Quick'], ['Quick']]); go('round', {"n": 45, "act": {"Hero": "wait", "Knight": "wait", "Healer": "wait"}, "mob": {json.load(open(F))['battle']['E'][0]['n']: {"wait": 1}}})
+    same('kept up by herself', [sorted(q) for q in L().values()], [sorted(q) for q in z.values()]); same('and by nobody without time', sum(map(len, (go('fight', {"mobs": [ROWS[1]], "with": ["Healer"], "buffs": 0}), L())[1].values())), 0)
+    S = json.load(open(F)); same('three share, or five', [round(rpg.party_share([HERO] * 3), 3), round(rpg.party_share([HERO] * 3, 2), 3)], [.467, .36])
+    G = lambda **k: (lambda g: (rpg.gain(dict(copy.deepcopy(HERO), lv=60), dict(rpg.mob(ROWS[1]), **k), 1, g), g['b'] / rpg.mob(ROWS[1])['exp'][0])[1])(dict(b=0, j=0, pt=0, sk=0)); same('far below', [G(boss=True), G(mini=True), G(strong='Swift'), G(special=True)], [1, 1, .5, .5])
+    u = rpg.live(dict(copy.deepcopy(HERO), pair={HERO['ar'][0][0]: 50})); w = rpg.live(copy.deepcopy(HERO)); b = rpg.Battle([u], [rpg.mob(ROWS[1])]); e = b.E[0]; e['x']['hd'] = e['x']['sd'] = 0; same('arrow and bow', round(b.raw(u, e, 100, u['ar'][0]) / b.raw(w, e, 100, w['ar'][0]), 3), 1.5)
     for f in os.listdir(D): os.remove(os.path.join(D, f))
 def helpers():
     """songs, barriers, walls, cover, raising, weakening, holy ground, elements on weapons"""

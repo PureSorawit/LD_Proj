@@ -8,6 +8,9 @@ H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H); import rp
 LAST = os.environ.get('SAVE_LAST', 'save_last.json')
 FIRST = ('Novice', 'Swordman', 'Mage', 'Archer', 'Acolyte', 'Merchant', 'Thief')
 FREE = {'Charge Arrow', 'Arrow Crafting', 'First Aid', 'Play Dead', 'Teleport'}  # skills that cost no skill point
+CLASS = {'Swordman': 'Sword Mastery|Increase HP Recovery|Bash|Provoke|Magnum Break|Endure|Guard Stance', 'Mage': 'Fire Bolt|Cold Bolt|Lightning Bolt|Soul Strike|Thunderstorm|Fire Wall|Frost Diver|Burn the Candle|Sight|Increase SP Recovery',
+         'Archer': "Owl's Eye|Vulture's Eye|Improve Concentration|Double Strafe|Arrow Shower|Pinning Shot|Trail Sense", 'Acolyte': 'Heal|Blessing|Increase AGI|Cure|Divine Protection|Angelus|Ruwach|Teleport|Pneuma|Aqua Benedicta|Shared Burden|Holy Light|Warp Portal',
+         'Merchant': 'Enlarge Weight Limit|Discount|Overcharge|Pushcart|Vending|Item Appraisal|Coin Toss|Mammonite', 'Thief': 'Double Attack|Improve Dodge|Steal|Hiding|Envenom|Light Step|Detoxify'}  # what costs skill points, to count those of a companion
 I = lambda s: int(str(s).replace(',', ''))
 N = r'(-?\d[\d,]*)'
 gained = lambda L: 48 + sum(x // 5 + 3 for x in range(1, L))
@@ -140,6 +143,9 @@ def check(text, P, last=None, W=None):
         if q: same(w + 'unspent stat points', int(q[1]), gained(u['lv']) - paid(u['st']), f" (Lv {u['lv']} gave {gained(u['lv'])}, {paid(u['st'])} are spent)")
         q = find(w + 'Max HP', rf'Max HP {N}', s)
         if q: same(w + 'Max HP', I(q[1]), x['mhp'])
+        if u.get('job') in CLASS:
+            k = re.findall(r'(' + CLASS[u['job']] + r') Lv (\d+)', s); q = re.search(r'(\d+) skill points? (?:free|left|unspent)', s); a = sum(int(v) for v in dict(k).values()); f = int(q[1]) if q else 0
+            if k: same(w + 'skill points spent and free', a + f, u['jlv'] - 1, f' ({a} in skills, {f} written as "N skill points free")')
     # ---- against the last good save of this chat
     s = ' '.join(l for l in T.splitlines() if re.match(r'\s*-?\s*(?:[\d,]+ reached|Below|Kills)', l)); now['kills'] = {k: I(v) for k, v in re.findall(r"([A-Z][A-Za-z' ]+?) (\d[\d,]*\d|\d)(?=[ ,.(]|$)", re.sub(r'\([^()]*\)', '', s))}
     now['lv'] = [hero['lv'], hero['jlv'], int(hero.get('exp', 0)), int(hero.get('jexp', 0))]
