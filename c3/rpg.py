@@ -505,7 +505,7 @@ class Battle:
         if nor * .9 >= e['hp']: return None
         top = nor; r = None
         for n, k in u.get('sk', {}).items():
-            if not (k.get('p') or k.get('flat')) or k.get('trap') or k.get('manual') or u['sp'] - s.cost(u, k) < (0 if u['hp'] < u['x']['mhp'] / 2 else u.get('keep', s.res)) * u['x']['msp'] or k.get('cd') and u.get('cdn', {}).get(n, 0) > 0: continue
+            if not (k.get('p') or k.get('flat')) or k.get('trap') or k.get('manual') or u['sp'] - s.cost(u, k) < (0 if u['hp'] < u['x']['mhp'] / 2 else u.get('keep', s.res)) * u['x']['msp'] or not s.spare(u, k) or k.get('cd') and u.get('cdn', {}).get(n, 0) > 0: continue
             q = k.get('acts', 1); w = max(1, s.val(u, e, k, a)) * k.get('n', 1)
             if q > u['x']['aps']: continue
             if 'top' in k and not s.sureb(u): w *= s.hitc(u, e, k.get('hx', 1), k['top']) / s.hitc(u, e)
@@ -519,7 +519,7 @@ class Battle:
         a = s.arrow(u, 1) if u.get('bow') else None; q = u.get('sk', {}).get(k) or {}
         top = 1.1 * min(e['hp'], max(1, s.val(u, e, q, a)) * q.get('n', 1)) * (s.worth(u, q)[0] if q.get('cast') else 1); r = None
         for n, k in u.get('sk', {}).items():
-            if not k.get('area') or k.get('trap') or not (k.get('p') or k.get('flat')) or k.get('manual') == 2 or u['sp'] - s.cost(u, k) < (0 if u['hp'] < u['x']['mhp'] / 2 else u.get('keep', s.res)) * u['x']['msp'] or k.get('cd') and u.get('cdn', {}).get(n, 0) > 0: continue
+            if not k.get('area') or k.get('trap') or not (k.get('p') or k.get('flat')) or k.get('manual') == 2 or u['sp'] - s.cost(u, k) < (0 if u['hp'] < u['x']['mhp'] / 2 else u.get('keep', s.res)) * u['x']['msp'] or not s.spare(u, k) or k.get('cd') and u.get('cdn', {}).get(n, 0) > 0: continue
             a = s.arrow(u, k.get('ar', k.get('n', 1))) if u.get('bow') else None
             if u.get('bow') and not a: continue
             far = max(u['rng'], k.get('rng', 0)); ar = k['area']; m = k.get('n', 1) * (s.worth(u, k)[0] if k.get('cast') else 1); W = [(x['d'], min(x['hp'], max(1, s.val(u, x, k, a)) * m)) for x in L]
@@ -546,27 +546,45 @@ class Battle:
                 if far or 'mark' in k and (e.get('mark') or e['hp'] < e['x']['mhp'] * .25) or 'foe' in k and (e['boss'] or any(q['n'] == n for q in e.get('deb', [])) or max(map(hit, f)) < .1): continue
                 s.aid(u, n, k, None, e); cd[n] = max(cd.get(n, 0), 1); return
     def lasting(s, u):
-        """the buffs a supporter keeps up by herself in a played fight: [(name, row, for whom)]. Not songs, not what only works for some rounds. "me":1 in the row = on herself too"""
-        F = [w for w in s.up(s.A) if w.get('r') != 'support']
-        return [(n, k, (s.up(s.A) if k.get('all') else sorted(F, key=lambda w: -w['x']['atk']) + ([u] if k.get('me') else []))) for n, k in u.get('sk', {}).items() if (k.get('v') or k.get('wel')) and k.get('rd', 0) >= 20 and not (k.get('manual') or k.get('use') or k.get('song'))]
+        """the buffs somebody keeps up in a played fight: [(name, row, for whom)]. A supporter: all her long ones ("me":1 = on herself too). A fighter: "self":1 for himself, "all":1 for everybody. Whoever sings: the first song of the row that nobody before him sings"""
+        F = [w for w in s.up(s.A) if w.get('r') != 'support']; sup = u.get('r') == 'support'; out = []; sang = 0
+        def song(w): return next((q['song'] for q in w.get('sk', {}).values() if q.get('song') and not q.get('manual')), None)
+        for n, k in u.get('sk', {}).items():
+            if not (k.get('v') or k.get('wel')) or k.get('manual') or k.get('use') or k.get('rd', 0) < (12 if k.get('all') else 20): continue
+            if k.get('song'):
+                if sang or any(song(w) == k['song'] for w in s.up(s.A)[:s.up(s.A).index(u)]): continue
+                sang = 1
+            elif not (sup or k.get('self') or k.get('all')): continue
+            out.append((n, k, s.up(s.A) if k.get('all') or k.get('song') else [u] if k.get('self') else sorted(F, key=lambda w: -w['x']['atk']) + ([u] if k.get('me') else [])))
+        return out
     def ready(s):
         """before the door is opened: everybody has them already, the first one given is the oldest. Costs no SP, it came back long ago"""
         s.care = 1
         for u in s.up(s.A):
-            if u.get('r') != 'support': continue
             i = 0
             for n, k, T in s.lasting(u):
-                for w in [T] if k.get('all') else [[w] for w in T]:
+                for w in [T] if k.get('all') or k.get('song') else [[w] for w in T]:
                     i += 1
                     for x in w:
                         if any(q['n'] == n for q in x['buffs']): continue
-                        full = x['sp'] >= x['x']['msp']; x['buffs'].append(dict(n=n, v=dict(k.get('v', {})), left=max(3, k['rd'] - i), **({'wel': k['wel']} if k.get('wel') else {}))); x['x'] = derive(x); x['sp'] = x['x']['msp'] if full else x['sp']
+                        full = [x[a] >= x['x'][b] for a, b in (('hp', 'mhp'), ('sp', 'msp'))]
+                        x['buffs'].append(dict(n=n, v=dict(k.get('v', {})), left=max(3, k['rd'] - i), **({'wel': k['wel']} if k.get('wel') else {}), **({'song': k['song'], 'by': u['n']} if k.get('song') else {}))); x['x'] = derive(x)
+                        for f, a, b in zip(full, ('hp', 'sp'), ('mhp', 'msp')):
+                            if f: x[a] = x['x'][b]
+    def spare(s, u, k):
+        """a fighter saves SP for his own lasting buffs: True when enough comes back until each of them ends"""
+        if not s.care or u.get('r') == 'support': return True
+        q = sorted((next((b['left'] for b in T[0]['buffs'] if b['n'] == n), 0), s.cost(u, w)) for n, w, T in s.lasting(u) if s.cost(u, w) <= u['x']['msp']); z = 0
+        for left, c in q:
+            z += c
+            if u['sp'] - s.cost(u, k) + max(0, left - 2) * u['x']['spr'] < z: return False
+        return True
     def renew(s, u):
         """one buff that is missing or ends within two rounds, as long as the SP for two heals stay"""
         c = min([q['c'] for q in u.get('sk', {}).values() if 'hl' in q or 'heal' in q] or [0])
         for n, k, T in s.lasting(u) if s.care else ():
             w = [x for x in T if next((q['left'] for q in x['buffs'] if q['n'] == n), 0) <= 2]
-            if w and u['sp'] - s.cost(u, k) >= 2 * c and not u.get('cdn', {}).get(n, 0) > 0: s.buff(u, T if k.get('all') else w[:1], n, k); return True
+            if w and u['sp'] - s.cost(u, k) >= 2 * c and not u.get('cdn', {}).get(n, 0) > 0: s.buff(u, T if k.get('all') or k.get('song') else w[:1], n, k); return True
         return False
     def auto(s, u):
         if u.get('r') == 'support':
@@ -580,6 +598,7 @@ class Battle:
         if u.get('at') and 'silence' not in u['ail']:  # a fighter who can heal does it in need
             k = next((k for k in u.get('sk', {}).values() if 'hl' in k or 'heal' in k), None); w = [x for x in s.up(s.A) if x['hp'] < x['x']['mhp'] * u['at']]
             if k and w and u['sp'] >= s.cost(u, k): s.heal(u, min(w, key=lambda x: x['hp'] / x['x']['mhp']), k); return
+        if 'silence' not in u['ail'] and s.renew(u): return
         L = s.up(s.E)
         if L:
             e = min(L, key=lambda x: (x['d'] > u['rng'], x['hp'] if x['d'] <= u['rng'] else x['d'])); k = s.best(u, e); w = s.wide(u, L, e, k) if s.wide_ok and len(L) > 1 else None
@@ -967,11 +986,12 @@ def upkeep(P, part=.6):
         free = h['x']['spr'] * part; spent = 0; sang = 0
         for n, k in h.get('sk', {}).items():
             g = k.get('song')
-            if not (g and not sang and g not in kinds or k.get('self')) or not k.get('rd') or k.get('manual'): continue
+            if not (g and not sang and g not in kinds or not g and (k.get('self') or k.get('all') and (k.get('v') or k.get('wel')))) or not k.get('rd') or k.get('manual') or k.get('use') or n in have: continue
             one = k['c'] / k['rd']
             if spent + one > free + 1e-9: continue
-            spent += one; T = F if g else [h]; out.append(f"{h['n']} keeps up {n}" + (' for everybody' if g and len(F) > 1 else ''))
-            if g: sang = 1; kinds.add(g); have.add(n)
+            z = g or k.get('all'); spent += one; T = F if z else [h]; out.append(f"{h['n']} keeps up {n}" + (' for everybody' if z and len(F) > 1 else ''))
+            if z: have.add(n)
+            if g: sang = 1; kinds.add(g)
             for u in T: give(u, k)
         if spent: h.setdefault('add', {}); h['add']['SPr'] = h['add'].get('SPr', 0) - round(spent); h['x'] = derive(h)
     for h in [u for u in P if u.get('r') == 'support']:
