@@ -147,7 +147,7 @@ def check(text, P, last=None, W=None):
             k = re.findall(r'(' + CLASS[u['job']] + r') Lv (\d+)', s); q = re.search(r'(\d+) skill points? (?:free|left|unspent)', s); a = sum(int(v) for v in dict(k).values()); f = int(q[1]) if q else 0
             if k: same(w + 'skill points spent and free', a + f, u['jlv'] - 1, f' ({a} in skills, {f} written as "N skill points free")')
     # ---- what may have been forgotten: points that could be spent, empty slots, money nobody wrote down, gear nobody looked at
-    day = max([int(q) for q in re.findall(r'[Dd]ay (\d+)', '\n'.join(T.splitlines()[:14]))] or [0])
+    q = re.search(r'\bDay (\d+), (?:about )?\d', T) or re.search(r'\b[Dd]ay (\d+)', T); day = int(q[1]) if q else 0
     for u in P.get('party', []):
         s = line(r'(?:' + re.escape(u['n']) + r')\b'); L = []
         if not s: continue
