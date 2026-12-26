@@ -361,7 +361,7 @@ def timed():
 def threats():
     """how strong a real danger is: counts and distance only, nothing in the state changes"""
     go('set', {"hero": copy.deepcopy(HERO), "party": [], "new": 1}); before = open(F).read(); o = go('threat', {"mob": ROWS[2], "seed": 3, "tries": 60}); same('a danger is weighed', ['TAKE: ' in o, open(F).read() == before], [True, True])
-    o = go('threat', {"mob": BIG, "n": 1, "d": 3, "tries": 20, "seed": 3}); same('one case', ['TAKE' in o, o.count('steps away')], [False, 1])
+    o = go('threat', {"mob": ROWS[2], "n": 1, "d": 3, "tries": 20, "seed": 3}); same('one case', ['TAKE' in o, o.count('steps away')], [False, 1])
     rpg.WX.clear(); rpg.R.seed(1); k = [sum(rpg.encounter(4, d) == 'REAL DANGER' for _ in range(20000)) / 200 for d in (0, 1)]; same('how often', [4.5 < k[0] < 5.5, 14 < k[1] < 16], [True, True])
 def errors():
     go('set', {"hero": HERO, "party": [HEALER], "new": 1}); before = open(F).read()
