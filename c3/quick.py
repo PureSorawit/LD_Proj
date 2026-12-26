@@ -40,13 +40,18 @@ def skills(u):
             x = {q: k[q] for q in ('acts', 'hx', 'top', 'ex') if q in k}; a.append([n, p, k.get('n', 1), k['c']] + ([x] if x else []))
     return a, w
 
+def versus(u):  # more damage in percent, for the map: `More X`, and what counts for every shot (Dmg%)
+    q = u.get('add', {}); v = {k[5:]: x for k, x in q.items() if k.startswith('More ')}
+    if q.get('Dmg%'): v['ranged'] = round(((100 + v.get('ranged', 0)) * (100 + q['Dmg%']) / 100 - 100), 1)
+    return v
+
 def hunt(d, o):
     P = party(d); T = read(d, 'CAMPAIGN').replace('**', '')
     N = open(o['delta'], encoding='utf8').read().replace('**', '') if o.get('delta') else read(d, 'SAVE_DELTA').replace('**', '') if waiting(d) else ''
     first = lambda *rx: next((q[1] for r in rx for t in (N, T) for q in [re.search(r, t)] if q), None)
     h = P['hero']; rpg.auras([h]); x = rpg.derive(h); a, w = skills(h); at = o.get('at') or here(first(r'(Day \d+, about[^\n]*)', r'([Dd]ay \d+[^\n]*)') or '')
     kc = dict(save.check(T, P)[4]['kills']); kc.update(save.check(N, P)[4]['kills'] if N else {})
-    me = dict(atk=x['atk'], hit=x['hit'], aps=round(x['aps'] + x['more'] / 100, 2), ksp=h.get('ksp', 0), vs={k[5:]: v for k, v in h.get('add', {}).items() if k.startswith('More ')}, sk=a, spr=x['spr'], wsk=w)
+    me = dict(atk=x['atk'], hit=x['hit'], aps=round(x['aps'] + x['more'] / 100, 2), ksp=h.get('ksp', 0), vs=versus(h), sk=a, spr=x['spr'], wsk=w)
     pa = []
     for u in P.get('party', []):
         rpg.auras([u]); y = rpg.derive(u); r = dict(n=u['n'], lv=u['lv'], r=u.get('r', 'fighter'))
@@ -54,7 +59,7 @@ def hunt(d, o):
             b = {k: v for s in u.get('sk', {}).values() for k, v in (s.get('v') or {}).items()}
             r['up'] = {k: v for k, v in dict(atk=b.get('DEX', 0) + b.get('STR', 0) // 5, hit=b.get('DEX', 0), wk=b.get('Walk', 0)).items() if v}
         else:
-            s, z = skills(u); r.update(atk=y['atk'], hit=y['hit'], aps=round(y['aps'] + y['more'] / 100, 2), sk=s, spr=y['spr']); r.update({'wsk': z} if z else {})
+            s, z = skills(u); r.update(atk=y['atk'], hit=y['hit'], aps=round(y['aps'] + y['more'] / 100, 2), sk=s, spr=y['spr']); r.update({'vs': versus(u)} if versus(u) else {}); r.update({'wsk': z} if z else {})
         pa.append(r)
     wings = sum(int(q) for l in T.splitlines() if re.match(r'\s*-\s*(Bag|[\w ]*[Ss]torage[^:]*):', l) for q in re.findall(r'(?<!Giant )(?<!Infinite )\bFly Wing (\d+)', l)); keep = re.search(r'Stock \+ store.*?Fly Wing (\d+)', T)
     jp = [['Fly Wing', dict(z=60, have=max(0, wings - (int(keep[1]) if keep else 0)))]] + ([['Teleport', {'sp': 10}]] if re.search(r'\bTeleport Lv \d', T) else [])
@@ -83,13 +88,13 @@ def quiver(S, m):  # the arrows that hurt this kind most go first; types with on
     h = S['hero']; ar = [a for a in h.get('ar', []) if a[1] >= 200]
     if ar: b = rpg.Battle([rpg.live(h)], [rpg.clone(m)]); v = lambda a: b.raw(b.A[0], b.E[0], 100, a); h['ar'] = sorted(ar, key=lambda a: (-round(v(a) / max(map(v, ar)) * 20), -a[1]))
 def guess(a):  # one kind, quickly: kills an hour, danger, EXP an hour
-    P, w, row, x = a; S = crew(P, w); U = [S['hero']] + S['party']; rpg.auras(U); rpg.SEEN.clear(); m = rpg.mob(dict(row=row, **x)); quiver(S, m); Q = [rpg.live(u) for u in U]
+    P, w, row, x = a; rpg.R.seed(); S = crew(P, w); U = [S['hero']] + S['party']; rpg.auras(U); rpg.SEEN.clear(); m = rpg.mob(dict(row=row, **x)); quiver(S, m); Q = [rpg.live(u) for u in U]
     F = [u for u in Q if u.get('r') != 'support']; H = [u for u in Q if u.get('r') == 'support']; k = 0; g = 0
     for u in F:  # spread out: everybody hunts alone
         o = rpg.styles([u] + H, m)[0]; k += o[1]; g = max(g, o[2])
     k = min(k, rpg.limit(m)); return m['n'], k, g, k * m['exp'][0] * rpg.gapf(S['hero']['lv'], m['lv']) * rpg.party_share(Q)
 def trial(a):  # one kind for real, h hours
-    P, w, row, x, h, jump = a; S = crew(P, w); rpg.auras([S['hero']] + S['party']); rpg.SEEN.clear(); quiver(S, rpg.mob(dict(row=row, **x))); J = dict(mob=dict(row=row, **x), h=h, enc=0, stoprare=0, card=1, **({'with': w} if w else {}), **({'jump': {'sp': jump}} if jump else {}))
+    P, w, row, x, h, jump = a; rpg.R.seed(); S = crew(P, w); rpg.auras([S['hero']] + S['party']); rpg.SEEN.clear(); quiver(S, rpg.mob(dict(row=row, **x))); J = dict(mob=dict(row=row, **x), h=h, enc=0, stoprare=0, card=1, **({'with': w} if w else {}), **({'jump': {'sp': jump}} if jump else {}))
     t = quiet(rpg.hunt, S, J); q = re.search(r'^HR\((.*)\)$', t, re.M)
     if not q: return None
     r = json.loads(q[1]); c = {k: v for k, v, _ in r['cards']}; z = re.search(r'STOP: (.*?) after .*? \| (\d+) kills, (\d+) an hour.*lowest HP (.*)', t); y = re.search(r'STYLE [^:]*: ([^|]*?) \|', t)
@@ -129,11 +134,13 @@ def top(d, o):
         ok = sorted([k for k in B if G[k][2] < 3], key=lambda k: -(G[k][1] * z(k) if money else G[k][3])); E = ok[:n]
         jobs = [(k, j) for k in E for j in ([0, tp] if tp else [0])]; X = pool.map(trial, [(P, w, R[k], B[k][3], h, j) for k, j in jobs], chunksize=1)
     best = {}
+    early = {}
     for (k, j), x in zip(jobs, X):
+        if x and x['stop']: early[k] = f"{x['how']} ended early in this test: {x['stop']}"
         if x and (k not in best or x['b'] > best[k]['b']): best[k] = x
     print(f"{P['hero']['n']} Lv {P['hero']['lv']}/{P['hero']['jlv']}, " + (('with ' + ', '.join(w)) if w else 'alone') + f", {h:g} hours, from {at}. One real test each, so about 5% up or down")
     for i, k in enumerate(sorted(best, key=lambda k: -(best[k]['k'] * z(k) if money else best[k]['b'])), 1):
-        x = best[k]; print(f"{i}. {k}, {B[k][1]}" + (f" [CLOSED: {B[k][2]}]" if B[k][2] else '') + f" | base EXP {x['b']:,}, job EXP {x['j']:,} | {x['kh']} an hour, {x['how']} | lowest HP {x['low']}" + (f" | loot about {x['k'] * z(k):,.0f}z" if z(k) else '') + (' | ' + '; '.join(x['ar']) if x['ar'] else '') + (f" | ENDS EARLY: {x['stop']}" if x['stop'] else ''))
+        x = best[k]; print(f"{i}. {k}, {B[k][1]}" + (f" [CLOSED: {B[k][2]}]" if B[k][2] else '') + f" | base EXP {x['b']:,}, job EXP {x['j']:,} | {x['kh']} an hour, {x['how']} | lowest HP {x['low']}" + (f" | loot about {x['k'] * z(k):,.0f}z" if z(k) else '') + (' | ' + '; '.join(x['ar']) if x['ar'] else '') + (f" | ENDS EARLY: {x['stop']}" if x['stop'] else f' | {early[k]}' if k in early else ''))
     if len(ok) > n: print('less: ' + ', '.join(f"{k} ({G[k][3] * h:,.0f} base EXP, a guess)" for k in ok[n:]))
     if low: print('not looked at (little EXP): ' + ', '.join(low))
     bad = [k for k in B if G[k][2] == 3]
