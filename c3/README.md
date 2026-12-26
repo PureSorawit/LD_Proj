@@ -280,6 +280,7 @@ Python 3, no packages, one file. It rolls hunts and fights by fixed rules, so th
 - **Money book**: `Zeny book: 1,000 -200 (warp) +450 (loot) = 1,250`. It begins with the amount of the last save, so a forgotten sale or purchase shows.
 - After a good check it remembers the save (save_last.json in the folder): the next check in the same place says when kills, levels or EXP went down, and lists what changed in bag, storage and arrows.
 - It does not know the weight of worn gear, so of the weight carried it only sees when the bag alone is too heavy.
+- **LOOK AT Name**: a companion with stat points that are enough for the next point of the highest stat, free skill points, an empty card slot (the word "empty"), no money written, or gear nobody has looked at for more than a week (`gear looked at: day 93` in the line of the companion). Nothing is wrong then, but somebody should decide.
 - After a change: `python3 save_test.py` puts in mistakes on purpose and must say ALL OK.
 
 ## Less typing: quick.py

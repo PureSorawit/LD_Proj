@@ -146,6 +146,21 @@ def check(text, P, last=None, W=None):
         if u.get('job') in CLASS:
             k = re.findall(r'(' + CLASS[u['job']] + r') Lv (\d+)', s); q = re.search(r'(\d+) skill points? (?:free|left|unspent)', s); a = sum(int(v) for v in dict(k).values()); f = int(q[1]) if q else 0
             if k: same(w + 'skill points spent and free', a + f, u['jlv'] - 1, f' ({a} in skills, {f} written as "N skill points free")')
+    # ---- what may have been forgotten: points that could be spent, empty slots, money nobody wrote down, gear nobody looked at
+    day = max([int(q) for q in re.findall(r'[Dd]ay (\d+)', '\n'.join(T.splitlines()[:14]))] or [0])
+    for u in P.get('party', []):
+        s = line(r'(?:' + re.escape(u['n']) + r')\b'); L = []
+        if not s: continue
+        free = gained(u['lv']) - paid(u['st']); i = max(range(6), key=lambda i: u['st'][i]); up = list(u['st']); up[i] += 1; c = paid(up) - paid(u['st'])
+        if free >= c: L.append(f'{free} stat points are free, {rpg.STAT[i]} {up[i]} costs only {c}')
+        q = re.search(r'(\d+) skill points? (?:free|left|unspent)', s)
+        if q and int(q[1]): L.append(f'{q[1]} skill points are free')
+        if re.search(r'empty', s): L.append('a card slot is empty')
+        if not re.search(r'[\d,]+z\b', s): L.append('no Zeny written')
+        q = re.search(r'[Gg]ear looked at:? day (\d+)', s)
+        if not q: L.append('no "gear looked at: day N"')
+        elif day - int(q[1]) > 7: L.append(f'gear last looked at on day {q[1]}')
+        if L: note.append(f"LOOK AT {u['n']}: " + '; '.join(L))
     # ---- against the last good save of this chat
     s = ' '.join(l for l in T.splitlines() if re.match(r'\s*-?\s*(?:[\d,]+ reached|Below|Kills)', l)); now['kills'] = {k: I(v) for k, v in re.findall(r"([A-Z][A-Za-z' ]+?) (\d[\d,]*\d|\d)(?=[ ,.(]|$)", re.sub(r'\([^()]*\)', '', s))}
     now['lv'] = [hero['lv'], hero['jlv'], int(hero.get('exp', 0)), int(hero.get('jexp', 0))]
@@ -167,8 +182,8 @@ def main(v):
     bad, miss, note, n, now = check(text, P, last, weights())
     for b in bad: print('WRONG  ' + b)
     for m in miss: print('NOT CHECKED, line not found  ' + m)
-    for t in note: print('note  ' + t)
-    print(f'{n} numbers compared: ' + (f'{len(bad)} WRONG' if bad else 'no mistake found') + (f', {len(miss)} NOT CHECKED' if miss else '') + ('' if bad or miss else '. ALL OK'))
+    for t in sorted(note, key=lambda t: not t.startswith('LOOK')): print('note  ' + t)
+    print(f'{n} numbers compared: ' + (f'{len(bad)} WRONG' if bad else 'no mistake found') + (f', {len(miss)} NOT CHECKED' if miss else '') + ('' if bad or miss else '. ALL OK') + (f', {k} companions to look at' if (k := sum(t.startswith('LOOK') for t in note)) else ''))
     if not bad:
         with open(LAST, 'w', encoding='utf8') as f: json.dump({**(last or {}), **{k: w for k, w in now.items() if w}}, f, ensure_ascii=False)
     return 1 if bad else 2 if miss else 0

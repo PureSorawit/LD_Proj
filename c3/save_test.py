@@ -38,4 +38,7 @@ for k in ('Stats:', 'Zeny book', 'Arrows:', 'Carry', 'HP 100'): assert run('\n'.
 last = dict(zeny=1000, kills={'Boa': 620}, bag={'Red Potion': 8}, lv=[15, 12, 14000, 7000])
 b, m, t, _, _ = run(G, last=last); assert not b and any('Red Potion 8 -> 5' in x for x in t), (b, t)
 assert any('old amount' in x for x in run(G, last={**last, 'zeny': 900})[0]); assert any('kills, Boa' in x for x in run(G, last={**last, 'kills': {'Boa': 700}})[0]); assert any('went down' in x for x in run(G, last={**last, 'lv': [16, 12, 0, 0]})[0])
+look = lambda x, p=P: ' '.join(q for q in run(x, p)[2] if q.startswith('LOOK'))
+nm = P['party'][0]['n']; ln = next(l for l in G.splitlines() if l.lstrip('- *').startswith(nm)); assert 'gear looked at' in look(G), look(G)
+ok = G.replace(ln, ln + ' About 500z. Gear looked at: day 1.'); assert 'Zeny' not in look(ok) and 'gear' not in look(ok), look(ok); assert 'slot' in look(ok.replace(' About 500z.', ' About 500z. Belt [1] (empty).'))
 print(f'ALL OK: a good save passes ({n} numbers), {len(MIST) + 9} mistakes were found')
