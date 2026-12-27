@@ -956,6 +956,11 @@ HEAVY = {**dict.fromkeys(('Well-baked Cookie', 'Piece of Cake', 'Meat', 'Milk', 
 def weight(n, W): return W[n] if n in W else HEAVY[n] if n in HEAVY else 7 if 'Potion' in n else 3 if HERB.search(n) else 1
 
 # ---------------------------------------------------------------- hunt
+def fit(Q, m):
+    """whoever shoots takes the arrows that hurt this kind most (kinds with fewer than 60 left stay behind)"""
+    m = clone(m); b = Battle(Q, [m], 10, 0)  # a copy: Battle writes the distance into it
+    for u in Q:
+        if u.get('bow') and u.get('ar'): u['ar'] = sorted(u['ar'], key=lambda a: -b.raw(u, m, 100, a) if a[1] >= 60 else 0)
 def threat(P, J):
     """how many of a kind, noticed how late, are a real danger for whoever fights well: the best arrows, area skills, walking back before slow ones. About 3 of 10 such fights end with somebody down (`goal`), and nobody falls in the first round. The land picks the kind, this only counts"""
     n = J.get('tries', 120); goal = J.get('goal', 30); best = None; mk = lambda o: stronger(mob(o), o['strong']) if isinstance(o, dict) and o.get('strong') else mob(o); D = [J['d']] if 'd' in J else [3, 10, 18]
@@ -966,7 +971,7 @@ def threat(P, J):
             for _ in range(n):
                 Q = [live(u) for u in clone(P)]; [u.pop('memory', None) for u in Q]; E = [mk(J['mob']) for _ in range(c)] + [mk(o) for o in J.get('plus', [])]
                 for e in E: e['d'] = d
-                b = Battle(Q, E, d, 0); b.wide_ok = len(E) > 1; b.kite = 1; [u['ar'].sort(key=lambda a: -b.raw(u, E[0], 100, a) if a[1] >= 60 else 0) for u in Q if u.get('ar')]; len(Q) > 1 and b.ready(); h = Q[0]; sp = 'spark' in h and h['spark'].get('left', 0) <= 0 and J.get('spark', 1)
+                b = Battle(Q, E, d, 0); b.wide_ok = len(E) > 1; b.kite = 1; fit(Q, E[0]); len(Q) > 1 and b.ready(); h = Q[0]; sp = 'spark' in h and h['spark'].get('left', 0) <= 0 and J.get('spark', 1)
                 while not b.over(1) and b.n < 60:
                     b.round(spark=h['n'] if sp and b.n == 0 else None)
                     if b.n == 1: first += any(u['hp'] <= 0 for u in Q); after += max(0, h['hp']) / h['x']['mhp']
@@ -1373,7 +1378,7 @@ def main(v):
             x = derive(u); print(f"{u['n']} Lv {u['lv']}/{u['jlv']}: HP {min(u.get('hp', 1e9), x['mhp'])}/{x['mhp']} SP {min(u.get('sp', 1e9), x['msp'])}/{x['msp']} ATK {x['atk']} MATK {x['matk']} DEF {x['hd']}+{x['sd']} MDEF {x['hm']}+{x['sm']} Hit {x['hit']} Flee {x['flee']} Crit {x['crit']}% attacks {x['aps']} ({x['more']:.0f}% for one more) back per round {x['hpr']} HP {x['spr']} SP" + (f" on foot {x['walk']:+.0f}%" if x['walk'] else ''))
             if u.get('aura'): print(f"  {u['n']} gives everybody who is with him or her: " + ', '.join(f'{k} {v:+}' for k, v in u['aura'].items()))
     elif c == 'check':
-        m = mob(J['mob']); Q = [live(u) for u in P if u is P[0] or u['n'] in J.get('with', [])]; print(*upkeep(Q), sep='\n') if J.get('upkeep', 1) and len(Q) > 1 else 0; g = grade(Q, m, J.get('more', 0)); k, r = pace([dict(u) for u in Q], m, [0, 1 / 3, .5, .5][g[0]], m['sc'])
+        m = mob(J['mob']); Q = [live(u) for u in P if u is P[0] or u['n'] in J.get('with', [])]; fit(Q, m); print(*upkeep(Q), sep='\n') if J.get('upkeep', 1) and len(Q) > 1 else 0; g = grade(Q, m, J.get('more', 0)); k, r = pace([dict(u) for u in Q], m, [0, 1 / 3, .5, .5][g[0]], m['sc'])
         if 'group' in J:
             for a, b, w, l, f in sorted(styles(Q, m, J['group'] or None)): print(f"{'one by one' if a == 1 else f'groups of {a}'}: {WORD[w]}, costs {l:.0%}, {b:.0f} kills an hour with rests")
         print(f"{m['n']}: {WORD[g[0]]}. A fight costs {g[1]:.0%} of max HP, somebody falls in {g[2]:.1%}. {r:.1f} rounds each, {k:.0f} kills an hour"); return
