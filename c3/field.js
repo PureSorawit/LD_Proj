@@ -35,7 +35,7 @@ function acts(){const e=N[sel];if(!e)return'';const K=e.K,out=e.d>me.r,avg=q=>(q
 const U=D.u||[],pace=i=>U[i]?x('repeat','teal',`<b>${U[i]}</b> in 2 s`):'';
 const mw=me.w||0,sp0=K.w?x('run',K.w>mw?'red':K.w<mw?'green':'gray',`${K.w} steps/s, ${K.w>mw?'faster than you':K.w<mw?'slower than you':'as fast as you'}`,K.w>mw?'bad':K.w<mw?'ok':''):'';
 const st=sp=>out?x('shoe','red',`too far, ${e.d} of ${me.r}`,'bad'):me.sp<sp?x('droplet','red',`needs ${sp} SP`,'bad'):sp?x('droplet','blue',`<b>${sp}</b> SP, ${Math.floor(me.sp/sp)} times`):x('droplet','gray','free');
-const row=(n,d,sp,low)=>`<div class="mv"><span class="t">${sk(n)}${E(n)}</span><span class="xs">${d}</span><div class="xs w3">${st(sp)}${low}</div></div>`,dm=q=>x('sword','red',`<b>${to(q[0],q[1])}</b>`)+hit,many=(q,sec)=>need(q)>1?x('skull','gray',`<b>${need(q)}</b> needed`)+x('clock','gray',`${(need(q)*sec).toFixed(1)} s`):x('clock','gray',`${sec} s`);
+const row=(n,d,sp,low)=>`<div class="mv"><span class="t">${sk(n)}${E(n)}</span><span class="xs">${d}</span><div class="xs w3">${st(sp)}${low}</div></div>`,dm=q=>x('sword','red',`<b>${to(q[0],q[1])}</b>`)+hit,many=(q,sec)=>need(q)>1?x('skull','gray',`<b>${need(q)}</b> to kill, in ${((need(q)-1)*sec).toFixed(1)} s`):'';
 const sh=[[sel,K.s[0],K.s[1]]].concat(e.sh||[]);
 let s=foe(e)+(sp0?`<div class="mv"><div class="xs w3">${sp0}</div></div>`:'')+`<div class="hd tw">${ic('bow','teal')}<b>What you can do</b><span class="xs">${x('heart','red',`<b>${nf(e.hp)}</b> left`)}${x(el[0],el[1],E(I))}</span></div>`;
 s+=`<div class="ch"><span class="on">${ai(K.a)}${E(K.a)} ${D.ar[K.a]}${ic('star','amber')}</span>${K.o.map(o=>`<span title="Double Strafe with ${E(o[0])}, at least">${ai(o[0])}${nf(o[1])}</span>`).join('')}</div>`;
