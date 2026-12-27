@@ -282,7 +282,7 @@ Python 3, no packages, one file. It rolls hunts and fights by fixed rules, so th
 **Dear things** (`DEAR` in rpg.py and in market.js, the same names): at the lowest chance of a drop list (.1%) they drop at .05%, not from mini-bosses and bosses. In the market their price climbs by half from day 102 to 129 (`rise(day, thing)`, also in auction.js). In map.js `zd` = the part of `zl` (luck) that comes from them.
 
 **Ammo and bow that belong together:** `"pair":{"Heavy Arrow":50}` on the person = this ammo does 50% more, as long as that bow is worn.
-**Mini-bosses by grade** (`GRADE` in rpg.py): the row holds the easy strength. For the names in the list the engine makes it stronger by itself: normal = HP and EXP 1.6 times, hard = HP and EXP 2.4 times, ATK a third more. A row whose HP was changed by hand is left alone. **The jump:** a mini-boss that can't reach anybody for 3 rounds in a row lands beside its target.
+**Mini-bosses by grade** (`GRADE` in rpg.py): the row holds the easy strength. For the names in the list the engine makes it stronger by itself: normal = HP and EXP 1.6 times, hard = HP and EXP 2.4 times, ATK a third more. A row whose HP was changed by hand is left alone.
 
 **Monsters far below:** a mini-boss or boss always gives full EXP, a strong or named one (`strong`, `special`) never under half.
 `"guest":1` on a companion = a called helper: no EXP for him, none taken from the others, gone after the fight.

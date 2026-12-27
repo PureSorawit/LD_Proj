@@ -658,11 +658,7 @@ class Battle:
             if 'root' in e['ail']: return
             d = max(min(reach, e['d']), e['d'] - st); e['d'] = d if not s.traps or e.get('fly') else s.trapped(e, e['d'], d)
             if e['hp'] <= 0 or any(e['ail'].get(q) for q in STOPS): return
-            if e['d'] > reach:
-                e['cold'] = e.get('cold', 0) + 1
-                if e['mini'] and e['cold'] >= 3: e['d'] = 1; e['cold'] = 0; s.log is None or s.say(f"{e['n']} has had enough of running and jumps: it lands beside {t['n']}"); return
-                s.log is None or s.say(f"{e['n']} comes closer ({e['d']} steps)"); return
-        if not now: e['cold'] = 0
+            if e['d'] > reach: s.log is None or s.say(f"{e['n']} comes closer ({e['d']} steps)"); return
         for _ in range(e['x']['aps']):
             if t['hp'] <= 0 or e['hp'] <= 0: return
             mv = far or next((m for m in e['mv'] if over.get('mv') == m['n']), None) or next((m for m in e['mv'] if chance(m.get('p', 25 if e['mini'] else 10))), None)
