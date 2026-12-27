@@ -115,6 +115,8 @@ def live(u):
                 if n in u.get('sk', {}) and q in u['sk'][n]: u['sk'][n][q] = u['sk'][n][q] * (100 + v) / 100
     return u
 
+# mini-bosses by their strength in RO: easy (all others) as the row says, normal 1.6 times the HP, hard 2.4 times the HP and a third more ATK; EXP grows with the HP
+GRADE = {n: g for g, L in (((1.6, 1), 'Goblin Leader|Deviling|Dark Illusion|Gryphon|Zealotus|Bloody Knight|Wild Rider|Gemini-S58'), ((2.4, 4 / 3), 'Mutant Dragonoid|Chimera|Bangungot')) for n in L.split('|')}
 def mob(m, name=None):
     """a monster from a table row: | Name | Lv | HP | ATK | DEF hard + soft | AGI | element, size, race | base / job EXP | behavior | drops in % | (card) |"""
     if isinstance(m, str): m = {'row': m}
@@ -128,6 +130,9 @@ def mob(m, name=None):
     still = bool(re.search(r"(does not|doesn't) (walk|move)", b))
     if q and ('shoot' in b or still): rng = wxr(int(q[1]))
     e = [int(num(re.match(r'[\d,]+', x.strip())[0])) for x in c[7].split('/')]
+    g = GRADE.get(kind) if mini else None; base = 2.5 * (40 + 8 * L + 1.6 * L * L)
+    if g and abs(num(c[2]) / base - 1) < .03:  # the row holds the easy strength; a row that somebody changed by hand stays as it is
+        c = list(c); c[2] = str(int(num(c[2]) * g[0])); c[3] = str(int(num(c[3]) * g[1])); e = [int(x * g[0]) for x in e]
     u = dict(n=name or kind, kind=kind, lv=L, hp=int(num(c[2])), el=el, size=size, race=race, exp=e, mini=bool(mini), boss=bool(m.get('boss')), special=bool(m.get('special')),
              still=still, fly=bool(m.get('fly') or re.search(r'\b(flies|flying|floats|floating)\b', b)), wild='aggressive' in b, step=0 if still else 5 if 'slow walker' in b else 7 if 'slower than' in b else 20 if 'fast' in b else 10, rng=rng,
              drops=parse_drops(c[9]) + parse_drops(m.get('x', '')), mv=[m['mv']] if isinstance(m.get('mv'), dict) else m.get('mv', []),
@@ -653,7 +658,11 @@ class Battle:
             if 'root' in e['ail']: return
             d = max(min(reach, e['d']), e['d'] - st); e['d'] = d if not s.traps or e.get('fly') else s.trapped(e, e['d'], d)
             if e['hp'] <= 0 or any(e['ail'].get(q) for q in STOPS): return
-            if e['d'] > reach: s.log is None or s.say(f"{e['n']} comes closer ({e['d']} steps)"); return
+            if e['d'] > reach:
+                e['cold'] = e.get('cold', 0) + 1
+                if e['mini'] and e['cold'] >= 3: e['d'] = 1; e['cold'] = 0; s.log is None or s.say(f"{e['n']} has had enough of running and jumps: it lands beside {t['n']}"); return
+                s.log is None or s.say(f"{e['n']} comes closer ({e['d']} steps)"); return
+        if not now: e['cold'] = 0
         for _ in range(e['x']['aps']):
             if t['hp'] <= 0 or e['hp'] <= 0: return
             mv = far or next((m for m in e['mv'] if over.get('mv') == m['n']), None) or next((m for m in e['mv'] if chance(m.get('p', 25 if e['mini'] else 10))), None)

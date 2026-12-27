@@ -282,6 +282,8 @@ Python 3, no packages, one file. It rolls hunts and fights by fixed rules, so th
 **Dear things** (`DEAR` in rpg.py and in market.js, the same names): at the lowest chance of a drop list (.1%) they drop at .05%, not from mini-bosses and bosses. In the market their price climbs by half from day 102 to 129 (`rise(day, thing)`, also in auction.js). In map.js `zd` = the part of `zl` (luck) that comes from them.
 
 **Ammo and bow that belong together:** `"pair":{"Heavy Arrow":50}` on the person = this ammo does 50% more, as long as that bow is worn.
+**Mini-bosses by grade** (`GRADE` in rpg.py): the row holds the easy strength. For the names in the list the engine makes it stronger by itself: normal = HP and EXP 1.6 times, hard = HP and EXP 2.4 times, ATK a third more. A row whose HP was changed by hand is left alone. **The jump:** a mini-boss that can't reach anybody for 3 rounds in a row lands beside its target.
+
 **Monsters far below:** a mini-boss or boss always gives full EXP, a strong or named one (`strong`, `special`) never under half.
 `"guest":1` on a companion = a called helper: no EXP for him, none taken from the others, gone after the fight.
 **A helper out of nowhere** (`memory` on the hero): `{p:220, rd:6, left:0}` = shoots every round for p percent of the hero's attack and takes one deadly blow for a friend. Also `cd` = minutes until ready again (120), `n` = arrows a round, `two:1` = each at another enemy, `pure:1` = ignores DEF, `sure:1` = can't miss, `hits` = blows it takes, `mend:10` = percent of max HP back for the one it saves, `again:1` = a kill lets it shoot once more in that round, `stun:100` = chance that its target loses the next action (not bosses).

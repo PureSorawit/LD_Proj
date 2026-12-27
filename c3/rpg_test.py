@@ -56,6 +56,14 @@ def special():
         try: go('round', o)
         except ValueError: continue
         raise AssertionError(f'{o} should have been refused')
+def grades():
+    r = lambda n, L, h, a, s='passive': f"| {n} (mini-boss) | {L} | {h} | {a} | 10 + 10 | 9 | earth, medium, brute | 1,000 / 600 | {s} | Leg 60 |"
+    g = lambda *a: (lambda m: [m['x']['mhp'], m['x']['atk'], m['exp'][0]])(rpg.mob(r(*a)))
+    same('grades', [g('Angeling', 77, '25,356', 564), g('Deviling', 66, '18,844', 453), g('Chimera', 70, '21,100', 492), g('Chimera', 70, '50,000', 700)], [[25356, 564, 1000], [30150, 453, 1600], [50640, 656, 2400], [50000, 700, 1000]])
+    for row, n in ((r('King', 20, 99999, 1, 'slow walker'), 1), (ROWS[1], 0)):
+        H = rpg.live(copy.deepcopy(HERO)); e = rpg.mob(row); e['d'] = 60; e['step'] = 5; b = rpg.Battle([H], [e], 60, 1); b.log = []
+        for _ in range(3): b.monster(e, {})
+        same('jump', [e['d'], sum('jumps' in str(x) for x in b.log)], [1, 1] if n else [45, 0])
 def forms():
     H = copy.deepcopy(HERO); H['st'][1] = 30; H['sk'] = {"Aimed": {"p": 235, "n": 2, "c": 12, "hx": 1.2, "top": 100, "acts": 2, "ex": 20}}
     b = rpg.Battle([rpg.live(H)], [rpg.mob(ROWS[7])], log=True); u, e = b.A[0], b.E[0]; same('two attacks', u['x']['aps'], 2)
@@ -376,7 +384,7 @@ def errors():
 if __name__ == '__main__':
     n = int(sys.argv[1]) if len(sys.argv) > 1 else 60
     try:
-        fixed(); special(); forms(); falcon(); weather(); groups(); dragging(); jumping(); support(); helpers(); traps(); casting(); items(); cards(); titles(); memory(); last_ones(); timed(); threats(); errors(); i = -1
+        fixed(); special(); grades(); forms(); falcon(); weather(); groups(); dragging(); jumping(); support(); helpers(); traps(); casting(); items(); cards(); titles(); memory(); last_ones(); timed(); threats(); errors(); i = -1
         for i in range(n): chaos(i)
     except Exception as e:
         import traceback; traceback.print_exc(); print('PROBLEM', '' if 'i' not in globals() else f'in random game {i}'); sys.exit(1)
