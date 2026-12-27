@@ -8,8 +8,8 @@ DIR = the folder and beginning of the file names, normally /mnt/project/claude_ 
 import sys, os, re, json, glob, io, copy, time, contextlib, subprocess, multiprocessing
 H = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import rpg, save
-WARP = {'prontera': {'geffen': 800, 'payon': 800, 'morroc': 1200, 'aldebaran': 1000}, 'payon': {'prontera': 800, 'geffen': 900}, 'morroc': {'prontera': 1200}, 'geffen': {'prontera': 800, 'payon': 900}}  # price from where to where
-here = lambda l: next((t for t in ('morroc', 'payon', 'geffen', 'alberta', 'izlude', 'aldebaran', 'prontera') if t in l.lower()), 'prontera')  # the town named in the line that says where she is
+WARP = {'prontera': {'geffen': 800, 'payon': 800, 'morroc': 1200, 'aldebaran': 1000}, 'payon': {'prontera': 800, 'geffen': 900}, 'morroc': {'prontera': 1200}, 'geffen': {'prontera': 800, 'payon': 900}, 'aldebaran': {'prontera': 1000}}  # price from where to where
+here = lambda l: next((t for t in ('lutie', 'morroc', 'payon', 'geffen', 'alberta', 'izlude', 'aldebaran', 'prontera') if t in l.lower()), 'prontera')  # the town named in the line that says where she is
 read = lambda d, n: open(d + n + '.md', encoding='utf8').read()
 waiting = lambda d: 'Merge due: no' not in read(d, 'SAVE_DELTA').replace('**', '')  # a save that is not merged yet
 
@@ -76,7 +76,7 @@ def rows(d):  # monster -> its table row; the files of the lands go before the l
     for f in sorted(glob.glob(d + 'LAND_*.md')) + [d + 'REF_MONSTERS.md']:
         for l in open(f, encoding='utf8'):
             c = [x.strip() for x in l.strip().strip('|').split('|')]
-            if l.startswith('|') and len(c) >= 10 and re.fullmatch(r'\d+', c[1]) and re.search(r'\d', c[2]): R.setdefault(re.sub(r'\s*(★|\([^)]*\))', '', c[0]).strip(), l.strip())
+            if l.startswith('|') and len(c) >= 10 and re.fullmatch(r'\d+', c[1]) and re.search(r'\d', c[2]): R.setdefault(re.sub(r'\s*(★|\([^)]*\))', '', c[0]).strip(), l.strip()); R.setdefault(c[0].replace('★', '').strip(), l.strip())
     return R
 def quiet(f, *a):  # runs f and returns what it printed
     o = io.StringIO()
@@ -128,7 +128,7 @@ def top(d, o):
     for c in sorted(C, key=lambda c: (bool(c[2]), 'sc' in c[3])): B.setdefault(c[0], c)
     worth = lambda k: (lambda m: m['exp'][0] * rpg.gapf(P['hero']['lv'], m['lv']) + (3 * z(k) if money else 0))(rpg.mob(dict(row=R[k])))  # far too low ones are not even looked at
     tp = next((int(q[1]) for q in [re.search(r'\bTeleport Lv \d[^\n]*?(\d+) SP', T)] if q), 0) if not w else 0; z = lambda k: L.get(k, {}).get('z', 0) + (L.get(k, {}).get('zl', 0) if o.get('sort') == 'l' else 0); money = o.get('sort') in ('z', 'l')
-    B = {k: B[k] for k in sorted(B, key=lambda k: -worth(k)) if worth(k) > 0}; E = [k for k in B if B[k][1] == 'asked for']; E = [k for k in B if k not in E][:max(1, n + (3 if not w else 1) - len(E))] + E; low = [k for k in B if k not in E]; B = {k: B[k] for k in E}
+    B = {k: B[k] for k in sorted(B, key=lambda k: -worth(k)) if worth(k) > 0}; E = [k for k in B if B[k][1] == 'asked for']; E = [k for k in B if k not in E][:max(1, n + (3 if not w else 1) - len(E))] + E; E += [k for k in B if k not in E and L.get(k, {}).get('g', 0) >= 6][:2]; low = [k for k in B if k not in E]; B = {k: B[k] for k in E}
     with multiprocessing.get_context('fork').Pool(os.cpu_count() or 2) as pool:
         G = dict(zip(B, pool.map(guess, [(P, w, R[k], B[k][3]) for k in B], chunksize=1)))
         ok = sorted([k for k in B if G[k][2] < 3], key=lambda k: -(G[k][1] * z(k) if money else G[k][3])); E = ok[:n]

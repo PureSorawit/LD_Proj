@@ -69,7 +69,7 @@ const most=(x,z)=>{const p=x.p;if(x.w>=20&&x.t!='g')return 1+Math.floor(z*4);if(
  if(x.t=='m')return p>=1000?1+Math.floor(z*3):p>=400?2+Math.floor(z*6):p>=90?6+Math.floor(z*15):40+Math.floor(z*110);return p<=100?Math.round(40+z*70):p<=300?Math.round(25+z*35):p<=700?Math.round(12+z*18):p<=1000?Math.round(6+z*10):1+Math.floor(z*3)};
 const shop=D=>{const T=TOWN[D.t];if(!T)throw Error('no such town: '+D.t+'. Known: '+Object.keys(TOWN).join(', '));if(!Number.isInteger(D.day))throw Error('day missing');
  const off=Math.floor(H('cart '+D.t)*7),wk=Math.floor((D.day-off)/7),since=D.day-off-wk*7,cart=D.day-since,got=D.got||{},out=[];
- const row=(place,e)=>{let q=e,sure=q[0]=='!',one=q[0]=='~';if(sure||one)q=q.slice(1);const[q0,pp]=q.split('='),[b,on]=q0.split('>'),x=find(b);if(!x)throw Error('unknown thing: '+b);if(x.on>D.day||on&&D.day<+on)return;const k=D.t+'|'+place+'|'+b+'|';if(!sure&&H(k+wk+'there')>=(one&&D.day<+on+90?.1:.75))return;
+ const row=(place,e)=>{let q=e,sure=q[0]=='!',one=q[0]=='~';if(sure||one)q=q.slice(1);const[q0,pp]=q.split('='),[b,on]=q0.split('>'),y=find(b),x=y&&M.now_(y,D.day);if(!x)throw Error('unknown thing: '+b);if(x.on>D.day||on&&D.day<+on)return;const k=D.t+'|'+place+'|'+b+'|';if(!sure&&H(k+wk+'there')>=(one&&D.day<+on+90?.1:.75))return;
   const base=pp?+pp:x.p,pr=Math.max(1,Math.round(base*(.93+.14*H(k+wk+'price')))),m0=most({...x,p:base},H(k+wk+'pieces'));let n=m0;for(let d=1;d<=since;d++)n-=x.t=='g'?(H(k+(cart+d)+'sold')<.09?1:0):m0*.14*H(k+(cart+d)+'sold');
   if(b=='Arrow')n=Math.max(n,500);const mine=(got[b]||[]).filter(g=>g[0]>=cart&&g[0]<=D.day).reduce((a,g)=>a+g[1],0);n=Math.max(0,Math.floor(n)-mine);
   if(n>0)out.push({place,x,b,n,p:pr,sl:0})};

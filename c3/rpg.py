@@ -951,8 +951,9 @@ def carded(F, m, D):
             a, _, n = w.rpartition('>')
             if (not a or suits(a.lower(), m, m['x']['el'], u, 0, u['lv'])) and chance(v / len(F)): D[n] = D.get(n, 0) + 1; new.append((n, v))
     return new
-HERB = re.compile(r'(Red|Green|Blue|Yellow|White) Herb'); 
-def weight(n, W): return W[n] if n in W else 7 if 'Potion' in n else 3 if HERB.search(n) else 1
+HERB = re.compile(r'(Red|Green|Blue|Yellow|White) Herb')
+HEAVY = {**dict.fromkeys(('Well-baked Cookie', 'Piece of Cake', 'Meat', 'Milk', 'Bread', 'Fresh Fish', 'Strawberry', 'Mastela Fruit', 'Royal Jelly', 'Yggdrasil Leaf'), 3), **dict.fromkeys(('Candy', 'Apple', 'Banana', 'Carrot', 'Potato', 'Orange', 'Grape', 'Empty Bottle'), 2), **dict.fromkeys(('Candy Cane', 'Melon', 'Coconut', 'Grape Juice'), 4), **dict.fromkeys(('Pumpkin', 'Big Fish', 'Old Frying Pan', 'Mountain Root'), 5), **dict.fromkeys(('Honey', 'Yggdrasil Seed', 'Yggdrasil Berry'), 10), 'Blue Herb': 7, 'White Herb': 7, 'Yellow Herb': 5}  # what weighs more than 1; `w` in the order goes first
+def weight(n, W): return W[n] if n in W else HEAVY[n] if n in HEAVY else 7 if 'Potion' in n else 3 if HERB.search(n) else 1
 
 # ---------------------------------------------------------------- hunt
 def threat(P, J):
@@ -1224,7 +1225,7 @@ def hunt(S, J):
         bars=[['Base EXP', int(me['exp']), 200 * me['lv'] ** 2, 'amber', int(G[me['n']]['b'])], ['Job EXP', int(me['jexp']), 150 * me['jlv'] ** 2, 'blue', int(G[me['n']]['j'])]],
         kills=[[k, v] + (['strong one'] if k != m0['kind'] else []) for k, v in K.items()],
         drops=[['[!' + slots(k) + ']' if k in rr else slots(k), v, up(k), None] + ([pr[k]] if k in pr else []) for k, v in dr],
-        res=[['HP', a[2], int(me['hp']), me['x']['mhp']], ['SP', a[3], int(me['sp']), me['x']['msp']]] + ars + ([[jump.get('n', 'Fly Wing'), jump['have'], jump['left']]] if jump and 'have' in jump else []) + [['Trap' + ('' if a_ == me['n'] else f' ({a_})'), b_, c_] for a_, b_, c_ in trs] + [[q['n'] + ('' if q['who'] == me['n'] else f" ({q['who']})"), q['have'], q['left']] for q in pots + timed] + [[q['n'], q['have'], q['have'] - q['used']] for q in cures if q['used']],
+        res=[['HP', a[2], int(me['hp']), me['x']['mhp']], ['SP', a[3], int(me['sp']), me['x']['msp']]] + ars + ([[jump.get('n', 'Fly Wing'), jump['have'], jump['left']]] if jump and 'have' in jump else []) + [['Trap' + ('' if a_ == me['n'] else f' ({a_})'), b_, c_] for a_, b_, c_ in trs] + [[q['n'] + ('' if q['who'] == me['n'] else f" ({q['who']})"), q['have'], q['left']] for q in pots + timed] + [[q['n'], q['have'], q['have'] - q['used']] for q in cures if q['used']] + ([['Weight', int(wt[0]), int(round(wt[0] + used)), int(wt[1])]] if wt else []),
         party=[[u['n'], [b0[u['n']][2], int(u['hp']), u['x']['mhp']], f"Base Lv {b0[u['n']][0]}" + (f" → {u['lv']}" if u['lv'] != b0[u['n']][0] else '') + f", Job Lv {b0[u['n']][1]}" + (f" → {u['jlv']}" if u['jlv'] != b0[u['n']][1] else ''), ''] for u in P[1:]],
         stop=stop, n=[])) + ')')
     for q in timed + pots:
