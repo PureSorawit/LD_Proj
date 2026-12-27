@@ -49,7 +49,7 @@ def hunt(d, o):
     P = party(d); T = read(d, 'CAMPAIGN').replace('**', '')
     N = open(o['delta'], encoding='utf8').read().replace('**', '') if o.get('delta') else read(d, 'SAVE_DELTA').replace('**', '') if waiting(d) else ''
     first = lambda *rx: next((q[1] for r in rx for t in (N, T) for q in [re.search(r, t)] if q), None)
-    h = P['hero']; rpg.auras([h]); x = rpg.derive(h); a, w = skills(h); at = o.get('at') or here(first(r'(Day \d+, about[^\n]*)', r'([Dd]ay \d+[^\n]*)') or '')
+    h = P['hero']; rpg.auras([h]); x = rpg.derive(h); a, w = skills(h); at = o.get('at') or here(first(r'(Day \d+, (?:about )?\d[^\n]*)', r'([Dd]ay \d+[^\n]*)') or '')
     kc = dict(save.check(T, P)[4]['kills']); kc.update(save.check(N, P)[4]['kills'] if N else {})
     me = dict(atk=x['atk'], hit=x['hit'], aps=round(x['aps'] + x['more'] / 100, 2), ksp=h.get('ksp', 0), vs=versus(h), sk=a, spr=x['spr'], wsk=w)
     pa = []
@@ -63,7 +63,7 @@ def hunt(d, o):
         pa.append(r)
     wings = sum(int(q) for l in T.splitlines() if re.match(r'\s*-\s*(Bag|[\w ]*[Ss]torage[^:]*):', l) for q in re.findall(r'(?<!Giant )(?<!Infinite )\bFly Wing (\d+)', l)); keep = re.search(r'Stock \+ store.*?Fly Wing (\d+)', T)
     jp = [['Fly Wing', dict(z=60, have=max(0, wings - (int(keep[1]) if keep else 0)))]] + ([['Teleport', {'sp': 10}]] if re.search(r'\bTeleport Lv \d', T) else [])
-    D = dict(day=int(first(r'Day (\d+), about', r'[Dd]ay (\d+)') or 1), at=at, lv=h['lv'], gm=save.I(first(r'Zeny:? ([\d,]+)z') or 0), hu=o.get('until', 'until evening'), tab='hunt', far=1, srt=o.get('sort', 'l'), me=me, ar=h.get('ar', []), jp=jp,
+    D = dict(day=int(first(r'Day (\d+), (?:about )?\d', r'[Dd]ay (\d+)') or 1), at=at, lv=h['lv'], gm=save.I(first(r'Zeny:? ([\d,]+)z') or 0), hu=o.get('until', 'until evening'), tab='hunt', far=1, srt=o.get('sort', 'l'), me=me, ar=h.get('ar', []), jp=jp,
              kc={k: v for k, v in kc.items() if v >= 5}, pa=pa, t=[{'id': at}] + [dict(id=k, wp=v) for k, v in WARP.get(at, {}).items()])
     if o.get('pick'): D['pick'] = 1; [D.pop(k) for k in ('tab', 'far', 'srt')]; D['t'] = [{'id': at}]
     if N: print('note: a newer save text was found. Its Zeny and kills are used; level, arrows and gear come from the block, so check them', file=sys.stderr)
