@@ -115,15 +115,24 @@ def live(u):
                 if n in u.get('sk', {}) and q in u['sk'][n]: u['sk'][n][q] = u['sk'][n][q] * (100 + v) / 100
     return u
 
-# mini-bosses by their strength in RO: easy (all others) as the row says, normal 1.6 times the HP, hard 2.4 times the HP and a third more ATK; EXP grows with the HP
-GRADE = {n: g for g, L in (((1.6, 1), 'Goblin Leader|Deviling|Dark Illusion|Gryphon|Zealotus|Bloody Knight|Wild Rider|Gemini-S58'), ((2.4, 4 / 3), 'Mutant Dragonoid|Chimera|Bangungot')) for n in L.split('|')}
+# mini-bosses by their strength in RO: easy (all others) as the row says, normal 1.6 times the HP, hard 2.4 times the HP; EXP grows with the HP. The rest of the danger comes from their skills
+GRADE = {n: g for g, L in (((1.6, 1), 'Goblin Leader|Deviling|Dark Illusion|Gryphon|Zealotus|Bloody Knight|Wild Rider|Gemini-S58'), ((2.4, 1), 'Mutant Dragonoid|Chimera|Bangungot')) for n in L.split('|')}
+_foes = None
+BOSSX = .6  # a boss uses one of its skills nearly every round, so the ordinary ones do less of their percent
+def foes(kind):
+    """the skills this kind has in the original game, from foes.json: they work by themselves, nobody has to send them"""
+    global _foes
+    if _foes is None:
+        try: _foes = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'foes.json'), encoding='utf8'))
+        except Exception: _foes = {}
+    return _foes.get(kind, [])
 def mob(m, name=None):
     """a monster from a table row: | Name | Lv | HP | ATK | DEF hard + soft | AGI | element, size, race | base / job EXP | behavior | drops in % | (card) |"""
     if isinstance(m, str): m = {'row': m}
     c = [x.strip() for x in m['row'].strip().strip('|').split('|')]
     if len(c) < 10: raise ValueError(f'a monster row needs 10 columns, this one has {len(c)}: ' + m['row'][:60])
     df = [int(num(x)) for x in c[4].split('+')]; b = c[8].lower(); mini = 'mini-boss' in c[0] or m.get('mini')
-    kind = re.sub(r'\s*(★|\(mini-boss\))', '', c[0]).strip(); L = int(num(c[1]))
+    kind = re.sub(r'\s*(★|\((mini-)?boss\))', '', c[0]).strip(); L = int(num(c[1]))
     el, size, race = [x.strip() for x in c[6].split(',')[:3]]
     rng = 2
     q = re.search(r'(?:shoots from|within|from) (\d+) steps', b)
@@ -135,7 +144,7 @@ def mob(m, name=None):
         c = list(c); c[2] = str(int(num(c[2]) * g[0])); c[3] = str(int(num(c[3]) * g[1])); e = [int(x * g[0]) for x in e]
     u = dict(n=name or kind, kind=kind, lv=L, hp=int(num(c[2])), el=el, size=size, race=race, exp=e, mini=bool(mini), boss=bool(m.get('boss')), special=bool(m.get('special')),
              still=still, fly=bool(m.get('fly') or re.search(r'\b(flies|flying|floats|floating)\b', b)), wild='aggressive' in b, step=0 if still else 5 if 'slow walker' in b else 7 if 'slower than' in b else 20 if 'fast' in b else 10, rng=rng,
-             drops=parse_drops(c[9]) + parse_drops(m.get('x', '')), mv=[m['mv']] if isinstance(m.get('mv'), dict) else m.get('mv', []),
+             drops=parse_drops(c[9]) + parse_drops(m.get('x', '')), mv=[m['mv']] if isinstance(m.get('mv'), dict) else m['mv'] or [] if 'mv' in m else [dict(q, auto=1) for q in foes(kind) if 'call' not in q or mini or m.get('boss')],
              **({'big': clone(m['big'])} if m.get('big') else {}), k=m.get('k', 0), ail={}, buffs=[], ally=0, grp=1 if still or mini or m.get('boss') else m.get('grp') or habit(b), crowd=(m.get('grp') or habit(b, 0)) >= 5, sc=m.get('sc', 0), hurt=0, cn=m.get('cn') or kind + ' Card', atk0=int(num(c[3])))
     ag = int(num(c[5])); dx = math.ceil(L / 2)
     u['x'] = dict(mhp=u['hp'], msp=0, atk=u['atk0'], matk=u['atk0'], hd=df[0], sd=df[1] if len(df) > 1 else 0, hm=L // 2, sm=L // 4, hit=175 + L + dx, flee=100 + L + ag,
@@ -250,6 +259,7 @@ class Battle:
         k = k or {}
         if e['hp'] <= 0: return 0
         misc = bool(k.get('flat')); close = u['rng'] <= 5 and not mag and not misc  # three kinds: weapon, magic, and falcon or trap, which no guard stops
+        if u['ally'] and e.get('pneu') and not mag and not misc and not close: s.log is None or s.say(f"Pneuma: {u['n']}{name} flies past {e['n']}"); return 0
         if not mag and not misc:
             if e.get('wall') and close:
                 e['wall']['hits'] -= 1; s.log is None or s.say(f"The wall stops {u['n']}{name} ({e['wall']['hits']} left)"); (e['wall']['hits'] <= 0) and e.pop('wall'); return 0
@@ -270,6 +280,7 @@ class Battle:
         else: v *= (100 - s.fx(e, 'Less%')) / 100
         if u['ally'] and b is None and e.get('burn') and s.sparkb(u) and u['spark'].get('hot'): v *= 1 + u['spark']['hot'] / 100  # `hot`: boosted hits on what burns
         if k.get('rip') and u.pop('rip', 0): v *= 1 + k['rip'] / 100  # `rip`: this skill does more within 2 rounds after a guarded hit
+        if e.get('prot'): v *= 1 - e['prot'] / 100
         if 'big' in e: v *= (1 + e['big'].get('back', 0) / 100 if e.get('quiet') else 1) * (e['big']['shell'].get('to', 33) / 100 if e.get('shut') else 1)
         v = max(1, int(v * R.uniform(.9, 1.1)))
         if e.get('guard') and not misc: v = max(1, int(v * e.pop('guard') / 100)); e['rip'] = 3
@@ -326,7 +337,7 @@ class Battle:
         if e['hp'] <= 0:
             e['hp'] = 0
             if e['ally']: s.log is None or s.say(f"{e['n']} HAS FALLEN"); return v
-            s.killed.append(e); s.log is None or s.say(f"{e['n']} is dead")
+            e.get('kid') or s.killed.append(e); s.log is None or s.say(f"{e['n']} is dead")
             if u and u.get('ksp'): u['sp'] = min(u['x']['msp'], u['sp'] + u['ksp'])
             if u and u.get('khp'): u['hp'] = min(u['x']['mhp'], u['hp'] + u['khp'])
             if u and (u['x'].get('tag') or {}).get('SP'): u['sp'] = min(u['x']['msp'], u['sp'] + sum(z for w, z in u['x']['tag']['SP'].items() if suits(w, e, e['x']['el'], u, 0, u['lv'])))
@@ -647,25 +658,100 @@ class Battle:
         if e and e['hp'] <= 0: e = min(s.up(s.E), key=lambda x: x['d'], default=None)
         if e: s.attack(u, e, name if k else None)
         u.pop('one', 0)
+    def gap(s, e, w):
+        """steps between a monster and somebody: whoever fights close stands beside it"""
+        if w is not s.A[0] and 'pos' not in w and not w.get('bow') and w.get('r') != 'support': return min(2, e['d'])
+        return abs(e['d'] - (0 if w is s.A[0] else w.get('pos', 3)))
+    def pick(s, e, t, far):
+        """which of its own skills a monster uses now: by its chance, its pause, its HP, and only near or only from afar as in the original"""
+        L = [k for k in e['mv'] if k.get('auto') and 'call' not in k and 'up' not in k and 'fx' not in k and 'prot' not in k and 'heal' not in k and 'pneu' not in k]
+        if not L or 'silence' in e['ail'] and (L := [k for k in L if not k.get('mag')]) == []: return None
+        g = s.gap(e, t); R.shuffle(L)
+        for k in L:
+            if s.n < e.get('mcd', {}).get(k['n'], 0) or k.get('w') == ('near' if far else 'far') or k.get('hp', 100) < 100 * e['hp'] / e['x']['mhp']: continue
+            if 'leap' in k and (not far or 'root' in e['ail']) or far and 'leap' not in k and max(k.get('rng', 0), k.get('near', 0)) < g or 'by' in k and (k['by'] == 'far') != (t['rng'] > 5): continue
+            if chance(k['p']): e.setdefault('mcd', {})[k['n']] = s.n + k['cd']; return k
+        return None
+    def selfish(s, e):
+        """what a monster does for itself besides its attacks: heal, get stronger, guard, call helpers"""
+        for k in e['mv']:
+            if not k.get('auto') or not ('call' in k or 'up' in k or 'fx' in k or 'prot' in k or 'heal' in k or 'pneu' in k): continue
+            if s.n < e.get('mcd', {}).get(k['n'], 0) or k.get('hp', 100) < 100 * e['hp'] / e['x']['mhp'] or 'silence' in e['ail'] and 'call' not in k: continue
+            if 'call' in k:
+                L = [x for x in s.up(s.E) if x.get('kid') == e['n']]
+                if len(L) > k['when'] or not e['boss'] and e.get('calls', 0) >= 2: continue
+                e['calls'] = e.get('calls', 0) + 1
+                for i in range(k['k'] - len(L)): x = mob({'row': k['call'][i % len(k['call'])], 'mv': [], 'k': 0}); x.update(kid=e['n'], d=e['d'] + 3 + i, exp=[0, 0], drops=[], grp=1); x['n'] += f" {e['calls']}{chr(65 + i)}"; s.E.append(x)
+                s.log is None or s.say(f"{e['n']} CALLS HELPERS: {k['k'] - len(L)}")
+            elif not chance(k['p']): continue
+            elif 'heal' in k: v = e['x']['mhp'] * (1 if e['boss'] else 5 if e['mini'] else 10) // 100; e['hp'] = min(e['x']['mhp'], e['hp'] + v); s.log is None or s.say(f"{e['n']} heals itself +{v}")
+            else:
+                if any(q[0] == k['n'] for q in e.get('mb', [])): continue
+                if 'up' in k: w, v = k['up']; v = v if w == 'aps' else int(e['x']['atk'] * v / 100); e['x'][w] += v; w == 'atk' and e['x'].update(matk=e['x']['matk'] + v)
+                elif 'fx' in k: w, v = k['fx']; e['x'].setdefault('fx', {})[w] = v
+                else: w, v = ('prot', k['prot']) if 'prot' in k else ('pneu', 1); e[w] = v
+                e.setdefault('mb', []).append([k['n'], w, v, k['rd'] + 1]); s.log is None or s.say(f"{e['n']}: {k['n']}, {k['rd']} rounds")
+            e.setdefault('mcd', {})[k['n']] = s.n + (max(3, k['cd']) if 'heal' in k else k['cd'])
+    def fades(s, e):
+        for q in list(e.get('mb', [])):
+            q[3] -= 1
+            if q[3] > 0: continue
+            e['mb'].remove(q); w, v = q[1:3]
+            if w in ('atk', 'aps'): e['x'][w] -= v; w == 'atk' and e['x'].update(matk=e['x']['matk'] - v)
+            elif w in ('prot', 'pneu'): e.pop(w, None)
+            else: e['x']['fx'].pop(w, None)
+    def deed(s, e, t, mv, spot=None):
+        """one skill of a monster from foes.json, on everybody it reaches"""
+        if 'leap' in mv:
+            if 'root' not in e['ail']: d = 2; e['d'] = d if not s.traps else s.trapped(e, e['d'], d); s.log is None or s.say(f"{e['n']} stands beside {t['n']} at once ({mv['n']})")
+            return
+        g = s.gap(e, t) if spot is None else spot
+        L = [w for w in s.up(s.A) if s.gap(e, w) <= mv['near']] if 'near' in mv else [w for w in s.up(s.A) if abs(s.gap(e, w) - g) <= mv['gr']] if 'gr' in mv else [t] if t['hp'] > 0 else []
+        if not L: s.log is None or s.say(f"{e['n']}: {mv['n']} hits nobody")
+        for w in L:
+            got = 0; sv = w['x']['hd']
+            if mv.get('pierce'): w['x']['hd'] = 0
+            for _ in range(mv.get('hits', 1) if mv['x'] else 0): got += s.strike(e, w, mv['x'] * (BOSSX if e['boss'] and not mv.get('big') else 1), name=' ' + mv['n'], k={'el': mv.get('el'), 'sure': mv.get('sure')}, mag=mv.get('mag', 0))
+            w['x']['hd'] = sv
+            if w['hp'] <= 0 or not (got or not mv['x'] and (mv.get('near') or mv.get('rng') or chance(s.hitc(e, w)))): continue
+            a = mv.get('st')
+            if a and not chance(w['x']['s']['INT' if a == 'sleep' else 'LUK' if a == 'curse' else 'VIT']) and not chance(w['x'].get('tag', {}).get('Resist', {}).get(a, 0)): w['ail'][a] = max(w['ail'].get(a, 0), mv.get('rd', 1) + (a not in STOPS)); s.log is None or s.say(f"{w['n']}: {a}"); (a in STOPS and w.get('cast')) and s.broken(w, a)
+            if mv.get('drain') and got: e['hp'] = min(e['x']['mhp'], e['hp'] + got * mv['drain'] // 100)
+            if mv.get('sp'): w['sp'] = max(0, w['sp'] - w['x']['msp'] * mv['sp'] // 100)
+            if mv.get('wipe') and w['buffs']: w['buffs'] = [b for b in w['buffs'] if b.get('long')]; w['x'] = derive(w); w['hp'] = min(w['hp'], w['x']['mhp']); s.log is None or s.say(f"{w['n']} loses all buffs")
+            if mv.get('br') and not any(b['n'] == mv['n'] for b in w['buffs']): q, v = mv['br']; w['buffs'].append(dict(n=mv['n'], v={q: -int(w['x']['hd' if q == 'DEF' else 'atk'] * v / 100)}, left=4)); w['x'] = derive(w); s.log is None or s.say(f"{w['n']}: {q} -{v}%, 3 rounds")
+        if mv.get('push') and t in L: e['d'] += mv['push']
+        if mv.get('die'): e['hp'] = 0; s.log is None or s.say(f"{e['n']} is gone")
     def monster(s, e, over):
         L = s.up(s.A)
         if not L or e.get('quiet'): return
         t = next((w for w in L if w['n'] == (over.get('t') or e.get('t'))), None) or R.choice([w for w in L if w.get('r') != 'support'] or L)
         reach = e['rng']; st = 5 if 'slow' in e['ail'] else e['step']; now = e.get('now')
         if over.get('wait'): return
-        far = next((m for m in e['mv'] if m.get('rng', 0) >= e['d'] and (over.get('mv') == m['n'] or chance(m.get('p', 25 if e['mini'] else 10)))), None) if e['d'] > reach and not now else None  # a move that reaches farther than its bite
+        own = bool(e['mv'] and e['mv'][0].get('auto'))
+        if own and now:
+            mv = next((m for m in e['mv'] if m['n'] == over.get('mv')), None)
+            if mv: s.deed(e, t, mv, e.pop('spot', None))
+            return
+        if own: s.selfish(e)
+        if (e['boss'] or e['mini']) and e['d'] > reach and t is not s.A[0] and s.gap(e, t) <= 2: reach = e['d']  # somebody who fights close holds a big one where it stands
+        far = s.pick(e, t, 1) if own and e['d'] > reach else None if own else next((m for m in e['mv'] if m.get('rng', 0) >= e['d'] and (over.get('mv') == m['n'] or chance(m.get('p', 25 if e['mini'] else 10)))), None) if e['d'] > reach and not now else None  # a move that reaches farther than its bite
         if e['d'] > reach and not far and not now:
             if 'root' in e['ail']: return
             d = max(min(reach, e['d']), e['d'] - st); e['d'] = d if not s.traps or e.get('fly') else s.trapped(e, e['d'], d)
             if e['hp'] <= 0 or any(e['ail'].get(q) for q in STOPS): return
             if e['d'] > reach: s.log is None or s.say(f"{e['n']} comes closer ({e['d']} steps)"); return
-        for _ in range(e['x']['aps']):
+        for i in range(e['x']['aps']):
             if t['hp'] <= 0 or e['hp'] <= 0: return
-            mv = far or next((m for m in e['mv'] if over.get('mv') == m['n']), None) or next((m for m in e['mv'] if chance(m.get('p', 25 if e['mini'] else 10))), None)
+            mv = (far or s.pick(e, t, 0) if i == 0 else None) if own else far or next((m for m in e['mv'] if over.get('mv') == m['n']), None) or next((m for m in e['mv'] if chance(m.get('p', 25 if e['mini'] else 10))), None)
             if not mv: s.strike(e, t, 100); continue
             if mv.get('cast') and s.on and not now:
                 if 'silence' in e['ail']: continue
-                e['cast'] = dict(n=mv['n'], t=t['n'], left=mv['cast'], of=mv['cast'], ns=int(bool(mv.get('nostop') or e['boss'] and not mv.get('stop')))); s.log is None or s.say(f"{e['n']} begins to cast {mv['n']} on {t['n']}, it goes off in round {s.n + mv['cast']}"); return
+                e['cast'] = dict(n=mv['n'], t=t['n'], left=mv['cast'], of=mv['cast'], ns=int(bool(mv.get('nostop') or e['boss'] and not mv.get('stop')))); s.log is None or s.say(f"{e['n']} begins to cast {mv['n']} on {t['n']}, it goes off in round {s.n + mv['cast']}"); e['spot'] = s.gap(e, t); return
+            if own:
+                s.deed(e, t, mv)
+                if far: return
+                continue
             got = 0; sv = t['x']['hd']
             if mv.get('pierce'): t['x']['hd'] = 0
             for w in (s.up(s.A) if mv.get('all') else [t]):
@@ -746,6 +832,7 @@ class Battle:
         s.on = 0
         for u in s.A + s.E:
             if u.get('shut'): u['shut'] -= 1
+            if u.get('mb'): s.fades(u)
             if u.get('rip'): u['rip'] -= 1
             if u['hp'] <= 0: continue
             if u.get('burn'): v = max(1, int(u['burn'][0] * onto('fire', u))); u['burn'][1] -= 1; s.hurt(None, u, v); (u['burn'][1] <= 0) and u.pop('burn', None)

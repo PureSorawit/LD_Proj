@@ -282,7 +282,9 @@ Python 3, no packages, one file. It rolls hunts and fights by fixed rules, so th
 **Dear things** (`DEAR` in rpg.py and in market.js, the same names): at the lowest chance of a drop list (.1%) they drop at .05%, not from mini-bosses and bosses. In the market their price climbs by half from day 102 to 129 (`rise(day, thing)`, also in auction.js). In map.js `zd` = the part of `zl` (luck) that comes from them.
 
 **Ammo and bow that belong together:** `"pair":{"Heavy Arrow":50}` on the person = this ammo does 50% more, as long as that bow is worn.
-**Mini-bosses by grade** (`GRADE` in rpg.py): the row holds the easy strength. For the names in the list the engine makes it stronger by itself: normal = HP and EXP 1.6 times, hard = HP and EXP 2.4 times, ATK a third more. A row whose HP was changed by hand is left alone.
+**Skills of the monsters** (`foes.json`, made by `foes_make.py` from the skill list of the original game): a monster whose name is in the file uses its own skills by itself, with their chance, pause and range; nothing has to be sent. `"mv"` in the monster goes first (`"mv":0` = no skills at all), for monsters of our own. Near or far: `near` = everybody within N steps of the monster, `gr` = everybody within N steps of the spot it aimed at (whoever walks away is not hit), `w` = used only `near`, only `far` or both. Helpers come again (`call`), without EXP and loot. Somebody who fights close can hold a boss or mini-boss where it stands: `"mob":{"King":{"t":"Knight"}}`, or Provoke. A boss uses one skill a round at 60% of its power (`BOSSX`).
+
+**Mini-bosses by grade** (`GRADE` in rpg.py): the row holds the easy strength. For the names in the list the engine makes it stronger by itself: normal = HP and EXP 1.6 times, hard = HP and EXP 2.4 times. A row whose HP was changed by hand is left alone.
 
 **Monsters far below:** a mini-boss or boss always gives full EXP, a strong or named one (`strong`, `special`) never under half.
 `"guest":1` on a companion = a called helper: no EXP for him, none taken from the others, gone after the fight.

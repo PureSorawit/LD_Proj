@@ -59,7 +59,14 @@ def special():
 def grades():
     r = lambda n, L, h, a, s='passive': f"| {n} (mini-boss) | {L} | {h} | {a} | 10 + 10 | 9 | earth, medium, brute | 1,000 / 600 | {s} | Leg 60 |"
     g = lambda *a: (lambda m: [m['x']['mhp'], m['x']['atk'], m['exp'][0]])(rpg.mob(r(*a)))
-    same('grades', [g('Angeling', 77, '25,356', 564), g('Deviling', 66, '18,844', 453), g('Chimera', 70, '21,100', 492), g('Chimera', 70, '50,000', 700)], [[25356, 564, 1000], [30150, 453, 1600], [50640, 656, 2400], [50000, 700, 1000]])
+    same('grades', [g('Angeling', 77, '25,356', 564), g('Deviling', 66, '18,844', 453), g('Chimera', 70, '21,100', 492), g('Chimera', 70, '50,000', 700)], [[25356, 564, 1000], [30150, 453, 1600], [50640, 492, 2400], [50000, 700, 1000]])
+def skills():
+    rpg._foes = {'Snake': [{"n": "Fire attack", "el": "fire", "x": 150, "p": 100, "cd": 1, "w": "near"}, {"n": "Heal", "heal": 1, "p": 100, "cd": 1, "hp": 60, "w": "near"}], 'Bug King': [{"n": "Big ring", "x": 200, "near": 4, "cast": 1, "p": 100, "cd": 1, "w": "both"}, {"n": "Call", "call": [ROWS[1]], "k": 3, "when": 1, "p": 100, "cd": 2}, {"n": "Guard", "prot": 50, "rd": 2, "p": 100, "cd": 9, "w": "near"}]}
+    H = rpg.live(copy.deepcopy(HERO)); H['x']['mhp'] = H['hp'] = 10 ** 6; e = rpg.mob(ROWS[1]); e['d'] = 1; e['x']['aps'] = 1; e['x']['hit'] = 999; e['hp'] = 100; b = rpg.Battle([H], [e], 1, 1, log=True); b.n = 1; b.on = 1; b.monster(e, {})
+    t = ' '.join(map(str, b.log)); same('own skill and heal', ['Fire attack' in t, e['hp']], [True, 135])
+    same('sent by hand goes first', len(rpg.mob({"row": ROWS[1], "mv": 0})['mv']), 0)
+    k = rpg.mob(ROWS[6]); k['d'] = 3; H['pos'] = 0; b = rpg.Battle([H], [k], 3, 1, log=True); b.round(); k['d'] = 30; b.E = b.E[:1] + b.E[1:]; b.round(); t = ' '.join(map(str, b.log))
+    same('helpers, guard, a ring that hits nobody', ['CALLS' in t, len([x for x in b.E if x.get('kid')]), 'Guard' in t, 'hits nobody' in t], [True, 3, True, True]); rpg._foes = {}
 def forms():
     H = copy.deepcopy(HERO); H['st'][1] = 30; H['sk'] = {"Aimed": {"p": 235, "n": 2, "c": 12, "hx": 1.2, "top": 100, "acts": 2, "ex": 20}}
     b = rpg.Battle([rpg.live(H)], [rpg.mob(ROWS[7])], log=True); u, e = b.A[0], b.E[0]; same('two attacks', u['x']['aps'], 2)
@@ -380,7 +387,7 @@ def errors():
 if __name__ == '__main__':
     n = int(sys.argv[1]) if len(sys.argv) > 1 else 60
     try:
-        fixed(); special(); grades(); forms(); falcon(); weather(); groups(); dragging(); jumping(); support(); helpers(); traps(); casting(); items(); cards(); titles(); memory(); last_ones(); timed(); threats(); errors(); i = -1
+        rpg._foes = {}; fixed(); special(); grades(); skills(); forms(); falcon(); weather(); groups(); dragging(); jumping(); support(); helpers(); traps(); casting(); items(); cards(); titles(); memory(); last_ones(); timed(); threats(); errors(); rpg._foes = None; i = -1
         for i in range(n): chaos(i)
     except Exception as e:
         import traceback; traceback.print_exc(); print('PROBLEM', '' if 'i' not in globals() else f'in random game {i}'); sys.exit(1)
