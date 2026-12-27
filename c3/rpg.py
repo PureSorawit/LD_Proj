@@ -957,7 +957,7 @@ def weight(n, W): return W[n] if n in W else HEAVY[n] if n in HEAVY else 7 if 'P
 
 # ---------------------------------------------------------------- hunt
 def threat(P, J):
-    """how many of a kind, noticed how late, are a real danger for whoever only stands and attacks: about 3 of 10 such fights end with somebody down (`goal`), and nobody falls in the first round. The land picks the kind, this only counts"""
+    """how many of a kind, noticed how late, are a real danger for whoever fights well: the best arrows, area skills, walking back before slow ones. About 3 of 10 such fights end with somebody down (`goal`), and nobody falls in the first round. The land picks the kind, this only counts"""
     n = J.get('tries', 120); goal = J.get('goal', 30); best = None; mk = lambda o: stronger(mob(o), o['strong']) if isinstance(o, dict) and o.get('strong') else mob(o); D = [J['d']] if 'd' in J else [3, 10, 18]
     for c in ([J['n']] if 'n' in J else range(1, J.get('max', 8) + 1)):
         hard = 1
@@ -966,7 +966,7 @@ def threat(P, J):
             for _ in range(n):
                 Q = [live(u) for u in clone(P)]; [u.pop('memory', None) for u in Q]; E = [mk(J['mob']) for _ in range(c)] + [mk(o) for o in J.get('plus', [])]
                 for e in E: e['d'] = d
-                b = Battle(Q, E, d, 0); len(Q) > 1 and b.ready(); h = Q[0]; sp = 'spark' in h and h['spark'].get('left', 0) <= 0 and J.get('spark', 1)
+                b = Battle(Q, E, d, 0); b.wide_ok = len(E) > 1; b.kite = 1; [u['ar'].sort(key=lambda a: -b.raw(u, E[0], 100, a) if a[1] >= 60 else 0) for u in Q if u.get('ar')]; len(Q) > 1 and b.ready(); h = Q[0]; sp = 'spark' in h and h['spark'].get('left', 0) <= 0 and J.get('spark', 1)
                 while not b.over(1) and b.n < 60:
                     b.round(spark=h['n'] if sp and b.n == 0 else None)
                     if b.n == 1: first += any(u['hp'] <= 0 for u in Q); after += max(0, h['hp']) / h['x']['mhp']
@@ -977,7 +977,7 @@ def threat(P, J):
             if r[0] < 1: break  # farther away is only easier
         if hard: break
     if 'n' in J: return
-    print('TAKE: ' + (f'{best[0]}, noticed at {best[1]} steps ({best[2]:.0f}%)' + (', weaker than a real danger: keep it so, never raise their numbers' if best[2] < goal - 20 else '') if best else 'none, one alone is too strong to fight: a thing to see, hide from or go round'))
+    print('TAKE: ' + (f'{best[0]}, noticed at {best[1]} steps ({best[2]:.0f}%)' + (', weaker than a real danger: another kind that lives there (faster, shooting, stronger), or no fight; never raise their numbers' if best[2] < goal - 20 else '') if best else 'none, one alone is too strong to fight: a thing to see, hide from or go round'))
 def encounter(h, danger=0):
     f = min(1, h / 4); x = R.random() * 100; s, d = (20, 15) if danger else (WX.get('scene', 12), WX.get('danger', 5))
     return 'REAL DANGER' if x < d * f else 'SCENE' if x < (d + s) * f else 'minor event' if x < (d + s + 35) * f else ''
