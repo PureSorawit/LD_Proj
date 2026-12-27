@@ -2,7 +2,7 @@
 """Rules engine for a round based RPG in the style of a classic online RPG: hunts, fights, checks, dice.
 Python 3, no packages. Holds formulas only, no story and no monster lists: monsters are pasted in as table rows.
 Guide with tested examples: c3/README.md. State lives in ./state.json (change with RPG_STATE)."""
-import sys, os, json, math, random, re, marshal, functools
+import sys, os, json, math, random, re, marshal, functools, io, contextlib
 R = random.Random()
 FILE = os.environ.get('RPG_STATE', 'state.json')
 WHEEL = {'fire': 'earth', 'earth': 'wind', 'wind': 'water', 'water': 'fire'}
@@ -1042,6 +1042,50 @@ def upkeep(P, part=.6):
 def jumped(sec, rounds, sc):
     """seconds from kill to kill when she jumps (Fly Wing, Teleport) instead of walking on: 40% of the search is saved, 60% where the monster is scarce"""
     f = rounds * 5; return f + max(0, sec - f) * (.4 if sc else .6)
+def hunts(S, J):
+    """several kinds in one hunt: `kinds` = [{"mob":{...},"part":2,...}], part = its share of the time, anything else in a row goes before the order. One after the other, one report"""
+    K = J['kinds']; T = J.get('h', 8); tot = sum(k.get('part', 1) for k in K); J = {k: v for k, v in J.items() if k != 'kinds'}; out = []; wt = J.get('wt'); base = [dict(q) for q in ([J['use']] if isinstance(J.get('use'), dict) else J.get('use', []))]; pot = [dict(q) for q in ([J['pot']] if isinstance(J.get('pot'), dict) else J.get('pot', []))]
+    for i, k in enumerate(K):
+        j = dict(J, **{a: b for a, b in k.items() if a != 'part'}, h=T * k.get('part', 1) / tot)
+        if i and j.get('enc', 1): j['enc'] = j.get('enc', 1) if T > 4 and sum(x.get('part', 1) for x in K[:i]) / tot * T >= 4 > sum(x.get('part', 1) for x in K[:i - 1]) / tot * T else 0  # one check for each half day, not for each kind
+        if wt: j['wt'] = wt
+        if base: j['use'] = base
+        if pot: j['pot'] = pot
+        o = io.StringIO()
+        with contextlib.redirect_stdout(o): hunt(S, j)
+        t = o.getvalue(); q = re.search(r'^HR\((.*)\)$', t, re.M); print(f"--- {i + 1} of {len(K)}, {j['h']:.1f} h"); print('\n'.join(l for l in t.splitlines() if not l.startswith('HR('))); 
+        if not q: break
+        r = json.loads(q[1]); out.append(r); w = next((x for x in r['res'] if x[0] == 'Weight'), None); wt = [w[2], w[3]] if w else wt
+        for u in base + pot:
+            z = next((x for x in r['res'] if x[0] == u['n'] + ('' if u.get('who', S['hero']['n']) == S['hero']['n'] else f" ({u['who']})")), None); s = re.search(re.escape(f"STILL WORKING: {u['n']} ({u.get('who', S['hero']['n'])}), ") + r'([\d.]+) h', t); u['have'] = z[2] if z else u.get('have', 0); u.pop('on', 0); u.pop('now', 0)
+            if s: u['on'] = float(s[1])
+        if r['stop'] != 'time is over': print(f"THE HUNT STOPPED at {j['mob'].get('name') or 'kind ' + str(i + 1)}: the rest was not played"); break
+    if len(out) < 2:
+        if out: print('HR(' + json.dumps(out[0], ensure_ascii=False) + ')')
+        return
+    A, Z = out[0], out[-1]; I_ = lambda s: int(re.sub(r'\D', '', s) or 0); c = lambda n: sum(I_(x[1]) for r in out for x in r['cards'] if x[0] == n); m = sum(int(a) * 60 + int(b) for r in out for a, b in re.findall(r'(\d+) h (\d+) min', r['cards'][0][1]))
+    def add(f, key=lambda x: x[0]):
+        D = {}
+        for r in out:
+            for x in r[f]:
+                if key(x) in D: D[key(x)][1] += x[1]
+                else: D[key(x)] = list(x)
+        return sorted(D.values(), key=lambda x: -x[1])
+    res = {}
+    for r in out:
+        for x in r['res']:
+            if x[0] in res: res[x[0]][2:] = x[2:]
+            else: res[x[0]] = list(x)
+    lv = {}
+    for r in out:
+        for a, b, d in r['lv']: lv[a] = [a, lv.get(a, [a, b])[1], d]
+    pa = [list(x) for x in Z['party']]
+    for x, y in zip(pa, A['party']):
+        x[1] = [y[1][0]] + list(x[1][1:]); p = lambda s: re.findall(r'(Base|Job) Lv (\d+)(?: → (\d+))?', s); x[2] = ', '.join(f"{n} Lv {a}" + (f" → {e or d}" if (e or d) != a else '') for (n, a, _), (_, d, e) in zip(p(y[2]), p(x[2])))
+    bars = [list(b) for b in Z['bars']]
+    for i, b in enumerate(bars): b[4] = sum(r['bars'][i][4] for r in out)
+    print('ALL TOGETHER'); print('HR(' + json.dumps(dict(Z, h='Hunt: ' + ', '.join(r['kills'][0][0] if r['kills'] else '?' for r in out), cards=[['Time', f'{m // 60} h {m % 60} min', ''], ['Kills', str(c('Kills')), f"{c('Kills') / max(.02, m / 60):.0f} an hour"], ['Base EXP', f"{c('Base EXP'):,}", ''], ['Job EXP', f"{c('Job EXP'):,}", '']], lv=list(lv.values()), bars=bars, kills=add('kills'), drops=add('drops'), res=list(res.values()), party=pa), ensure_ascii=False) + ')')
+
 def hunt(S, J):
     m0 = mob(J['mob']); W = [S['hero']] + [u for u in S.get('party', []) if u['n'] in J.get('with', [])]; P = [live(u) for u in W]
     me = P[0]; F = [u for u in P if u.get('r') != 'support']; H = [u for u in P if u.get('r') == 'support']
@@ -1334,7 +1378,7 @@ def main(v):
             for a, b, w, l, f in sorted(styles(Q, m, J['group'] or None)): print(f"{'one by one' if a == 1 else f'groups of {a}'}: {WORD[w]}, costs {l:.0%}, {b:.0f} kills an hour with rests")
         print(f"{m['n']}: {WORD[g[0]]}. A fight costs {g[1]:.0%} of max HP, somebody falls in {g[2]:.1%}. {r:.1f} rounds each, {k:.0f} kills an hour"); return
     elif c == 'threat': threat([u for u in P if u is P[0] or u['n'] in J.get('with', [])], J); return
-    elif c == 'hunt': hunt(S, J)
+    elif c == 'hunt': (hunts if J.get('kinds') else hunt)(S, J)
     elif c == 'fight':
         E = []
         for i, o in enumerate(J['mobs']):

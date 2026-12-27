@@ -187,6 +187,10 @@ PT({h:'Spend points',kp:2,skills:[["Owl's Eye",9],['Arrow Shower',3],['Trail Sen
 ```js lib.js map.js
 MP({day:97,at:'prontera',lv:42,gm:272213,tab:'hunt',far:1,srt:'l',me:{atk:213,hit:304,aps:2.06,ksp:3,sk:[['Double Strafe',247,2,12,{acts:2,hx:1.2,top:100,ex:20}]],spr:2,wsk:[['Arrow Shower',200,1,15,5]]},jp:[['Teleport',{sp:10}]],ar:[['Arrow',7058,'',0],['Fire Arrow',2686,'fire',5],['Stone Arrow',3452,'earth',5]],kc:{Creamy:1274,'Orc Warrior':3742,'Orc Lady':3559,Yoyo:820,Wormtail:4312,Boa:620,'Archer Skeleton':1692,Argos:123,Piere:2186,Vitata:434,'Elder Willow':1661},t:[{id:'prontera'},{id:'geffen',wp:800},{id:'payon',wp:800},{id:'morroc',wp:1200}]});
 ```
+**What do we hunt?** `pick:1` in the call (everything else as for the hunt tab): only the places round her with their monsters, tick one, some or "Everything here", who comes along, one button. It sends the choice and "You choose the best tactic"; `hu` stands on the button. In `rpg.py` the order is one `hunt` with `"kinds":[{"mob":{...},"part":2},{"mob":{...},"part":1}]`: `part` = the share of the time, every other field in a row (`jump`, `ar`, `group`) counts for that kind only. One after the other, one report at the end (the last `HR(...)`).
+```js lib.js map.js
+MP({pick:1,day:97,at:'payon',lv:42,gm:2213,hu:'until evening',me:{atk:213,hit:304,aps:2.06,sk:[['Double Strafe',247,2,12]],spr:2},ar:[['Arrow',7058,'',0],['Fire Arrow',2686,'fire',5]],pa:[{n:'Friend',lv:40,r:'support',on:1}],t:[{id:'payon'}]});
+```
 ```js lib.js map.js
 MP({day:12,at:'payon',lv:41,gm:500,me:{atk:212,hit:302,aps:2.08,sk:[['Double Strafe',199,2,12]],spr:2,wsk:[['Arrow Shower',189,1,15,5]]},ar:[['Fire Arrow',8300,'fire'],['Arrow',2400,'']],kc:{Boa:620},t:[{id:'payon',w:['The guild master'],p:[['Evening market','shop','bows']]},{id:'prontera',wp:800}],add:[['payon','Past the creek','Wolf',45,1]],gone:[['payon','Willow grove','Elder Willow']],shut:[['payon','The hills','']]});
 ```

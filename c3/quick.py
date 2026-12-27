@@ -3,7 +3,7 @@
 python3 quick.py load [DIR]                 party.json from the block in the files, rpg.py filled with it, and the save checked
 python3 quick.py hunt [DIR] [option=value]  the finished call of the map window: where to hunt, best money first
 python3 quick.py top [DIR] [option=value]   the best 3 for EXP from the town where she is, really tested, in seconds: with=all or with=Name,Name (else alone)  sort=e (or z, l = money)  n=3  h=8 (2 with friends)  far=1 (all towns)  also=Marduk,Requiem (kinds that are not on the map yet)  from=save (not the running state.json)
-Options of hunt: at=harbor (without it: the town in the line of the save that says where she is)  sort=l (l money + luck, z sure money, e EXP)  until='until evening'  pin=HASH  delta=FILE (a newer save text; its numbers go first)
+Options of hunt: at=harbor (without it: the town in the line of the save that says where she is)  sort=l (l money + luck, z sure money, e EXP)  until='until evening'  pick=1 (only the choice of prey where she is)  pin=HASH  delta=FILE (a newer save text; its numbers go first)
 DIR = the folder and beginning of the file names, normally /mnt/project/claude_ . Guide: c3/README.md, "Less typing"."""
 import sys, os, re, json, glob, io, copy, time, contextlib, subprocess, multiprocessing
 H = os.path.dirname(os.path.abspath(__file__))
@@ -65,6 +65,7 @@ def hunt(d, o):
     jp = [['Fly Wing', dict(z=60, have=max(0, wings - (int(keep[1]) if keep else 0)))]] + ([['Teleport', {'sp': 10}]] if re.search(r'\bTeleport Lv \d', T) else [])
     D = dict(day=int(first(r'Day (\d+), about', r'[Dd]ay (\d+)') or 1), at=at, lv=h['lv'], gm=save.I(first(r'Zeny:? ([\d,]+)z') or 0), hu=o.get('until', 'until evening'), tab='hunt', far=1, srt=o.get('sort', 'l'), me=me, ar=h.get('ar', []), jp=jp,
              kc={k: v for k, v in kc.items() if v >= 5}, pa=pa, t=[{'id': at}] + [dict(id=k, wp=v) for k, v in WARP.get(at, {}).items()])
+    if o.get('pick'): D['pick'] = 1; [D.pop(k) for k in ('tab', 'far', 'srt')]; D['t'] = [{'id': at}]
     if N: print('note: a newer save text was found. Its Zeny and kills are used; level, arrows and gear come from the block, so check them', file=sys.stderr)
     j = re.sub(r'"([A-Za-z]\w*)":', r'\1:', json.dumps(D, ensure_ascii=False, separators=(',', ':'))); u = f"https://cdn.jsdelivr.net/gh/PureSorawit/LD_Proj@{o['pin']}/c3/"
     print(f'<div id="mp"></div><script src="{u}lib.js"></script><script src="{u}map.js"></script><script>(function r(n){{if(window.MP)MP({j});else if(n<100)setTimeout(()=>r(n+1),50);else document.getElementById(\'mp\').textContent=\'Widget did not load\'}})(0)</script>')
