@@ -333,7 +333,7 @@ When the files of a campaign lie in the shell's folder as text (in a Claude proj
 `FD(D)`, mount id `fd`. Draws places, reach, who goes for whom, HP. Read-only. All numbers come from the call, the file counts nothing.
 - `t` second of the fight, `ar` arrows, `j` juice, `w` wings, `spark` seconds left.
 - `a` our side: `n` name, `x`, `y`, `hp`, `m` max HP, `sp`, `ms` max SP, `t` status text, `r` reach in steps (first one only).
-- `e` enemies: `n`, `b` 1 = leader, `x`, `y`, `p` HP in percent, `h` shots until it falls, `d` steps away, `s` speed in words, `rg` its reach, `c` what it casts, `st` 1 = stunned, `w` whom it goes for, `pv` 1 = held.
+- `e` enemies: `n`, `b` 1 = leader, `x`, `y`, `p` HP in percent, `h` shots until it falls, `d` steps away, `s` speed in words, `rg` its reach, `c` what it casts, `st` 1 = stunned, `w` whom it goes for, `pv` 1 = held, `hy` damage of one normal hit on the first one of our side, `hc` its chance to hit in percent.
 ```js field.js
-FD({t:7,ar:507,j:2,w:3,a:[{n:"You",x:22,y:10,hp:696,m:827,sp:48,ms:102,t:"8 potions",r:19},{n:"Friend",x:22,y:16,hp:650,m:1390,sp:26,ms:101,t:"21 potions"}],e:[{n:"Chief",b:1,x:23,y:17,p:62,h:14,d:7,s:"fast",c:"Hammer Fall",w:"Friend",pv:1},{n:"Shooter A",x:20,y:28,p:100,h:1,d:18,s:"slower",rg:9,w:"You"}]})
+FD({t:7,ar:507,j:2,w:3,a:[{n:"You",x:22,y:10,hp:696,m:827,sp:48,ms:102,t:"8 potions",r:19},{n:"Friend",x:22,y:16,hp:650,m:1390,sp:26,ms:101,t:"21 potions"}],e:[{n:"Chief",b:1,x:23,y:17,p:62,h:14,d:7,s:"fast",c:"Hammer Fall",w:"Friend",pv:1},{n:"Shooter A",x:20,y:28,p:100,h:1,d:18,s:"slower",rg:9,w:"You",hy:140,hc:72}]})
 ```
