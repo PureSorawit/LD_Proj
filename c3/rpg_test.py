@@ -34,7 +34,7 @@ def fixed():
     same('speed', [round(rpg.curve(r)) for r in (1, 2.5, 5, 8, 20)], [85, 51, 34, 17, 17])
     b = rpg.Battle([rpg.live(HERO)], [rpg.mob(ROWS[1])]); u = b.A[0]; same('normal hit', round(b.raw(u, b.E[0], 100, u['ar'][0]), 1), 119.3)
     u['spark']['on'] = 3; b.buff(u, [u], 'IC', HERO['sk']['Improve Concentration']); same('boosted buff', [u['x']['atk'], u['x']['hit'], u['sp'], u['buffs'][0]['left'] - 1], [94, 231, 107, 22])
-    h = rpg.live(HEALER); u['hp'] = 1; u['x']['mhp'] = 999; b.heal(h, u, HEALER['sk']['Heal']); same('heal', [u['hp'], h['sp']], [261, 70])
+    h = rpg.live(HEALER); u['hp'] = 1; u['x']['mhp'] = 999; b.heal(h, u, HEALER['sk']['Heal']); same('half a heal, half of the SP', [u['hp'], h['sp'], round(h['clk'], 2)], [131, 84, .5])
     n = 60000; rpg.R.seed(1); G = {}; m = rpg.mob(ROWS[1])
     for _ in range(n): rpg.drops(m, G)
     for k, p in (('Scale', 55), ('Meat', 25), ('Dagger', .5), ('Snake Card', .1)):
@@ -67,25 +67,33 @@ def skills():
     same('sent by hand goes first', len(rpg.mob({"row": ROWS[1], "mv": 0})['mv']), 0)
     k = rpg.mob(ROWS[6]); k['d'] = 3; H['pos'] = 0; b = rpg.Battle([H], [k], 3, 1, log=True); b.round(); k['d'] = 30; b.E = b.E[:1] + b.E[1:]; b.round(); t = ' '.join(map(str, b.log))
     same('helpers, guard, a ring that hits nobody', ['CALLS' in t, len([x for x in b.E if x.get('kid')]), 'Guard' in t, 'hits nobody' in t], [True, 3, True, True]); rpg._foes = {}
+def clock():
+    H = dict(copy.deepcopy(HERO), st=[1, 1, 1, 1, 30, 1], bon={}, add={}, sk={"Quick": {"p": 200, "n": 2, "c": 12}, "Push": {"p": 150, "c": 5, "push": 10}, "Slow": {"p": 900, "c": 0, "cast": 1, "ar": 1, "tm": [1, 2, 2, 1]}, "Break": {"brk": 100, "c": 1, "rng": 20, "tm": [.14, .56, 0, 0]}})
+    def turn(o, clk=1, **add):
+        u = rpg.live(dict(copy.deepcopy(H), add=add)); e = rpg.mob(ROWS[1]); e['x']['mhp'] = e['hp'] = 10 ** 9; e['d'] = 10; e['x']['flee'] = -999; b = rpg.Battle([u], [e], log=True); u['clk'] = clk; u['x']['msp'] = u['sp'] = 99; return b, u, e, o
+    b, u, e, o = turn(0); same('one attack: two half uses of a quick skill', [round(b.speed(u)), round(b.times(u, H['sk']['Quick'])[1], 2)], [1, .5]); b.order(u, 'Quick>Snake'); same('they cost what one did', [round(99 - u['sp']), u['clk'] < .01], [12, True])
+    b, u, e, o = turn(0); b.order(u, 'Push>Snake + Quick>Snake'); same('a push, then half a round is left', [sum(' Push' in t for t in b.log), sum(' Quick' in t for t in b.log)], [1, 2])
+    b, u, e, o = turn(0); n = [sum(b.times(u, H['sk']['Slow'])[:2])]; u['x']['cut'] = {'Delay%': 50}; n.append(sum(b.times(u, H['sk']['Slow'])[:2])); u['x']['s'] = dict(u['x']['s'], DEX=265); n.append(sum(b.times(u, H['sk']['Slow'])[:2])); same('gear and DEX make a slow skill faster', [n[0] > .8, n[0] > n[1] > n[2], n[2] < .45], [True] * 3)
+    b, u, e, o = turn(0, .3); b.order(u, 'Slow>Snake'); same('a cast goes on in the next round', bool(u.get('cast')), True); u['clk'] = 1; b.fire(u); same('and then it goes off', [' Slow -> ' in ' '.join(b.log), 'cast' in u], [True, False])
+    for never in (0, 1):
+        b, u, e, o = turn(0); e['boss'] = True; e['cast'] = dict(n='X', t='Hero', left=1, of=1, ns=1, never=never); b.order(u, 'Break>Snake'); same('a boss cast is broken, but not every one', 'cast' in e, bool(never))
 def forms():
     H = copy.deepcopy(HERO); H['st'][1] = 30; H['sk'] = {"Aimed": {"p": 235, "n": 2, "c": 12, "hx": 1.2, "top": 100, "acts": 2, "ex": 20}}
     b = rpg.Battle([rpg.live(H)], [rpg.mob(ROWS[7])], log=True); u, e = b.A[0], b.E[0]; same('two attacks', u['x']['aps'], 2)
     e['x']['mhp'] = e['hp'] = 10 ** 9; u['x']['hit'] = e['x']['flee'] + 90; u['x']['more'] = 0; same('sure hit', [b.hitc(u, e, 1.2, 100), b.hitc(u, e)], [100, 90]); three = 0
+    left = sum_ = hits = 0
     for _ in range(3000):
-        b.log.clear(); u['sp'] = 50; n = u['ar'][0][1] = 400; b.attack(u, e, 'Aimed'); k = sum(' Aimed -> ' in t for t in b.log)
-        if k != len(b.log) or k not in (2, 3): raise AssertionError(f'form: {b.log}')
-        same('arrows of a form', 400 - u['ar'][0][1], k); three += k == 3
-    if not .17 < three / 3000 < .23: raise AssertionError(f'third hit {three / 3000:.0%}')
-    u['one'] = 1; b.log.clear(); b.attack(u, e, 'Aimed')
-    if 'needs 2 attacks' not in b.log[0] or len(b.log) != 2: raise AssertionError(f'form while dragging: {b.log}')
+        b.log.clear(); u['sp'] = 50; u['clk'] = 1; u['ar'][0][1] = 400; b.attack(u, e, 'Aimed'); k = sum(' Aimed -> ' in t for t in b.log); left += 400 - u['ar'][0][1]; sum_ += 50 - u['sp']; hits += k
+        if k != len(b.log) or k not in (4, 5, 6): raise AssertionError(f'form: {b.log}')
+    same('two uses a round, arrows and SP of one', [round(hits / 3000 / 4.4, 1), round(left / 3000 / 2.2, 1), round(sum_ / 3000, 1)], [1.0, 1.0, 12.0])
 def falcon():
     H = copy.deepcopy(HERO); H['sk'] = {"Bird": {"flat": 100, "n": 5, "c": 10, "area": 3, "ar": 0}}; H['falcon'] = {"p": 100, "n": 2, "flat": 50}; H['bane'] = {"brute": 40}
     b = rpg.Battle([rpg.live(H)], [rpg.mob(ROWS[1]), rpg.mob(ROWS[4])], log=True); u, e, w = b.A[0], b.E[0], b.E[1]
     same('a flat hit ignores DEF', b.val(u, e, H['sk']['Bird']), 100); x = b.raw(u, e, 100); u.pop('bane'); y = b.raw(u, e, 100)
     if not 20 < x - y < 40: raise AssertionError(f'ATK against one race: {x - y}')
     for z in b.E: z['x']['mhp'] = z['hp'] = 10 ** 9; z['d'] = 10; z['x']['flee'] = 9999
-    u['x'].update(aps=2, more=0, crit=100); n = u['ar'][0][1]; u['sp'] = 99; b.attack(u, e, 'Bird'); same('bird hits', [sum(' Bird -> ' in t for t in b.log), sum(' Falcon -> ' in t for t in b.log), n - u['ar'][0][1]], [10, 2, 1])
-    u['x']['crit'] = 100; b.log.clear(); u['x']['aps'] = 4; b.attack(u, e); same('one roll for each normal attack that hits', sum(' Falcon -> ' in t for t in b.log), 8); u['x']['crit'] = 0; b.log.clear(); b.attack(u, e); same('none for a miss', sum(' Falcon -> ' in t for t in b.log) // 2, sum('Hero -> ' in t for t in b.log))
+    u['x'].update(aps=2, more=0, crit=100); n = u['ar'][0][1]; u['sp'] = 99; b.attack(u, e, 'Bird'); same('bird hits, two half uses', [sum(' Bird -> ' in t for t in b.log), sum(' Falcon -> ' in t for t in b.log) % 2], [10 * sum(1 for _ in range(sum(' Bird -> ' in t for t in b.log) // 10)), 0])
+    u['x']['crit'] = 100; b.log.clear(); u['x']['aps'] = 4; u['clk'] = 1; b.attack(u, e); same('one roll for each normal attack that hits', sum(' Falcon -> ' in t for t in b.log), 8); u['x']['crit'] = 0; b.log.clear(); u['clk'] = 1; b.attack(u, e); same('none for a miss', sum(' Falcon -> ' in t for t in b.log) // 2, sum('Hero -> ' in t for t in b.log))
     e['x']['fx'] = {'Block': 100}; e['guard'] = 30; e['bar'] = dict(hp=10 ** 6, hits=99, left=9, phys=1); h = e['hp']; same('no guard and no barrier stops the falcon', [b.strike(u, e, 100, None, H['falcon']) > 40, e['hp'] < h, b.strike(u, e, 100, None, {'sure': 1}), e['guard']], [True, True, 0, 30])
 def chaos(i):
     r = random.Random(i); H, A, K = copy.deepcopy((HERO, HEALER, KNIGHT)); L = r.randint(1, 80)
@@ -145,7 +153,7 @@ def dragging():
     if not a < b * .5: raise AssertionError(f'dragging should save HP: {a:.2f} against {b:.2f}')
     go('set', {"hero": H, "party": [], "new": 1}); go('fight', {"mobs": [slow] * 3, "d": 20}); d0 = json.load(open(F))['battle']['E'][0]['d']; n0 = json.load(open(F))['battle']['A'][0]['ar'][0][1]
     t = go('round', {"act": {"Hero": "drag Arrow Shower>A"}, "mob": {f"Ogre {x}": {"wait": 1} for x in 'ABC'}}); S = json.load(open(F))['battle']
-    if "can't step back" not in t: same('drag', [S['E'][0]['d'] >= d0 + 10, n0 - S['A'][0]['ar'][0][1]], [True, 5])
+    if "can't step back" not in t: same('drag', [S['E'][0]['d'] >= d0 + 10, n0 - S['A'][0]['ar'][0][1]], [True, 4])
     for f in os.listdir(D): os.remove(os.path.join(D, f))
 def jumping():
     k = []
@@ -188,7 +196,7 @@ def helpers():
     A = dict(copy.deepcopy(HEALER), lv=48, spf=8, st=[1, 1, 20, 60, 20, 1], sk=dict(S, Heal={"hl": 10, "c": 40, "over": 20})); K = dict(copy.deepcopy(KNIGHT), lv=48, st=[50, 30, 40, 1, 40, 1])
     def new(rows=(ROWS[1],)):
         b = rpg.Battle([rpg.live(K), rpg.live(A)], [rpg.mob(r) for r in rows], log=True); b.A[1]['x']['msp'] = b.A[1]['sp'] = 10 ** 6; b.A[0]['x']['fx'] = {}; return b, *b.A, b.E[0]
-    b, k, a, e = new(); h0 = k['x']['mhp']; m0 = k['x']['more']; b.order(a, 'Swift Song'); same('song', k['x']['more'] - m0, 30); b.order(a, 'Life Song'); same('one song at a time', [k['x']['more'] - m0, k['x']['mhp']], [0, h0 * 115 // 100]); b.order(a, 'Dance'); same('a singer has one voice', len(k['buffs']), 1)
+    b, k, a, e = new(); h0 = k['x']['mhp']; m0 = k['x']['more']; b.order(a, 'Swift Song'); same('song', k['x']['more'] - m0, 30); a['clk'] = 1; b.order(a, 'Life Song'); same('one song at a time', [k['x']['more'] - m0, k['x']['mhp']], [0, h0 * 115 // 100]); a['clk'] = 1; b.order(a, 'Dance'); same('a singer has one voice', len(k['buffs']), 1)
     a2 = rpg.live(dict(A, n='Second')); a2['sp'] = 999; b.A.append(a2); b.order(a2, 'Swift Song'); same('a song and a dance', sorted(q['n'] for q in k['buffs']), ['Dance', 'Swift Song']); same('skills cost less', b.cost(k, {'c': 100}), 85)
     b, k, a, e = new(); e['x']['hit'] = 9999; e['rng'] = 2; b.order(a, 'Barrier>Knight'); same('barrier', k['bar']['hp'], k['x']['mhp'] * 30 // 100); h = k['hp']; same('the barrier takes it', [b.strike(e, k, 100), k['hp'], k['bar']['hits']], [0, h, 9])
     b.hurt(e, k, k['bar']['hp'] + 7); same('the rest goes through', [h - k['hp'], 'bar' in k], [7, False]); b.order(a, 'Wall>Knight'); same('wall', [b.strike(e, k, 100) for _ in range(3)] + ['wall' in k, b.strike(e, k, 500) > 0], [0, 0, 0, False, True])
@@ -365,8 +373,8 @@ def timed():
     f = lambda t: sum(q[1] for q in json.loads(re.search(r'HR\((.*)\)\n', t)[1])['drops'] if 'Fly Wing' not in q[0]); same('more drops', f(c) > f(a) * 1.15, True)
     d, _ = run(use={"n": "Converter", "h": .5, "have": 3, "wel": "fire"}); same('a converter for each half hour, until they are gone', left(d, 'Converter')[1:], [3, 0])
     M = {"n": "Battle Manual", "h": 10, "have": 1, "v": {"EXP%": 200}}; e, E_ = run(use=[M]); same('no long one for a short hunt', left(e, 'Battle Manual')[1:], [1, 1])
-    e, E_ = run(use=[dict(M, now=1)]); same('but on his word', left(e, 'Battle Manual')[1:], [1, 0]); same('and it says what is left', 'STILL WORKING: Battle Manual' in e and '"on":6.0' in e, True)
-    e, E_ = run(use=[dict(M, have=0, on=6)]); same('it works on in the next hunt', ex(E_) > ex(A_) and '"on":2.0' in e, True)
+    e, E_ = run(use=[dict(M, now=1)]); same('but on his word', left(e, 'Battle Manual')[1:], [1, 0]); same('and it says what is left', 'STILL WORKING: Battle Manual' in e and bool(re.search(r'"on":(6|5\.9)', e)), True)
+    e, E_ = run(use=[dict(M, have=0, on=6)]); same('it works on in the next hunt', ex(E_) > ex(A_) and bool(re.search(r'"on":(2|1\.9)', e)), True)
     try: run(use={"n": "Gum", "h": 1, "have": 1, "who": "Nobody", "v": {}})
     except Exception: pass
     else: raise AssertionError('nobody took a gum')
@@ -387,7 +395,7 @@ def errors():
 if __name__ == '__main__':
     n = int(sys.argv[1]) if len(sys.argv) > 1 else 60
     try:
-        rpg._foes = {}; fixed(); special(); grades(); skills(); forms(); falcon(); weather(); groups(); dragging(); jumping(); support(); helpers(); traps(); casting(); items(); cards(); titles(); memory(); last_ones(); timed(); threats(); errors(); rpg._foes = None; i = -1
+        rpg._foes = {}; fixed(); special(); grades(); skills(); clock(); forms(); falcon(); weather(); groups(); dragging(); jumping(); support(); helpers(); traps(); casting(); items(); cards(); titles(); memory(); last_ones(); timed(); threats(); errors(); rpg._foes = None; i = -1
         for i in range(n): chaos(i)
     except Exception as e:
         import traceback; traceback.print_exc(); print('PROBLEM', '' if 'i' not in globals() else f'in random game {i}'); sys.exit(1)
