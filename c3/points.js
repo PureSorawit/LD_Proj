@@ -10,7 +10,7 @@ const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;',
 const ro=v=>v<100?Math.floor((v-1)/10)+2:16+4*Math.floor((v-100)/5);
 const G=[{k:'a',t:'Stats',ic:'chart-bar',say:'stat',pts:Math.max(0,+D.sp||0),R:D.stats||[],cost:D.flat?()=>1:ro,dc:99,lv:0},
 {k:'t',t:'Trait stats',ic:'sparkles',say:'trait',pts:Math.max(0,+D.tp||0),R:D.traits||[],cost:()=>1,dc:100,lv:0},
-{k:'b',t:'Skills',ic:'book',say:'skill',pts:Math.max(0,+D.kp||0),R:D.skills||[],cost:()=>1,dc:10,lv:1}];
+{k:'b',t:'Skills',ic:'book',say:'skill',xk:+D.xk||0,pts:Math.max(0,+D.kp||0),R:D.skills||[],cost:()=>1,dc:10,lv:1}];
 G.forEach(g=>{g.n=g.R.map(()=>0)});
 const by=k=>G.find(g=>g.k==k);
 const cap=(g,i)=>g.R[i][2]==null?g.dc:+g.R[i][2];
@@ -44,7 +44,7 @@ exp=()=>{const S=exs();return '<div class="sec"><i class="ti ti-eye" aria-hidden
 const prev=()=>{if(EX)return exp();if(!P)return'';const g=G[0],a={},b={};g.R.forEach((x,i)=>{a[x[0]]=+x[1]+bon(g,x);b[x[0]]=+x[1]+g.n[i]+bon(g,x)});const XA=Object.assign({},P.add||{}),XB=Object.assign({},XA),K=by('b');K.R.forEach((x,i)=>{const e=x[4];if(e&&K.n[i])Object.keys(e).forEach(k=>{const v=e[k]*K.n[i];if(k in b)b[k]+=v;else XB[k]=(XB[k]||0)+v})});const A=der(a,XA),B=der(b,XB);
 return '<div class="sec"><i class="ti ti-eye" aria-hidden="true"></i>Preview<span class="lf">stats, skills and gear together</span></div><div class="pv">'+A.map((x,i)=>{const ch=String(x[1])!=String(B[i][1]);return '<div class="pc'+(ch?' ch':'')+'"><span class="pl">'+x[0]+'</span><span class="pn">'+(ch?x[1]+' → '+B[i][1]:x[1])+'</span></div>'}).join('')+'</div>'};
 function draw(){let h='<div class="top">'+esc(D.h||'Spend points')+'</div>';
-G.forEach(g=>{if(g.R.length)h+='<div class="sec"><i class="ti ti-'+g.ic+'" aria-hidden="true"></i>'+g.t+'<span class="lf"><b>'+left(g)+'</b> of '+g.pts+' points left</span></div>'+g.R.map((x,i)=>row(g,i)).join('')+(g.k=='a'?prev():'')});
+G.forEach(g=>{if(g.R.length)h+='<div class="sec"><i class="ti ti-'+g.ic+'" aria-hidden="true"></i>'+g.t+'<span class="lf"><b>'+left(g)+'</b> of '+g.pts+' points left'+(g.xk&&left(g)?', '+Math.min(g.xk,left(g))+' of them extra':'')+'</span></div>'+g.R.map((x,i)=>row(g,i)).join('')+(g.k=='a'?prev():'')});
 const L=G.map(g=>g.R.map((x,i)=>g.n[i]?'<div class="sr"><span class="tx"><b>'+esc(x[0])+'</b></span><span class="old">'+(g.lv?'Lv ':'')+x[1]+'</span><span>→</span><span class="new">'+(g.lv?'Lv ':'')+(x[1]+g.n[i])+'</span><span class="sb">'+spent(g,i)+(spent(g,i)>1?' points':' point')+'</span><button class="ub" data-k="u" data-g="'+g.k+'" data-i="'+i+'" aria-label="Undo '+esc(x[0])+'"><i class="ti ti-arrow-back-up" aria-hidden="true"></i></button></div>':'').join('')).join('');if(L)h+='<div class="bx"><div class="sh">Not spent yet</div>'+L+'</div>';h+='<div class="act"><button data-k="c">Reset</button><button data-k="k">Confirm ↗</button></div><div class="er" aria-live="polite" aria-atomic="true"></div>'+(D.n?'<div class="ln">'+esc(D.n)+'</div>':'');el.innerHTML=h}
 el.onclick=ev=>{const t=ev.target.closest('button');if(!t)return;const k=t.dataset.k,i=+t.dataset.i;
 if(k=='c'){G.forEach(g=>{g.n=g.n.map(()=>0)});draw()}

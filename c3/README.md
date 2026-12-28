@@ -71,6 +71,8 @@ RC({name:'Hero',cls:'Archer',rank:11,jlv:5,sub:'Harbor town',money:1411,hp:[124,
 **Money.** Sums in `z` get a small gold coin (Tabler `circle-letter-z`, #C98A12) in every window by themselves: prices, the purse, totals. Not in long texts and not on percent buttons.
 **Slots** (status, Gear tab). The number of card slots of a row stands behind the name by itself: "Ribbon [1]". Don't write it into the name.
 **Plus and minus** (trade, bag, points, crafting): a tap moves one step, Shift makes bigger steps, Ctrl or Cmd jumps to all or none. In trade and bag, holding the button speeds up.
+**Extra skill points.** `xk` in `ST` and `PT`: how many of the `kp` points are extra ones that belong to the person and not to the job. They are shown apart ("3 skill points + 1 extra") and are spent last.
+
 **Skill tree.** Group: `[name, icon, skills]`. Skill: `{n:name, l:level, m:max (0 = no limit), k:'active', t:text or levels, i:icon, need:[[skill, level]], cap:text at the top level, buy:0 for skills that cost no points, pr:'practice 2/10', how:note}`. `kp`: unspent points; leave it out to only look. Put a skill next to the one it needs: a line joins them.
 ```js tree.js
 ST({h:'Skills',kp:2,g:[['Shots','bow:brown',[{n:'Double Strafe',l:3,k:'active',t:['SP 12 · two arrows, each {}%',[100,190]]},{n:'Strong Shot',l:0,m:5,k:'active',t:['{}% damage',[150,250]],need:[['Double Strafe',5]]}]]]});
