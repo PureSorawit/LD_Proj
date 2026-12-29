@@ -30,6 +30,7 @@ The little loop waits until the file has loaded, and says so when it does not. R
 | `craft.js` | `AC(D)` · `ac` | turn loot into ammo | compares crafting with selling, best first |
 | `make.js` | `MK(D)` · `mk` | brewing, cooking, woodworking, sewing: a chance per piece | shared material counted across all recipes, expected result, worth against the material |
 | `home.js` | `HM(D)` · `hm` | rent or buy a home, enlarge it, build and improve rooms | effect now and next, a basket with cost, material and building days |
+| `icons.js` | `C3I(name, class, place)` | the one icon list for things | load it before every window: bag, trade, storage, hunt report and fight ask here; a new thing gets its icon here, never in a window; arrows: one shape, the color is the element |
 | `hunt.js` | `HU(D)` · `hu` | report of a hunt, new: can he go on or stop? | what he decides with stands open, the lists fold; one line for each companion; the engine counts, the file only draws |
 | `report.js` | `HR(D)` · `hr` | result of a long hunt | loot value and companions; 6th field of a drop = it shines: 1 pale, 2 blue, 3 gold |
 | `journal.js` | `JN(D)` · `jn` | what the hero knows: to do, mysteries with clues, promises, people, places, story, own notes | clues counted per mystery, finished ones in a tab of their own, notes by the player |
@@ -334,7 +335,7 @@ When the files of a campaign lie in the shell's folder as text (in a Claude proj
 - The six stats, their rising cost and every preview formula are written into `points.js` (`ro`, `der`). Another rule system needs its own formulas there.
 - The damage formula, the hit chance and the element chart are in `battle.js` (`est`, `mul`, `BEAT`). They must match what the GM rolls, or the estimate is wrong.
 - In `rpg.py`: `derive` (all numbers from stats), `mult` (elements), `CURVE` (kills per hour), `group_time` and `limit` (hunting in groups), `party_share`, `table` (drops every monster has). `map.js` has the same curve in `CV`, the same group rule in `bestG` and the same party rule: change both.
-- Icons by name: `KW` in `points.js` and `record.js`, `KI` in `report.js`, `UI` in `card.js`, `ICN` in `craft.js`. Put your own words there. The first match wins, so special names come before general ones.
+- **Icons of things: only `icons.js`.** The lists inside `bag.js`, `trade.js`, `report.js` are only for calls without it (the old game). Skills: Icons by name: `KW` in `points.js` and `record.js`, `KI` in `report.js`, `UI` in `card.js`, `ICN` in `craft.js`. Put your own words there. The first match wins, so special names come before general ones.
 - Skill names, "Arrow Crafting" and "Zeny" appear in button messages of `craft.js` and in `trade.js`.
 
 ## Good parts to copy
