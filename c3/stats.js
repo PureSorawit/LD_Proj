@@ -7,9 +7,9 @@ const el=document.getElementById('sb');el.className='sb';const esc=s=>String(s==
 const IC={STR:['barbell','#D85A30'],AGI:['feather','#1D9E75'],VIT:['shield','#639922'],INT:['brain','#7F77DD'],DEX:['target','#378ADD'],LUK:['clover','#EF9F27']};
 const step=v=>v<100?2+Math.floor((v-1)/10):16+4*Math.floor((v-100)/5),cost=n=>{let c=0;for(let v=1;v<n;v++)c+=step(v);return c};
 const S=D.st,V=S.map(x=>x[1]),used=()=>V.reduce((a,v)=>a+cost(v),0),left=()=>D.pts-used(),X=D.vs;
-const lin=(a,v)=>{let k=X.findIndex(x=>x>=v);if(k<1)return a[0];return a[k-1]+(a[k]-a[k-1])*(v-X[k-1])/(X[k]-X[k-1])};
+const lin=(a,v)=>{let k=X.findIndex(x=>x>=v);if(k<0)return a[a.length-1];if(k<1)return a[0];return a[k-1]+(a[k]-a[k-1])*(v-X[k-1])/(X[k]-X[k-1])};
 const val=(k,W)=>{const o=D.out[k];return o.b+S.reduce((p,x,i)=>{const a=o.s[x[0]];return p+(!a?0:a.length===X.length?lin(a,W[i]):a[W[i]-1])},0)};
-const speed=W=>{const i=X.findIndex(x=>x>=W[1]),r=k=>lin(D.sp[k],W[4]);return i<1?r(0):r(i-1)+(r(i)-r(i-1))*(W[1]-X[i-1])/(X[i]-X[i-1])};
+const speed=W=>{const i=X.findIndex(x=>x>=W[1]),r=k=>lin(D.sp[k],W[4]);return i<0?r(X.length-1):i<1?r(0):r(i-1)+(r(i)-r(i-1))*(W[1]-X[i-1])/(X[i]-X[i-1])};
 const fmt=(v,n=0)=>v.toLocaleString('en-US',{minimumFractionDigits:n,maximumFractionDigits:n});
 const rows=W=>{const f=val('Flee',W),q=[];q.push(['HP',val('HP',W),0],['SP',val('SP',W),0]);D.dm.forEach(m=>q.push([m[0],val(m[1],W),0]));q.push(['Shots per second',speed(W),2],['Flee',f,0]);if(D.foe)q.push([D.foe[0]+' hits you',Math.max(5,Math.min(100,80+D.foe[1]-Math.floor(f))),0,'%',1]);q.push(['Hit',val('Hit',W),0],['Critical',val('Crit',W),1],['DEF from stats',val('Soft DEF',W),0],['MDEF from stats',val('Soft MDEF',W),0]);return q};
 const START=V.slice(),A=rows(START);
