@@ -23,6 +23,7 @@ The little loop waits until the file has loaded, and says so when it does not. R
 | `battle.js` | `BT(D)` · `bt` | party, enemies, and what the hero can do | damage estimate per enemy, distance and SP check, ammo switch, boost preview |
 | `points.js` | `PT(D)` · `pt` | spend stat and skill points | live preview of all numbers; this and the next skill level |
 | `tree.js` | `ST(D)` · `st` | skills as chains from left to right, needed level on the line, one tap takes what is needed with it; `plan:1` = plan a new person | "I spend skill points: ..." |
+| `stats.js` | `SB(D)` · `sb` | stat planner for a new person: sliders up and down, results counted before it opens | "My stats: STR 1, AGI 62, ..." |
 | `record.js` | `RC(D)` · `rc` | status window with tabs: status, skills, gear, bag, party, quests | fits any RPG with one hero |
 | `trade.js` | `TR(D)` · `tr` | buy and sell, or storage | "Sell all", gear compared with what is worn |
 | `market.js` | `RM(D)` · `tr` | a living town market (needs trade.js) | stalls that come and go, prices, buyers, what was sold today |
