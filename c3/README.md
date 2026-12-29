@@ -30,6 +30,7 @@ The little loop waits until the file has loaded, and says so when it does not. R
 | `craft.js` | `AC(D)` · `ac` | turn loot into ammo | compares crafting with selling, best first |
 | `make.js` | `MK(D)` · `mk` | brewing, cooking, woodworking, sewing: a chance per piece | shared material counted across all recipes, expected result, worth against the material |
 | `home.js` | `HM(D)` · `hm` | rent or buy a home, enlarge it, build and improve rooms | effect now and next, a basket with cost, material and building days |
+| `hunt.js` | `HU(D)` · `hu` | report of a hunt, new: can he go on or stop? | what he decides with stands open, the lists fold; one line for each companion; the engine counts, the file only draws |
 | `report.js` | `HR(D)` · `hr` | result of a long hunt | loot value and companions; 6th field of a drop = it shines: 1 pale, 2 blue, 3 gold |
 | `journal.js` | `JN(D)` · `jn` | what the hero knows: to do, mysteries with clues, promises, people, places, story, own notes | clues counted per mystery, finished ones in a tab of their own, notes by the player |
 | `map.js` | `MP(D)` · `mp` | map in three views: around the town, where to hunt, world | EXP and money per hour, ammo that fits, danger, things that wait, shortest way in days |
@@ -159,6 +160,8 @@ MP({h:'Map · day 12',day:12,at:'a',save:'a',lv:15,gm:500,pa:[{n:'Friend',lv:13,
 ```js bag.js
 BG({h:'Bag',gm:500,wt:[120,2000],ah:120,r:[['Arrow',600,.1,'plain','a'],['Red Potion',3,7,'heals 45 HP','u',12,'',1],['Tree Root',56,1,'makes arrows','l',6]],n:'Prices are the last ones seen.'});
 ```
+**New hunt report (`hunt.js`).** `h` place, `at` from and to. `stop:{t, k:'ok'|'bad'|'', left}` = why it stopped, on top. `ev:[text]` = what else he must know (a sign, tired). Four tiles `[big, small, 'w'|'d']`: `exp`, `low`, `gain`, `kill`. `base`, `job`: `{lv:[before, after], now, need, gain, next}`. `finds:[{n, x: effect, c: count, s: 1 pale | 2 blue | 3 gold, l:[[icon, color, text]]}]` (4 open, the rest folds). `party:[{n, job, lv, up:[a, b], jup:[a, b], hp:[before, after, max], low, fell, share}]` (4 lines, the rest folds). `go:[[icon, color, label, value, 0 | 1 amber | 2 red]]` = can he go on. Folded: `kills:{note, rows:[[name, Lv, n, card counter]]}`, `loot:{z, more, rows:[[name, n, Zeny or null, his own share]]}`, `res:[[name, before, after, max]]`, `tac:[[name, text]]`.
+
 **Finds in the hunt report.** The third field of a drop may be a list: each text then stands on a line of its own, `{i:icon:color}` first. A drop without a price isn't counted in the worth of the loot.
 
 **Bestiary.** Load `wikidata.js` before `wiki.js` (the general game facts, one line per monster, from the rAthena project, about 100 KB). `met` holds only what the hero knows for sure and goes first: `{Name:{lv, el, sz, rc, pl:places, dr:drops, cd:card, w:one note, as:'name in the data' when it differs, boss:1}}`, every field optional. A monster that isn't in the data shows with `met` alone. `kc`: kills. `nt:{Name:'own note'}`. `b`: a page "Basics", `[[title, [lines]]]`. `tab`: `mon`, `pla`, `bas`. `f`: `met`, `near`, `boss`, `all`. `q`: a first search. `open`: a name. Sends `[Bestiary: tell me more about Wolf]` and `[Bestiary note on Wolf: ...]`. Everything with a yellow `?` comes from the game and may be different in your world.
