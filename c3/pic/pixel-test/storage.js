@@ -2,7 +2,7 @@
    D is what the old storage window (trade.js, st:true) got: shop, fee, gm, cg:[weight now, limit], ty:{"red potion":"i"}, buy = rows in the storage [name (text), 0, in storage, in the bag, weight each, null, number to keep], sell = rows in the bag [name (text), 0, in the bag, weight each, null, note, number to keep].
    New, both may be missing: li:{"red potion":[20,1]} = the stock list (number, -1 to storage, -2 keep all; second 1 = the rest goes to storage), box:[places used, places]. It sends the same sentence as the old window. */
 window.BX=function(D){
-const SS=window.C3S?C3S(D.sets,D.lv):{line:()=>''},el=document.getElementById('bx');el.className='bx';
+const SS=window.C3S?C3S(D.sets,D.lv,D.rep):{line:()=>''},el=document.getElementById('bx');el.className='bx';
 if(!document.getElementById('bx-css')){const s=document.createElement('style');s.id='bx-css';s.textContent=`
 .bx{font-size:13px;color:var(--text-primary);line-height:1.4;padding:4px 0}
 .bx .top{min-height:32px;display:flex;align-items:center;gap:4px;color:var(--text-secondary);padding-right:48px}
