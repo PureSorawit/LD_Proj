@@ -2,7 +2,7 @@
    D is what the old storage window (trade.js, st:true) got: shop, fee, gm, cg:[weight now, limit], ty:{"red potion":"i"}, buy = rows in the storage [name (text), 0, in storage, in the bag, weight each, null, number to keep], sell = rows in the bag [name (text), 0, in the bag, weight each, null, note, number to keep].
    New, both may be missing: li:{"red potion":[20,1]} = the stock list (number, -1 to storage, -2 keep all; second 1 = the rest goes to storage), box:[places used, places]. It sends the same sentence as the old window. */
 window.BX=function(D){
-const el=document.getElementById('bx');el.className='bx';
+const SS=window.C3S?C3S(D.sets,D.lv):{line:()=>''},el=document.getElementById('bx');el.className='bx';
 if(!document.getElementById('bx-css')){const s=document.createElement('style');s.id='bx-css';s.textContent=`
 .bx{font-size:13px;color:var(--text-primary);line-height:1.4;padding:4px 0}
 .bx .top{min-height:32px;display:flex;align-items:center;gap:4px;color:var(--text-secondary);padding-right:48px}
@@ -57,7 +57,7 @@ const S=F=='*'?[]:YK[F[0]][2].filter(z=>c(F[0]+z[0]));$('.f2').innerHTML=only+(S
 const wln=r=>{if(!r.w)return'No weight';const o=(n,t)=>n>1?' · <span style="white-space:nowrap">'+N(n)+' '+t+' weigh '+N(n*r.w)+'</span>':'';return'Weighs '+N(r.w)+(r.all>1?' each':'')+o(r.b,'in the bag')+o(r.all-r.b,'in storage')};
 const out=r=>Math.max(0,r.o-r.b),inn=r=>Math.max(0,r.b-r.o);
 const box=(r,i)=>{const at='data-i="'+i+'"',ln=(k,ico,t,v,m,bs)=>'<div class="ac"><span class="ql">'+ic(ico)+' '+t+'</span><button class="b pm" data-a="s" data-k="'+k+'" '+at+' data-d="-1" aria-label="Less">'+ic('minus')+'</button><input class="ki" data-k="'+k+'" type="number" min="0" max="'+m+'" '+at+' value="'+v+'" aria-label="'+t+': how many"><button class="b pm" data-a="s" data-k="'+k+'" '+at+' data-d="1" aria-label="More">'+ic('plus')+'</button>'+bs.map(q=>'<button class="b" data-a="N" data-k="'+k+'" '+at+' data-v="'+q[1]+'">'+q[0]+'</button>').join('')+'</div>',f=free(r),w=r.L>r.o?Math.min(r.L-r.o,r.t):0;
-return '<div class="dd"><div class="wi">'+ic('weight:gray')+' <span class="wl">'+wln(r)+'</span></div>'+(r.o&&r.L!=-3?ln('p','building-warehouse:teal','Put away',out(r),r.o,(f&&f<r.o?[['Keep '+N(r.o-f),f]]:[]).concat([['All '+N(r.o),r.o]])):'')+(r.t?ln('t','backpack:blue','Take out',inn(r),r.t,(w&&w<r.t?[['Fill up to '+N(r.L),w]]:[]).concat([['All '+N(r.t),r.t]])):'')+(MS?'<div class="s" style="margin-top:6px">Hold + or −: faster · Shift: bigger steps · Ctrl: all or none</div>':'')+'</div>'};
+return '<div class="dd"><div class="wi">'+ic('weight:gray')+' <span class="wl">'+wln(r)+'</span></div>'+SS.line([r.n,r.n+' ('+(r.d||'')+')'],1)+(r.o&&r.L!=-3?ln('p','building-warehouse:teal','Put away',out(r),r.o,(f&&f<r.o?[['Keep '+N(r.o-f),f]]:[]).concat([['All '+N(r.o),r.o]])):'')+(r.t?ln('t','backpack:blue','Take out',inn(r),r.t,(w&&w<r.t?[['Fill up to '+N(r.L),w]]:[]).concat([['All '+N(r.t),r.t]])):'')+(MS?'<div class="s" style="margin-top:6px">Hold + or −: faster · Shift: bigger steps · Ctrl: all or none</div>':'')+'</div>'};
 const go=(r,k,v)=>put(r,k=='p'?r.o-Math.max(0,Math.min(r.o,Math.round(v)||0)):r.o+Math.max(0,Math.min(r.t,Math.round(v)||0)));
 const cnt=(v,o)=>'<span class="c'+(v>o?' up':v<o?' dn':v?'':' z')+'">'+N(v)+'</span>';
 function row(r){const i=A.indexOf(r),s=r.all-r.b,ch=r.b-r.o,o=op===i,B=(d,i2,t,off)=>'<button class="b'+(off?' off':'')+'" data-a="'+d+'" data-i="'+i+'" aria-label="'+E(t+': '+r.n)+'" title="'+t+'">'+ic(i2)+'</button>';
