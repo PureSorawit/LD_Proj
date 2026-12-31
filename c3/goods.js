@@ -91,7 +91,7 @@
 606	Aloevera (casts Provoke Self Lv 1)	i	10
 607	Yggdrasil Berry (recovers 100% HP and 100% SP)	i	30
 608	Yggdrasil Seed (recovers 50% HP and 50% SP)	i	30
-609	Amulet	i	10
+609	Amulet	i	10		Amulet (material for arrows, Soul Haunted Bread and Immortal Stew)
 610	Yggdrasil Leaf (raises a fallen person, Resurrection Lv 1)	i	10
 612	Mini Furnace (opens the workbench, level 21)	i	20
 613	Iron Hammer (opens the workbench, level 1)	i	20
@@ -214,10 +214,10 @@
 11602	Catnip Fruit (recovers 36 to 40 HP)	i	0.1
 11616	Delicious Meat (recovers 100 to 150 HP)	i	5
 11620	Bear Rope	i	1
-11621	Red Syrup (recovers 325 HP · Lv 60)	i	7
-11622	Yellow Syrup (recovers 900 HP · Lv 60)	i	10
-11623	White Syrup (recovers 1800 HP · Lv 60)	i	14
-11624	Blue Syrup (recovers 180 SP · Lv 60)	i	10
+11621	Red Syrup (recovers 325 HP · Lv 60)	i	7		Red Syrup (recovers 325 HP)
+11622	Yellow Syrup (recovers 900 HP · Lv 60)	i	10		Yellow Syrup (recovers 900 HP)
+11623	White Syrup (recovers 1800 HP · Lv 60)	i	14		White Syrup (recovers 1800 HP)
+11624	Blue Syrup (recovers 180 SP · Lv 60)	i	10		Blue Syrup (recovers 180 SP)
 11626	Recooked Melon Bread (cures blindness, hallucination, confusion, silence, poison, curse, bleeding, dpoison, fear and decagi · recovers 325 HP and 80 SP)	i	3
 11701	Girl's Bouquet (recovers 105 to 145 HP)	i	5
 11704	Ketupat (recovers 70 to 90 HP)	i	1
@@ -439,10 +439,10 @@
 12244	Old Gift Box (something unknown is inside)	i	20
 12245	Green Ale (recovers 100% HP and 0% SP)	i	50
 12246	Mystical Card Album (something unknown is inside)	i	5
-12247	Halo-Halo (all six stats +3 for 10 min · Lv 20)	i	10
+12247	Halo-Halo (all six stats +3 for 10 min · Lv 20)	i	10		Halo-Halo (all six stats +3 for 10 min)
 12248	Fancy Ball Box (something unknown is inside)	i	1
 12249	Payment Statement for Kafra Employee	i	1
-12257	Cold Medicine (recovers 25% HP and 25% SP · Lv 50)	i	10
+12257	Cold Medicine (recovers 25% HP and 25% SP · Lv 50)	i	10		Cold Medicine (recovers 25% HP and 25% SP)
 12263	Field Manual (base and Job EXP +50% for 30 min)	i	0
 12264	Bubble Gum (drops +100% for 30 min)	i	1
 12265	Life Insurrance (no EXP is lost at the next death for 30 min)	i	1
@@ -495,9 +495,9 @@
 12381	Ancient Languages Scroll (only in Odin Temple: hires the mercenary 2037 for 30 min)	i	1
 12382	Ancient Languages Scroll (only in Odin Temple: hires the mercenary 2038 for 30 min)	i	1
 12383	Vulcan Bullet Magazine (gives 1000 Vulcan Bullet)	i	50
-12392	Repair A (in a mado: recovers 200 to 300 HP · only for Blacksmith)	i	0.1
-12393	Repair B (in a mado: recovers 300 to 400 HP · only for Blacksmith)	i	0.1
-12394	Repair C (in a mado: recovers 400 to 500 HP · only for Blacksmith)	i	0.1
+12392	Repair A (in a mado: recovers 200 to 300 HP · only for Blacksmith)	i	0.1		Repair A (in a mado: recovers 200 to 300 HP)
+12393	Repair B (in a mado: recovers 300 to 400 HP · only for Blacksmith)	i	0.1		Repair B (in a mado: recovers 300 to 400 HP)
+12394	Repair C (in a mado: recovers 400 to 500 HP · only for Blacksmith)	i	0.1		Repair C (in a mado: recovers 400 to 500 HP)
 12395	Tantan Noodle (A gift that Green Maiden loves, it helps to win one as a pet)	i	5
 12396	Gift Box? (dice 1 of 9: jumps to a random place on the map · Dice 2 of 9: back to the save point · Dice 3 of 9: recovers 50% of max HP · Dice 4 of 9: gives 50% of max SP · Dice 5 of 9: gives Apple · Dice 6 of 9: casts Reverse Orcish Lv 1)	i	1
 12397	Gift Box? (dice 1 of 9: casts Detoxify Lv 1 · Dice 2 of 9: casts Pick Stone Lv 1 · Dice 3 of 9: casts Frost Joker Lv 1 · Dice 4 of 9: casts Scream Lv 1 · Dice 5 of 9: gives Jellopy · Dice 6 of 9: casts Ruwach Lv 1)	i	1
@@ -690,11 +690,11 @@
 12731	Thurisaz Rune (for Rune Knight and its 4th job: casts Giant Growth Lv 1)	i	1
 12732	Wyrd Rune (for Rune Knight and its 4th job: casts Storm Blast Lv 1)	i	1
 12733	Hagalaz Rune (for Rune Knight and its 4th job: casts Stone Hard Skin Lv 1)	i	1
-12734	Luxurious Rune (makes runes, chance +8% · only for Knight)	i	10
-12735	Ancient Rune (makes runes, chance +30% · only for Knight)	i	10
-12736	Mystic Rune (makes runes, chance +60% · only for Knight)	i	10
-12737	General Rune (makes runes, chance +4% · only for Knight)	i	10
-12738	Rare Rune (makes runes, chance +15% · only for Knight)	i	10
+12734	Luxurious Rune (makes runes, chance +8% · only for Knight)	i	10		Luxurious Rune (makes runes, chance +8%)
+12735	Ancient Rune (makes runes, chance +30% · only for Knight)	i	10		Ancient Rune (makes runes, chance +30%)
+12736	Mystic Rune (makes runes, chance +60% · only for Knight)	i	10		Mystic Rune (makes runes, chance +60%)
+12737	General Rune (makes runes, chance +4% · only for Knight)	i	10		General Rune (makes runes, chance +4%)
+12738	Rare Rune (makes runes, chance +15% · only for Knight)	i	10		Rare Rune (makes runes, chance +15%)
 12745	Skull Scroll	i	1
 12746	Destruction Scroll	i	1
 12747	Royal Scroll	i	1
@@ -721,7 +721,7 @@
 12786	Character Position Change Coupon (counts something, CharMoves, 2 times)	i	0
 12787	Diabolic Scroll (hires the mercenary 2342 for 30 min)	i	1
 12788	No100 Firecracker	i	2
-12789	Juicy Fruit	i	10
+12789	Juicy Fruit	i	10		Juicy Fruit (pet gift)
 12791	Combat Pill (ATK +5% · MATK +5% · Max HP -3% · Max SP -3% for 10 min)	i	15
 12792	P Combat Pill (ATK +10% · MATK +10% · Max HP -5% · Max SP -5% for 10 min)	i	15
 12793	Combat Pill Box10 (gives 10 Combat Pill)	i	0
@@ -1122,7 +1122,7 @@
 13861	Small Field Manual Box (gives 4 Battle Manual)	i	1
 13863	Repair Weapon Scroll 10 Box (something unknown is inside)	i	1
 13864	Hockey Mask Box (something unknown is inside)	i	1
-13865	Observer Box (something unknown is inside · Lv 35)	i	1
+13865	Observer Box (something unknown is inside · Lv 35)	i	1		Observer Box (something unknown is inside)
 13866	Flying Angel Box (gives Flapping Angel Wing)	i	1
 13867	Neko Mimi Box (gives Neko Mimi)	i	1
 13868	Moonlight Flower Hat Box (gives Moonlight Flower Hat)	i	1
@@ -1422,9 +1422,9 @@
 14281	Fraxinus Box (something unknown is inside)	i	1
 14282	Emperium Box (gives Emperium)	i	1
 14283	Written Oath Of Marriage Box (gives Written Oath Of Marriage)	i	1
-14284	Neo Muffler Box (something unknown is inside · Lv 95)	i	1
-14285	Neo Valkyrja's Shield Box (something unknown is inside · Lv 95)	i	1
-14286	Neo Skull Ring Box (something unknown is inside · Lv 95)	i	1
+14284	Neo Muffler Box (something unknown is inside · Lv 95)	i	1		Neo Muffler Box (something unknown is inside)
+14285	Neo Valkyrja's Shield Box (something unknown is inside · Lv 95)	i	1		Neo Valkyrja's Shield Box (something unknown is inside)
+14286	Neo Skull Ring Box (something unknown is inside · Lv 95)	i	1		Neo Skull Ring Box (something unknown is inside)
 14287	Barricade Repair Kit (something unknown is inside)	i	1
 14288	Guardian Stone Repair Kit (something unknown is inside)	i	1
 14289	New Clothing Dye Coupon Box (gives Clothing Dye Coupon)	i	1
@@ -1459,17 +1459,17 @@
 14328	Bow of Evil Box (something unknown is inside)	i	1
 14329	Katar of Speed Box (something unknown is inside)	i	1
 14330	Sharpshooter Revolver Box (something unknown is inside)	i	1
-14331	Guild Member Hat Box (something unknown is inside · Lv 10)	i	1
-14332	Party Member Hat Box (something unknown is inside · Lv 10)	i	1
-14333	Boyfriend Hat Box (something unknown is inside · Lv 10)	i	1
-14334	Friend Hat Box (something unknown is inside · Lv 10)	i	1
-14335	Girlfriend Hat Box (something unknown is inside · Lv 10)	i	1
-14336	Holy Marcher Hat Box (something unknown is inside · Lv 10)	i	1
-14337	Guild Member Hat Box (something unknown is inside · Lv 10)	i	1
-14338	Party Member Hat Box (something unknown is inside · Lv 10)	i	1
-14339	Boyfriend Hat Box (something unknown is inside · Lv 10)	i	1
-14340	Friend Hat Box (something unknown is inside · Lv 10)	i	1
-14341	Girlfriend Hat Box (something unknown is inside · Lv 10)	i	1
+14331	Guild Member Hat Box (something unknown is inside · Lv 10)	i	1		Guild Member Hat Box (something unknown is inside)
+14332	Party Member Hat Box (something unknown is inside · Lv 10)	i	1		Party Member Hat Box (something unknown is inside)
+14333	Boyfriend Hat Box (something unknown is inside · Lv 10)	i	1		Boyfriend Hat Box (something unknown is inside)
+14334	Friend Hat Box (something unknown is inside · Lv 10)	i	1		Friend Hat Box (something unknown is inside)
+14335	Girlfriend Hat Box (something unknown is inside · Lv 10)	i	1		Girlfriend Hat Box (something unknown is inside)
+14336	Holy Marcher Hat Box (something unknown is inside · Lv 10)	i	1		Holy Marcher Hat Box (something unknown is inside)
+14337	Guild Member Hat Box (something unknown is inside · Lv 10)	i	1		Guild Member Hat Box (something unknown is inside)
+14338	Party Member Hat Box (something unknown is inside · Lv 10)	i	1		Party Member Hat Box (something unknown is inside)
+14339	Boyfriend Hat Box (something unknown is inside · Lv 10)	i	1		Boyfriend Hat Box (something unknown is inside)
+14340	Friend Hat Box (something unknown is inside · Lv 10)	i	1		Friend Hat Box (something unknown is inside)
+14341	Girlfriend Hat Box (something unknown is inside · Lv 10)	i	1		Girlfriend Hat Box (something unknown is inside)
 14342	Holy Marcher Hat Box	i	1
 14343	Spiked Scarf Box (something unknown is inside)	i	1
 14344	Rainbow Scarf Box (something unknown is inside)	i	1
@@ -1792,8 +1792,8 @@
 16268	HE Bubble Gum Box (gives 10 HE Bubble Gum)	i	1
 16269	Cancer Diadem Box (gives Cancer Diadem)	i	1
 16270	Cancer Crown Box (gives Cancer Crown)	i	1
-16271	Hockey Mask Box (something unknown is inside · Lv 50)	i	1
-16272	Observer Box (something unknown is inside · Lv 35)	i	1
+16271	Hockey Mask Box (something unknown is inside · Lv 50)	i	1		Hockey Mask Box (something unknown is inside)
+16272	Observer Box (something unknown is inside · Lv 35)	i	1		Observer Box (something unknown is inside)
 16273	Leo Crown Box (something unknown is inside)	i	1
 16274	Leo Diadem Box (something unknown is inside)	i	1
 16275	Recuvative Armor Box (something unknown is inside)	i	1
@@ -1805,11 +1805,11 @@
 16281	Lever Action Rifle Box (something unknown is inside)	i	1
 16282	Staff of Healing Box (something unknown is inside)	i	1
 16283	Fraxinus Box (something unknown is inside)	i	1
-16284	Guild Member Hat Box (something unknown is inside · Lv 10)	i	1
-16285	Party Member Hat Box (something unknown is inside · Lv 10)	i	1
-16286	Boyfriend Hat Box (something unknown is inside · Lv 10)	i	1
-16287	Girlfriend Hat Box (something unknown is inside · Lv 10)	i	1
-16288	Friend Hat Box (something unknown is inside · Lv 10)	i	1
+16284	Guild Member Hat Box (something unknown is inside · Lv 10)	i	1		Guild Member Hat Box (something unknown is inside)
+16285	Party Member Hat Box (something unknown is inside · Lv 10)	i	1		Party Member Hat Box (something unknown is inside)
+16286	Boyfriend Hat Box (something unknown is inside · Lv 10)	i	1		Boyfriend Hat Box (something unknown is inside)
+16287	Girlfriend Hat Box (something unknown is inside · Lv 10)	i	1		Girlfriend Hat Box (something unknown is inside)
+16288	Friend Hat Box (something unknown is inside · Lv 10)	i	1		Friend Hat Box (something unknown is inside)
 16289	Claymore Box (something unknown is inside)	i	1
 16290	Two-Handed Axe Box (something unknown is inside)	i	1
 16291	Lance Box (something unknown is inside)	i	1
@@ -2008,10 +2008,10 @@
 16622	Pink Bunny Band Box (gives PinkBunny Hairband)	i	1
 16623	Green Bunny Band Box (gives Green Bunny Hairband)	i	0
 16624	Green Bunnyband Box (gives Bunny Band)	i	1
-16625	Half Asprika Box 7days (something unknown is inside · Lv 47)	i	1
-16626	Half Megin Box 7days (something unknown is inside · Lv 47)	i	1
-16627	Half Brysing Box 7days (something unknown is inside · Lv 47)	i	1
-16628	Half Brynhild Box 7days (something unknown is inside · Lv 47)	i	1
+16625	Half Asprika Box 7days (something unknown is inside · Lv 47)	i	1		Half Asprika Box 7days (something unknown is inside)
+16626	Half Megin Box 7days (something unknown is inside · Lv 47)	i	1		Half Megin Box 7days (something unknown is inside)
+16627	Half Brysing Box 7days (something unknown is inside · Lv 47)	i	1		Half Brysing Box 7days (something unknown is inside)
+16628	Half Brynhild Box 7days (something unknown is inside · Lv 47)	i	1		Half Brynhild Box 7days (something unknown is inside)
 16629	Grand Peco Headdress Box (gives Grand Peco Hairband)	i	80
 16631	Aributa Scroll	i	1
 16633	Bubble Gum Plus Box (gives 10 Bubble Gum Plus)	i	1
@@ -2086,13 +2086,13 @@
 16736	Fantastic Wig Box (gives Fantastic Wig)	i	1
 16738	Yellow Mage Hat Box (gives Yellow Mage Hat)	i	1
 16740	Seagod's Protection Box (something unknown is inside)	i	1
-16741	Hairtail Box(1hr) (something unknown is inside · Lv 50)	i	1
-16743	Marlin Box(1hr) (something unknown is inside · Lv 50)	i	1
-16745	Saurel Box(1hr) (something unknown is inside · Lv 50)	i	1
-16747	Tuna Box(1hr) (something unknown is inside · Lv 50)	i	1
-16749	Malangdo Crab Box(1hr) (something unknown is inside · Lv 50)	i	1
-16751	Spotty Eel Box1 (something unknown is inside · Lv 50)	i	1
-16752	Spotty Eel Box2 (something unknown is inside · Lv 50)	i	1
+16741	Hairtail Box(1hr) (something unknown is inside · Lv 50)	i	1		Hairtail Box(1hr) (something unknown is inside)
+16743	Marlin Box(1hr) (something unknown is inside · Lv 50)	i	1		Marlin Box(1hr) (something unknown is inside)
+16745	Saurel Box(1hr) (something unknown is inside · Lv 50)	i	1		Saurel Box(1hr) (something unknown is inside)
+16747	Tuna Box(1hr) (something unknown is inside · Lv 50)	i	1		Tuna Box(1hr) (something unknown is inside)
+16749	Malangdo Crab Box(1hr) (something unknown is inside · Lv 50)	i	1		Malangdo Crab Box(1hr) (something unknown is inside)
+16751	Spotty Eel Box1 (something unknown is inside · Lv 50)	i	1		Spotty Eel Box1 (something unknown is inside)
+16752	Spotty Eel Box2 (something unknown is inside · Lv 50)	i	1		Spotty Eel Box2 (something unknown is inside)
 16757	Hallo Scroll (something unknown is inside)	i	1
 16758	Umbala Spirit Box (something unknown is inside)	i	1
 16759	Umbala Spirit Box (something unknown is inside)	i	1
@@ -2219,8 +2219,8 @@
 16896	Orc Hero's Helm Box (something unknown is inside)	i	1
 16897	Drooping Kitty Box (something unknown is inside)	i	1
 16898	Bloody Iron Ball Box (something unknown is inside)	i	1
-16899	Hockey Mask Box (something unknown is inside · Lv 50)	i	1
-16900	Observer Box (something unknown is inside · Lv 35)	i	1
+16899	Hockey Mask Box (something unknown is inside · Lv 50)	i	1		Hockey Mask Box (something unknown is inside)
+16900	Observer Box (something unknown is inside · Lv 35)	i	1		Observer Box (something unknown is inside)
 16901	All in One Ring Box (something unknown is inside)	i	1
 16902	Spiritual Tunic Box (something unknown is inside)	i	1
 16903	Recuperative Armor Box (something unknown is inside)	i	1
@@ -2499,7 +2499,7 @@
 17304	Neuralizer Box 3 (gives 3 Neuralizer)	i	1
 17307	Midgard Egg (something unknown is inside)	i	1
 17308	Half Asprika box1 (lends Half Asprika for 24 h)	i	1
-17311	Half Brynhild box1 (lends Half Brynhild for 24 h · Lv 47)	i	0
+17311	Half Brynhild box1 (lends Half Brynhild for 24 h · Lv 47)	i	0		Half Brynhild box1 (lends Half Brynhild for 24 h)
 17314	Unlimited Fly Wing 1 Day Box (something unknown is inside)	i	1
 17315	Lucky Silvervine Fruit Box (10) (something unknown is inside)	i	1
 17316	Lucky Silvervine Fruit Box (110) (something unknown is inside)	i	1
@@ -2664,7 +2664,7 @@
 22808	Special Gift Box (gives Treasure Box · Gives Mysterious Egg · Gives 5 Life Insurrance · Gives 5 [Sale] Battle Manual and Bubble Gum)	i	10
 22814	Cat Hand Ticket (opens the storage)	i	1
 22828	Sealed Album Scroll (something unknown is inside)	i	1
-22837	Integer Time (gives 5 Bronze Coin · Lv 50)	i	5
+22837	Integer Time (gives 5 Bronze Coin · Lv 50)	i	5		Integer Time (gives 5 Bronze Coin)
 22838	Something Candy Holders (something unknown is inside)	i	1
 22839	Happy Box (something unknown is inside)	i	20
 22843	Superstar Snack (for 5 min: ATK +50 · MATK +50)	i	1
@@ -2672,7 +2672,7 @@
 22847	Prontera Badge (goes to Prontera, Capital of Rune Midgard)	i	1
 22848	Prison Key (goes to Prontera Dungeon)	i	1
 22849	Prontera Time Crystal (goes to Invaded Prontera)	i	1
-22869	Lucky Roulette Ticket (counts something, RouletteBronze, 2 times · Lv 50)	i	10
+22869	Lucky Roulette Ticket (counts something, RouletteBronze, 2 times · Lv 50)	i	10		Lucky Roulette Ticket (counts something, RouletteBronze, 2 times)
 22881	Rope Gallows	i	0
 22882	Chocolate Rice Cake Soup (recovers 10% HP and 10% SP)	i	0
 22899	Parchment City (casts Increase AGI Lv 1 · Takes 15 HP, always the same)	i	0
@@ -2704,15 +2704,15 @@
 23192	Level 5 Diamond Dust (casts Diamond Dust Lv 5)	i	1
 23193	Level 5 Crimson Rock (casts Crimson Rock Lv 5)	i	1
 23194	Level 5 Sienna Execrate (casts Sienna Execrate Lv 5)	i	1
-23228	Hazy Mooncake	i	1
+23228	Hazy Mooncake	i	1		Hazy Mooncake (material for Illusion Muffler and Illusion Shoes)
 23256	Elixir Bandages (A gift that Mummy loves, it helps to win one as a pet)	i	0
 23257	Old Tree's Dew	i	5
 23258	Stinky Rotten Meat	i	5
-23277	Emergency Magic Gear (gets into a mado · Lv 100, only for Blacksmith)	i	30
+23277	Emergency Magic Gear (gets into a mado · Lv 100, only for Blacksmith)	i	30		Emergency Magic Gear (gets into a mado)
 23288	Compressed Fly Wing (jumps to a random place on the map)	i	1
 100003	Red Phantom Resonance Stone (changes the options or the refine of certain gear)	i	0
 100004	Azure Mirage Resonance Stone (changes the options or the refine of certain gear)	i	0
-100158	Mado Strengthening Suit (gets into a mado · Lv 100, only for Blacksmith)	i	30
+100158	Mado Strengthening Suit (gets into a mado · Lv 100, only for Blacksmith)	i	30		Mado Strengthening Suit (gets into a mado)
 100231	Golden X (takes no reflected damage for 30 s)	i	3
 100232	Red Herb Activator (physical damage +15% for 500 s)	i	3
 100233	Blue Herb Activator (magic damage +15% for 500 s)	i	3
@@ -3226,242 +3226,242 @@
 28380	Fresh Grass Necklace [1] (accessory · Perfect Dodge +5 · cooldown of Scar of Tarou -5 s · needs Lv 100)	g	10	{"slot":"accessory","Perfect Dodge":5}
 28604	Crimson Bible [2] (book · ATK 45 · ATK +5 for every 10 Base levels above 70, +refine step × itself, 225 at most · MATK +225, -225 more below refine +16, +refine step × itself below refine +16 · needs Lv 70)	g	45	{"slot":"weapon","ATK":45,"ic":"book:purple"}
 28705	Crimson Dagger [2] (dagger · ATK 55 · ATK +5 for every 10 Base levels above 70, +refine step × itself, 225 at most · MATK +225, -225 more below refine +16, +refine step × itself below refine +16 · needs Lv 70)	g	55	{"slot":"weapon","ATK":55,"ic":"sword:gray"}
-670	Bag of Gold Coins	l	40
-672	Bag of Bronze Coins	l	40
-674	Mithril Coin	l	4
-676	Bag of Silver Coins	l	40
-677	Platinum Coin	l	4
-701	Ora Ora	l	20
-702	Animal Gore	m	10
-703	Hinalle	l	1
-704	Aloe	m	1
-705	Clover	m	1
-706	Four Leaf Clover	m	1
-707	Singing Plant	m	1
-708	Ment	m	1
-709	Izidor	m	1
-710	Illusion Flower	m	1
-711	Shoot	m	1
-712	Flower	l	1
-713	Empty Bottle	m	2
-714	Emperium	m	100
-715	Yellow Gemstone	m	0.1
-716	Red Gemstone	m	0.1
-717	Blue Gemstone	m	0.1
-718	Garnet	m	10
-719	Amethyst	m	10
-720	Aquamarine	m	10
-721	Emerald	l	10
-722	Pearl	m	10
-723	Ruby	m	10
-724	Cursed Ruby	m	10
-725	Sardonyx	l	10
-726	Sapphire	m	10
-727	Opal	m	10
-728	Topaz	m	10
-729	Zircon	m	10
-730	1carat Diamond	m	10
-731	2carat Diamond	l	10
-732	3carat Diamond	l	10
-733	Cracked Diamond	m	10
-734	Red Frame	l	20
-735	Chung Jah	l	50
-736	China	m	30
-737	Black Ladle	l	5
-738	Pencil Case	l	10
-739	Rouge	l	1
-740	Puppet	l	10
-741	Poring Doll	l	10
-742	Chonchon Doll	l	10
-743	Spore Doll	l	10
-744	Bouquet	l	5
-745	Wedding Bouquet	l	5
-746	Glass Bead	l	5
-747	Crystal Mirror	l	5
-748	Witherless Rose	l	1
-749	Frozen Rose	l	1
-750	Baphomet Doll	l	10
-751	Osiris Doll	l	10
-752	Rocker Doll	l	10
-753	Yoyo Doll	l	10
-754	Raccoon Doll	l	10
-756	Rough Oridecon	m	20
-757	Rough Elunium	m	20
-901	Daenggie	l	1
-902	Tree Root	m	1
-903	Reptile Tongue	m	1
-904	Scorpion Tail	m	1
-905	Stem	m	1
-906	Pointed Scale	l	1
-907	Resin	l	1
-908	Spawn	m	1
-909	Jellopy	m	1
-910	Garlet	m	1
-911	Scell	m	1
-912	Zargon	m	1
-913	Tooth of Bat	m	1
-914	Fluff	l	1
-915	Chrysalis	l	1
-916	Feather of Birds	l	1
-917	Talon	l	1
-918	Sticky Webfoot	m	1
-919	Animal Skin	l	1
-920	Wolf Claw	m	1
-921	Mushroom Spore	m	1
-922	Orc's Fang	m	1
-923	Evil Horn	m	1
-924	Powder of Butterfly	l	1
-925	Bill of Birds	l	1
-926	Snake Scale	l	1
-928	Insect Feeler	l	1
-929	Immortal Heart	m	1
-930	Rotten Bandage	l	1
-931	Orcish Voucher	l	1
-932	Skel-Bone	l	1
-934	Memento	m	1
-935	Shell	l	1
-936	Scale Shell	m	1
-937	Venom Canine	m	1
-938	Sticky Mucus	l	1
-939	Bee Sting	m	1
-940	Grasshopper's Leg	m	1
-941	Nose Ring	l	1
-942	Yoyo Tail	m	1
-943	Solid Shell	l	1
-944	Horseshoe	l	1
-945	Raccoon Leaf	m	1
-946	Snail's Shell	l	1
-947	Horn	m	1
-948	Bear's Footskin	m	1
-949	Feather	l	1
-950	Heart of Mermaid	m	1
-951	Fin	m	1
-952	Cactus Needle	m	1
-953	Stone Heart	l	1
-954	Shining Scale	m	1
-955	Worm Peeling	l	1
-956	Gill	m	1
-957	Decayed Nail	m	1
-958	Horrendous Mouth	m	1
-959	Stinky Scale	m	1
-960	Nipper	m	1
-961	Conch	m	1
-962	Tentacle	m	1
-963	Sharp Scale	m	1
-964	Crab Shell	l	1
-965	Clam Shell	l	1
-966	Clam Flesh	m	1
-967	Turtle Shell	l	1
-968	Heroic Emblem	m	1
-969	Gold	m	20
-970	Alcohol	m	3
-971	Detrimindexta	l	3
-972	Karvodailnirol	m	3
-973	Counteragent	l	7
-974	Mixture	l	7
-975	Scarlet Dyestuffs	l	15
-976	Lemon Dyestuffs	l	15
-978	Cobaltblue Dyestuffs	l	15
-979	Darkgreen Dyestuffs	l	15
-980	Orange Dyestuffs	l	15
-981	Violet Dyestuffs	l	15
-982	White Dyestuffs	l	15
-983	Black Dyestuffs	l	15
-984	Oridecon	m	20
-985	Elunium	m	20
-986	Anvil	l	50
-987	Oridecon Anvil	l	70
-988	Golden Anvil	l	90
-989	Emperium Anvil	l	100
-990	Red Blood	m	5
-991	Crystal Blue	m	5
-992	Wind of Verdure	m	5
-993	Green Live	m	5
-994	Flame Heart	m	30
-995	Mystic Frozen	m	30
-996	Rough Wind	m	30
-997	Great Nature	m	30
-998	Iron	m	5
-999	Steel	m	10
-1000	Star Crumb	m	10
-1001	Star Dust	m	1
-1002	Iron Ore	m	15
-1003	Coal	m	5
-1004	Chivalry Emblem	m	10
-1005	Hammer of Blacksmith	l	80
-1006	Old Magicbook	m	3
-1007	Necklace of Wisdom	l	4
-1008	Necklace of Oblivion	l	10
-1009	Hand of God	l	2
-1010	Phracon	m	20
-1011	Emveretarcon	m	20
-1012	Frill	m	1
-1013	Rainbow Shell	l	1
-1014	Ant Jaw	l	1
-1015	Tongue	m	1
-1016	Rat Tail	l	1
-1017	Mole Whiskers	m	1
-1018	Mole Claw	m	1
-1019	Trunk	m	1
-1020	Black Hair	l	1
-1021	Dokebi Horn	m	1
-1022	Nine Tails	m	1
-1023	Fish Tail	m	1
-1024	Squid Ink	m	1
-1025	Cobweb	m	1
-1026	Acorn	l	1
-1027	Porcupine Quill	m	1
-1028	Mane	m	1
-1029	Tiger Skin	l	1
-1030	Tiger's Footskin	l	1
-1031	Mantis Scythe	m	1
-1032	Maneater Blossom	m	1
-1033	Maneater Root	m	1
-1034	Blue Hair	m	1
-1035	Dragon Canine	m	1
-1036	Dragon Scale	l	1
-1037	Dragon Tail	m	1
-1038	Little Evil Horn	m	1
-1039	Little Evil Wing	l	1
-1040	Elder Pixie's Moustache	l	1
-1041	Lantern	m	1
-1042	Bug Leg	m	1
-1043	Orc Claw	m	1
-1044	Zenorc's Fang	m	1
-1045	Cultish Masque	l	1
-1046	Scorpion Nipper	l	1
-1047	Dead Medusa	l	1
-1048	Horrendous Hair	m	1
-1049	Skirt of Virgin	l	1
-1050	Tendon	m	1
-1051	Detonator	m	1
-1052	Single Cell	l	1
-1053	Ancient Tooth	m	1
-1054	Ancient Lips	m	1
-1055	Earthworm Peeling	l	1
-1056	Grit	l	1
-1057	Moth Dust	m	1
-1058	Moth Wings	l	1
-1059	Fabric	m	1
-1060	Golden Hair	l	1
-1061	Witched Starsand	m	1
-1062	Jack o' Pumpkin	m	1
-1063	Fang	m	1
-1064	Reins	m	1
-1065	Trap	m	0.2
-1066	Fine-grained Trunk	m	1
-1067	Solid Trunk	m	1
-1068	Barren Trunk	m	1
-1069	Orange Net Mushroom	l	1
-1070	Orange Gooey Mushroom	l	1
-1092	Empty Test Tube	m	1
-1093	Empty Potion Bottle	m	1
-1094	Short Daenggie	l	1
-1095	Needle of Alarm	m	1
-1096	Round Shell	m	1
-1097	Worn Out Page	l	1
-1098	Manacles	m	1
-1099	Worn-out Prison Uniform	l	1
+670	Bag of Gold Coins	l	40		Bag of Gold Coins (only to sell)
+672	Bag of Bronze Coins	l	40		Bag of Bronze Coins (only to sell)
+674	Mithril Coin	l	4		Mithril Coin (only to sell)
+676	Bag of Silver Coins	l	40		Bag of Silver Coins (only to sell)
+677	Platinum Coin	l	4		Platinum Coin (only to sell)
+701	Ora Ora	l	20		Ora Ora (only to sell)
+702	Animal Gore	m	10		Animal Gore (material for Monster Juice and Blood Flavored Soda)
+703	Hinalle	l	1		Hinalle (only to sell)
+704	Aloe	m	1		Aloe (material for Lucky Soup and Aloevera)
+705	Clover	m	1		Clover (material for Lucky Soup)
+706	Four Leaf Clover	m	1		Four Leaf Clover (material for Cooked Nine Tail's Tails)
+707	Singing Plant	m	1		Singing Plant (material for Singing Flower and Dragon Breath Cocktail)
+708	Ment	m	1		Ment (material for Soul Haunted Bread and Anodyne)
+709	Izidor	m	1		Izidor (material for Cooked Nine Tail's Tails, Oblivion Curse and Venom Bleed)
+710	Illusion Flower	m	1		Illusion Flower (material for Hwergelmir's Tonic)
+711	Shoot	m	1		Shoot (material for Special Meat Stew)
+712	Flower	l	1		Flower (no shop buys it)
+713	Empty Bottle	m	2		Empty Bottle (material for arrows, Holy Water and 16 more)
+714	Emperium	m	100		Emperium (material for arrows)
+715	Yellow Gemstone	m	0.1		Yellow Gemstone (material for arrows, Yellow Gemstone Pouch and Earthproof Potion · used by Land Protector and Dispell)
+716	Red Gemstone	m	0.1		Red Gemstone (material for arrows, Red Gemstone Pouch and 2 more · used by Stone Curse and Venom Dust)
+717	Blue Gemstone	m	0.1		Blue Gemstone (material for arrows, Blue Gemstone Pouch and 3 more · used by Safety Wall and Warp Portal)
+718	Garnet	m	10		Garnet (material for Tsurugi)
+719	Amethyst	m	10		Amethyst (material for Etel Amethyst and Two-Handed Axe)
+720	Aquamarine	m	10		Aquamarine (material for Etel Aquamarine and Trident)
+721	Emerald	l	10		Emerald (only to sell)
+722	Pearl	m	10		Pearl (material for Waghnak)
+723	Ruby	m	10		Ruby (material for Fist and Lance)
+724	Cursed Ruby	m	10		Cursed Ruby (material for arrows and Flamberge)
+725	Sardonyx	l	10		Sardonyx (only to sell)
+726	Sapphire	m	10		Sapphire (material for Gladius)
+727	Opal	m	10		Opal (material for Saber and Finger)
+728	Topaz	m	10		Topaz (material for Etel Topaz, Haedonggum and Claw)
+729	Zircon	m	10		Zircon (material for Damascus)
+730	1carat Diamond	m	10		1carat Diamond (material for Morning Star)
+731	2carat Diamond	l	10		2carat Diamond (only to sell)
+732	3carat Diamond	l	10		3carat Diamond (only to sell)
+733	Cracked Diamond	m	10		Cracked Diamond (material for arrows and Claymore)
+734	Red Frame	l	20		Red Frame (only to sell)
+735	Chung Jah	l	50		Chung Jah (only to sell)
+736	China	m	30		China (material for Chocolate Mousse Cake)
+737	Black Ladle	l	5		Black Ladle (only to sell)
+738	Pencil Case	l	10		Pencil Case (only to sell)
+739	Rouge	l	1		Rouge (only to sell)
+740	Puppet	l	10		Puppet (only to sell)
+741	Poring Doll	l	10		Poring Doll (only to sell)
+742	Chonchon Doll	l	10		Chonchon Doll (only to sell)
+743	Spore Doll	l	10		Spore Doll (only to sell)
+744	Bouquet	l	5		Bouquet (only to sell)
+745	Wedding Bouquet	l	5		Wedding Bouquet (only to sell)
+746	Glass Bead	l	5		Glass Bead (only to sell)
+747	Crystal Mirror	l	5		Crystal Mirror (only to sell)
+748	Witherless Rose	l	1		Witherless Rose (only to sell)
+749	Frozen Rose	l	1		Frozen Rose (only to sell)
+750	Baphomet Doll	l	10		Baphomet Doll (only to sell)
+751	Osiris Doll	l	10		Osiris Doll (only to sell)
+752	Rocker Doll	l	10		Rocker Doll (only to sell)
+753	Yoyo Doll	l	10		Yoyo Doll (only to sell)
+754	Raccoon Doll	l	10		Raccoon Doll (only to sell)
+756	Rough Oridecon	m	20		Rough Oridecon (material for arrows and Oridecon)
+757	Rough Elunium	m	20		Rough Elunium (material for arrows and Elunium)
+901	Daenggie	l	1		Daenggie (only to sell)
+902	Tree Root	m	1		Tree Root (material for arrows)
+903	Reptile Tongue	m	1		Reptile Tongue (material for Lucky Soup)
+904	Scorpion Tail	m	1		Scorpion Tail (material for arrows, Orc Trophy and 2 more)
+905	Stem	m	1		Stem (material for Alcohol · used by Plant Cultivation)
+906	Pointed Scale	l	1		Pointed Scale (only to sell)
+907	Resin	l	1		Resin (only to sell)
+908	Spawn	m	1		Spawn (material for Frog Egg Squid Ink Soup)
+909	Jellopy	m	1		Jellopy (material for arrows and Knife)
+910	Garlet	m	1		Garlet (material for arrows)
+911	Scell	m	1		Scell (material for arrows and Blue Potion)
+912	Zargon	m	1		Zargon (material for arrows)
+913	Tooth of Bat	m	1		Tooth of Bat (material for arrows and Blade)
+914	Fluff	l	1		Fluff (only to sell)
+915	Chrysalis	l	1		Chrysalis (only to sell)
+916	Feather of Birds	l	1		Feather of Birds (only to sell)
+917	Talon	l	1		Talon (only to sell)
+918	Sticky Webfoot	m	1		Sticky Webfoot (material for Seasoned Sticky Webfoot)
+919	Animal Skin	l	1		Animal Skin (only to sell)
+920	Wolf Claw	m	1		Wolf Claw (material for arrows and Ring Pommel Saber)
+921	Mushroom Spore	m	1		Mushroom Spore (material for Red Mushroom Wine, Awfully Bitter Bracer and Bomb Mushroom Spore · used by Plant Cultivation)
+922	Orc's Fang	m	1		Orc's Fang (material for arrows and Buster)
+923	Evil Horn	m	1		Evil Horn (material for arrows and Lance)
+924	Powder of Butterfly	l	1		Powder of Butterfly (only to sell)
+925	Bill of Birds	l	1		Bill of Birds (only to sell)
+926	Snake Scale	l	1		Snake Scale (only to sell)
+928	Insect Feeler	l	1		Insect Feeler (only to sell)
+929	Immortal Heart	m	1		Immortal Heart (material for Immortal Stew and Acid Bottle)
+930	Rotten Bandage	l	1		Rotten Bandage (only to sell)
+931	Orcish Voucher	l	1		Orcish Voucher (only to sell)
+932	Skel-Bone	l	1		Skel-Bone (only to sell)
+934	Memento	m	1		Memento (material for Immortal Stew)
+935	Shell	l	1		Shell (only to sell)
+936	Scale Shell	m	1		Scale Shell (material for Assorted Shish Kebob)
+937	Venom Canine	m	1		Venom Canine (material for arrows and Poison Bottle)
+938	Sticky Mucus	l	1		Sticky Mucus (only to sell)
+939	Bee Sting	m	1		Bee Sting (material for arrows and Poison Bottle)
+940	Grasshopper's Leg	m	1		Grasshopper's Leg (material for Fried Grasshopper Legs)
+941	Nose Ring	l	1		Nose Ring (only to sell)
+942	Yoyo Tail	m	1		Yoyo Tail (material for Fried Monkey Tails)
+943	Solid Shell	l	1		Solid Shell (only to sell)
+944	Horseshoe	l	1		Horseshoe (only to sell)
+945	Raccoon Leaf	m	1		Raccoon Leaf (material for Steamed Ancient Lips)
+946	Snail's Shell	l	1		Snail's Shell (only to sell)
+947	Horn	m	1		Horn (material for arrows)
+948	Bear's Footskin	m	1		Bear's Footskin (material for Bearfoot Special)
+949	Feather	l	1		Feather (only to sell)
+950	Heart of Mermaid	m	1		Heart of Mermaid (material for Immortal Stew, Glistening Coat and 2 more)
+951	Fin	m	1		Fin (material for Assorted Seafood)
+952	Cactus Needle	m	1		Cactus Needle (material for arrows, Slim Red Potion and Poison Bottle)
+953	Stone Heart	l	1		Stone Heart (only to sell)
+954	Shining Scale	m	1		Shining Scale (material for Shiny Marinade Beef)
+955	Worm Peeling	l	1		Worm Peeling (only to sell)
+956	Gill	m	1		Gill (material for arrows, Assorted Seafood and Assorted Shish Kebob)
+957	Decayed Nail	m	1		Decayed Nail (material for arrows, Slayer and Disheart)
+958	Horrendous Mouth	m	1		Horrendous Mouth (material for arrows, Book of the Devil and Katana)
+959	Stinky Scale	m	1		Stinky Scale (material for arrows)
+960	Nipper	m	1		Nipper (material for Steamed Crab Nippers)
+961	Conch	m	1		Conch (material for Clam Soup)
+962	Tentacle	m	1		Tentacle (material for Tentacle Cheese Gratin and Seasoned Jellyfish)
+963	Sharp Scale	m	1		Sharp Scale (material for Sword Mace)
+964	Crab Shell	l	1		Crab Shell (only to sell)
+965	Clam Shell	l	1		Clam Shell (only to sell)
+966	Clam Flesh	m	1		Clam Flesh (material for Assorted Seafood, Clam Soup and Assorted Shish Kebob)
+967	Turtle Shell	l	1		Turtle Shell (only to sell)
+968	Heroic Emblem	m	1		Heroic Emblem (material for arrows and Stunner)
+969	Gold	m	20		Gold (material for arrows, Lux Anima Runestone and Golden X)
+970	Alcohol	m	3		Alcohol (material for Morocc Fruit Wine, Mastela Fruit Wine and 10 more · used by Illusion Doping)
+971	Detrimindexta	l	3		Detrimindexta (only to sell)
+972	Karvodailnirol	m	3		Karvodailnirol (material for Poison Bottle)
+973	Counteragent	l	7		Counteragent (only to sell)
+974	Mixture	l	7		Mixture (only to sell)
+975	Scarlet Dyestuffs	l	15		Scarlet Dyestuffs (only to sell)
+976	Lemon Dyestuffs	l	15		Lemon Dyestuffs (only to sell)
+978	Cobaltblue Dyestuffs	l	15		Cobaltblue Dyestuffs (only to sell)
+979	Darkgreen Dyestuffs	l	15		Darkgreen Dyestuffs (only to sell)
+980	Orange Dyestuffs	l	15		Orange Dyestuffs (only to sell)
+981	Violet Dyestuffs	l	15		Violet Dyestuffs (only to sell)
+982	White Dyestuffs	l	15		White Dyestuffs (only to sell)
+983	Black Dyestuffs	l	15		Black Dyestuffs (only to sell)
+984	Oridecon	m	20		Oridecon (material for arrows, Bradium and 18 more · for refining)
+985	Elunium	m	20		Elunium (material for arrows, Carnium and Etherium · for refining)
+986	Anvil	l	50		Anvil (only to sell)
+987	Oridecon Anvil	l	70		Oridecon Anvil (only to sell)
+988	Golden Anvil	l	90		Golden Anvil (only to sell)
+989	Emperium Anvil	l	100		Emperium Anvil (only to sell)
+990	Red Blood	m	5		Red Blood (material for arrows, Flame Heart and Fire Elemental Converter · used by Summon Agni)
+991	Crystal Blue	m	5		Crystal Blue (material for arrows, Mystic Frozen and Water Elemental Converter · used by Summon Aqua)
+992	Wind of Verdure	m	5		Wind of Verdure (material for arrows, Rough Wind and Wind Elemental Converter · used by Summon Ventus)
+993	Green Live	m	5		Green Live (material for arrows, Great Nature and Earth Elemental Converter · used by Summon Tera)
+994	Flame Heart	m	30		Flame Heart (material for arrows · used by Summon Agni)
+995	Mystic Frozen	m	30		Mystic Frozen (material for arrows · used by Summon Aqua)
+996	Rough Wind	m	30		Rough Wind (material for arrows · used by Summon Ventus)
+997	Great Nature	m	30		Great Nature (material for arrows · used by Summon Tera)
+998	Iron	m	5		Iron (material for arrows, Sword and 15 more · used by FAW - Silver Sniper and FAW - Magic Decoy)
+999	Steel	m	10		Steel (material for arrows, Rapier and 31 more · used by FAW - Silver Sniper)
+1000	Star Crumb	m	10		Star Crumb (material for arrows)
+1001	Star Dust	m	1		Star Dust (material for arrows and Star Crumb)
+1002	Iron Ore	m	15		Iron Ore (material for arrows and Iron)
+1003	Coal	m	5		Coal (material for arrows, Whole Roast and 2 more)
+1004	Chivalry Emblem	m	10		Chivalry Emblem (material for Orc Trophy)
+1005	Hammer of Blacksmith	l	80		Hammer of Blacksmith (only to sell)
+1006	Old Magicbook	m	3		Old Magicbook (material for Book of the Devil)
+1007	Necklace of Wisdom	l	4		Necklace of Wisdom (only to sell)
+1008	Necklace of Oblivion	l	10		Necklace of Oblivion (only to sell)
+1009	Hand of God	l	2		Hand of God (only to sell)
+1010	Phracon	m	20		Phracon (material for arrows · for refining)
+1011	Emveretarcon	m	20		Emveretarcon (material for arrows · for refining)
+1012	Frill	m	1		Frill (material for Fireproof Potion)
+1013	Rainbow Shell	l	1		Rainbow Shell (only to sell)
+1014	Ant Jaw	l	1		Ant Jaw (only to sell)
+1015	Tongue	m	1		Tongue (material for Lucky Soup and Steamed Tongue)
+1016	Rat Tail	l	1		Rat Tail (only to sell)
+1017	Mole Whiskers	m	1		Mole Whiskers (material for Slim Yellow Potion)
+1018	Mole Claw	m	1		Mole Claw (material for arrows)
+1019	Trunk	m	1		Trunk (material for arrows and Whole Roast)
+1020	Black Hair	l	1		Black Hair (only to sell)
+1021	Dokebi Horn	m	1		Dokebi Horn (material for arrows)
+1022	Nine Tails	m	1		Nine Tails (material for Cooked Nine Tail's Tails)
+1023	Fish Tail	m	1		Fish Tail (material for Sumptuous Feast)
+1024	Squid Ink	m	1		Squid Ink (material for Frog Egg Squid Ink Soup, Seasoned Jellyfish and Tendon Satay)
+1025	Cobweb	m	1		Cobweb (used by Spider Web)
+1026	Acorn	l	1		Acorn (only to sell)
+1027	Porcupine Quill	m	1		Porcupine Quill (material for arrows)
+1028	Mane	m	1		Mane (material for Sumptuous Feast)
+1029	Tiger Skin	l	1		Tiger Skin (only to sell)
+1030	Tiger's Footskin	l	1		Tiger's Footskin (only to sell)
+1031	Mantis Scythe	m	1		Mantis Scythe (material for arrows)
+1032	Maneater Blossom	m	1		Maneater Blossom (material for Plant Bottle)
+1033	Maneater Root	m	1		Maneater Root (material for Awfully Bitter Bracer, Dragon Breath Cocktail and 2 more)
+1034	Blue Hair	m	1		Blue Hair (material for Thurisaz Rune)
+1035	Dragon Canine	m	1		Dragon Canine (material for arrows and Wyrd Rune)
+1036	Dragon Scale	l	1		Dragon Scale (only to sell)
+1037	Dragon Tail	m	1		Dragon Tail (material for Ascending Dragon Soup)
+1038	Little Evil Horn	m	1		Little Evil Horn (material for arrows)
+1039	Little Evil Wing	l	1		Little Evil Wing (only to sell)
+1040	Elder Pixie's Moustache	l	1		Elder Pixie's Moustache (only to sell)
+1041	Lantern	m	1		Lantern (material for arrows)
+1042	Bug Leg	m	1		Bug Leg (material for Fried Scorpion Tails)
+1043	Orc Claw	m	1		Orc Claw (material for arrows)
+1044	Zenorc's Fang	m	1		Zenorc's Fang (material for arrows and Glistening Coat)
+1045	Cultish Masque	l	1		Cultish Masque (only to sell)
+1046	Scorpion Nipper	l	1		Scorpion Nipper (only to sell)
+1047	Dead Medusa	l	1		Dead Medusa (only to sell)
+1048	Horrendous Hair	m	1		Horrendous Hair (material for Uruz Rune)
+1049	Skirt of Virgin	l	1		Skirt of Virgin (only to sell)
+1050	Tendon	m	1		Tendon (material for Tendon Satay and Marine Sphere Bottle)
+1051	Detonator	m	1		Detonator (material for Marine Sphere Bottle)
+1052	Single Cell	l	1		Single Cell (only to sell)
+1053	Ancient Tooth	m	1		Ancient Tooth (material for arrows)
+1054	Ancient Lips	m	1		Ancient Lips (material for Steamed Ancient Lips)
+1055	Earthworm Peeling	l	1		Earthworm Peeling (only to sell)
+1056	Grit	l	1		Grit (only to sell)
+1057	Moth Dust	m	1		Moth Dust (material for Thunderproof Potion)
+1058	Moth Wings	l	1		Moth Wings (only to sell)
+1059	Fabric	m	1		Fabric (material for Bottle Grenade)
+1060	Golden Hair	l	1		Golden Hair (only to sell)
+1061	Witched Starsand	m	1		Witched Starsand (material for Lucky Soup and Slim White Potion)
+1062	Jack o' Pumpkin	m	1		Jack o' Pumpkin (material for Smooth Noodle, Lutie Cold Noodle and 5 more)
+1063	Fang	m	1		Fang (material for arrows)
+1064	Reins	m	1		Reins (material for arrows)
+1065	Trap	m	0.2		Trap (material for Trap Box · used by Skid Trap and Land Mine)
+1066	Fine-grained Trunk	m	1		Fine-grained Trunk (material for arrows)
+1067	Solid Trunk	m	1		Solid Trunk (material for arrows)
+1068	Barren Trunk	m	1		Barren Trunk (material for arrows)
+1069	Orange Net Mushroom	l	1		Orange Net Mushroom (only to sell)
+1070	Orange Gooey Mushroom	l	1		Orange Gooey Mushroom (only to sell)
+1092	Empty Test Tube	m	1		Empty Test Tube (material for Slim Red Potion, Slim Yellow Potion and 12 more)
+1093	Empty Potion Bottle	m	1		Empty Potion Bottle (material for Red Potion, Yellow Potion and 9 more)
+1094	Short Daenggie	l	1		Short Daenggie (only to sell)
+1095	Needle of Alarm	m	1		Needle of Alarm (material for arrows)
+1096	Round Shell	m	1		Round Shell (material for Hagalaz Rune)
+1097	Worn Out Page	l	1		Worn Out Page (only to sell)
+1098	Manacles	m	1		Manacles (material for arrows)
+1099	Worn-out Prison Uniform	l	1		Worn-out Prison Uniform (only to sell)
 1750	Arrow (ATK 25)	e	0.1
 1751	Silver Arrow (attacks become Holy, ATK 30)	e	0.1
 1752	Fire Arrow (attacks become Fire, ATK 30)	e	0.1
@@ -3702,1019 +3702,1019 @@
 4375	Orc Baby Card (for cloaks · damage taken from Neutral attacks -10%, -5% more from refine +9 · Flee +10, +5 more from refine +9)	e	1
 4377	Grove Card (for accessories · 0.5% chance: Formless also drop Fruit Mix)	e	1
 4545	Novice Poring Card (for headgear · LUK +1)	e	1
-6020	Fur	l	1
-6021	Peaked Hat	l	1
-6022	Hard Skin	l	1
-6023	Mystic Horn	l	1
-6024	17Carat Diamond	l	1
-6032	Horn of Hillslion	l	1
-6033	Horn of Tendrilion	l	1
-6041	Strong Vine	l	5
-6053	Circle Step	l	10
-6060	Month Viewing Ticket	l	1
-6061	Blood Beginner	l	5
-6062	Letter Moon Cake	l	1
-6063	Letter Moon Cake	l	1
-6064	Letter Moon Cake	l	1
-6065	Letter Moon Cake	l	1
-6066	Letter Moon Cake	l	1
-6067	Letter Moon Cake	l	1
-6068	Leather Rabbit	l	1
-6069	Abundance	l	1
-6086	Withered Flower	l	1
-6087	Spiritual Crystal	l	1
-6088	Spiritual Crystal	l	1
-6089	Dark Piece	l	1
-6090	Refined Bradium	m	5
-6091	Darkred Scale Piece	l	1
-6094	Traditional Sweets	l	1
-6095	Flavored Alcohol	l	1
-6096	Fish With Blue Back	l	1
-6097	Pumpkin Pie	l	1
-6098	Small Snow Flower	l	1
-6099	Grilled Rice Cake	l	1
-6100	Damp Darkness	l	1
-6104	Big Cell	l	1
-6105	Morning Dew	l	1
-6106	Well Ripened Berry	l	1
-6107	Sunset On The Rock	l	1
-6108	Apple Pudding	l	1
-6109	Plant Neutrient	l	1
-6110	Vital Flower	l	1
-6111	Mystic Stone	l	1
-6112	Fresh Plant	l	1
-6113	Vital Flower	l	1
-6114	Flame Gemstone	l	1
-6115	Bun	l	1
-6120	Face Paint	m	2
-6121	Makeover Brush	m	0
-6122	Paint Brush	m	0
-6123	Surface Paint	m	3
-6124	Wolf Flute	m	0
-6125	Spring Time Box	l	0
-6126	Summer Happy Box	l	0
-6144	Regrettable Tears	m	0.2
-6145	Vulcan Bullet	m	0.1
-6146	Magic Gear Fuel	m	0.1
-6147	Liquid Condensed Bullet	m	0.1
-6186	Monkey Wrench	m	1
-6187	Blank Card	l	1
-6188	Slotting Advertisement	l	1
-6210	Seed Of Thorny Plant	m	0.1
-6211	Bloodsuck Plant Seed	m	0.1
-6212	Bomb Mushroom Spore	m	0.1
-6213	Explosive Powder	m	0.1
-6214	Smoke Powder	m	0.1
-6215	Tear Gas	m	0.1
-6216	Oil Bottle	m	0.1
-6217	Mandragora Flowerpot	m	0.1
-6222	Shining Beads	l	0
-6223	Carnium	m	15
-6224	Bradium	m	15
-6240	HD Oridecon	m	1
-6241	HD Elunium	m	1
-6242	Midgard Coin	l	1
-6244	Gun Powder	m	0.1
-6245	Black Powder	l	0.1
-6246	Yellow Powder	l	0.1
-6247	White Powder	l	0.1
-6248	Melange Pot	m	1
-6249	Savage Meat	m	1
-6250	Cooking Skewer	m	1
-6251	Black Charcoal	m	1
-6252	Blood Of Wolf	m	1
-6253	Cold Ice	m	1
-6254	Beef Head	m	1
-6255	Large Cookpot	m	1
-6256	Ice Piece	m	1
-6257	Ice Crystal	m	1
-6258	Comodo Tropical Fruit	m	1
-6259	Drosera Tentacle	m	1
-6260	Petite's Tail	m	1
-6261	Fine Noodles	m	1
-6262	Cool Gravy	m	1
-6263	Coconut Fruit	l	1
-6264	Melon	l	1
-6265	Pineapple	l	1
-6279	Apple Bomb Guidebook	l	1
-6280	Pineapple Bomb Guidebook	l	1
-6281	Coconut Fruit Bomb Guidebook	l	1
-6282	Melon Bomb Guidebook	l	1
-6283	Banana Bomb Guidebook	l	1
-6284	How To Grow Plant Genes	m	1
-6285	Manual: How To Make High Quality Potion	m	1
-6288	F Happy Box	l	0
-6291	F Enriched Elunium	l	1
-6292	F Enriched Oridecon	l	1
-6293	F Token Of Siegfried	l	1
-6296	Training Notice	l	1
-6297	Throwing Bottle	l	1
-6298	Pumpkin Head Crushed	l	0
-6299	Worn Cloth Piece	l	0
-6302	GM Handwriting	l	0
-6311	E Happy Box	l	0
-6314	E Enriched Elunium	l	1
-6315	E Enriched Oridecon	l	1
-6316	E Token Of Siegfried	l	1
-6319	Small Bradium	l	1
-6320	Premium Reset Stone	l	0
-6321	Rakehorn Helm	l	1
-6322	Antler Helmet	l	1
-6323	Two-Horned Helmet	l	1
-6324	Single Horned Helmet	l	1
-6325	White Spider Limb	l	1
-6326	Queen Wing Piece	l	1
-6328	Calender January	l	0
-6329	Calender February	l	0
-6330	Calender March	l	0
-6331	Calender April	l	0
-6332	Calender May	l	0
-6333	Calender June	l	0
-6334	Calender July	l	0
-6335	Calender August	l	0
-6336	Calender September	l	0
-6337	Calender October	l	0
-6338	Calender November	l	0
-6339	Calender December	l	0
-6347	Bless Word Paper	l	0
-6348	Bless Word Paper	l	0
-6349	Bless Word Paper	l	0
-6350	Bless Word Paper	l	0
-6351	Bless Word Paper	l	0
-6352	Bless Word Paper	l	0
-6353	Bless Word Paper	l	0
-6354	Bless Word Paper	l	0
-6355	Bless Word Paper	l	0
-6356	Bless Word Paper	l	0
-6357	Fortune Cookie Fail	l	1
-6360	Scarlet Point	m	0.5
-6361	Indigo Point	m	0.5
-6362	Yellow Wish Point	m	0.5
-6363	Lime Green Point	m	0.5
-6377	Buy Market Permit	m	1
-6379	Card Coin	l	1
-6380	Mora Coin	l	0
-6381	Field Shovel	l	1
-6382	Urn	l	1
-6383	Lope's Clue	l	1
-6386	Bath Water Sample	l	0
-6387	Teeth Sample	l	0
-6388	Scale Sample	l	0
-6389	Sample Of Puddle Research	l	0
-6390	Small Pocket	l	0
-6391	Splendid Supply Kit	l	200
-6392	Bradium Box	l	1
-6393	Round Feather	l	1
-6394	Golden Feather	l	1
-6395	Angel Magic Powder	l	1
-6403	Comodo Leather	l	1
-6405	Cendrawasih Feather	l	1
-6406	Shining Cendrawasih Feather	l	10
-6407	Raw Crystal Stone Fragment	l	1
-6408	Raw Crystal Stone	l	1
-6409	Raw Crystal Stone Mass	l	1
-6410	Idul Fitri Card	l	1
-6411	Ripe Watermelon	l	1
-6413	New Insurance	l	1
-6414	Ragunta Card	l	1
-6417	Silvervine Fruit	m	0
-6418	A Grade Coin	l	0
-6419	B Grade Coin	l	0
-6420	C Grade Coin	l	0
-6421	D Grade Coin	l	0
-6422	E Grade Coin	l	0
-6423	Sea God's Wrath	l	0
-6424	Spirit Piece	l	0
-6425	Halloween Certificate	l	0
-6426	Bad Canned Food	l	1
-6436	Sea God's Call	l	0
-6440	General Lubrication	l	0
-6441	Advanced Lubrication	l	0
-6443	Sillit Pong Bottle	l	0
-6444	Emperium G	l	100
-6451	Unknown Fish	l	0
-6453	Undelivered Gift	l	1
-6454	Santa Bag	l	1
-6455	Tiny Ticket	l	0
-6466	Clean Water	l	1
-6467	Perfume	l	1
-6468	Thai Perfume	l	1
-6469	Warrior's Will	l	1
-6470	Blood Thirst	l	1
-6471	Chills Of Death	l	1
-6493	Makibishi	m	0.1
-6496	Tikbalang's Thick Spine	l	1
-6497	Lesser Agimat	l	5
-6498	Jejellopy	l	1
-6499	Ancient Grudge	l	1
-6508	Silver Bracelet	l	1
-6509	Mysterious Flower	l	1
-6510	Elegant Flower	l	1
-6511	Beautiful Flower	l	1
-6512	Fire Amulet	m	0.1
-6513	Ice Amulet	m	0.1
-6514	Wind Amulet	m	0.1
-6515	Earth Amulet	m	0.1
-6516	Bakonawa Doll	l	1
-6517	Bangungot Doll	l	1
-6518	Buwaya Doll	l	1
-6523	Piece of Bakonawa's Spirit	l	1
-6524	Piece of Bangungot's Spirit	l	1
-6525	Piece of Buwaya's Spirit	l	1
-6533	Torn Document	l	50
-6534	Fruit Sundae	l	5
-6537	Sky Medal	l	0
-6538	Real Blank Card	l	0
-6542	Star Shape Mushroom	l	10
-6550	Brownie Ticket	l	0
-6557	Fancy Fairy Wing	l	1
-6558	Pile Of Acorn	l	1
-6559	Eye Drops	l	1
-6560	Leaf Bookmark	l	1
-6561	Dustball	l	1
-6565	Racy Spice	l	1
-6581	Holy Amulet	l	1
-6607	Temporal Crystal	l	1
-6608	Coagulated Spell	m	1
-6609	Glast Decayed Nail	l	1
-6610	Glast Horrendous Mouth	l	1
-6611	Colorful Key	l	1
-6612	Gold Coin Basket	l	20
-6613	Colorful Brooch	l	1
-6635	Blacksmith Blessing	m	0
-6636	STR Stone (Upper)	l	10
-6637	INT Stone (Upper)	l	10
-6638	AGI Stone (Upper)	l	10
-6639	DEX Stone (Upper)	l	10
-6640	VIT Stone (Upper)	l	10
-6641	LUK Stone (Upper)	l	10
-6642	ATK Stone (Middle)	l	10
-6643	MATK Stone (Middle)	l	10
-6644	HIT Stone (Lower)	l	10
-6645	FLEE Stone (Lower)	l	10
-6648	Old Crown	l	1
-6649	Broken Horn	l	1
-6650	Old Ring	l	1
-6651	Rusty Bracalet	l	1
-6652	Old Photo Album	l	1
-6653	Old Pill	l	1
-6671	Geffen Coin Magic Tournament	l	0
-6672	Gray Shard	l	0.1
-6673	Bossnia Tickets	l	0
-6681	Christmas Cookie	l	1
-6682	Bag Of Selling Goods	l	1
-6683	Dried Flower	l	1
-6684	Token Of Hero	l	0
-6685	Morocc Certification	l	0
-6686	Brick	l	200
-6687	Rope	l	200
-6688	Wood	l	200
-6689	Burning Bug Skin	l	0
-6690	Yummy Stem	l	0
-6691	Burning Feather	l	0
-6692	Patrol Log	l	0.1
-6693	Stone Of Blessing	l	1
-6694	Monster Blood	l	1
-6695	Golem's Fiery Stone Tooth	l	10
-6696	Frilldora's Fiery Nape	l	1
-6697	Costumes Exchange Coupons	l	1
-6698	Wooden Axe	l	100
-6699	Faith Silence	l	0
-6700	White Snake Scale	l	0
-6701	Treasure Dwarf	l	0
-6702	Sweat Dwarf	l	0
-6703	Warrior Tears	l	0
-6704	Warrior Anger	l	0
-6705	Warrior Certificate	l	0
-6706	Guardian Flowers	l	0
-6707	Cash Hair Coupon	l	1
-6708	Mana Crystal	l	0
-6709	Crisp Silk	l	0
-6710	Tied Snake	l	0
-6714	Sheena's Soul	l	0
-6715	Darklord Soulpiece	l	0
-6719	Jitterbug's Tooth	l	10
-6720	Status Reset Coupon	l	0
-6721	Status Reset Coupon	l	0
-6722	Delicious Clam Flesh	l	0
-6723	Delicious Canned Food	l	0
-6724	Savage Box	l	0
-6725	Grand Peco Box	l	0
-6726	Desert Wolf Box	l	0
-6727	Arranged Photo Album	l	0
-6732	Monster Coin	l	0
-6733	Tingly Feather	l	0
-6746	Steel Artifact	l	0
-6747	Steel Artifact	l	0
-6748	Daily Report He And His Team	l	0
-6749	Operation Control Device	l	0
-6750	Failed Engine	l	1
-6751	Crushed Can Iron Plate	l	1
-6752	Charleston Parts	l	1
-6753	Token Of Destruction	l	0
-6754	Collected Medicinal Herbs	l	0
-6755	Contaminated Magic	m	1
-6756	Cohesive Energy	l	0
-6757	The Memory Recorder	l	0
-6795	Ticket Special RO2	l	0
-6796	RO2 Name Card	l	0
-6803	Fragments Of Gigan	l	1
-6804	Organic Pumpkin	l	1
-6805	Inorganic Pumpkin	l	1
-6813	Kafra Ticket	l	1
-6814	Swordman Soul	l	1
-6815	Merchant Soul	l	1
-6816	Thief Soul	l	1
-6817	Mage Soul	l	1
-6818	Archer Soul	l	1
-6819	Acolyte Soul	l	1
-6824	Experimental Dong Memory Record	l	1
-6825	Air Cleaner Box	l	1000
-6826	Fresh Grapes	l	10
-6827	Complete Machine Parts	l	0
-6828	Gravity Safety Device	l	10
-6832	Questioned Parts	l	1
-6834	Legendary Fur	l	1
-6835	Legendary Mane	l	1
-6836	Talisman Of Soul	l	0
-6837	Piece Of Soul Mouse	l	0
-6838	Secret Orders Of Prophet K	l	0
-6839	Gold Choco Coin	l	0
-6840	Silver Choco Coin	l	0
-6841	Bronze Choco Coin	l	0
-6842	Huge Jewery	l	0
-6843	Thin Ring	l	0
-6844	Mild Stone	l	0
-6845	That Thing	l	0
-6847	Very Small Box	l	0
-6848	Light Box	l	0
-6849	Request Complete Certificate	l	0
-6850	Questionable Box	l	0
-6851	Questionable Document	l	0
-6852	Super Corrector	l	0
-6853	Thanks Bouquet	l	0
-6854	Novus Captured	l	0
-6855	Tatacho Captured	l	0
-6856	Manuscript Written By Pigoreum	l	0
-6857	Very Hard Stone	l	0
-6858	Lude Captured	l	0
-6859	Wanderer Captured	l	0
-6860	Piece Of Soul Cow	l	0
-6862	Piece Of Soul Tiger	l	0
-6863	Strong Piece Of Soul Tiger	l	0
-6882	Advanced Bait	l	0
-6885	Piece Of Soul Dragon	l	0
-6886	Strong Piece Of Soul Dragon	l	0
-6892	Invasion Plan	l	1
-6893	Human's Cookbook	l	1
-6894	Champion Badge	l	1
-6895	Processed Ancient Rune	l	0
-6896	Processed Mystic Rune	l	0
-6897	Blue Whale	l	0
-6898	Whale	l	0
-6899	Giant Octopus	l	0
-6900	Giant Squid	l	0
-6901	Sturgeon	l	0
-6902	King Lobster	l	0
-6903	King Earthworm	l	0
-6904	Piece Of Soul Snake	l	0
-6905	Broken Magic Stone	l	0
-6907	Piece Of Soul Horse	l	0
-6909	Actinidia Cat Fruit	l	0
-6912	Piece Of Soul Sheep	l	0
-6913	Holy Rosary	l	0
-6914	Black Horn	l	0
-6915	Captured Soul	l	0
-6916	Piece Of Soul Monkey	l	0
-6917	Piece Of Soul Chicken	l	0
-6919	Honor Token	m	0
-6920	Rune Magic Powder	l	1
-6921	Dehumidifiers	l	1
-6922	Sandpaper	l	1
-6923	Bright Fire Lights	l	1
-6924	Red Eye	l	1
-6925	Letter Of Prisoner	l	0
-6926	Rune-Midgarts History Book	l	0
-6927	Stone That Contained Sea	l	0
-6928	Poring Scourer	l	0
-6929	Letter With Stamped Seal	l	0
-6930	Samples New Business Items	l	0
-6931	Secret Documents	l	0
-6932	Rare Book	l	0
-6933	Banquet Invitation Letter	l	0
-6934	Magnificent Dish	l	100
-6935	High-Class Dish	l	0
-6936	Cold Core	l	1
-6937	Silicone Shell	l	1
-6938	Hedgehog Picks	l	1
-6939	Worn-Out Belt	l	1
-6940	Moving Black Material	l	1
-6941	Fragments Valkyrie Power	l	1
-6942	Will Master	l	1
-6953	Ramor Refine Ticket	l	0
-6954	Piece Of Soul Dog	l	0
-6955	Piece Of Soul Pig	l	0
-6956	Captured Sheep	l	0
-6957	Lamb Fleece	l	0
-6958	Lamb Horns	l	0
-6960	Sky Fortress Key	l	1
-6961	Huge Metal Scrap	l	100
-6962	Old Fuel	l	10
-6963	HP Absorption Stone (Garment)	l	10
-6964	SP Absorption Stone (Garment)	l	10
-6999	HP Absorption Stone (Upper)	l	10
-7001	Mould Powder	l	1
-7002	Ogre Tooth	m	1
-7003	Anolian Skin	m	1
-7004	Mud Lump	l	1
-7005	Skull	l	1
-7006	Wing of Red Bat	m	1
-7007	Claw of Rat	l	1
-7008	Stiff Horn	m	1
-7009	Glitter Shell	l	1
-7010	Tail of Steel Scorpion	m	1
-7011	Claw of Monkey	l	1
-7012	Tough Scalelike Stem	l	1
-7013	Coral Reef	l	1
-7014	Old Portrait	m	10
-7015	Bookclip in Memory	l	2
-7016	Spoon Stub	l	2
-7017	Executioner's Mitten	l	3
-7018	Young Twig	m	1
-7019	Loki's Whispers	m	1
-7020	Mother's Nightmare	m	1
-7021	Foolishness of the Blind	m	1
-7022	Old Hilt	m	3
-7023	Blade Lost in Darkness	m	4
-7024	Bloody Edge	m	4
-7025	Lucifer's Lament	m	5
-7026	Key of Clock Tower	m	3
-7027	Key of Underground	m	3
-7030	Claw of Desert Wolf	m	1
-7031	Old Frying Pan	m	1
-7032	Piece of Egg Shell	l	1
-7033	Poison Spore	m	1
-7034	Red Stocking	l	1
-7035	Matchstick	m	1
-7036	Fang of Hatii	m	1
-7038	Yarn	l	1
-7041	Fine Grit	l	1
-7043	Fine Sand	l	1
-7047	Alice's Apron	l	1
-7048	Talon of Griffon	l	1
-7049	Stone	m	3
-7050	Cotton Mat	l	1
-7051	Silk Mat	l	1
-7052	Old Papers	l	1
-7053	Cyfar	l	1
-7054	Brigan	m	1
-7055	Animal Poop	l	5
-7062	Broken Turtle Shell	l	1
-7063	Soft Feather	l	1
-7064	Wing of Dragonfly	l	1
-7065	Sea-Otter Fur	l	1
-7066	Ice Cubic	m	1
-7067	Stone Fragment	m	1
-7068	Burnt Tree	m	1
-7069	Destroyed Armor	m	1
-7070	Broken Shell	l	1
-7071	Tattered Clothes	l	1
-7072	Old Shuriken	l	1
-7093	Cogwheel	l	1
-7094	Fragment	l	1
-7095	Metal Fragment	l	1
-7096	Lava	l	1
-7097	Burning Heart	m	1
-7098	Live Coal	m	1
-7099	Worn-out Magic Scroll	m	1
-7100	Sharp Leaf	m	1
-7101	Peco Peco Feather	l	1
-7102	Nightmare	l	1
-7103	Unknown Liquid Bottle	l	1
-7104	False Angel Wing	l	1
-7105	False Heaven Ring	l	1
-7106	Antelope Horn	l	1
-7107	Antelope Skin	l	1
-7108	Piece of Shield	m	1
-7109	Shining Spear Blade	m	1
-7110	Broken Sword	l	1
-7111	Slick Paper	l	1
-7112	Sharp Paper	l	1
-7113	Broken Pharaoh Emblem	l	1
-7114	Masque of Tutankhamen	l	1
-7115	Harpy Feather	l	1
-7116	Harpy Talon	l	1
-7117	Torn Magic Book	l	1
-7118	Torn Scroll	l	1
-7119	Bacillus	m	1
-7120	Burning Horseshoe	m	1
-7121	Honey Pot	l	1
-7122	Burning Hair	l	1
-7123	Dragon Skin	m	1
-7124	Sand Clump	l	1
-7125	Scorpion Claw	m	1
-7126	Large Jellopy	m	1
-7127	Alcohol Creation Guide	m	1
-7128	Bottle Grenade Creation Guide	m	1
-7129	Acid Bottle Creation Guide	m	1
-7130	Plant Bottle Creation Guide	m	1
-7131	Marine Sphere Creation Guide	m	1
-7132	Glistening Coat Creation Guide	m	1
-7133	Slim Potion Creation Guide	m	1
-7134	Medicine Bowl	m	1
-7135	Bottle Grenade	m	1
-7136	Acid Bottle	m	1
-7137	Plant Bottle	m	1
-7138	Marine Sphere Bottle	m	1
-7139	Glistening Coat	m	1
-7140	Seed of Life	m	1
-7141	Morning Dew of Yggdrasil	m	1
-7142	Embryo	m	1
-7143	Glass Tube	m	1
-7144	Potion Creation Guide	m	1
-7149	Yellow Plate	l	1
-7150	Piece of Bamboo	m	1
-7151	Oil Paper	l	1
-7152	Glossy Hair	l	1
-7153	Worn-out Kimono	l	1
-7154	Poisonous Powder	l	1
-7155	Poisonous Toad Skin	m	1
-7156	Broken Shuriken	l	1
-7157	Dark Mask	l	1
-7158	Broken Liquor Jar	l	1
-7159	Tengu Nose	l	1
-7161	Black Bear Skin	l	1
-7162	Cloud Crumb	l	1
-7163	Hard Feeler	m	1
-7164	Solid Peach	m	1
-7165	Transparent Celestial Robe	l	1
-7166	Soft Silk	l	1
-7167	Strange Steel Piece	l	1
-7168	Giant Butterfly Wing	l	1
-7169	Ba Gua	l	1
-7170	Tuxedo	l	1
-7171	Leopard Skin	l	1
-7172	Leopard Claw	m	1
-7182	Cacao	m	2
-7186	Thin Trunk	l	1
-7187	Festival Mask	l	1
-7188	Brown Root	m	1
-7189	Wooden Heart	l	1
-7190	Solid Husk	l	1
-7192	Vane	l	1
-7193	Sprout	l	1
-7194	Soft Blade of Grass	m	1
-7195	Slingshot	l	1
-7196	Shoulder Protector	l	1
-7197	Tough Vines	l	1
-7198	Huge Leaf	m	1
-7200	Elastic Band	l	1
-7201	Log	l	1
-7202	Pincher of Beetle	l	1
-7203	Strong Branch	l	1
-7204	Gunpowder	l	1
-7205	Piece of Black Cloth	l	1
-7206	Black Cat Doll	l	1
-7207	Old Manteau	l	1
-7208	Rusty Kitchen Knife	l	1
-7209	Helm of Dullahan	l	1
-7210	Armor Piece of Dullahan	m	1
-7211	Fragment of Rossata Stone	l	1
-7212	Hung Doll	l	1
-7213	Needle Packet	l	1
-7214	Bat Cage	l	1
-7215	Broken Needle	l	1
-7216	Red Muffler	l	1
-7217	Spool	l	1
-7218	Decomposed Rope	l	1
-7219	Striped Sock	l	1
-7220	Ectoplasm	l	1
-7221	Tangled Chains	m	1
-7222	Wooden Gnarl	l	1
-7223	Contorted Self-Portrait	l	1
-7225	Pumpkin Lantern	l	1
-7226	Pellet	l	1
-7228	Gold Bullion	l	30
-7229	Silver Bullion	l	30
-7230	Platinum Bullion	l	30
-7231	Gold Ore	l	15
-7232	Silver Ore	l	15
-7233	Mithril Ore	l	15
-7262	Folding Fan of Cat Ghost	l	1
-7263	Cat's Eye	m	1
-7264	Dry Sand	l	1
-7265	Dragon Horn	l	1
-7266	Denture from Dragon Mask	l	1
-7267	Tiger Panty	l	1
-7268	Little Ghost Doll	l	1
-7269	Pinafore	l	1
-7270	Nursing Bottle	l	1
-7272	Rice Ball Doll	l	1
-7277	Munak Doll	l	1
-7279	Vita500 Lid	l	1
-7285	Holy Threads	l	1
-7286	Red Chile	m	1
-7287	Holier Threads	l	1
-7288	Engagement Ring	l	1
-7289	Peridot	l	10
-7290	Phlogopite	l	10
-7291	Agate	l	10
-7292	Muscovite	l	10
-7293	Rose Quartz	l	10
-7294	Turquoise	l	10
-7295	Citrin	l	10
-7296	Pyroxene	l	10
-7297	Biotite	l	10
-7298	Fig Leaf	m	1
-7299	Straw Basket	l	1
-7300	Gemstone	l	1
-7301	Tassel	l	1
-7302	Krathong	l	1
-7310	Free Ticket for Peco Ride	l	1
-7311	Free Ticket for Flyship	l	0
-7312	Jubilee	l	1
-7313	Witch's Medal	l	0
-7314	The Sign	l	0
-7315	Dark Crystal Fragment	m	1
-7316	Insect Leg	m	1
-7317	Rusty Screw	l	1
-7318	Old Pick	m	1
-7319	Used Iron Plate	m	1
-7320	Dust Pollutant	l	1
-7321	Crystal Fragment	m	1
-7322	Toxic Gas	l	1
-7323	Battered Kettle	m	1
-7325	Flexible Tube	l	1
-7326	Fluorescent Liquid	l	1
-7327	Flashlight	l	1
-7331	Heaven Flower	l	1
-7340	Will of the Darkness	m	5
-7341	Old Pendant	l	0
-7342	File Folder	l	0
-7343	Sealed File Folder	l	0
-7344	Shinokas Case File	l	0
-7345	Handcuffs	l	1
-7346	Ymir's Heart Piece	l	0
-7347	Research Chart	l	1
-7348	Membership Card	l	1
-7349	Archive Permit	l	0
-7350	Pass	l	1
-7351	Friend's Diary	l	0
-7352	Transparent Plate	l	1
-7353	Transparent Plate	l	1
-7354	Transparent Plate	l	1
-7355	Transparent Plate	l	1
-7356	Crest Piece	l	1
-7357	Crest Piece	l	1
-7358	Crest Piece	l	1
-7359	Crest Piece	l	1
-7399	Selamat	l	1
-7400	Hari	l	1
-7401	Kemerdekaan	l	1
-7402	Republik	l	1
-7403	Indonesia	l	1
-7404	Ke-60	l	1
-7405	Crushed Can	l	1
-7406	Yuebing	l	1
-7407	Yuebing	l	1
-7408	Yuebing	l	1
-7409	Yuebing	l	1
-7410	Yuebing	l	1
-7411	Yuebing	l	1
-7412	Yuebing	l	1
-7413	Yuebing	l	1
-7414	Yuebing	l	1
-7415	Summoning Stone	l	1
-7419	Embryo Creation Guide	l	1
-7433	Blank Scroll	m	1
-7434	Elemental Potion Creation Guide	m	1
-7435	Golden Ornament	m	1
-7436	Fragment of Agony	l	1
-7437	Fragment of Misery	l	1
-7438	Fragment of Hatred	l	1
-7439	Fragment of Despair	l	1
-7440	Red Feather	l	1
-7441	Blue Feather	l	1
-7442	Cursed Seal	m	1
-7443	Three-Headed Dragon's Head	l	1
-7444	Treasure Box	l	1
-7445	Green Bijou	m	1
-7446	Blue Bijou	m	1
-7447	Red Bijou	m	1
-7448	Yellow Bijou	m	1
-7449	Bloody Page	l	1
-7450	Skeletal Armor Piece	m	1
-7451	Fire Dragon Scale	m	1
-7452	Yellow Spice	m	1
-7453	Sweet Sauce	m	1
-7454	Savory Sauce	m	1
-7455	Spicy Sauce	m	1
-7456	Red Spice	m	1
-7457	Cooking Oil	m	1
-7458	Fortune Horn	l	1
-7459	Idul Fitri Card	l	1
-7460	Niflheim Express Ticket	l	1
-7472	Level 1 Cookbook	m	1
-7473	Level 2 Cookbook	m	1
-7474	Level 3 Cookbook	m	1
-7475	Level 4 Cookbook	m	1
-7476	Level 5 Cookbook	m	1
-7477	Level 6 Cookbook	m	1
-7478	Level 7 Cookbook	m	1
-7479	Level 8 Cookbook	m	1
-7480	Level 9 Cookbook	m	1
-7481	Level 10 Cookbook	m	1
-7482	Pot	m	1
-7507	Solid Iron Piece	l	1
-7510	Valhalla's Flower	m	1
-7511	Rune of Darkness	m	1
-7512	Burnt Part	l	1
-7513	Pocket Watch	l	1
-7514	Monster Ticket	l	0
-7515	Prize Medal	l	0
-7517	Gold Coin	l	10
-7521	Flame Stone	m	0.1
-7522	Ice Stone	m	0.1
-7523	Wind Stone	m	0.1
-7524	Shadow Orb	m	0.1
-7525	Summer Festival Ticket	l	1
-7526	Manuscript Paper	l	0
-7547	Soccer Ball	l	1
-7548	Soccer Shoes	l	1
-7549	Brazilian Flag	l	1
-7550	6.13 Ticket	l	1
-7551	6.18 Ticket	l	1
-7552	6.22 Ticket	l	1
-7561	Glacial Heart	m	1
-7562	Ice Scale	m	1
-7563	Bloody Rune	l	1
-7564	Rotten Meat	l	1
-7565	Sticky Poison	m	1
-7566	Will of Red Darkness	m	1
-7567	Suspicious Hat	l	1
-7568	White Mask	l	1
-7575	Red Jewel	l	0
-7576	Blue Jewel	l	0
-7577	Yellow Jewel	l	5
-7578	Countermagic Crystal	l	1
-7579	Silk Handkerchief of Zhi Nu	l	1
-7580	Black Marble	l	1
-7581	Celebration Document	l	1
-7582	Jewel of Destruction	l	1
-7583	Evil Mind	l	1
-7584	Guard's First Proof	l	1
-7585	Guard's Second Proof	l	1
-7586	Guard's Third Proof	l	1
-7587	Guard's Fourth Proof	l	1
-7588	IPOD Coupon	l	1
-7589	Lettered Moon Snack 01	l	1
-7590	Lettered Moon Snack 02	l	1
-7591	Lettered Moon Snack 03	l	1
-7592	Lettered Moon Snack 04	l	1
-7593	Lettered Moon Snack 05	l	1
-7594	Sonia's Letter	l	1
-7595	Special Sword	l	1
-7596	Special Shield	l	1
-7597	Magic Stone	l	1
-7607	Neck of Demon Dragon	l	1
-7608	Premium Ticket	l	1
-7610	Food Exchange Ticket	l	1
-7611	Symbol of Fox	l	10
-7612	Heart of Queen Fox	l	10
-7614	Wrapping Paper	l	1
-7615	MVP Voucher	l	1
-7616	Miniboss Voucher	l	1
-7617	Monster Voucher	l	1
-7618	Monster Crystal	l	10
-7619	Enriched Elunium	m	1
-7620	Enriched Oridecon	m	1
-7621	Token Of Siegfried	l	1
-7624	Spring Stanza23	l	1
-7626	Bubble Gum Token	l	1
-7635	Incense Bag	l	0
-7640	Butterfly Hair Decoration	l	1
-7641	Medical Cure Box	l	0
-7642	Bloody Coin	l	0
-7643	Bloody Letter	l	1
-7644	Unsent Letter	l	0
-7646	RO Luk Bookmark	l	1
-7648	Snake Bookmark	l	1
-7649	Big Luk Bookmark	l	1
-7651	Mystery Egg	l	1
-7663	Full Metal Jacket	m	0.1
-7664	Grenade Launcher	m	0.1
-7665	Dragon Tail Missile	m	0.1
-7666	Time Travel Scroll	l	0
-7667	Abandoned Machine	l	0
-7668	Clean Bandage	l	0
-7669	Rubbing Alchohol	l	0
-7670	Sour Grass	l	0
-7671	First Aid Kit	l	0
-7672	Relief Food	l	0
-7674	Mysterious Ingredient	l	0
-7685	Sweet and Sour Melon	l	1
-7690	Special Exchange Coupons	l	0
-7701	Soul	l	1
-7702	Special Cogwheel	l	1
-7703	Piece of Cogwheel	l	1
-7704	Broken Thermometer	l	0
-7705	Note of Geologist	l	0
-7706	Broken Carrot Juice	l	4
-7707	Broken Banana Juice	l	4
-7708	Broken Apple Juice	l	4
-7709	Broken Grape Juice	l	4
-7710	Black Gemstone	l	3
-7720	Gold Coin	l	1
-7721	Treasure Box	l	50
-7722	Debt Note	l	0
-7723	Diamond of Ruin	l	0
-7724	Forbidden Secret Art	l	0
-7725	Unlucky Emerald	l	0
-7726	Token of King	l	0
-7729	Rok Star Badge	l	10
-7742	Kaong	l	1
-7743	Gulaman	l	1
-7744	Leche Flan	l	1
-7745	Ube Jam	l	1
-7746	Sago	l	1
-7747	Langka	l	1
-7748	Sweet Beans	l	1
-7749	Sweet Bananas	l	1
-7750	Macapuno	l	1
-7751	Old White Cloth	l	1
-7752	Clattering Skull	m	1
-7753	Broken Farming Utensil	m	1
-7754	Broken Crown	l	1
-7755	Research Note	l	0
-7756	Sealed Book	l	1
-7757	Mithril	l	10
-7758	Star Crystal	l	10
-7759	Geologist's Report	l	0
-7760	Yaga's Magic Book	l	1
-7761	Magic Gourd Bottle	l	1
-7762	Yaga's Pestle	l	1
-7763	Sticky Herb	l	1
-7764	High Strength Adhesive	l	1
-7765	Baba Yaga's Secret Medicine	l	1
-7766	Bok Choy	l	1
-7767	Green Maiden's Cake	l	1
-7795	Mammi's Photo Album	l	1
-7796	Author's Autograph	l	1
-7797	Author's Memo	l	1
-7798	Fragment of Darkness	l	1
-7799	Crystal of Darkness	l	1
-7821	Green Apple	l	1
-7822	Whole Barbecue	l	1
-7823	Meat Veg Skewer	l	1
-7824	Spirit Liquor	l	1
-7825	Heroic Stone	l	1
-7850	Wooden Block	l	10
-7851	Wii Raffle Ticket	l	1
-7852	Divx Player Raffle Ticket	l	1
-7853	iPod nano Raffle Ticket	l	1
-7854	Comodo Festival Ticket	l	1
-7855	Heart	l	1
-7856	Girl's Bouquet	l	5
-7857	Hand-made Kitty Doll	l	3
-7858	Dragonball Yellow	l	1
-7859	Game Ticket	l	10
-7863	Special Gold	l	20
-7864	Love Flower	l	1
-7865	Gold Pouch	l	0
-7866	Certificate	l	0
-7867	Sesame Bag	l	10
-7868	Fresh Water	l	10
-7869	Rice Pouch	l	10
-7870	Corn	l	2
-7871	Bean Bag	l	2
-7872	Herb	l	3
-7873	MVP Monster Scroll	l	1
-7874	Create Monster Scroll	l	1
-7875	Pirate Treasure	l	0
-7891	Mug	l	10
-7892	Charcoal	l	1
-7893	Sulphur	l	1
-7894	Nitrogen Acid	l	1
-7905	Rok Star Badge	l	10
-7907	Bobbin Of Goddess	l	1
-7914	Ancient Language Document	l	0
-7918	Fragment Of Memory	l	10
-7919	Festival Ticket	l	1
-7921	Essence Of Dragon	l	1
-7924	Gold Paper	l	1
-7925	Essence of a Powerful Dimension	l	0
-7926	Incense	l	1
-7927	Candle TW	l	1
-7928	Brazil National Flag	l	1
-7929	Gold Coin	l	1
-7931	Poison Kit	m	1
-7932	Poison Herb Nerium	m	1
-7933	Poison Herb Rantana	m	1
-7934	Poison Herb Makulata	m	1
-7935	Poison Herb Seratum	m	1
-7936	Poison Herb Scoporia	m	1
-7937	Poison Herb Amoena	m	1
-7938	Light Granule	m	1
-7939	Elder Branch	m	1
-7940	Special Alloy Trap	m	0.2
-7941	Halloween Ticket	l	0
-7944	Sealed Box	l	1
-7946	Gold Ring Of Valentine	l	0
-7947	Silver Ring Of Valentine	l	0
-7948	Box	l	1
-7949	Woven Wool	l	0
-7950	Ayothaya Fest Ticket	l	0
-7951	Golden Tulip Flower	l	0
-7954	Summer Festival Ticket	l	1
-7955	Lost Card1	l	0
-7956	Lost Card2	l	0
-7957	Lost Card3	l	0
-7958	Lost Card4	l	0
-7962	Treasure Map1	l	0
-7963	Treasure Map2	l	0
-7964	Treasure Map3	l	0
-7965	Treasure Map4	l	0
-7966	Weird Parchment1	l	0
-7967	Weird Parchment2	l	0
-7968	Weird Parchment3	l	0
-7969	Weird Parchment4	l	0
-7973	Immortality Egg	l	0
-7974	Illusion Piece	l	0
-7976	Gf Magic Coin	l	0
-7978	Spring Stanza1	l	1
-7979	Spring Stanza2	l	1
-7980	Spring Stanza3	l	1
-7981	Spring Stanza4	l	1
-7982	Spring Stanza5	l	1
-7983	Spring Stanza6	l	1
-7984	Spring Stanza7	l	1
-7985	Spring Stanza8	l	1
-7986	Spring Stanza9	l	1
-7987	Spring Stanza10	l	1
-7988	Spring Stanza11	l	1
-7989	Spring Stanza12	l	1
-7990	Spring Stanza13	l	1
-7991	Spring Stanza14	l	1
-7992	Spring Stanza15	l	1
-7993	Spring Stanza16	l	1
-7994	Spring Stanza17	l	1
-7995	Spring Stanza18	l	1
-7996	Spring Stanza19	l	1
-7997	Spring Stanza20	l	1
-7998	Spring Stanza21	l	1
-7999	Spring Stanza22	l	1
-11000	History book of Prontera	l	1
-11001	Adventure Story Vol.1	l	1
-11002	Chef King Orleans Vol.1	l	1
-11003	Kafra Legend Vol.1	l	1
-11004	Old Book	l	1
-11005	Rune Royal Family Book	l	1
-11006	Blood Flower Vol.1	l	1
-11007	Blood Flower Vol.2	l	1
-11008	Biographical Dictionary Copy Edition	l	1
-11009	Adventure Story Vol.2	l	1
-11020	Japan Book1	l	1
-11021	Japan Book2	l	1
-11022	Mix Cook Book	m	5
-11023	Increase Stamina Study	m	5
-11024	Vital Drink CB	m	5
-11025	Swordman Book Basic	l	1
-11026	Swordman Book Practice	l	1
-11027	Swrodman Book Misc	l	1
-11028	Thief Book Basic	l	1
-11029	Thief Book Practice	l	1
-11030	Thief Book Misc	l	1
-11031	Archer Book Basic	l	1
-11032	Archer Book Practice	l	1
-11033	Archer Book Misc	l	1
-11034	Acol Book Basic	l	1
-11035	Acol Book Practice	l	1
-11036	Acol Book Misc	l	1
-11037	Mage Book Basic	l	1
-11038	Mage Book Practice	l	1
-11039	Mage Book Misc	l	1
-11040	Mer Book Basic	l	1
-11041	Mer Book Practice	l	1
-11042	Mer Book Misc	l	1
-11043	TK Book Basic	l	1
-11044	TK Book Practice	l	1
-11045	TK Book Misc	l	1
-11046	Ninja Book Basic	l	1
-11047	Ninja Book Practice	l	1
-11048	Ninja Book Misc	l	1
-11049	Gun Book Basic	l	1
-11050	Gun Book Practice	l	1
-11051	Gun Book Misc	l	1
-11052	SN Book Basic	l	1
-11053	SN Book Practice	l	1
-11054	SN Book Misc	l	1
-11055	Basic Adventure	l	1
-11056	Elemental Spirit Guide	l	1
-11057	February Sweets	l	5
-11061	Honor Proof Exchange List	l	1
-11575	Lucky Cookie	l	3
-11576	Lucky Lollipop	l	4
-11579	Lucky Candy	l	3
+6020	Fur	l	1		Fur (only to sell)
+6021	Peaked Hat	l	1		Peaked Hat (only to sell)
+6022	Hard Skin	l	1		Hard Skin (only to sell)
+6023	Mystic Horn	l	1		Mystic Horn (only to sell)
+6024	17Carat Diamond	l	1		17Carat Diamond (no shop buys it)
+6032	Horn of Hillslion	l	1		Horn of Hillslion (only to sell)
+6033	Horn of Tendrilion	l	1		Horn of Tendrilion (only to sell)
+6041	Strong Vine	l	5		Strong Vine (only to sell)
+6053	Circle Step	l	10		Circle Step (only to sell)
+6060	Month Viewing Ticket	l	1		Month Viewing Ticket (only to sell)
+6061	Blood Beginner	l	5		Blood Beginner (only to sell)
+6062	Letter Moon Cake	l	1		Letter Moon Cake (only to sell)
+6063	Letter Moon Cake	l	1		Letter Moon Cake (only to sell)
+6064	Letter Moon Cake	l	1		Letter Moon Cake (only to sell)
+6065	Letter Moon Cake	l	1		Letter Moon Cake (only to sell)
+6066	Letter Moon Cake	l	1		Letter Moon Cake (only to sell)
+6067	Letter Moon Cake	l	1		Letter Moon Cake (only to sell)
+6068	Leather Rabbit	l	1		Leather Rabbit (only to sell)
+6069	Abundance	l	1		Abundance (only to sell)
+6086	Withered Flower	l	1		Withered Flower (only to sell)
+6087	Spiritual Crystal	l	1		Spiritual Crystal (only to sell)
+6088	Spiritual Crystal	l	1		Spiritual Crystal (only to sell)
+6089	Dark Piece	l	1		Dark Piece (only to sell)
+6090	Refined Bradium	m	5		Refined Bradium (material for Carnium)
+6091	Darkred Scale Piece	l	1		Darkred Scale Piece (only to sell)
+6094	Traditional Sweets	l	1		Traditional Sweets (only to sell)
+6095	Flavored Alcohol	l	1		Flavored Alcohol (only to sell)
+6096	Fish With Blue Back	l	1		Fish With Blue Back (only to sell)
+6097	Pumpkin Pie	l	1		Pumpkin Pie (only to sell)
+6098	Small Snow Flower	l	1		Small Snow Flower (only to sell)
+6099	Grilled Rice Cake	l	1		Grilled Rice Cake (only to sell)
+6100	Damp Darkness	l	1		Damp Darkness (only to sell)
+6104	Big Cell	l	1		Big Cell (only to sell)
+6105	Morning Dew	l	1		Morning Dew (only to sell)
+6106	Well Ripened Berry	l	1		Well Ripened Berry (only to sell)
+6107	Sunset On The Rock	l	1		Sunset On The Rock (only to sell)
+6108	Apple Pudding	l	1		Apple Pudding (only to sell)
+6109	Plant Neutrient	l	1		Plant Neutrient (only to sell)
+6110	Vital Flower	l	1		Vital Flower (only to sell)
+6111	Mystic Stone	l	1		Mystic Stone (only to sell)
+6112	Fresh Plant	l	1		Fresh Plant (only to sell)
+6113	Vital Flower	l	1		Vital Flower (only to sell)
+6114	Flame Gemstone	l	1		Flame Gemstone (only to sell)
+6115	Bun	l	1		Bun (only to sell)
+6120	Face Paint	m	2		Face Paint (used by Masquerade - Enervation and Masquerade - Gloomy)
+6121	Makeover Brush	m	0		Makeover Brush (used by Masquerade - Enervation and Masquerade - Gloomy)
+6122	Paint Brush	m	0		Paint Brush (used by Body Painting and Man Hole)
+6123	Surface Paint	m	3		Surface Paint (used by Body Painting and Man Hole)
+6124	Wolf Flute	m	0		Wolf Flute (used by Warg Mastery)
+6125	Spring Time Box	l	0		Spring Time Box (no shop buys it)
+6126	Summer Happy Box	l	0		Summer Happy Box (no shop buys it)
+6144	Regrettable Tears	m	0.2		Regrettable Tears (used by Death Valley and Frigg's Song)
+6145	Vulcan Bullet	m	0.1		Vulcan Bullet (material for Vulcan Bullet Magazine · used by Vulcan Arm)
+6146	Magic Gear Fuel	m	0.1		Magic Gear Fuel (material for Large Madogear Fuel Tank · used by Flame Launcher and Cold Slower)
+6147	Liquid Condensed Bullet	m	0.1		Liquid Condensed Bullet (material for Liquid Condensed Bullet Box · used by Cold Slower)
+6186	Monkey Wrench	m	1		Monkey Wrench (used by Divest FAW)
+6187	Blank Card	l	1		Blank Card (only to sell)
+6188	Slotting Advertisement	l	1		Slotting Advertisement (only to sell)
+6210	Seed Of Thorny Plant	m	0.1		Seed Of Thorny Plant (used by Thorns Trap and Wall of Thorn)
+6211	Bloodsuck Plant Seed	m	0.1		Bloodsuck Plant Seed (used by Blood Sucker)
+6212	Bomb Mushroom Spore	m	0.1		Bomb Mushroom Spore (used by Spore Explosion)
+6213	Explosive Powder	m	0.1		Explosive Powder (used by Fire Expansion)
+6214	Smoke Powder	m	0.1		Smoke Powder (used by Fire Expansion)
+6215	Tear Gas	m	0.1		Tear Gas (used by Fire Expansion)
+6216	Oil Bottle	m	0.1		Oil Bottle (used by Fire Expansion)
+6217	Mandragora Flowerpot	m	0.1		Mandragora Flowerpot (used by Howling of Mandragora)
+6222	Shining Beads	l	0		Shining Beads (only to sell)
+6223	Carnium	m	15		Carnium (material for Etel Carnium · for refining)
+6224	Bradium	m	15		Bradium (material for Etel Bradium · for refining)
+6240	HD Oridecon	m	1		HD Oridecon (for refining)
+6241	HD Elunium	m	1		HD Elunium (for refining)
+6242	Midgard Coin	l	1		Midgard Coin (no shop buys it)
+6244	Gun Powder	m	0.1		Gun Powder (material for Bomb Mushroom Spore)
+6245	Black Powder	l	0.1		Black Powder (only to sell)
+6246	Yellow Powder	l	0.1		Yellow Powder (only to sell)
+6247	White Powder	l	0.1		White Powder (only to sell)
+6248	Melange Pot	m	1		Melange Pot (material for Savage Full Roast, Cocktail Warg Blood and 4 more)
+6249	Savage Meat	m	1		Savage Meat (material for Savage Full Roast)
+6250	Cooking Skewer	m	1		Cooking Skewer (material for Savage Full Roast)
+6251	Black Charcoal	m	1		Black Charcoal (material for Savage Full Roast)
+6252	Blood Of Wolf	m	1		Blood Of Wolf (material for Cocktail Warg Blood)
+6253	Cold Ice	m	1		Cold Ice (material for Cocktail Warg Blood)
+6254	Beef Head	m	1		Beef Head (material for Minor Stew)
+6255	Large Cookpot	m	1		Large Cookpot (material for Minor Stew and Drosera Herb Salad)
+6256	Ice Piece	m	1		Ice Piece (material for Siroma Iced Tea)
+6257	Ice Crystal	m	1		Ice Crystal (material for Siroma Iced Tea)
+6258	Comodo Tropical Fruit	m	1		Comodo Tropical Fruit (material for Siroma Iced Tea)
+6259	Drosera Tentacle	m	1		Drosera Tentacle (material for Drosera Herb Salad)
+6260	Petite's Tail	m	1		Petite's Tail (material for Petite Tail Noodles)
+6261	Fine Noodles	m	1		Fine Noodles (material for Petite Tail Noodles)
+6262	Cool Gravy	m	1		Cool Gravy (material for Petite Tail Noodles)
+6263	Coconut Fruit	l	1		Coconut Fruit (only to sell)
+6264	Melon	l	1		Melon (only to sell)
+6265	Pineapple	l	1		Pineapple (only to sell)
+6279	Apple Bomb Guidebook	l	1		Apple Bomb Guidebook (only to sell)
+6280	Pineapple Bomb Guidebook	l	1		Pineapple Bomb Guidebook (only to sell)
+6281	Coconut Fruit Bomb Guidebook	l	1		Coconut Fruit Bomb Guidebook (only to sell)
+6282	Melon Bomb Guidebook	l	1		Melon Bomb Guidebook (only to sell)
+6283	Banana Bomb Guidebook	l	1		Banana Bomb Guidebook (only to sell)
+6284	How To Grow Plant Genes	m	1		How To Grow Plant Genes (material for Seed Of Thorny Plant, Bloodsuck Plant Seed and Bomb Mushroom Spore)
+6285	Manual: How To Make High Quality Potion	m	1		Manual: How To Make High Quality Potion (material for Concentrated White Potion Z, Vitata 500 and 2 more)
+6288	F Happy Box	l	0		F Happy Box (only to sell)
+6291	F Enriched Elunium	l	1		F Enriched Elunium (only to sell)
+6292	F Enriched Oridecon	l	1		F Enriched Oridecon (only to sell)
+6293	F Token Of Siegfried	l	1		F Token Of Siegfried (only to sell)
+6296	Training Notice	l	1		Training Notice (only to sell)
+6297	Throwing Bottle	l	1		Throwing Bottle (only to sell)
+6298	Pumpkin Head Crushed	l	0		Pumpkin Head Crushed (only to sell)
+6299	Worn Cloth Piece	l	0		Worn Cloth Piece (only to sell)
+6302	GM Handwriting	l	0		GM Handwriting (only to sell)
+6311	E Happy Box	l	0		E Happy Box (only to sell)
+6314	E Enriched Elunium	l	1		E Enriched Elunium (only to sell)
+6315	E Enriched Oridecon	l	1		E Enriched Oridecon (only to sell)
+6316	E Token Of Siegfried	l	1		E Token Of Siegfried (no shop buys it)
+6319	Small Bradium	l	1		Small Bradium (only to sell)
+6320	Premium Reset Stone	l	0		Premium Reset Stone (no shop buys it)
+6321	Rakehorn Helm	l	1		Rakehorn Helm (only to sell)
+6322	Antler Helmet	l	1		Antler Helmet (only to sell)
+6323	Two-Horned Helmet	l	1		Two-Horned Helmet (only to sell)
+6324	Single Horned Helmet	l	1		Single Horned Helmet (only to sell)
+6325	White Spider Limb	l	1		White Spider Limb (only to sell)
+6326	Queen Wing Piece	l	1		Queen Wing Piece (only to sell)
+6328	Calender January	l	0		Calender January (only to sell)
+6329	Calender February	l	0		Calender February (only to sell)
+6330	Calender March	l	0		Calender March (only to sell)
+6331	Calender April	l	0		Calender April (only to sell)
+6332	Calender May	l	0		Calender May (only to sell)
+6333	Calender June	l	0		Calender June (only to sell)
+6334	Calender July	l	0		Calender July (only to sell)
+6335	Calender August	l	0		Calender August (only to sell)
+6336	Calender September	l	0		Calender September (only to sell)
+6337	Calender October	l	0		Calender October (only to sell)
+6338	Calender November	l	0		Calender November (only to sell)
+6339	Calender December	l	0		Calender December (only to sell)
+6347	Bless Word Paper	l	0		Bless Word Paper (only to sell)
+6348	Bless Word Paper	l	0		Bless Word Paper (only to sell)
+6349	Bless Word Paper	l	0		Bless Word Paper (only to sell)
+6350	Bless Word Paper	l	0		Bless Word Paper (only to sell)
+6351	Bless Word Paper	l	0		Bless Word Paper (only to sell)
+6352	Bless Word Paper	l	0		Bless Word Paper (only to sell)
+6353	Bless Word Paper	l	0		Bless Word Paper (only to sell)
+6354	Bless Word Paper	l	0		Bless Word Paper (only to sell)
+6355	Bless Word Paper	l	0		Bless Word Paper (only to sell)
+6356	Bless Word Paper	l	0		Bless Word Paper (only to sell)
+6357	Fortune Cookie Fail	l	1		Fortune Cookie Fail (only to sell)
+6360	Scarlet Point	m	0.5		Scarlet Point (used by Flame Launcher and Magenta Trap)
+6361	Indigo Point	m	0.5		Indigo Point (used by Frost Weapon and Cobalt Trap)
+6362	Yellow Wish Point	m	0.5		Yellow Wish Point (used by Lightning Loader and Verdure Trap)
+6363	Lime Green Point	m	0.5		Lime Green Point (used by Seismic Weapon and Maze Trap)
+6377	Buy Market Permit	m	1		Buy Market Permit (used by Buying Store)
+6379	Card Coin	l	1		Card Coin (only to sell)
+6380	Mora Coin	l	0		Mora Coin (only to sell)
+6381	Field Shovel	l	1		Field Shovel (only to sell)
+6382	Urn	l	1		Urn (only to sell)
+6383	Lope's Clue	l	1		Lope's Clue (only to sell)
+6386	Bath Water Sample	l	0		Bath Water Sample (only to sell)
+6387	Teeth Sample	l	0		Teeth Sample (only to sell)
+6388	Scale Sample	l	0		Scale Sample (only to sell)
+6389	Sample Of Puddle Research	l	0		Sample Of Puddle Research (only to sell)
+6390	Small Pocket	l	0		Small Pocket (only to sell)
+6391	Splendid Supply Kit	l	200		Splendid Supply Kit (only to sell)
+6392	Bradium Box	l	1		Bradium Box (only to sell)
+6393	Round Feather	l	1		Round Feather (only to sell)
+6394	Golden Feather	l	1		Golden Feather (only to sell)
+6395	Angel Magic Powder	l	1		Angel Magic Powder (only to sell)
+6403	Comodo Leather	l	1		Comodo Leather (only to sell)
+6405	Cendrawasih Feather	l	1		Cendrawasih Feather (only to sell)
+6406	Shining Cendrawasih Feather	l	10		Shining Cendrawasih Feather (only to sell)
+6407	Raw Crystal Stone Fragment	l	1		Raw Crystal Stone Fragment (only to sell)
+6408	Raw Crystal Stone	l	1		Raw Crystal Stone (only to sell)
+6409	Raw Crystal Stone Mass	l	1		Raw Crystal Stone Mass (only to sell)
+6410	Idul Fitri Card	l	1		Idul Fitri Card (only to sell)
+6411	Ripe Watermelon	l	1		Ripe Watermelon (only to sell)
+6413	New Insurance	l	1		New Insurance (no shop buys it)
+6414	Ragunta Card	l	1		Ragunta Card (only to sell)
+6417	Silvervine Fruit	m	0		Silvervine Fruit (opens sealed chests)
+6418	A Grade Coin	l	0		A Grade Coin (only to sell)
+6419	B Grade Coin	l	0		B Grade Coin (only to sell)
+6420	C Grade Coin	l	0		C Grade Coin (only to sell)
+6421	D Grade Coin	l	0		D Grade Coin (only to sell)
+6422	E Grade Coin	l	0		E Grade Coin (only to sell)
+6423	Sea God's Wrath	l	0		Sea God's Wrath (only to sell)
+6424	Spirit Piece	l	0		Spirit Piece (only to sell)
+6425	Halloween Certificate	l	0		Halloween Certificate (only to sell)
+6426	Bad Canned Food	l	1		Bad Canned Food (only to sell)
+6436	Sea God's Call	l	0		Sea God's Call (no shop buys it)
+6440	General Lubrication	l	0		General Lubrication (no shop buys it)
+6441	Advanced Lubrication	l	0		Advanced Lubrication (no shop buys it)
+6443	Sillit Pong Bottle	l	0		Sillit Pong Bottle (no shop buys it)
+6444	Emperium G	l	100		Emperium G (no shop buys it)
+6451	Unknown Fish	l	0		Unknown Fish (only to sell)
+6453	Undelivered Gift	l	1		Undelivered Gift (only to sell)
+6454	Santa Bag	l	1		Santa Bag (only to sell)
+6455	Tiny Ticket	l	0		Tiny Ticket (only to sell)
+6466	Clean Water	l	1		Clean Water (only to sell)
+6467	Perfume	l	1		Perfume (only to sell)
+6468	Thai Perfume	l	1		Thai Perfume (only to sell)
+6469	Warrior's Will	l	1		Warrior's Will (only to sell)
+6470	Blood Thirst	l	1		Blood Thirst (only to sell)
+6471	Chills Of Death	l	1		Chills Of Death (only to sell)
+6493	Makibishi	m	0.1		Makibishi (used by Makibishi)
+6496	Tikbalang's Thick Spine	l	1		Tikbalang's Thick Spine (only to sell)
+6497	Lesser Agimat	l	5		Lesser Agimat (only to sell)
+6498	Jejellopy	l	1		Jejellopy (only to sell)
+6499	Ancient Grudge	l	1		Ancient Grudge (only to sell)
+6508	Silver Bracelet	l	1		Silver Bracelet (only to sell)
+6509	Mysterious Flower	l	1		Mysterious Flower (only to sell)
+6510	Elegant Flower	l	1		Elegant Flower (only to sell)
+6511	Beautiful Flower	l	1		Beautiful Flower (only to sell)
+6512	Fire Amulet	m	0.1		Fire Amulet (material for Fire Charm Bundle · used by Fire Charm)
+6513	Ice Amulet	m	0.1		Ice Amulet (material for Ice Charm Bundle · used by Ice Charm)
+6514	Wind Amulet	m	0.1		Wind Amulet (material for Wind Charm Bundle · used by Wind Charm)
+6515	Earth Amulet	m	0.1		Earth Amulet (material for Earth Charm Bundle · used by Earth Charm)
+6516	Bakonawa Doll	l	1		Bakonawa Doll (only to sell)
+6517	Bangungot Doll	l	1		Bangungot Doll (only to sell)
+6518	Buwaya Doll	l	1		Buwaya Doll (only to sell)
+6523	Piece of Bakonawa's Spirit	l	1		Piece of Bakonawa's Spirit (only to sell)
+6524	Piece of Bangungot's Spirit	l	1		Piece of Bangungot's Spirit (only to sell)
+6525	Piece of Buwaya's Spirit	l	1		Piece of Buwaya's Spirit (only to sell)
+6533	Torn Document	l	50		Torn Document (only to sell)
+6534	Fruit Sundae	l	5		Fruit Sundae (only to sell)
+6537	Sky Medal	l	0		Sky Medal (only to sell)
+6538	Real Blank Card	l	0		Real Blank Card (only to sell)
+6542	Star Shape Mushroom	l	10		Star Shape Mushroom (only to sell)
+6550	Brownie Ticket	l	0		Brownie Ticket (only to sell)
+6557	Fancy Fairy Wing	l	1		Fancy Fairy Wing (only to sell)
+6558	Pile Of Acorn	l	1		Pile Of Acorn (only to sell)
+6559	Eye Drops	l	1		Eye Drops (only to sell)
+6560	Leaf Bookmark	l	1		Leaf Bookmark (only to sell)
+6561	Dustball	l	1		Dustball (only to sell)
+6565	Racy Spice	l	1		Racy Spice (only to sell)
+6581	Holy Amulet	l	1		Holy Amulet (only to sell)
+6607	Temporal Crystal	l	1		Temporal Crystal (only to sell)
+6608	Coagulated Spell	m	1		Coagulated Spell (material for Energy of Fire, Energy of Water and 2 more)
+6609	Glast Decayed Nail	l	1		Glast Decayed Nail (only to sell)
+6610	Glast Horrendous Mouth	l	1		Glast Horrendous Mouth (only to sell)
+6611	Colorful Key	l	1		Colorful Key (only to sell)
+6612	Gold Coin Basket	l	20		Gold Coin Basket (only to sell)
+6613	Colorful Brooch	l	1		Colorful Brooch (only to sell)
+6635	Blacksmith Blessing	m	0		Blacksmith Blessing (keeps a piece whole when refining)
+6636	STR Stone (Upper)	l	10		STR Stone (Upper) (only to sell)
+6637	INT Stone (Upper)	l	10		INT Stone (Upper) (only to sell)
+6638	AGI Stone (Upper)	l	10		AGI Stone (Upper) (only to sell)
+6639	DEX Stone (Upper)	l	10		DEX Stone (Upper) (only to sell)
+6640	VIT Stone (Upper)	l	10		VIT Stone (Upper) (only to sell)
+6641	LUK Stone (Upper)	l	10		LUK Stone (Upper) (only to sell)
+6642	ATK Stone (Middle)	l	10		ATK Stone (Middle) (only to sell)
+6643	MATK Stone (Middle)	l	10		MATK Stone (Middle) (only to sell)
+6644	HIT Stone (Lower)	l	10		HIT Stone (Lower) (only to sell)
+6645	FLEE Stone (Lower)	l	10		FLEE Stone (Lower) (only to sell)
+6648	Old Crown	l	1		Old Crown (only to sell)
+6649	Broken Horn	l	1		Broken Horn (only to sell)
+6650	Old Ring	l	1		Old Ring (only to sell)
+6651	Rusty Bracalet	l	1		Rusty Bracalet (only to sell)
+6652	Old Photo Album	l	1		Old Photo Album (only to sell)
+6653	Old Pill	l	1		Old Pill (only to sell)
+6671	Geffen Coin Magic Tournament	l	0		Geffen Coin Magic Tournament (only to sell)
+6672	Gray Shard	l	0.1		Gray Shard (only to sell)
+6673	Bossnia Tickets	l	0		Bossnia Tickets (no shop buys it)
+6681	Christmas Cookie	l	1		Christmas Cookie (only to sell)
+6682	Bag Of Selling Goods	l	1		Bag Of Selling Goods (only to sell)
+6683	Dried Flower	l	1		Dried Flower (only to sell)
+6684	Token Of Hero	l	0		Token Of Hero (only to sell)
+6685	Morocc Certification	l	0		Morocc Certification (only to sell)
+6686	Brick	l	200		Brick (no shop buys it)
+6687	Rope	l	200		Rope (no shop buys it)
+6688	Wood	l	200		Wood (no shop buys it)
+6689	Burning Bug Skin	l	0		Burning Bug Skin (only to sell)
+6690	Yummy Stem	l	0		Yummy Stem (only to sell)
+6691	Burning Feather	l	0		Burning Feather (only to sell)
+6692	Patrol Log	l	0.1		Patrol Log (only to sell)
+6693	Stone Of Blessing	l	1		Stone Of Blessing (only to sell)
+6694	Monster Blood	l	1		Monster Blood (only to sell)
+6695	Golem's Fiery Stone Tooth	l	10		Golem's Fiery Stone Tooth (only to sell)
+6696	Frilldora's Fiery Nape	l	1		Frilldora's Fiery Nape (only to sell)
+6697	Costumes Exchange Coupons	l	1		Costumes Exchange Coupons (only to sell)
+6698	Wooden Axe	l	100		Wooden Axe (only to sell)
+6699	Faith Silence	l	0		Faith Silence (only to sell)
+6700	White Snake Scale	l	0		White Snake Scale (only to sell)
+6701	Treasure Dwarf	l	0		Treasure Dwarf (only to sell)
+6702	Sweat Dwarf	l	0		Sweat Dwarf (only to sell)
+6703	Warrior Tears	l	0		Warrior Tears (only to sell)
+6704	Warrior Anger	l	0		Warrior Anger (only to sell)
+6705	Warrior Certificate	l	0		Warrior Certificate (only to sell)
+6706	Guardian Flowers	l	0		Guardian Flowers (only to sell)
+6707	Cash Hair Coupon	l	1		Cash Hair Coupon (only to sell)
+6708	Mana Crystal	l	0		Mana Crystal (only to sell)
+6709	Crisp Silk	l	0		Crisp Silk (only to sell)
+6710	Tied Snake	l	0		Tied Snake (only to sell)
+6714	Sheena's Soul	l	0		Sheena's Soul (only to sell)
+6715	Darklord Soulpiece	l	0		Darklord Soulpiece (only to sell)
+6719	Jitterbug's Tooth	l	10		Jitterbug's Tooth (only to sell)
+6720	Status Reset Coupon	l	0		Status Reset Coupon (no shop buys it)
+6721	Status Reset Coupon	l	0		Status Reset Coupon (no shop buys it)
+6722	Delicious Clam Flesh	l	0		Delicious Clam Flesh (only to sell)
+6723	Delicious Canned Food	l	0		Delicious Canned Food (only to sell)
+6724	Savage Box	l	0		Savage Box (no shop buys it)
+6725	Grand Peco Box	l	0		Grand Peco Box (no shop buys it)
+6726	Desert Wolf Box	l	0		Desert Wolf Box (no shop buys it)
+6727	Arranged Photo Album	l	0		Arranged Photo Album (only to sell)
+6732	Monster Coin	l	0		Monster Coin (only to sell)
+6733	Tingly Feather	l	0		Tingly Feather (only to sell)
+6746	Steel Artifact	l	0		Steel Artifact (only to sell)
+6747	Steel Artifact	l	0		Steel Artifact (only to sell)
+6748	Daily Report He And His Team	l	0		Daily Report He And His Team (no shop buys it)
+6749	Operation Control Device	l	0		Operation Control Device (no shop buys it)
+6750	Failed Engine	l	1		Failed Engine (only to sell)
+6751	Crushed Can Iron Plate	l	1		Crushed Can Iron Plate (only to sell)
+6752	Charleston Parts	l	1		Charleston Parts (only to sell)
+6753	Token Of Destruction	l	0		Token Of Destruction (only to sell)
+6754	Collected Medicinal Herbs	l	0		Collected Medicinal Herbs (no shop buys it)
+6755	Contaminated Magic	m	1		Contaminated Magic (material for Energy of Fire, Energy of Water and 3 more)
+6756	Cohesive Energy	l	0		Cohesive Energy (only to sell)
+6757	The Memory Recorder	l	0		The Memory Recorder (only to sell)
+6795	Ticket Special RO2	l	0		Ticket Special RO2 (only to sell)
+6796	RO2 Name Card	l	0		RO2 Name Card (only to sell)
+6803	Fragments Of Gigan	l	1		Fragments Of Gigan (only to sell)
+6804	Organic Pumpkin	l	1		Organic Pumpkin (only to sell)
+6805	Inorganic Pumpkin	l	1		Inorganic Pumpkin (only to sell)
+6813	Kafra Ticket	l	1		Kafra Ticket (only to sell)
+6814	Swordman Soul	l	1		Swordman Soul (no shop buys it)
+6815	Merchant Soul	l	1		Merchant Soul (no shop buys it)
+6816	Thief Soul	l	1		Thief Soul (no shop buys it)
+6817	Mage Soul	l	1		Mage Soul (no shop buys it)
+6818	Archer Soul	l	1		Archer Soul (no shop buys it)
+6819	Acolyte Soul	l	1		Acolyte Soul (no shop buys it)
+6824	Experimental Dong Memory Record	l	1		Experimental Dong Memory Record (no shop buys it)
+6825	Air Cleaner Box	l	1000		Air Cleaner Box (only to sell)
+6826	Fresh Grapes	l	10		Fresh Grapes (only to sell)
+6827	Complete Machine Parts	l	0		Complete Machine Parts (only to sell)
+6828	Gravity Safety Device	l	10		Gravity Safety Device (only to sell)
+6832	Questioned Parts	l	1		Questioned Parts (only to sell)
+6834	Legendary Fur	l	1		Legendary Fur (only to sell)
+6835	Legendary Mane	l	1		Legendary Mane (only to sell)
+6836	Talisman Of Soul	l	0		Talisman Of Soul (only to sell)
+6837	Piece Of Soul Mouse	l	0		Piece Of Soul Mouse (only to sell)
+6838	Secret Orders Of Prophet K	l	0		Secret Orders Of Prophet K (only to sell)
+6839	Gold Choco Coin	l	0		Gold Choco Coin (only to sell)
+6840	Silver Choco Coin	l	0		Silver Choco Coin (only to sell)
+6841	Bronze Choco Coin	l	0		Bronze Choco Coin (only to sell)
+6842	Huge Jewery	l	0		Huge Jewery (only to sell)
+6843	Thin Ring	l	0		Thin Ring (only to sell)
+6844	Mild Stone	l	0		Mild Stone (only to sell)
+6845	That Thing	l	0		That Thing (only to sell)
+6847	Very Small Box	l	0		Very Small Box (only to sell)
+6848	Light Box	l	0		Light Box (only to sell)
+6849	Request Complete Certificate	l	0		Request Complete Certificate (only to sell)
+6850	Questionable Box	l	0		Questionable Box (only to sell)
+6851	Questionable Document	l	0		Questionable Document (only to sell)
+6852	Super Corrector	l	0		Super Corrector (only to sell)
+6853	Thanks Bouquet	l	0		Thanks Bouquet (only to sell)
+6854	Novus Captured	l	0		Novus Captured (only to sell)
+6855	Tatacho Captured	l	0		Tatacho Captured (only to sell)
+6856	Manuscript Written By Pigoreum	l	0		Manuscript Written By Pigoreum (only to sell)
+6857	Very Hard Stone	l	0		Very Hard Stone (only to sell)
+6858	Lude Captured	l	0		Lude Captured (only to sell)
+6859	Wanderer Captured	l	0		Wanderer Captured (only to sell)
+6860	Piece Of Soul Cow	l	0		Piece Of Soul Cow (only to sell)
+6862	Piece Of Soul Tiger	l	0		Piece Of Soul Tiger (only to sell)
+6863	Strong Piece Of Soul Tiger	l	0		Strong Piece Of Soul Tiger (only to sell)
+6882	Advanced Bait	l	0		Advanced Bait (only to sell)
+6885	Piece Of Soul Dragon	l	0		Piece Of Soul Dragon (only to sell)
+6886	Strong Piece Of Soul Dragon	l	0		Strong Piece Of Soul Dragon (only to sell)
+6892	Invasion Plan	l	1		Invasion Plan (only to sell)
+6893	Human's Cookbook	l	1		Human's Cookbook (only to sell)
+6894	Champion Badge	l	1		Champion Badge (only to sell)
+6895	Processed Ancient Rune	l	0		Processed Ancient Rune (only to sell)
+6896	Processed Mystic Rune	l	0		Processed Mystic Rune (only to sell)
+6897	Blue Whale	l	0		Blue Whale (only to sell)
+6898	Whale	l	0		Whale (only to sell)
+6899	Giant Octopus	l	0		Giant Octopus (only to sell)
+6900	Giant Squid	l	0		Giant Squid (only to sell)
+6901	Sturgeon	l	0		Sturgeon (only to sell)
+6902	King Lobster	l	0		King Lobster (only to sell)
+6903	King Earthworm	l	0		King Earthworm (only to sell)
+6904	Piece Of Soul Snake	l	0		Piece Of Soul Snake (only to sell)
+6905	Broken Magic Stone	l	0		Broken Magic Stone (only to sell)
+6907	Piece Of Soul Horse	l	0		Piece Of Soul Horse (only to sell)
+6909	Actinidia Cat Fruit	l	0		Actinidia Cat Fruit (no shop buys it)
+6912	Piece Of Soul Sheep	l	0		Piece Of Soul Sheep (only to sell)
+6913	Holy Rosary	l	0		Holy Rosary (no shop buys it)
+6914	Black Horn	l	0		Black Horn (only to sell)
+6915	Captured Soul	l	0		Captured Soul (only to sell)
+6916	Piece Of Soul Monkey	l	0		Piece Of Soul Monkey (only to sell)
+6917	Piece Of Soul Chicken	l	0		Piece Of Soul Chicken (only to sell)
+6919	Honor Token	m	0		Honor Token (material for Noblesse Attack Ring, Noblesse Attack Manteau and 41 more)
+6920	Rune Magic Powder	l	1		Rune Magic Powder (only to sell)
+6921	Dehumidifiers	l	1		Dehumidifiers (only to sell)
+6922	Sandpaper	l	1		Sandpaper (only to sell)
+6923	Bright Fire Lights	l	1		Bright Fire Lights (only to sell)
+6924	Red Eye	l	1		Red Eye (only to sell)
+6925	Letter Of Prisoner	l	0		Letter Of Prisoner (only to sell)
+6926	Rune-Midgarts History Book	l	0		Rune-Midgarts History Book (only to sell)
+6927	Stone That Contained Sea	l	0		Stone That Contained Sea (only to sell)
+6928	Poring Scourer	l	0		Poring Scourer (only to sell)
+6929	Letter With Stamped Seal	l	0		Letter With Stamped Seal (only to sell)
+6930	Samples New Business Items	l	0		Samples New Business Items (only to sell)
+6931	Secret Documents	l	0		Secret Documents (only to sell)
+6932	Rare Book	l	0		Rare Book (only to sell)
+6933	Banquet Invitation Letter	l	0		Banquet Invitation Letter (only to sell)
+6934	Magnificent Dish	l	100		Magnificent Dish (only to sell)
+6935	High-Class Dish	l	0		High-Class Dish (only to sell)
+6936	Cold Core	l	1		Cold Core (only to sell)
+6937	Silicone Shell	l	1		Silicone Shell (only to sell)
+6938	Hedgehog Picks	l	1		Hedgehog Picks (only to sell)
+6939	Worn-Out Belt	l	1		Worn-Out Belt (only to sell)
+6940	Moving Black Material	l	1		Moving Black Material (only to sell)
+6941	Fragments Valkyrie Power	l	1		Fragments Valkyrie Power (only to sell)
+6942	Will Master	l	1		Will Master (only to sell)
+6953	Ramor Refine Ticket	l	0		Ramor Refine Ticket (no shop buys it)
+6954	Piece Of Soul Dog	l	0		Piece Of Soul Dog (only to sell)
+6955	Piece Of Soul Pig	l	0		Piece Of Soul Pig (only to sell)
+6956	Captured Sheep	l	0		Captured Sheep (only to sell)
+6957	Lamb Fleece	l	0		Lamb Fleece (only to sell)
+6958	Lamb Horns	l	0		Lamb Horns (only to sell)
+6960	Sky Fortress Key	l	1		Sky Fortress Key (only to sell)
+6961	Huge Metal Scrap	l	100		Huge Metal Scrap (only to sell)
+6962	Old Fuel	l	10		Old Fuel (only to sell)
+6963	HP Absorption Stone (Garment)	l	10		HP Absorption Stone (Garment) (only to sell)
+6964	SP Absorption Stone (Garment)	l	10		SP Absorption Stone (Garment) (only to sell)
+6999	HP Absorption Stone (Upper)	l	10		HP Absorption Stone (Upper) (only to sell)
+7001	Mould Powder	l	1		Mould Powder (only to sell)
+7002	Ogre Tooth	m	1		Ogre Tooth (material for arrows and Othila Rune)
+7003	Anolian Skin	m	1		Anolian Skin (material for Steamed Alligator with Vegetable and Pyrexia)
+7004	Mud Lump	l	1		Mud Lump (only to sell)
+7005	Skull	l	1		Skull (only to sell)
+7006	Wing of Red Bat	m	1		Wing of Red Bat (material for Steamed Bat Wing in Pumpkin)
+7007	Claw of Rat	l	1		Claw of Rat (only to sell)
+7008	Stiff Horn	m	1		Stiff Horn (material for arrows)
+7009	Glitter Shell	l	1		Glitter Shell (only to sell)
+7010	Tail of Steel Scorpion	m	1		Tail of Steel Scorpion (material for arrows)
+7011	Claw of Monkey	l	1		Claw of Monkey (only to sell)
+7012	Tough Scalelike Stem	l	1		Tough Scalelike Stem (only to sell)
+7013	Coral Reef	l	1		Coral Reef (only to sell)
+7014	Old Portrait	m	10		Old Portrait (material for No Recipient)
+7015	Bookclip in Memory	l	2		Bookclip in Memory (only to sell)
+7016	Spoon Stub	l	2		Spoon Stub (only to sell)
+7017	Executioner's Mitten	l	3		Executioner's Mitten (only to sell)
+7018	Young Twig	m	1		Young Twig (material for arrows)
+7019	Loki's Whispers	m	1		Loki's Whispers (material for arrows)
+7020	Mother's Nightmare	m	1		Mother's Nightmare (material for arrows)
+7021	Foolishness of the Blind	m	1		Foolishness of the Blind (material for arrows)
+7022	Old Hilt	m	3		Old Hilt (material for arrows)
+7023	Blade Lost in Darkness	m	4		Blade Lost in Darkness (material for arrows)
+7024	Bloody Edge	m	4		Bloody Edge (material for arrows)
+7025	Lucifer's Lament	m	5		Lucifer's Lament (material for arrows)
+7026	Key of Clock Tower	m	3		Key of Clock Tower (material for arrows)
+7027	Key of Underground	m	3		Key of Underground (material for arrows)
+7030	Claw of Desert Wolf	m	1		Claw of Desert Wolf (material for Thurisaz Rune)
+7031	Old Frying Pan	m	1		Old Frying Pan (material for Fried Grasshopper Legs, Fried Monkey Tails and 3 more)
+7032	Piece of Egg Shell	l	1		Piece of Egg Shell (only to sell)
+7033	Poison Spore	m	1		Poison Spore (material for Poison Bottle, Alcohol and 2 more)
+7034	Red Stocking	l	1		Red Stocking (only to sell)
+7035	Matchstick	m	1		Matchstick (material for arrows)
+7036	Fang of Hatii	m	1		Fang of Hatii (material for arrows)
+7038	Yarn	l	1		Yarn (only to sell)
+7041	Fine Grit	l	1		Fine Grit (only to sell)
+7043	Fine Sand	l	1		Fine Sand (only to sell)
+7047	Alice's Apron	l	1		Alice's Apron (only to sell)
+7048	Talon of Griffon	l	1		Talon of Griffon (only to sell)
+7049	Stone	m	3		Stone (used by Throw Stone)
+7050	Cotton Mat	l	1		Cotton Mat (only to sell)
+7051	Silk Mat	l	1		Silk Mat (only to sell)
+7052	Old Papers	l	1		Old Papers (only to sell)
+7053	Cyfar	l	1		Cyfar (only to sell)
+7054	Brigan	m	1		Brigan (used by FAW - Magic Decoy)
+7055	Animal Poop	l	5		Animal Poop (only to sell)
+7062	Broken Turtle Shell	l	1		Broken Turtle Shell (only to sell)
+7063	Soft Feather	l	1		Soft Feather (only to sell)
+7064	Wing of Dragonfly	l	1		Wing of Dragonfly (only to sell)
+7065	Sea-Otter Fur	l	1		Sea-Otter Fur (only to sell)
+7066	Ice Cubic	m	1		Ice Cubic (material for arrows, Lutie Cold Noodle and Hwergelmir's Tonic)
+7067	Stone Fragment	m	1		Stone Fragment (material for arrows)
+7068	Burnt Tree	m	1		Burnt Tree (material for arrows)
+7069	Destroyed Armor	m	1		Destroyed Armor (material for arrows and Nauthiz Rune)
+7070	Broken Shell	l	1		Broken Shell (only to sell)
+7071	Tattered Clothes	l	1		Tattered Clothes (only to sell)
+7072	Old Shuriken	l	1		Old Shuriken (only to sell)
+7093	Cogwheel	l	1		Cogwheel (only to sell)
+7094	Fragment	l	1		Fragment (only to sell)
+7095	Metal Fragment	l	1		Metal Fragment (only to sell)
+7096	Lava	l	1		Lava (only to sell)
+7097	Burning Heart	m	1		Burning Heart (material for arrows and Isa Rune)
+7098	Live Coal	m	1		Live Coal (material for arrows and Whole Roast)
+7099	Worn-out Magic Scroll	m	1		Worn-out Magic Scroll (material for Nauthiz Rune)
+7100	Sharp Leaf	m	1		Sharp Leaf (material for arrows, Green Salad and Cooked Nine Tail's Tails)
+7101	Peco Peco Feather	l	1		Peco Peco Feather (only to sell)
+7102	Nightmare	l	1		Nightmare (only to sell)
+7103	Unknown Liquid Bottle	l	1		Unknown Liquid Bottle (only to sell)
+7104	False Angel Wing	l	1		False Angel Wing (only to sell)
+7105	False Heaven Ring	l	1		False Heaven Ring (only to sell)
+7106	Antelope Horn	l	1		Antelope Horn (only to sell)
+7107	Antelope Skin	l	1		Antelope Skin (only to sell)
+7108	Piece of Shield	m	1		Piece of Shield (material for arrows)
+7109	Shining Spear Blade	m	1		Shining Spear Blade (material for arrows)
+7110	Broken Sword	l	1		Broken Sword (only to sell)
+7111	Slick Paper	l	1		Slick Paper (only to sell)
+7112	Sharp Paper	l	1		Sharp Paper (only to sell)
+7113	Broken Pharaoh Emblem	l	1		Broken Pharaoh Emblem (only to sell)
+7114	Masque of Tutankhamen	l	1		Masque of Tutankhamen (only to sell)
+7115	Harpy Feather	l	1		Harpy Feather (only to sell)
+7116	Harpy Talon	l	1		Harpy Talon (only to sell)
+7117	Torn Magic Book	l	1		Torn Magic Book (only to sell)
+7118	Torn Scroll	l	1		Torn Scroll (only to sell)
+7119	Bacillus	m	1		Bacillus (material for Hwergelmir's Tonic)
+7120	Burning Horseshoe	m	1		Burning Horseshoe (material for arrows)
+7121	Honey Pot	l	1		Honey Pot (only to sell)
+7122	Burning Hair	l	1		Burning Hair (only to sell)
+7123	Dragon Skin	m	1		Dragon Skin (material for arrows, Ascending Dragon Soup and Hagalaz Rune)
+7124	Sand Clump	l	1		Sand Clump (only to sell)
+7125	Scorpion Claw	m	1		Scorpion Claw (material for Steamed Desert Scorpions)
+7126	Large Jellopy	m	1		Large Jellopy (material for Earthproof Potion)
+7127	Alcohol Creation Guide	m	1		Alcohol Creation Guide (material for Alcohol)
+7128	Bottle Grenade Creation Guide	m	1		Bottle Grenade Creation Guide (material for Bottle Grenade)
+7129	Acid Bottle Creation Guide	m	1		Acid Bottle Creation Guide (material for Acid Bottle)
+7130	Plant Bottle Creation Guide	m	1		Plant Bottle Creation Guide (material for Plant Bottle)
+7131	Marine Sphere Creation Guide	m	1		Marine Sphere Creation Guide (material for Marine Sphere Bottle)
+7132	Glistening Coat Creation Guide	m	1		Glistening Coat Creation Guide (material for Glistening Coat)
+7133	Slim Potion Creation Guide	m	1		Slim Potion Creation Guide (material for Slim Red Potion, Slim Yellow Potion and Slim White Potion)
+7134	Medicine Bowl	m	1		Medicine Bowl (material for Paralyze, Leech End and 6 more · used by Pharmacy and Twilight Pharmacy)
+7135	Bottle Grenade	m	1		Bottle Grenade (used by Demonstration and Acid Demonstration)
+7136	Acid Bottle	m	1		Acid Bottle (used by Acid Terror and Acid Demonstration)
+7137	Plant Bottle	m	1		Plant Bottle (used by Bio Cannibalize and Create Auto-attack Device)
+7138	Marine Sphere Bottle	m	1		Marine Sphere Bottle (used by Summon Marine Sphere)
+7139	Glistening Coat	m	1		Glistening Coat (used by Chemical Protection)
+7140	Seed of Life	m	1		Seed of Life (material for Embryo and Homunculus Nutritional Supplement · used by Call Homunculus)
+7141	Morning Dew of Yggdrasil	m	1		Morning Dew of Yggdrasil (material for Embryo)
+7142	Embryo	m	1		Embryo (used by Call Homunculus)
+7143	Glass Tube	m	1		Glass Tube (material for Embryo)
+7144	Potion Creation Guide	m	1		Potion Creation Guide (material for Red Potion, Yellow Potion and 6 more)
+7149	Yellow Plate	l	1		Yellow Plate (only to sell)
+7150	Piece of Bamboo	m	1		Piece of Bamboo (material for arrows)
+7151	Oil Paper	l	1		Oil Paper (only to sell)
+7152	Glossy Hair	l	1		Glossy Hair (only to sell)
+7153	Worn-out Kimono	l	1		Worn-out Kimono (only to sell)
+7154	Poisonous Powder	l	1		Poisonous Powder (only to sell)
+7155	Poisonous Toad Skin	m	1		Poisonous Toad Skin (material for arrows and Paralyze)
+7156	Broken Shuriken	l	1		Broken Shuriken (only to sell)
+7157	Dark Mask	l	1		Dark Mask (only to sell)
+7158	Broken Liquor Jar	l	1		Broken Liquor Jar (only to sell)
+7159	Tengu Nose	l	1		Tengu Nose (only to sell)
+7161	Black Bear Skin	l	1		Black Bear Skin (only to sell)
+7162	Cloud Crumb	l	1		Cloud Crumb (only to sell)
+7163	Hard Feeler	m	1		Hard Feeler (material for arrows)
+7164	Solid Peach	m	1		Solid Peach (material for arrows and Peach Cake)
+7165	Transparent Celestial Robe	l	1		Transparent Celestial Robe (only to sell)
+7166	Soft Silk	l	1		Soft Silk (only to sell)
+7167	Strange Steel Piece	l	1		Strange Steel Piece (only to sell)
+7168	Giant Butterfly Wing	l	1		Giant Butterfly Wing (only to sell)
+7169	Ba Gua	l	1		Ba Gua (only to sell)
+7170	Tuxedo	l	1		Tuxedo (only to sell)
+7171	Leopard Skin	l	1		Leopard Skin (only to sell)
+7172	Leopard Claw	m	1		Leopard Claw (material for arrows)
+7182	Cacao	m	2		Cacao (material for Chocolate Mousse Cake)
+7186	Thin Trunk	l	1		Thin Trunk (only to sell)
+7187	Festival Mask	l	1		Festival Mask (only to sell)
+7188	Brown Root	m	1		Brown Root (material for Awfully Bitter Bracer)
+7189	Wooden Heart	l	1		Wooden Heart (only to sell)
+7190	Solid Husk	l	1		Solid Husk (only to sell)
+7192	Vane	l	1		Vane (only to sell)
+7193	Sprout	l	1		Sprout (only to sell)
+7194	Soft Blade of Grass	m	1		Soft Blade of Grass (material for Seasoned Jellyfish and Assorted Shish Kebob)
+7195	Slingshot	l	1		Slingshot (only to sell)
+7196	Shoulder Protector	l	1		Shoulder Protector (only to sell)
+7197	Tough Vines	l	1		Tough Vines (only to sell)
+7198	Huge Leaf	m	1		Huge Leaf (material for Green Salad and Fried Scorpion Tails)
+7200	Elastic Band	l	1		Elastic Band (only to sell)
+7201	Log	l	1		Log (only to sell)
+7202	Pincher of Beetle	l	1		Pincher of Beetle (only to sell)
+7203	Strong Branch	l	1		Strong Branch (only to sell)
+7204	Gunpowder	l	1		Gunpowder (only to sell)
+7205	Piece of Black Cloth	l	1		Piece of Black Cloth (only to sell)
+7206	Black Cat Doll	l	1		Black Cat Doll (only to sell)
+7207	Old Manteau	l	1		Old Manteau (only to sell)
+7208	Rusty Kitchen Knife	l	1		Rusty Kitchen Knife (only to sell)
+7209	Helm of Dullahan	l	1		Helm of Dullahan (only to sell)
+7210	Armor Piece of Dullahan	m	1		Armor Piece of Dullahan (material for arrows and Berkana Rune)
+7211	Fragment of Rossata Stone	l	1		Fragment of Rossata Stone (only to sell)
+7212	Hung Doll	l	1		Hung Doll (only to sell)
+7213	Needle Packet	l	1		Needle Packet (only to sell)
+7214	Bat Cage	l	1		Bat Cage (only to sell)
+7215	Broken Needle	l	1		Broken Needle (only to sell)
+7216	Red Muffler	l	1		Red Muffler (only to sell)
+7217	Spool	l	1		Spool (only to sell)
+7218	Decomposed Rope	l	1		Decomposed Rope (only to sell)
+7219	Striped Sock	l	1		Striped Sock (only to sell)
+7220	Ectoplasm	l	1		Ectoplasm (only to sell)
+7221	Tangled Chains	m	1		Tangled Chains (material for arrows and Wyrd Rune)
+7222	Wooden Gnarl	l	1		Wooden Gnarl (only to sell)
+7223	Contorted Self-Portrait	l	1		Contorted Self-Portrait (only to sell)
+7225	Pumpkin Lantern	l	1		Pumpkin Lantern (only to sell)
+7226	Pellet	l	1		Pellet (only to sell)
+7228	Gold Bullion	l	30		Gold Bullion (only to sell)
+7229	Silver Bullion	l	30		Silver Bullion (only to sell)
+7230	Platinum Bullion	l	30		Platinum Bullion (only to sell)
+7231	Gold Ore	l	15		Gold Ore (only to sell)
+7232	Silver Ore	l	15		Silver Ore (only to sell)
+7233	Mithril Ore	l	15		Mithril Ore (only to sell)
+7262	Folding Fan of Cat Ghost	l	1		Folding Fan of Cat Ghost (only to sell)
+7263	Cat's Eye	m	1		Cat's Eye (material for arrows)
+7264	Dry Sand	l	1		Dry Sand (only to sell)
+7265	Dragon Horn	l	1		Dragon Horn (only to sell)
+7266	Denture from Dragon Mask	l	1		Denture from Dragon Mask (only to sell)
+7267	Tiger Panty	l	1		Tiger Panty (only to sell)
+7268	Little Ghost Doll	l	1		Little Ghost Doll (only to sell)
+7269	Pinafore	l	1		Pinafore (only to sell)
+7270	Nursing Bottle	l	1		Nursing Bottle (only to sell)
+7272	Rice Ball Doll	l	1		Rice Ball Doll (only to sell)
+7277	Munak Doll	l	1		Munak Doll (only to sell)
+7279	Vita500 Lid	l	1		Vita500 Lid (only to sell)
+7285	Holy Threads	l	1		Holy Threads (only to sell)
+7286	Red Chile	m	1		Red Chile (material for Bomber Steak and Chile Shrimp Gratin)
+7287	Holier Threads	l	1		Holier Threads (only to sell)
+7288	Engagement Ring	l	1		Engagement Ring (only to sell)
+7289	Peridot	l	10		Peridot (only to sell)
+7290	Phlogopite	l	10		Phlogopite (only to sell)
+7291	Agate	l	10		Agate (only to sell)
+7292	Muscovite	l	10		Muscovite (only to sell)
+7293	Rose Quartz	l	10		Rose Quartz (only to sell)
+7294	Turquoise	l	10		Turquoise (only to sell)
+7295	Citrin	l	10		Citrin (only to sell)
+7296	Pyroxene	l	10		Pyroxene (only to sell)
+7297	Biotite	l	10		Biotite (only to sell)
+7298	Fig Leaf	m	1		Fig Leaf (material for Giant Burito and Strawberry Flavored Rice Ball)
+7299	Straw Basket	l	1		Straw Basket (only to sell)
+7300	Gemstone	l	1		Gemstone (only to sell)
+7301	Tassel	l	1		Tassel (only to sell)
+7302	Krathong	l	1		Krathong (only to sell)
+7310	Free Ticket for Peco Ride	l	1		Free Ticket for Peco Ride (only to sell)
+7311	Free Ticket for Flyship	l	0		Free Ticket for Flyship (only to sell)
+7312	Jubilee	l	1		Jubilee (only to sell)
+7313	Witch's Medal	l	0		Witch's Medal (only to sell)
+7314	The Sign	l	0		The Sign (no shop buys it)
+7315	Dark Crystal Fragment	m	1		Dark Crystal Fragment (material for arrows)
+7316	Insect Leg	m	1		Insect Leg (material for arrows)
+7317	Rusty Screw	l	1		Rusty Screw (only to sell)
+7318	Old Pick	m	1		Old Pick (material for arrows)
+7319	Used Iron Plate	m	1		Used Iron Plate (material for arrows)
+7320	Dust Pollutant	l	1		Dust Pollutant (only to sell)
+7321	Crystal Fragment	m	1		Crystal Fragment (material for arrows)
+7322	Toxic Gas	l	1		Toxic Gas (only to sell)
+7323	Battered Kettle	m	1		Battered Kettle (material for arrows)
+7325	Flexible Tube	l	1		Flexible Tube (only to sell)
+7326	Fluorescent Liquid	l	1		Fluorescent Liquid (only to sell)
+7327	Flashlight	l	1		Flashlight (only to sell)
+7331	Heaven Flower	l	1		Heaven Flower (only to sell)
+7340	Will of the Darkness	m	5		Will of the Darkness (material for arrows)
+7341	Old Pendant	l	0		Old Pendant (no shop buys it)
+7342	File Folder	l	0		File Folder (no shop buys it)
+7343	Sealed File Folder	l	0		Sealed File Folder (no shop buys it)
+7344	Shinokas Case File	l	0		Shinokas Case File (no shop buys it)
+7345	Handcuffs	l	1		Handcuffs (only to sell)
+7346	Ymir's Heart Piece	l	0		Ymir's Heart Piece (no shop buys it)
+7347	Research Chart	l	1		Research Chart (only to sell)
+7348	Membership Card	l	1		Membership Card (only to sell)
+7349	Archive Permit	l	0		Archive Permit (no shop buys it)
+7350	Pass	l	1		Pass (only to sell)
+7351	Friend's Diary	l	0		Friend's Diary (no shop buys it)
+7352	Transparent Plate	l	1		Transparent Plate (only to sell)
+7353	Transparent Plate	l	1		Transparent Plate (only to sell)
+7354	Transparent Plate	l	1		Transparent Plate (only to sell)
+7355	Transparent Plate	l	1		Transparent Plate (only to sell)
+7356	Crest Piece	l	1		Crest Piece (only to sell)
+7357	Crest Piece	l	1		Crest Piece (only to sell)
+7358	Crest Piece	l	1		Crest Piece (only to sell)
+7359	Crest Piece	l	1		Crest Piece (only to sell)
+7399	Selamat	l	1		Selamat (only to sell)
+7400	Hari	l	1		Hari (only to sell)
+7401	Kemerdekaan	l	1		Kemerdekaan (only to sell)
+7402	Republik	l	1		Republik (only to sell)
+7403	Indonesia	l	1		Indonesia (only to sell)
+7404	Ke-60	l	1		Ke-60 (only to sell)
+7405	Crushed Can	l	1		Crushed Can (only to sell)
+7406	Yuebing	l	1		Yuebing (only to sell)
+7407	Yuebing	l	1		Yuebing (only to sell)
+7408	Yuebing	l	1		Yuebing (only to sell)
+7409	Yuebing	l	1		Yuebing (only to sell)
+7410	Yuebing	l	1		Yuebing (only to sell)
+7411	Yuebing	l	1		Yuebing (only to sell)
+7412	Yuebing	l	1		Yuebing (only to sell)
+7413	Yuebing	l	1		Yuebing (only to sell)
+7414	Yuebing	l	1		Yuebing (only to sell)
+7415	Summoning Stone	l	1		Summoning Stone (only to sell)
+7419	Embryo Creation Guide	l	1		Embryo Creation Guide (only to sell)
+7433	Blank Scroll	m	1		Blank Scroll (material for Fire Elemental Converter, Water Elemental Converter and 2 more)
+7434	Elemental Potion Creation Guide	m	1		Elemental Potion Creation Guide (material for Fireproof Potion, Coldproof Potion and 2 more)
+7435	Golden Ornament	m	1		Golden Ornament (material for arrows)
+7436	Fragment of Agony	l	1		Fragment of Agony (only to sell)
+7437	Fragment of Misery	l	1		Fragment of Misery (only to sell)
+7438	Fragment of Hatred	l	1		Fragment of Hatred (only to sell)
+7439	Fragment of Despair	l	1		Fragment of Despair (only to sell)
+7440	Red Feather	l	1		Red Feather (only to sell)
+7441	Blue Feather	l	1		Blue Feather (only to sell)
+7442	Cursed Seal	m	1		Cursed Seal (material for arrows)
+7443	Three-Headed Dragon's Head	l	1		Three-Headed Dragon's Head (only to sell)
+7444	Treasure Box	l	1		Treasure Box (only to sell)
+7445	Green Bijou	m	1		Green Bijou (material for arrows)
+7446	Blue Bijou	m	1		Blue Bijou (material for arrows)
+7447	Red Bijou	m	1		Red Bijou (material for arrows)
+7448	Yellow Bijou	m	1		Yellow Bijou (material for arrows)
+7449	Bloody Page	l	1		Bloody Page (only to sell)
+7450	Skeletal Armor Piece	m	1		Skeletal Armor Piece (material for arrows)
+7451	Fire Dragon Scale	m	1		Fire Dragon Scale (material for arrows)
+7452	Yellow Spice	m	1		Yellow Spice (material for Fruit Mix, Honey Herbal Tea and 8 more)
+7453	Sweet Sauce	m	1		Sweet Sauce (material for Clam Soup, Tentacle Cheese Gratin and 13 more)
+7454	Savory Sauce	m	1		Savory Sauce (material for Seasoned Sticky Webfoot, Smooth Noodle and 5 more)
+7455	Spicy Sauce	m	1		Spicy Sauce (material for Bomber Steak, Lutie Cold Noodle and 13 more)
+7456	Red Spice	m	1		Red Spice (material for Spicy Fried Bao, Red Mushroom Wine and 4 more)
+7457	Cooking Oil	m	1		Cooking Oil (material for Fried Grasshopper Legs, Fried Monkey Tails and 2 more)
+7458	Fortune Horn	l	1		Fortune Horn (only to sell)
+7459	Idul Fitri Card	l	1		Idul Fitri Card (only to sell)
+7460	Niflheim Express Ticket	l	1		Niflheim Express Ticket (only to sell)
+7472	Level 1 Cookbook	m	1		Level 1 Cookbook (material for Fried Grasshopper Legs, Grape Juice Herbal Tea and 4 more)
+7473	Level 2 Cookbook	m	1		Level 2 Cookbook (material for Seasoned Sticky Webfoot, Assorted Seafood and 4 more)
+7474	Level 3 Cookbook	m	1		Level 3 Cookbook (material for Fruit Mix, Honey Herbal Tea and 4 more)
+7475	Level 4 Cookbook	m	1		Level 4 Cookbook (material for Morocc Fruit Wine, Seasoned Jellyfish and 4 more)
+7476	Level 5 Cookbook	m	1		Level 5 Cookbook (material for Mastela Fruit Wine, Lutie Lady's Pancake and 4 more)
+7477	Level 6 Cookbook	m	1		Level 6 Cookbook (material for Shiny Marinade Beef, Red Mushroom Wine and 4 more)
+7478	Level 7 Cookbook	m	1		Level 7 Cookbook (material for Whole Roast, Special Royal Jelly Herbal Tea and 4 more)
+7479	Level 8 Cookbook	m	1		Level 8 Cookbook (material for Bearfoot Special, Royal Family Tea and 4 more)
+7480	Level 9 Cookbook	m	1		Level 9 Cookbook (material for Tendon Satay, Tristan XII and 4 more)
+7481	Level 10 Cookbook	m	1		Level 10 Cookbook (material for Steamed Tongue, Dragon Breath Cocktail and 4 more)
+7482	Pot	m	1		Pot (material for Steamed Bat Wing in Pumpkin, Tendon Satay and 2 more)
+7507	Solid Iron Piece	l	1		Solid Iron Piece (only to sell)
+7510	Valhalla's Flower	m	1		Valhalla's Flower (material for arrows)
+7511	Rune of Darkness	m	1		Rune of Darkness (material for arrows)
+7512	Burnt Part	l	1		Burnt Part (only to sell)
+7513	Pocket Watch	l	1		Pocket Watch (only to sell)
+7514	Monster Ticket	l	0		Monster Ticket (only to sell)
+7515	Prize Medal	l	0		Prize Medal (only to sell)
+7517	Gold Coin	l	10		Gold Coin (only to sell)
+7521	Flame Stone	m	0.1		Flame Stone (material for Flame Stone Bundle · used by Blaze Shield and Exploding Dragon)
+7522	Ice Stone	m	0.1		Ice Stone (material for Ice Stone Bundle · used by Watery Evasion and Snow Flake Draft)
+7523	Wind Stone	m	0.1		Wind Stone (material for Wind Stone Bundle · used by Lightning Jolt and First Wind)
+7524	Shadow Orb	m	0.1		Shadow Orb (material for Shadow Orb Bundle · used by Mirror Image and Empty Shadow)
+7525	Summer Festival Ticket	l	1		Summer Festival Ticket (only to sell)
+7526	Manuscript Paper	l	0		Manuscript Paper (only to sell)
+7547	Soccer Ball	l	1		Soccer Ball (only to sell)
+7548	Soccer Shoes	l	1		Soccer Shoes (only to sell)
+7549	Brazilian Flag	l	1		Brazilian Flag (only to sell)
+7550	6.13 Ticket	l	1		6.13 Ticket (only to sell)
+7551	6.18 Ticket	l	1		6.18 Ticket (only to sell)
+7552	6.22 Ticket	l	1		6.22 Ticket (only to sell)
+7561	Glacial Heart	m	1		Glacial Heart (material for arrows)
+7562	Ice Scale	m	1		Ice Scale (material for arrows)
+7563	Bloody Rune	l	1		Bloody Rune (only to sell)
+7564	Rotten Meat	l	1		Rotten Meat (only to sell)
+7565	Sticky Poison	m	1		Sticky Poison (material for Toxin and Venom Bleed)
+7566	Will of Red Darkness	m	1		Will of Red Darkness (material for arrows)
+7567	Suspicious Hat	l	1		Suspicious Hat (only to sell)
+7568	White Mask	l	1		White Mask (only to sell)
+7575	Red Jewel	l	0		Red Jewel (no shop buys it)
+7576	Blue Jewel	l	0		Blue Jewel (no shop buys it)
+7577	Yellow Jewel	l	5		Yellow Jewel (only to sell)
+7578	Countermagic Crystal	l	1		Countermagic Crystal (only to sell)
+7579	Silk Handkerchief of Zhi Nu	l	1		Silk Handkerchief of Zhi Nu (only to sell)
+7580	Black Marble	l	1		Black Marble (only to sell)
+7581	Celebration Document	l	1		Celebration Document (only to sell)
+7582	Jewel of Destruction	l	1		Jewel of Destruction (only to sell)
+7583	Evil Mind	l	1		Evil Mind (only to sell)
+7584	Guard's First Proof	l	1		Guard's First Proof (only to sell)
+7585	Guard's Second Proof	l	1		Guard's Second Proof (only to sell)
+7586	Guard's Third Proof	l	1		Guard's Third Proof (only to sell)
+7587	Guard's Fourth Proof	l	1		Guard's Fourth Proof (only to sell)
+7588	IPOD Coupon	l	1		IPOD Coupon (only to sell)
+7589	Lettered Moon Snack 01	l	1		Lettered Moon Snack 01 (only to sell)
+7590	Lettered Moon Snack 02	l	1		Lettered Moon Snack 02 (only to sell)
+7591	Lettered Moon Snack 03	l	1		Lettered Moon Snack 03 (only to sell)
+7592	Lettered Moon Snack 04	l	1		Lettered Moon Snack 04 (only to sell)
+7593	Lettered Moon Snack 05	l	1		Lettered Moon Snack 05 (only to sell)
+7594	Sonia's Letter	l	1		Sonia's Letter (only to sell)
+7595	Special Sword	l	1		Special Sword (only to sell)
+7596	Special Shield	l	1		Special Shield (only to sell)
+7597	Magic Stone	l	1		Magic Stone (only to sell)
+7607	Neck of Demon Dragon	l	1		Neck of Demon Dragon (only to sell)
+7608	Premium Ticket	l	1		Premium Ticket (only to sell)
+7610	Food Exchange Ticket	l	1		Food Exchange Ticket (only to sell)
+7611	Symbol of Fox	l	10		Symbol of Fox (only to sell)
+7612	Heart of Queen Fox	l	10		Heart of Queen Fox (only to sell)
+7614	Wrapping Paper	l	1		Wrapping Paper (only to sell)
+7615	MVP Voucher	l	1		MVP Voucher (only to sell)
+7616	Miniboss Voucher	l	1		Miniboss Voucher (only to sell)
+7617	Monster Voucher	l	1		Monster Voucher (only to sell)
+7618	Monster Crystal	l	10		Monster Crystal (only to sell)
+7619	Enriched Elunium	m	1		Enriched Elunium (for refining)
+7620	Enriched Oridecon	m	1		Enriched Oridecon (for refining)
+7621	Token Of Siegfried	l	1		Token Of Siegfried (no shop buys it)
+7624	Spring Stanza23	l	1		Spring Stanza23 (only to sell)
+7626	Bubble Gum Token	l	1		Bubble Gum Token (only to sell)
+7635	Incense Bag	l	0		Incense Bag (only to sell)
+7640	Butterfly Hair Decoration	l	1		Butterfly Hair Decoration (only to sell)
+7641	Medical Cure Box	l	0		Medical Cure Box (only to sell)
+7642	Bloody Coin	l	0		Bloody Coin (only to sell)
+7643	Bloody Letter	l	1		Bloody Letter (only to sell)
+7644	Unsent Letter	l	0		Unsent Letter (only to sell)
+7646	RO Luk Bookmark	l	1		RO Luk Bookmark (only to sell)
+7648	Snake Bookmark	l	1		Snake Bookmark (only to sell)
+7649	Big Luk Bookmark	l	1		Big Luk Bookmark (only to sell)
+7651	Mystery Egg	l	1		Mystery Egg (only to sell)
+7663	Full Metal Jacket	m	0.1		Full Metal Jacket (material for Full Metal Jacket Case · used by Mass Spiral)
+7664	Grenade Launcher	m	0.1		Grenade Launcher (material for Projectile Mine Case · used by Howling Mine)
+7665	Dragon Tail Missile	m	0.1		Dragon Tail Missile (material for Dragon Tail Missile Case · used by Dragon Tail)
+7666	Time Travel Scroll	l	0		Time Travel Scroll (only to sell)
+7667	Abandoned Machine	l	0		Abandoned Machine (only to sell)
+7668	Clean Bandage	l	0		Clean Bandage (only to sell)
+7669	Rubbing Alchohol	l	0		Rubbing Alchohol (only to sell)
+7670	Sour Grass	l	0		Sour Grass (only to sell)
+7671	First Aid Kit	l	0		First Aid Kit (only to sell)
+7672	Relief Food	l	0		Relief Food (only to sell)
+7674	Mysterious Ingredient	l	0		Mysterious Ingredient (only to sell)
+7685	Sweet and Sour Melon	l	1		Sweet and Sour Melon (only to sell)
+7690	Special Exchange Coupons	l	0		Special Exchange Coupons (no shop buys it)
+7701	Soul	l	1		Soul (only to sell)
+7702	Special Cogwheel	l	1		Special Cogwheel (only to sell)
+7703	Piece of Cogwheel	l	1		Piece of Cogwheel (only to sell)
+7704	Broken Thermometer	l	0		Broken Thermometer (no shop buys it)
+7705	Note of Geologist	l	0		Note of Geologist (no shop buys it)
+7706	Broken Carrot Juice	l	4		Broken Carrot Juice (only to sell)
+7707	Broken Banana Juice	l	4		Broken Banana Juice (only to sell)
+7708	Broken Apple Juice	l	4		Broken Apple Juice (only to sell)
+7709	Broken Grape Juice	l	4		Broken Grape Juice (only to sell)
+7710	Black Gemstone	l	3		Black Gemstone (only to sell)
+7720	Gold Coin	l	1		Gold Coin (only to sell)
+7721	Treasure Box	l	50		Treasure Box (only to sell)
+7722	Debt Note	l	0		Debt Note (no shop buys it)
+7723	Diamond of Ruin	l	0		Diamond of Ruin (no shop buys it)
+7724	Forbidden Secret Art	l	0		Forbidden Secret Art (no shop buys it)
+7725	Unlucky Emerald	l	0		Unlucky Emerald (no shop buys it)
+7726	Token of King	l	0		Token of King (no shop buys it)
+7729	Rok Star Badge	l	10		Rok Star Badge (only to sell)
+7742	Kaong	l	1		Kaong (only to sell)
+7743	Gulaman	l	1		Gulaman (only to sell)
+7744	Leche Flan	l	1		Leche Flan (only to sell)
+7745	Ube Jam	l	1		Ube Jam (only to sell)
+7746	Sago	l	1		Sago (only to sell)
+7747	Langka	l	1		Langka (only to sell)
+7748	Sweet Beans	l	1		Sweet Beans (only to sell)
+7749	Sweet Bananas	l	1		Sweet Bananas (only to sell)
+7750	Macapuno	l	1		Macapuno (only to sell)
+7751	Old White Cloth	l	1		Old White Cloth (only to sell)
+7752	Clattering Skull	m	1		Clattering Skull (material for arrows)
+7753	Broken Farming Utensil	m	1		Broken Farming Utensil (material for arrows)
+7754	Broken Crown	l	1		Broken Crown (only to sell)
+7755	Research Note	l	0		Research Note (no shop buys it)
+7756	Sealed Book	l	1		Sealed Book (only to sell)
+7757	Mithril	l	10		Mithril (only to sell)
+7758	Star Crystal	l	10		Star Crystal (only to sell)
+7759	Geologist's Report	l	0		Geologist's Report (no shop buys it)
+7760	Yaga's Magic Book	l	1		Yaga's Magic Book (only to sell)
+7761	Magic Gourd Bottle	l	1		Magic Gourd Bottle (only to sell)
+7762	Yaga's Pestle	l	1		Yaga's Pestle (only to sell)
+7763	Sticky Herb	l	1		Sticky Herb (no shop buys it)
+7764	High Strength Adhesive	l	1		High Strength Adhesive (no shop buys it)
+7765	Baba Yaga's Secret Medicine	l	1		Baba Yaga's Secret Medicine (no shop buys it)
+7766	Bok Choy	l	1		Bok Choy (no shop buys it)
+7767	Green Maiden's Cake	l	1		Green Maiden's Cake (no shop buys it)
+7795	Mammi's Photo Album	l	1		Mammi's Photo Album (only to sell)
+7796	Author's Autograph	l	1		Author's Autograph (only to sell)
+7797	Author's Memo	l	1		Author's Memo (only to sell)
+7798	Fragment of Darkness	l	1		Fragment of Darkness (only to sell)
+7799	Crystal of Darkness	l	1		Crystal of Darkness (only to sell)
+7821	Green Apple	l	1		Green Apple (no shop buys it)
+7822	Whole Barbecue	l	1		Whole Barbecue (no shop buys it)
+7823	Meat Veg Skewer	l	1		Meat Veg Skewer (no shop buys it)
+7824	Spirit Liquor	l	1		Spirit Liquor (only to sell)
+7825	Heroic Stone	l	1		Heroic Stone (no shop buys it)
+7850	Wooden Block	l	10		Wooden Block (only to sell)
+7851	Wii Raffle Ticket	l	1		Wii Raffle Ticket (only to sell)
+7852	Divx Player Raffle Ticket	l	1		Divx Player Raffle Ticket (only to sell)
+7853	iPod nano Raffle Ticket	l	1		iPod nano Raffle Ticket (only to sell)
+7854	Comodo Festival Ticket	l	1		Comodo Festival Ticket (only to sell)
+7855	Heart	l	1		Heart (only to sell)
+7856	Girl's Bouquet	l	5		Girl's Bouquet (only to sell)
+7857	Hand-made Kitty Doll	l	3		Hand-made Kitty Doll (only to sell)
+7858	Dragonball Yellow	l	1		Dragonball Yellow (only to sell)
+7859	Game Ticket	l	10		Game Ticket (only to sell)
+7863	Special Gold	l	20		Special Gold (only to sell)
+7864	Love Flower	l	1		Love Flower (only to sell)
+7865	Gold Pouch	l	0		Gold Pouch (only to sell)
+7866	Certificate	l	0		Certificate (only to sell)
+7867	Sesame Bag	l	10		Sesame Bag (only to sell)
+7868	Fresh Water	l	10		Fresh Water (only to sell)
+7869	Rice Pouch	l	10		Rice Pouch (only to sell)
+7870	Corn	l	2		Corn (only to sell)
+7871	Bean Bag	l	2		Bean Bag (only to sell)
+7872	Herb	l	3		Herb (only to sell)
+7873	MVP Monster Scroll	l	1		MVP Monster Scroll (only to sell)
+7874	Create Monster Scroll	l	1		Create Monster Scroll (only to sell)
+7875	Pirate Treasure	l	0		Pirate Treasure (only to sell)
+7891	Mug	l	10		Mug (only to sell)
+7892	Charcoal	l	1		Charcoal (only to sell)
+7893	Sulphur	l	1		Sulphur (only to sell)
+7894	Nitrogen Acid	l	1		Nitrogen Acid (only to sell)
+7905	Rok Star Badge	l	10		Rok Star Badge (only to sell)
+7907	Bobbin Of Goddess	l	1		Bobbin Of Goddess (only to sell)
+7914	Ancient Language Document	l	0		Ancient Language Document (no shop buys it)
+7918	Fragment Of Memory	l	10		Fragment Of Memory (only to sell)
+7919	Festival Ticket	l	1		Festival Ticket (no shop buys it)
+7921	Essence Of Dragon	l	1		Essence Of Dragon (only to sell)
+7924	Gold Paper	l	1		Gold Paper (only to sell)
+7925	Essence of a Powerful Dimension	l	0		Essence of a Powerful Dimension (only to sell)
+7926	Incense	l	1		Incense (only to sell)
+7927	Candle TW	l	1		Candle TW (only to sell)
+7928	Brazil National Flag	l	1		Brazil National Flag (no shop buys it)
+7929	Gold Coin	l	1		Gold Coin (no shop buys it)
+7931	Poison Kit	m	1		Poison Kit (material for Paralyze, Leech End and 6 more)
+7932	Poison Herb Nerium	m	1		Poison Herb Nerium (material for Leech End and Toxin)
+7933	Poison Herb Rantana	m	1		Poison Herb Rantana (material for Pyrexia)
+7934	Poison Herb Makulata	m	1		Poison Herb Makulata (material for Magic Mushroom)
+7935	Poison Herb Seratum	m	1		Poison Herb Seratum (material for Disheart)
+7936	Poison Herb Scoporia	m	1		Poison Herb Scoporia (material for Leech End)
+7937	Poison Herb Amoena	m	1		Poison Herb Amoena (material for Paralyze)
+7938	Light Granule	m	1		Light Granule (material for Nauthiz Rune, Raido Rune and 3 more)
+7939	Elder Branch	m	1		Elder Branch (material for Nauthiz Rune, Raido Rune and 7 more)
+7940	Special Alloy Trap	m	0.2		Special Alloy Trap (material for Special Alloy Trap Box · used by Electric Shock and Cluster Bomb)
+7941	Halloween Ticket	l	0		Halloween Ticket (only to sell)
+7944	Sealed Box	l	1		Sealed Box (only to sell)
+7946	Gold Ring Of Valentine	l	0		Gold Ring Of Valentine (only to sell)
+7947	Silver Ring Of Valentine	l	0		Silver Ring Of Valentine (only to sell)
+7948	Box	l	1		Box (only to sell)
+7949	Woven Wool	l	0		Woven Wool (only to sell)
+7950	Ayothaya Fest Ticket	l	0		Ayothaya Fest Ticket (only to sell)
+7951	Golden Tulip Flower	l	0		Golden Tulip Flower (only to sell)
+7954	Summer Festival Ticket	l	1		Summer Festival Ticket (only to sell)
+7955	Lost Card1	l	0		Lost Card1 (only to sell)
+7956	Lost Card2	l	0		Lost Card2 (only to sell)
+7957	Lost Card3	l	0		Lost Card3 (only to sell)
+7958	Lost Card4	l	0		Lost Card4 (only to sell)
+7962	Treasure Map1	l	0		Treasure Map1 (only to sell)
+7963	Treasure Map2	l	0		Treasure Map2 (only to sell)
+7964	Treasure Map3	l	0		Treasure Map3 (only to sell)
+7965	Treasure Map4	l	0		Treasure Map4 (only to sell)
+7966	Weird Parchment1	l	0		Weird Parchment1 (only to sell)
+7967	Weird Parchment2	l	0		Weird Parchment2 (only to sell)
+7968	Weird Parchment3	l	0		Weird Parchment3 (only to sell)
+7969	Weird Parchment4	l	0		Weird Parchment4 (only to sell)
+7973	Immortality Egg	l	0		Immortality Egg (only to sell)
+7974	Illusion Piece	l	0		Illusion Piece (only to sell)
+7976	Gf Magic Coin	l	0		Gf Magic Coin (only to sell)
+7978	Spring Stanza1	l	1		Spring Stanza1 (only to sell)
+7979	Spring Stanza2	l	1		Spring Stanza2 (only to sell)
+7980	Spring Stanza3	l	1		Spring Stanza3 (only to sell)
+7981	Spring Stanza4	l	1		Spring Stanza4 (only to sell)
+7982	Spring Stanza5	l	1		Spring Stanza5 (only to sell)
+7983	Spring Stanza6	l	1		Spring Stanza6 (only to sell)
+7984	Spring Stanza7	l	1		Spring Stanza7 (only to sell)
+7985	Spring Stanza8	l	1		Spring Stanza8 (only to sell)
+7986	Spring Stanza9	l	1		Spring Stanza9 (only to sell)
+7987	Spring Stanza10	l	1		Spring Stanza10 (only to sell)
+7988	Spring Stanza11	l	1		Spring Stanza11 (only to sell)
+7989	Spring Stanza12	l	1		Spring Stanza12 (only to sell)
+7990	Spring Stanza13	l	1		Spring Stanza13 (only to sell)
+7991	Spring Stanza14	l	1		Spring Stanza14 (only to sell)
+7992	Spring Stanza15	l	1		Spring Stanza15 (only to sell)
+7993	Spring Stanza16	l	1		Spring Stanza16 (only to sell)
+7994	Spring Stanza17	l	1		Spring Stanza17 (only to sell)
+7995	Spring Stanza18	l	1		Spring Stanza18 (only to sell)
+7996	Spring Stanza19	l	1		Spring Stanza19 (only to sell)
+7997	Spring Stanza20	l	1		Spring Stanza20 (only to sell)
+7998	Spring Stanza21	l	1		Spring Stanza21 (only to sell)
+7999	Spring Stanza22	l	1		Spring Stanza22 (only to sell)
+11000	History book of Prontera	l	1		History book of Prontera (only to sell)
+11001	Adventure Story Vol.1	l	1		Adventure Story Vol.1 (only to sell)
+11002	Chef King Orleans Vol.1	l	1		Chef King Orleans Vol.1 (only to sell)
+11003	Kafra Legend Vol.1	l	1		Kafra Legend Vol.1 (only to sell)
+11004	Old Book	l	1		Old Book (only to sell)
+11005	Rune Royal Family Book	l	1		Rune Royal Family Book (only to sell)
+11006	Blood Flower Vol.1	l	1		Blood Flower Vol.1 (only to sell)
+11007	Blood Flower Vol.2	l	1		Blood Flower Vol.2 (only to sell)
+11008	Biographical Dictionary Copy Edition	l	1		Biographical Dictionary Copy Edition (only to sell)
+11009	Adventure Story Vol.2	l	1		Adventure Story Vol.2 (only to sell)
+11020	Japan Book1	l	1		Japan Book1 (only to sell)
+11021	Japan Book2	l	1		Japan Book2 (only to sell)
+11022	Mix Cook Book	m	5		Mix Cook Book (material for Savage Full Roast, Cocktail Warg Blood and 4 more)
+11023	Increase Stamina Study	m	5		Increase Stamina Study (material for HP Increase Potion (Small), HP Increase Potion (Medium) and HP Increase Potion (Large))
+11024	Vital Drink CB	m	5		Vital Drink CB (material for SP Increase Potion (Small), SP Increase Potion (Medium) and SP Increase Potion (Large))
+11025	Swordman Book Basic	l	1		Swordman Book Basic (only to sell)
+11026	Swordman Book Practice	l	1		Swordman Book Practice (only to sell)
+11027	Swrodman Book Misc	l	1		Swrodman Book Misc (only to sell)
+11028	Thief Book Basic	l	1		Thief Book Basic (only to sell)
+11029	Thief Book Practice	l	1		Thief Book Practice (only to sell)
+11030	Thief Book Misc	l	1		Thief Book Misc (only to sell)
+11031	Archer Book Basic	l	1		Archer Book Basic (only to sell)
+11032	Archer Book Practice	l	1		Archer Book Practice (only to sell)
+11033	Archer Book Misc	l	1		Archer Book Misc (only to sell)
+11034	Acol Book Basic	l	1		Acol Book Basic (only to sell)
+11035	Acol Book Practice	l	1		Acol Book Practice (only to sell)
+11036	Acol Book Misc	l	1		Acol Book Misc (only to sell)
+11037	Mage Book Basic	l	1		Mage Book Basic (only to sell)
+11038	Mage Book Practice	l	1		Mage Book Practice (only to sell)
+11039	Mage Book Misc	l	1		Mage Book Misc (only to sell)
+11040	Mer Book Basic	l	1		Mer Book Basic (only to sell)
+11041	Mer Book Practice	l	1		Mer Book Practice (only to sell)
+11042	Mer Book Misc	l	1		Mer Book Misc (only to sell)
+11043	TK Book Basic	l	1		TK Book Basic (only to sell)
+11044	TK Book Practice	l	1		TK Book Practice (only to sell)
+11045	TK Book Misc	l	1		TK Book Misc (only to sell)
+11046	Ninja Book Basic	l	1		Ninja Book Basic (only to sell)
+11047	Ninja Book Practice	l	1		Ninja Book Practice (only to sell)
+11048	Ninja Book Misc	l	1		Ninja Book Misc (only to sell)
+11049	Gun Book Basic	l	1		Gun Book Basic (only to sell)
+11050	Gun Book Practice	l	1		Gun Book Practice (only to sell)
+11051	Gun Book Misc	l	1		Gun Book Misc (only to sell)
+11052	SN Book Basic	l	1		SN Book Basic (only to sell)
+11053	SN Book Practice	l	1		SN Book Practice (only to sell)
+11054	SN Book Misc	l	1		SN Book Misc (only to sell)
+11055	Basic Adventure	l	1		Basic Adventure (only to sell)
+11056	Elemental Spirit Guide	l	1		Elemental Spirit Guide (only to sell)
+11057	February Sweets	l	5		February Sweets (only to sell)
+11061	Honor Proof Exchange List	l	1		Honor Proof Exchange List (only to sell)
+11575	Lucky Cookie	l	3		Lucky Cookie (no shop buys it)
+11576	Lucky Lollipop	l	4		Lucky Lollipop (no shop buys it)
+11579	Lucky Candy	l	3		Lucky Candy (no shop buys it)
 13200	Bullet (ATK 25)	e	0.1
 13201	Surplus Silver Bullet (attacks become Holy, ATK 15)	e	0.2
 13202	Surplus Bloody Shell (1% chance: the target gets bleeding on physical attacks, ATK 30)	e	0.2
@@ -4768,250 +4768,250 @@
 18006	Lightning Cannon Ball (attacks become Wind, ATK 120)	e	0.1
 18007	Stone Cannon Ball (attacks become Earth, ATK 120)	e	0.1
 18008	Fire Cannon Ball (attacks become Fire, ATK 120)	e	0.1
-22519	Stops Buff	l	0
-22520	Stops Buff Reset	l	0
-22589	Savage Ora Ora	l	0
-22590	Grand Peco Ora Ora	l	0
-22591	Desert Wolf Ora Ora	l	0
-22717	Wanderer Ball	l	0
-22718	Lude Ball	l	0
-22719	Tatacho Ball	l	0
-22720	Novus Ball	l	0
-25058	Twinkle Effect (Upper)	l	10
-25059	Ghost Effect (Middle)	l	10
-25060	Critical Stone (Middle)	l	10
-25061	Range Stone (Middle)	l	10
-25062	Greed Stone (Lower)	l	10
-25063	Health Stone (Lower)	l	10
-25064	Magic Stone (Lower)	l	10
-25065	Detoxify Stone (Lower)	l	10
-25067	Casting Stone (Garment)	l	10
-25068	ASPD Stone (Upper)	l	10
-25069	Reload Stone (Upper)	l	10
-25070	Reload Stone (Middle)	l	10
-25071	Reload Stone (Lower)	l	10
-25072	Kyrie Stone (Lower)	l	10
-25136	Electric Effect (Middle)	l	10
-25137	Green Floor (Bottom)	l	10
-25138	Shrink Effect (Middle)	l	10
-25139	Identify Stone (Bottom)	l	10
-25140	Resurrection Stone(Lower)	l	10
-25141	Experience Stone (Middle)	l	10
-25170	Minor Casting Stone (Garment)	l	10
-25171	Experience Stone (Upper)	l	10
-25172	Variable Casting Stone (Upper)	l	10
-25173	Variable Casting Stone (Middle)	l	10
-25174	Variable Casting Stone (Bottom)	l	10
-25175	Lex Aeterna Stone (Middle)	l	10
-25176	Blue Aura Effect (Middle)	l	10
-25177	Shadow Effect (Middle)	l	10
-25178	Pink Glow Effect (Middle)	l	10
-25187	Slug Bullet	m	120
-25205	Shrink Effect (Bottom)	l	10
-25206	Electric Effect (Upper)	l	10
-25207	SPAbsorb Stone (Upper)	l	10
-25208	SPAbsorb Stone (Garment)	l	10
-25209	HPAbsorb Stone (Garment)	l	10
-25210	HPAbsorb Stone (Upper)	l	10
-25212	Condensed Magic Blood	l	1
-25224	White Body Effect (Middle)	l	10
-25225	Exploding Effect (Middle)	l	10
-25226	Water Field Effect (Lower)	l	10
-25227	Heal Stone (Bottom)	l	10
-25228	Teleport Stone (Bottom)	l	10
-25229	Steal Stone (Bottom)	l	10
-25231	Suspicious Bottle	l	1
-25232	Cheap Lubricant	l	1
-25233	Cotton Tufts	l	1
-25256	Hazy Dream Fragment	m	1
-25257	Bloody Love Letter	m	1
-25258	Broken Arrow	m	1
-25259	Recruitment Leaflet	l	1
-25261	Torn Paper	m	1
-25262	Well-dried Clover	m	1
-25263	Short Bat Hair	m	1
-25264	Cluster of Nightmares	m	1
-25265	Shining Spore	m	1
-25266	Dried Yggdrasil Leaf	m	1
-25267	Suspicious Pentacle	m	1
-25271	Illusion Stone	m	0
-25272	Illusion Gemstone	l	1
-25273	Mysterious Medal	l	0
-25276	Clean Bone	l	1
-25277	Deadly Poison Powder	l	1
-25278	Bandit's Scarf	l	1
-25279	Crude Ammo	l	1
-25280	Broken Shotgun	l	1
-25281	Crude Scimitar	l	1
-25282	Worn Revolver	l	1
-25283	Brown Muffler	l	1
-25284	Swamp Bug Shell	l	1
-25285	Brown Rat Tail	l	1
-25302	Double Attack Stone (Garment)	l	10
-25303	Critical Stone (Garment)	l	10
-25304	Critical Stone (Upper)	l	10
-25305	Critical Stone (Bottom)	l	10
-25306	Variable Casting Stone (Garment)	l	10
-25318	Sweetie Skin	l	1
-25320	Suspicious Melon	l	1
-25409	Champion Stone (Upper)	l	10
-25410	Champion Stone (Middle)	l	10
-25411	Champion Stone (Lower)	l	10
-25412	Sura Stone (Garment)	l	10
-25413	Sniper Stone (Upper)	l	10
-25414	Sniper Stone (Middle)	l	10
-25415	Sniper Stone (Lower)	l	10
-25416	Ranger Stone (Garment)	l	10
-25417	Scholar Stone (Upper)	l	10
-25418	Scholar Stone (Middle)	l	10
-25419	Scholar Stone (Lower)	l	10
-25420	Sorcerer Stone (Garment)	l	10
-25445	Lord Knight Stone (Upper)	l	10
-25446	Lord Knight Stone (Middle)	l	10
-25447	Lord Knight Stone (Lower)	l	10
-25448	Rune Knight Stone (Garment)	l	10
-25449	Genetic Stone (Garment)	l	10
-25450	Creator Stone (Upper)	l	10
-25451	Creator Stone (Middle)	l	10
-25452	Creator Stone (Lower)	l	10
-25453	High Wizard Stone (Upper)	l	10
-25454	High Wizard Stone (Middle)	l	10
-25455	High Wizard Stone (Lower)	l	10
-25456	Warlock Stone (Garment)	l	10
-25464	World Moving Ticket	l	0
-25490	Stalker Stone (Upper)	l	10
-25491	Stalker Stone (Middle)	l	10
-25492	Stalker Stone (Lower)	l	10
-25493	Shadow Chaser Stone (Garment)	l	10
-25494	Mastersmith Stone (Upper)	l	10
-25495	Mastersmith Stone (Middle)	l	10
-25496	Mastersmith Stone (Lower)	l	10
-25497	Mechanic Stone (Garment)	l	10
-25498	Clown Gypsy Stone (Upper)	l	10
-25499	Clown Gypsy Stone (Middle)	l	10
-25500	Clown Gypsy Stone (Lower)	l	10
-25501	Wanderer Minstrel Stone (Garment)	l	10
-25505	Jokers Wild	l	1
-25506	Cute Broom	l	1
-25507	Colorful Coral	l	1
-25508	Orc Warlord Token	l	1
-25509	Shiny Round Shell	l	1
-25615	Nasarin's Soul Stone	m	1
-25627	Gold Card	l	1
-25723	Cor Core	m	1
-25729	Shadowdecon	m	2
-25731	Zelunium	l	2
-25772	Delicious Juice	l	1
-25773	Snake's Venom	l	1
-25774	Mantis Flower	l	1
-25775	Fluffy Cloth Piece	l	1
-25776	Very Solid Purple Shell	l	1
-25777	Mysterious Sap	l	1
-25778	Autumn Light Jelly Piece	l	1
-25779	Short Binding Rope	l	1
-25892	Deep Sea Shell	m	1
-25893	Deep Sea Fish's Tail	m	1
-25894	Rotten Deep Sea Fish	m	1
-25895	Deep Sea Starfish	m	1
-25896	Deep Sea Crab	m	1
-25899	Abyssal Essence	m	1
-1000275	Beaker	l	0.1
-1000276	Flame Acid Bottle	m	0.1
-1000277	Earth Acid Bottle	m	0.1
-1000278	Gale Acid Bottle	m	0.1
-1000279	Icicle Acid Bottle	m	0.1
-1000280	High Coating Bottle	l	0.1
-1000281	High Plant Bottle	m	0.1
-1000289	Device Capsule	m	0.5
-1000290	Auto Battle Capsule	m	1
-1000291	Wind Stone 4th	m	0.1
-1000292	Earth Stone 4th	m	0.1
-1000293	Flame Stone 4th	m	0.1
-1000294	Poison Stone 4th	m	0.1
-1000295	Ice Stone 4th	m	0.1
-1000311	Hawk Flute	m	0
-1000321	Amber	m	10
-1000346	4th Job Guide	l	0
-1000352	Device Creation Guide	m	1
-1000374	Ultra-Low Carbonated Soda	l	10
-1000510	Ant Antennae	m	1
-1000511	Ant Legs	m	1
-1000512	Ant's Jaw	m	1
-1000513	Dangerous Acid	m	1
-1000514	Gaia's Worn Hat	m	1
-1000515	Small Shovel	m	1
-1000516	Bat Jawbone	m	1
-1000517	Bat Fur	m	1
-1000552	Evil Water	l	1
-1000563	Soa Charm	m	0.1
-1000564	Nw Grenade	m	0.1
-1000565	SS Charm	m	0.1
-1000566	SS Charm F	m	0.1
-1000567	SS Charm W	m	0.1
-1000568	SS Charm G	m	0.1
-1000569	SS Charm L	m	0.1
-1000707	Low-quality Rgan Magic Core	l	1
-1000822	Rgan Shell	l	1
-1000823	Monstrous Cell	l	1
-1000824	Calapy	l	1
-1000825	Cacalapy	l	1
-1000826	Prickly Shell	l	1
-1000827	Thin Nipper	l	1
-1000828	Transparent Shell	l	1
-1000829	Bait Bellflower	l	1
-1000830	Thin Tough Shell	l	1
-1000831	Shiny Seaweed Stem	l	1
-1000832	Frozen Insect Shell	l	1
-1000889	Complex Fruit Juice	l	1
-1001072	Evil Orb	l	1
-1001073	Ectoplasmic Stone	l	1
-1001074	Heavy Chain	l	1
-1001075	Evil Minded Ruby	l	1
-1001076	Small Sewing Kit	l	1
-1001077	Wood Block	l	1
-1001078	Fragments of the Blue Moon	l	1
-1001079	Monstrous Tentacles	l	1
-1001080	Congealed Poison	l	1
-1001081	Slimy Fluid	l	1
-1001082	Monster's Stone	l	1
-1001083	Maple Leaves	l	1
-1001084	Blaze Stone	l	1
-1001085	Cool Liquid	l	1
-1001086	Blue Crystal Shard	l	1
-1001087	Bright Shining Crystal	l	1
-1001088	Fresh Pear	l	1
-1001089	Aromatic Flower	l	1
-1001226	Legan's Advanced Magic Core	l	1
-1001227	Coral bracelet	l	1
-1001228	Seashell hairpin	l	1
-1001229	Seaweed Belt	l	1
-1001230	Scale Armor Fragment	l	1
-1001231	Soft Fluorescent Cell (Sour)	l	1
-1001232	Soft Fluorescent Cell (salty)	l	1
-1001233	Fluorescent Fluorescent Cell (Daldal)	l	1
-1001234	Bear Hide	l	1
-1001238	Mystic Magic Mass	l	1
-1001239	Broken Trident	l	1
-1001240	Irwin Private Hat	l	1
-1001241	Private Irwin Hat	l	1
-1001242	Corporal Irwin Hat	l	1
-1001243	Arwin Manic Hat	l	1
-1001244	Large Gray Feather	l	1
-1001245	Large White Feather	l	1
-1001246	Copo's Head Feather	l	1
-1001247	Kkopo Eggshell Fragment	l	1
-1001478	Pure Diamond	l	30
-1001479	Black Diamond	l	30
-1001480	Golden Diamond	l	30
-1001975	Gray Petal	l	1
-1001977	Hal	l	1
-1001988	Sound Bean	l	1
-1001990	Fire Ring	l	1
-1001992	Noise	l	1
-1001994	Black Tulip	l	1
-1002020	Tears of the King's Eye	l	1
-1002021	Igpi	l	1
-1002048	Soft Lava Jelly	l	1
+22519	Stops Buff	l	0		Stops Buff (only to sell)
+22520	Stops Buff Reset	l	0		Stops Buff Reset (only to sell)
+22589	Savage Ora Ora	l	0		Savage Ora Ora (only to sell)
+22590	Grand Peco Ora Ora	l	0		Grand Peco Ora Ora (only to sell)
+22591	Desert Wolf Ora Ora	l	0		Desert Wolf Ora Ora (only to sell)
+22717	Wanderer Ball	l	0		Wanderer Ball (only to sell)
+22718	Lude Ball	l	0		Lude Ball (only to sell)
+22719	Tatacho Ball	l	0		Tatacho Ball (only to sell)
+22720	Novus Ball	l	0		Novus Ball (only to sell)
+25058	Twinkle Effect (Upper)	l	10		Twinkle Effect (Upper) (only to sell)
+25059	Ghost Effect (Middle)	l	10		Ghost Effect (Middle) (only to sell)
+25060	Critical Stone (Middle)	l	10		Critical Stone (Middle) (only to sell)
+25061	Range Stone (Middle)	l	10		Range Stone (Middle) (only to sell)
+25062	Greed Stone (Lower)	l	10		Greed Stone (Lower) (only to sell)
+25063	Health Stone (Lower)	l	10		Health Stone (Lower) (only to sell)
+25064	Magic Stone (Lower)	l	10		Magic Stone (Lower) (only to sell)
+25065	Detoxify Stone (Lower)	l	10		Detoxify Stone (Lower) (only to sell)
+25067	Casting Stone (Garment)	l	10		Casting Stone (Garment) (only to sell)
+25068	ASPD Stone (Upper)	l	10		ASPD Stone (Upper) (only to sell)
+25069	Reload Stone (Upper)	l	10		Reload Stone (Upper) (only to sell)
+25070	Reload Stone (Middle)	l	10		Reload Stone (Middle) (only to sell)
+25071	Reload Stone (Lower)	l	10		Reload Stone (Lower) (only to sell)
+25072	Kyrie Stone (Lower)	l	10		Kyrie Stone (Lower) (only to sell)
+25136	Electric Effect (Middle)	l	10		Electric Effect (Middle) (only to sell)
+25137	Green Floor (Bottom)	l	10		Green Floor (Bottom) (only to sell)
+25138	Shrink Effect (Middle)	l	10		Shrink Effect (Middle) (only to sell)
+25139	Identify Stone (Bottom)	l	10		Identify Stone (Bottom) (only to sell)
+25140	Resurrection Stone(Lower)	l	10		Resurrection Stone(Lower) (only to sell)
+25141	Experience Stone (Middle)	l	10		Experience Stone (Middle) (only to sell)
+25170	Minor Casting Stone (Garment)	l	10		Minor Casting Stone (Garment) (only to sell)
+25171	Experience Stone (Upper)	l	10		Experience Stone (Upper) (only to sell)
+25172	Variable Casting Stone (Upper)	l	10		Variable Casting Stone (Upper) (only to sell)
+25173	Variable Casting Stone (Middle)	l	10		Variable Casting Stone (Middle) (only to sell)
+25174	Variable Casting Stone (Bottom)	l	10		Variable Casting Stone (Bottom) (only to sell)
+25175	Lex Aeterna Stone (Middle)	l	10		Lex Aeterna Stone (Middle) (only to sell)
+25176	Blue Aura Effect (Middle)	l	10		Blue Aura Effect (Middle) (only to sell)
+25177	Shadow Effect (Middle)	l	10		Shadow Effect (Middle) (only to sell)
+25178	Pink Glow Effect (Middle)	l	10		Pink Glow Effect (Middle) (only to sell)
+25187	Slug Bullet	m	120		Slug Bullet (used by Slug Shot)
+25205	Shrink Effect (Bottom)	l	10		Shrink Effect (Bottom) (only to sell)
+25206	Electric Effect (Upper)	l	10		Electric Effect (Upper) (only to sell)
+25207	SPAbsorb Stone (Upper)	l	10		SPAbsorb Stone (Upper) (only to sell)
+25208	SPAbsorb Stone (Garment)	l	10		SPAbsorb Stone (Garment) (only to sell)
+25209	HPAbsorb Stone (Garment)	l	10		HPAbsorb Stone (Garment) (only to sell)
+25210	HPAbsorb Stone (Upper)	l	10		HPAbsorb Stone (Upper) (only to sell)
+25212	Condensed Magic Blood	l	1		Condensed Magic Blood (only to sell)
+25224	White Body Effect (Middle)	l	10		White Body Effect (Middle) (only to sell)
+25225	Exploding Effect (Middle)	l	10		Exploding Effect (Middle) (only to sell)
+25226	Water Field Effect (Lower)	l	10		Water Field Effect (Lower) (only to sell)
+25227	Heal Stone (Bottom)	l	10		Heal Stone (Bottom) (only to sell)
+25228	Teleport Stone (Bottom)	l	10		Teleport Stone (Bottom) (only to sell)
+25229	Steal Stone (Bottom)	l	10		Steal Stone (Bottom) (only to sell)
+25231	Suspicious Bottle	l	1		Suspicious Bottle (only to sell)
+25232	Cheap Lubricant	l	1		Cheap Lubricant (only to sell)
+25233	Cotton Tufts	l	1		Cotton Tufts (only to sell)
+25256	Hazy Dream Fragment	m	1		Hazy Dream Fragment (material for Illusion Staff of Bordeaux, Illusion Moonlight Dagger and 3 more)
+25257	Bloody Love Letter	m	1		Bloody Love Letter (material for Illusion Nurse Cap)
+25258	Broken Arrow	m	1		Broken Arrow (material for Illusion Apple of Archer)
+25259	Recruitment Leaflet	l	1		Recruitment Leaflet (only to sell)
+25261	Torn Paper	m	1		Torn Paper (material for Illusion Infiltrator)
+25262	Well-dried Clover	m	1		Well-dried Clover (material for Illusion Book of the Apocalypse)
+25263	Short Bat Hair	m	1		Short Bat Hair (material for Illusion Ancient Cape)
+25264	Cluster of Nightmares	m	1		Cluster of Nightmares (material for Illusion Sharpened Legbone of Ghoul)
+25265	Shining Spore	m	1		Shining Spore (material for Illusion Ballista)
+25266	Dried Yggdrasil Leaf	m	1		Dried Yggdrasil Leaf (material for Illusion Skull Ring)
+25267	Suspicious Pentacle	m	1		Suspicious Pentacle (material for Illusion Wizardry Staff and Illusion Ring)
+25271	Illusion Stone	m	0		Illusion Stone (material for Illusion Electric Eel, Illusion Electric Guitar and 64 more)
+25272	Illusion Gemstone	l	1		Illusion Gemstone (only to sell)
+25273	Mysterious Medal	l	0		Mysterious Medal (only to sell)
+25276	Clean Bone	l	1		Clean Bone (only to sell)
+25277	Deadly Poison Powder	l	1		Deadly Poison Powder (only to sell)
+25278	Bandit's Scarf	l	1		Bandit's Scarf (only to sell)
+25279	Crude Ammo	l	1		Crude Ammo (only to sell)
+25280	Broken Shotgun	l	1		Broken Shotgun (only to sell)
+25281	Crude Scimitar	l	1		Crude Scimitar (only to sell)
+25282	Worn Revolver	l	1		Worn Revolver (only to sell)
+25283	Brown Muffler	l	1		Brown Muffler (only to sell)
+25284	Swamp Bug Shell	l	1		Swamp Bug Shell (only to sell)
+25285	Brown Rat Tail	l	1		Brown Rat Tail (only to sell)
+25302	Double Attack Stone (Garment)	l	10		Double Attack Stone (Garment) (only to sell)
+25303	Critical Stone (Garment)	l	10		Critical Stone (Garment) (only to sell)
+25304	Critical Stone (Upper)	l	10		Critical Stone (Upper) (only to sell)
+25305	Critical Stone (Bottom)	l	10		Critical Stone (Bottom) (only to sell)
+25306	Variable Casting Stone (Garment)	l	10		Variable Casting Stone (Garment) (only to sell)
+25318	Sweetie Skin	l	1		Sweetie Skin (only to sell)
+25320	Suspicious Melon	l	1		Suspicious Melon (only to sell)
+25409	Champion Stone (Upper)	l	10		Champion Stone (Upper) (only to sell)
+25410	Champion Stone (Middle)	l	10		Champion Stone (Middle) (only to sell)
+25411	Champion Stone (Lower)	l	10		Champion Stone (Lower) (only to sell)
+25412	Sura Stone (Garment)	l	10		Sura Stone (Garment) (only to sell)
+25413	Sniper Stone (Upper)	l	10		Sniper Stone (Upper) (only to sell)
+25414	Sniper Stone (Middle)	l	10		Sniper Stone (Middle) (only to sell)
+25415	Sniper Stone (Lower)	l	10		Sniper Stone (Lower) (only to sell)
+25416	Ranger Stone (Garment)	l	10		Ranger Stone (Garment) (only to sell)
+25417	Scholar Stone (Upper)	l	10		Scholar Stone (Upper) (only to sell)
+25418	Scholar Stone (Middle)	l	10		Scholar Stone (Middle) (only to sell)
+25419	Scholar Stone (Lower)	l	10		Scholar Stone (Lower) (only to sell)
+25420	Sorcerer Stone (Garment)	l	10		Sorcerer Stone (Garment) (only to sell)
+25445	Lord Knight Stone (Upper)	l	10		Lord Knight Stone (Upper) (only to sell)
+25446	Lord Knight Stone (Middle)	l	10		Lord Knight Stone (Middle) (only to sell)
+25447	Lord Knight Stone (Lower)	l	10		Lord Knight Stone (Lower) (only to sell)
+25448	Rune Knight Stone (Garment)	l	10		Rune Knight Stone (Garment) (only to sell)
+25449	Genetic Stone (Garment)	l	10		Genetic Stone (Garment) (only to sell)
+25450	Creator Stone (Upper)	l	10		Creator Stone (Upper) (only to sell)
+25451	Creator Stone (Middle)	l	10		Creator Stone (Middle) (only to sell)
+25452	Creator Stone (Lower)	l	10		Creator Stone (Lower) (only to sell)
+25453	High Wizard Stone (Upper)	l	10		High Wizard Stone (Upper) (only to sell)
+25454	High Wizard Stone (Middle)	l	10		High Wizard Stone (Middle) (only to sell)
+25455	High Wizard Stone (Lower)	l	10		High Wizard Stone (Lower) (only to sell)
+25456	Warlock Stone (Garment)	l	10		Warlock Stone (Garment) (only to sell)
+25464	World Moving Ticket	l	0		World Moving Ticket (only to sell)
+25490	Stalker Stone (Upper)	l	10		Stalker Stone (Upper) (only to sell)
+25491	Stalker Stone (Middle)	l	10		Stalker Stone (Middle) (only to sell)
+25492	Stalker Stone (Lower)	l	10		Stalker Stone (Lower) (only to sell)
+25493	Shadow Chaser Stone (Garment)	l	10		Shadow Chaser Stone (Garment) (only to sell)
+25494	Mastersmith Stone (Upper)	l	10		Mastersmith Stone (Upper) (only to sell)
+25495	Mastersmith Stone (Middle)	l	10		Mastersmith Stone (Middle) (only to sell)
+25496	Mastersmith Stone (Lower)	l	10		Mastersmith Stone (Lower) (only to sell)
+25497	Mechanic Stone (Garment)	l	10		Mechanic Stone (Garment) (only to sell)
+25498	Clown Gypsy Stone (Upper)	l	10		Clown Gypsy Stone (Upper) (only to sell)
+25499	Clown Gypsy Stone (Middle)	l	10		Clown Gypsy Stone (Middle) (only to sell)
+25500	Clown Gypsy Stone (Lower)	l	10		Clown Gypsy Stone (Lower) (only to sell)
+25501	Wanderer Minstrel Stone (Garment)	l	10		Wanderer Minstrel Stone (Garment) (only to sell)
+25505	Jokers Wild	l	1		Jokers Wild (only to sell)
+25506	Cute Broom	l	1		Cute Broom (only to sell)
+25507	Colorful Coral	l	1		Colorful Coral (only to sell)
+25508	Orc Warlord Token	l	1		Orc Warlord Token (no shop buys it)
+25509	Shiny Round Shell	l	1		Shiny Round Shell (only to sell)
+25615	Nasarin's Soul Stone	m	1		Nasarin's Soul Stone (material for Illusion Gate Keeper DD and Illusion Hot-blooded Headband)
+25627	Gold Card	l	1		Gold Card (only to sell)
+25723	Cor Core	m	1		Cor Core (material for Grace Refine Ticket)
+25729	Shadowdecon	m	2		Shadowdecon (material for Weapon Upgrade Stone(Lower), Armor Upgrade Stone(Lower) and Accessory Upgrade Stone(Lower))
+25731	Zelunium	l	2		Zelunium (no shop buys it)
+25772	Delicious Juice	l	1		Delicious Juice (only to sell)
+25773	Snake's Venom	l	1		Snake's Venom (only to sell)
+25774	Mantis Flower	l	1		Mantis Flower (only to sell)
+25775	Fluffy Cloth Piece	l	1		Fluffy Cloth Piece (only to sell)
+25776	Very Solid Purple Shell	l	1		Very Solid Purple Shell (only to sell)
+25777	Mysterious Sap	l	1		Mysterious Sap (only to sell)
+25778	Autumn Light Jelly Piece	l	1		Autumn Light Jelly Piece (only to sell)
+25779	Short Binding Rope	l	1		Short Binding Rope (only to sell)
+25892	Deep Sea Shell	m	1		Deep Sea Shell (material for Illusion Zephyrus and Illusion Morrigane's Pendant)
+25893	Deep Sea Fish's Tail	m	1		Deep Sea Fish's Tail (material for Illusion Brionac, Illusion Saint Robe and Illusion Morrigane's Belt)
+25894	Rotten Deep Sea Fish	m	1		Rotten Deep Sea Fish (material for Illusion Death Guidance and Illusion Morrigane's Manteau)
+25895	Deep Sea Starfish	m	1		Deep Sea Starfish (material for Illusion Electric Eel, Illusion Electric Guitar and Illusion Chain Mail)
+25896	Deep Sea Crab	m	1		Deep Sea Crab (material for Illusion Katar of Frozen Icicle, Illusion Saphien's Armor of Ocean and Illusion Morrigane's Helm)
+25899	Abyssal Essence	m	1		Abyssal Essence (material for Illusion Saint Robe, Illusion Saphien's Armor of Ocean and 5 more)
+1000275	Beaker	l	0.1		Beaker (only to sell)
+1000276	Flame Acid Bottle	m	0.1		Flame Acid Bottle (used by Acidified Zone Fire)
+1000277	Earth Acid Bottle	m	0.1		Earth Acid Bottle (used by Acidified Zone (Earth))
+1000278	Gale Acid Bottle	m	0.1		Gale Acid Bottle (used by Acidified Zone Wind)
+1000279	Icicle Acid Bottle	m	0.1		Icicle Acid Bottle (used by Acidified Zone Water)
+1000280	High Coating Bottle	l	0.1		High Coating Bottle (only to sell)
+1000281	High Plant Bottle	m	0.1		High Plant Bottle (used by Wooden Warrior and Wooden Fairy)
+1000289	Device Capsule	m	0.5		Device Capsule (used by Activation Attack Machine and Activation Defense Machine)
+1000290	Auto Battle Capsule	m	1		Auto Battle Capsule (used by ABR - Battle Warrior and ABR Dual Cannon)
+1000291	Wind Stone 4th	m	0.1		Wind Stone 4th (used by Summon Elemental Procella)
+1000292	Earth Stone 4th	m	0.1		Earth Stone 4th (used by Summon Elemental Terremotus)
+1000293	Flame Stone 4th	m	0.1		Flame Stone 4th (used by Summon Elemental Ardor)
+1000294	Poison Stone 4th	m	0.1		Poison Stone 4th (used by Summon Elemental Serpens)
+1000295	Ice Stone 4th	m	0.1		Ice Stone 4th (used by Summon Elemental Diluvio)
+1000311	Hawk Flute	m	0		Hawk Flute (used by Hawk Mastery)
+1000321	Amber	m	10		Amber (material for Etel Amber)
+1000346	4th Job Guide	l	0		4th Job Guide (only to sell)
+1000352	Device Creation Guide	m	1		Device Creation Guide (used by Manufacture Machine)
+1000374	Ultra-Low Carbonated Soda	l	10		Ultra-Low Carbonated Soda (no shop buys it)
+1000510	Ant Antennae	m	1		Ant Antennae (material for Illusion Gelerdria, Illusion Guard and 2 more)
+1000511	Ant Legs	m	1		Ant Legs (material for Illusion Sprint Shoes, Illusion Dea Staff and Illusion Doom Slayer)
+1000512	Ant's Jaw	m	1		Ant's Jaw (material for Illusion Silver Guard and Illusion Sprint Glove)
+1000513	Dangerous Acid	m	1		Dangerous Acid (material for Illusion Excalibur, Illusion Doom Slayer and Illusion Sprint Ring)
+1000514	Gaia's Worn Hat	m	1		Gaia's Worn Hat (material for Illusion Sprint Mail and Illusion Gelerdria)
+1000515	Small Shovel	m	1		Small Shovel (material for Illusion Sprint Shoes, Illusion Thorn Staff of Darkness and Illusion Dea Staff)
+1000516	Bat Jawbone	m	1		Bat Jawbone (material for Illusion Thorn Staff of Darkness, Illusion Excalibur and Illusion Ancient Dagger)
+1000517	Bat Fur	m	1		Bat Fur (material for Illusion Sprint Mail, Illusion Ancient Dagger and 2 more)
+1000552	Evil Water	l	1		Evil Water (only to sell)
+1000563	Soa Charm	m	0.1		Soa Charm (material for Soul Talisman Bundle · used by Talisman Of Protection and Talisman Of Warrior)
+1000564	Nw Grenade	m	0.1		Nw Grenade (material for Throwing Grenade Box · used by Basic Grenade and Hasty Fire in the Hole)
+1000565	SS Charm	m	0.1		SS Charm (material for Haze of Pitch Darkness Box · used by Darkening Cannon)
+1000566	SS Charm F	m	0.1		SS Charm F (material for Haze of Prominence Box · used by Red Flame Cannon)
+1000567	SS Charm W	m	0.1		SS Charm W (material for Haze of Icy Snow Box · used by Cold Blooded Cannon)
+1000568	SS Charm G	m	0.1		SS Charm G (material for Haze of Mother Earth Box · used by Golden Dragon Cannon)
+1000569	SS Charm L	m	0.1		SS Charm L (material for Haze of North Wind Box · used by Thundering Cannon)
+1000707	Low-quality Rgan Magic Core	l	1		Low-quality Rgan Magic Core (only to sell)
+1000822	Rgan Shell	l	1		Rgan Shell (only to sell)
+1000823	Monstrous Cell	l	1		Monstrous Cell (only to sell)
+1000824	Calapy	l	1		Calapy (only to sell)
+1000825	Cacalapy	l	1		Cacalapy (only to sell)
+1000826	Prickly Shell	l	1		Prickly Shell (only to sell)
+1000827	Thin Nipper	l	1		Thin Nipper (only to sell)
+1000828	Transparent Shell	l	1		Transparent Shell (only to sell)
+1000829	Bait Bellflower	l	1		Bait Bellflower (only to sell)
+1000830	Thin Tough Shell	l	1		Thin Tough Shell (only to sell)
+1000831	Shiny Seaweed Stem	l	1		Shiny Seaweed Stem (only to sell)
+1000832	Frozen Insect Shell	l	1		Frozen Insect Shell (only to sell)
+1000889	Complex Fruit Juice	l	1		Complex Fruit Juice (only to sell)
+1001072	Evil Orb	l	1		Evil Orb (only to sell)
+1001073	Ectoplasmic Stone	l	1		Ectoplasmic Stone (only to sell)
+1001074	Heavy Chain	l	1		Heavy Chain (only to sell)
+1001075	Evil Minded Ruby	l	1		Evil Minded Ruby (only to sell)
+1001076	Small Sewing Kit	l	1		Small Sewing Kit (only to sell)
+1001077	Wood Block	l	1		Wood Block (only to sell)
+1001078	Fragments of the Blue Moon	l	1		Fragments of the Blue Moon (only to sell)
+1001079	Monstrous Tentacles	l	1		Monstrous Tentacles (only to sell)
+1001080	Congealed Poison	l	1		Congealed Poison (only to sell)
+1001081	Slimy Fluid	l	1		Slimy Fluid (only to sell)
+1001082	Monster's Stone	l	1		Monster's Stone (only to sell)
+1001083	Maple Leaves	l	1		Maple Leaves (only to sell)
+1001084	Blaze Stone	l	1		Blaze Stone (only to sell)
+1001085	Cool Liquid	l	1		Cool Liquid (only to sell)
+1001086	Blue Crystal Shard	l	1		Blue Crystal Shard (only to sell)
+1001087	Bright Shining Crystal	l	1		Bright Shining Crystal (only to sell)
+1001088	Fresh Pear	l	1		Fresh Pear (only to sell)
+1001089	Aromatic Flower	l	1		Aromatic Flower (only to sell)
+1001226	Legan's Advanced Magic Core	l	1		Legan's Advanced Magic Core (only to sell)
+1001227	Coral bracelet	l	1		Coral bracelet (only to sell)
+1001228	Seashell hairpin	l	1		Seashell hairpin (only to sell)
+1001229	Seaweed Belt	l	1		Seaweed Belt (only to sell)
+1001230	Scale Armor Fragment	l	1		Scale Armor Fragment (only to sell)
+1001231	Soft Fluorescent Cell (Sour)	l	1		Soft Fluorescent Cell (Sour) (only to sell)
+1001232	Soft Fluorescent Cell (salty)	l	1		Soft Fluorescent Cell (salty) (only to sell)
+1001233	Fluorescent Fluorescent Cell (Daldal)	l	1		Fluorescent Fluorescent Cell (Daldal) (only to sell)
+1001234	Bear Hide	l	1		Bear Hide (only to sell)
+1001238	Mystic Magic Mass	l	1		Mystic Magic Mass (only to sell)
+1001239	Broken Trident	l	1		Broken Trident (only to sell)
+1001240	Irwin Private Hat	l	1		Irwin Private Hat (only to sell)
+1001241	Private Irwin Hat	l	1		Private Irwin Hat (only to sell)
+1001242	Corporal Irwin Hat	l	1		Corporal Irwin Hat (only to sell)
+1001243	Arwin Manic Hat	l	1		Arwin Manic Hat (only to sell)
+1001244	Large Gray Feather	l	1		Large Gray Feather (only to sell)
+1001245	Large White Feather	l	1		Large White Feather (only to sell)
+1001246	Copo's Head Feather	l	1		Copo's Head Feather (only to sell)
+1001247	Kkopo Eggshell Fragment	l	1		Kkopo Eggshell Fragment (only to sell)
+1001478	Pure Diamond	l	30		Pure Diamond (only to sell)
+1001479	Black Diamond	l	30		Black Diamond (only to sell)
+1001480	Golden Diamond	l	30		Golden Diamond (only to sell)
+1001975	Gray Petal	l	1		Gray Petal (only to sell)
+1001977	Hal	l	1		Hal (only to sell)
+1001988	Sound Bean	l	1		Sound Bean (only to sell)
+1001990	Fire Ring	l	1		Fire Ring (only to sell)
+1001992	Noise	l	1		Noise (only to sell)
+1001994	Black Tulip	l	1		Black Tulip (only to sell)
+1002020	Tears of the King's Eye	l	1		Tears of the King's Eye (only to sell)
+1002021	Igpi	l	1		Igpi (only to sell)
+1002048	Soft Lava Jelly	l	1		Soft Lava Jelly (only to sell)
 1220001	Kunai (ATK 30)	e	0.1
 1220002	Kunai Of Nothing (attacks become Ghost, ATK 30)	e	0.1
 1220003	Kunai Of Shadow (attacks become Shadow, ATK 30)	e	0.1
@@ -5173,13 +5173,18 @@
 4774	Cooldown of Lope -1 s · Cooldown of Stoop -3 s · Physical damage against everything +20% · Magic damage against everything +20%
 4777	Red Flame Cannon damage +25%
 4784	Damage taken from Demi-Humans -2%, -2 × (1 for each point of own AGI, +1 for each point of own VIT) / 80, rounded down% · Damage taken from Doram players -2%, -2 × (1 for each point of own AGI, +1 for each point of own VIT) / 80, rounded down% · Damage taken from human players -2%, -2 × (1 for each point of own AGI, +1 for each point of own VIT) / 80, rounded down% · Physical damage against everything +15% · Magic damage against everything +15% · Physical damage against everything +5 × (1 for each point of own STR, +1 for each point of own LUK) / 80, rounded down% · Critical +5 × (1 for each point of own STR, +1 for each point of own LUK) / 80, rounded down · Critical damage +15 × (1 for each point of own STR, +1 for each point of own LUK) / 80, rounded down% · MATK +150 × (1 for each point of own INT, +1 for each point of own DEX) / 80, rounded down · Fixed cast time -0.1 × (1 for each point of own INT, +1 for each point of own DEX) / 80, rounded down s, -0.1 × (1 for each point of own SPL, +1 for each point of own CON) / 60, rounded down s · Healing by own skills +10 × (1 for each point of own INT, +1 for each point of own DEX) / 80, rounded down% · Attack speed +7 × (1 for each point of own AGI, +1 for each point of own VIT) / 80, rounded down% · Max HP +7 × (1 for each point of own AGI, +1 for each point of own VIT) / 80, rounded down% · ATK +120 × (1 for each point of own POW, +1 for each point of own CRT) / 60, rounded down · C.Rate +7 × (1 for each point of own POW, +1 for each point of own CRT) / 60, rounded down · Magic damage against everything +7 × (1 for each point of own SPL, +1 for each point of own CON) / 60, rounded down% · Close-range physical damage +15 × (1 for each point of own STA, +1 for each point of own WIS) / 60, rounded down% · Ranged physical damage +15 × (1 for each point of own STA, +1 for each point of own WIS) / 60, rounded down% · Magic damage +15 × (1 for each point of own STA, +1 for each point of own WIS) / 60, rounded down%`.split('\n\n'),M=new Map(),S=new Map();T[0].split('\n').forEach(l=>{const i=l.indexOf('\t');M.set(+l.slice(0,i),l)});T[1].split('\n').forEach(l=>{const i=l.indexOf('\t');S.set(+l.slice(0,i),l.slice(i+1))});
-const get=k=>{if(Array.isArray(k))return{n:k[0],t:k[1],w:k[2],g:k[3]||null};const p=(M.get(k)||k+'\tthing '+k+'\te\t0').split('\t');return{n:p[1],t:p[2],w:+p[3],g:p[4]?JSON.parse(p[4]):null}},bare=n=>n.replace(/ \(.*$/,''),slotless=n=>bare(n).replace(/ \[\d\]$/,'');
+/* long: with what a thing is good for, as in the bag */
+const get=(k,long)=>{if(Array.isArray(k))return{n:k[0],t:k[1],w:k[2],g:k[3]||null};const p=(M.get(k)||k+'\tthing '+k+'\te\t0').split('\t');return{n:long&&p[5]||p[1],t:p[2],w:+p[3],g:p[4]?JSON.parse(p[4]):null}},bare=n=>n.replace(/ \(.*$/,''),slotless=n=>bare(n).replace(/ \[\d\]$/,'');
 const ky=r=>Array.isArray(r)?r[0]:r,gear=(g,x)=>g||x?Object.assign({},g||{},x||{}):null;
 const open=D=>{if(D._g)return D;D._g=1;D.ty=D.ty||{};const ty=g=>{D.ty[bare(g.n).toLowerCase()]=g.t};
 if(D.cats)D.buy=D.buy.map(r=>{const g=get(r[0]),x=r[3]||{};ty(g);const o=[g.n,r[1],r[2],x.h||0,g.w,gear(g.g,x.g),x.s||0,null,null,x.b||0];o.k=ky(r[0]);return o});
 if(D.th){D.buy=[];D.stalls=[];D.th.forEach(r=>{const g=get(r[0]),x=r[2]||{},i=D.stalls.length,o=r[3];ty(g);D.stalls.push({id:'',k:ky(r[0]),n:g.n,last:r[1]||0,more:r[4]||0,m:x.m||0,fr:x.f||0,i:['package','gray']});(typeof o[0]=='number'?[[null,o[0],'','',null,o[1]]]:o).forEach(q=>D.buy.push([g.n,q[1],q[5]||1,x.h||0,g.w,gear(g.g,x.g),x.s||0,null,null,x.b||0,i,q[0]==null?'G'+x.i:'#'+q[0],q[2],q[3],q[4]]))})}
 /* favorites: [number, last real sale, {h, b, g}, [price in the other kind of shop, 's' shop or 'm' market]]. What isn't for sale in this window becomes D.gone, in a market a row without offers */
 if(D.fav){const H=new Set((D.th?D.stalls:D.buy).map(q=>q.k));D.fav0=D.fav.map(r=>ky(r[0]));D.gone=D.fav.filter(r=>!H.has(ky(r[0]))).map(r=>{const g=get(r[0]),x=r[2]||{};ty(g);return{gh:1,id:'',k:ky(r[0]),n:g.n,last:r[1]||0,o:r[3]||null,i:['package','gray'],x:[g.n,0,0,x.h||0,g.w,gear(g.g,x.g),0,null,null,x.b||0]}});if(D.th)D.stalls.push(...D.gone)}
+/* storage: [thing, in the bag, in storage, {l: his list, s: 1 the rest to storage}] */
+if(D.bx){D.buy=[];D.sell=[];D.li=D.li||{};D.bx.forEach(r=>{const g=get(r[0],1),x=r[3]||{},n=bare(g.n).toLowerCase();ty(g);if(x.l!=null)D.li[n]=[x.l,x.s||0];if(r[2])D.buy.push([g.n,0,r[2],r[1],g.w,null,0]);else D.sell.push([g.n,0,r[1],g.w,null,null,0])})}
+/* bag: [thing, how many, price, code of the list, {n: name, t: text, g: group, u: can be used, s: 1 the rest to storage, f: put aside for}] */
+if(D.bg)D.r=D.bg.map(r=>{const g=get(r[0],1),x=r[4]||{},i=g.n.indexOf(' ('),n=i<0?g.n:g.n.slice(0,i),t=i<0?'':g.n.slice(i+2,-1);return[x.n||n,r[1],g.w,x.t!=null?x.t:t,x.g||(g.t=='g'?'g':g.t=='i'?'u':g.t=='e'?/ Card$/.test(n)?'m':'a':'l'),r[2]||null,null,x.u||0,r[3]||0,x.s||0,g.t].concat(x.f?[x.f]:[])});
 if(D.packed)D.sell=D.sell.map(r=>{const g=get(r[0]),x=r[3]||{};ty(g);return[g.n,r[1],r[2],g.w,x.m==null?null:x.m,x.n||null,x.s||0,null,x.b||0,x.r||null,null].concat(x.k?[x.k]:[])});
 (D.want||[]).forEach(r=>{const g=get(r[0]);ty(g);const w=[g.n,r[1],0,g.w,0,null,0,null,r[5]||0,null];w.ro=[r[2],r[3],r[4]];w[2]=0;w.own=r[6]||0;D.sell.push(w)});
 if(D.sets)D.sets=D.sets.map(s=>[typeof s[0]=='number'?S.get(s[0])||'':s[0],s[1].map(q=>[typeof q[0]=='number'?slotless(get(q[0]).n):q[0],q[1]])]);return D};window.C3G={get,open}})();

@@ -1,7 +1,7 @@
 /* RO's own three types stand in front: Item, Gear, Etc. Arrows and cards belong to Etc, pet eggs to Gear, as in RO. 11th field of a row = its type ('i', 'g', 'e'); without it the group decides. New, may be missing: sets (see C3S in icons.js) and lv = base level. 12th field = put aside for what (a text): such things get a row of their own with a pin.
    The five states of the stock list are asked as two questions (12-30): how much stays in the bag (nothing, a number, all), and what happens to the rest (may be sold, or never sold and goes to storage). The orders it sends are the old ones.
    Bag: what the hero carries, what it is for and what it is worth. Call BG(D), div id "bg". Data format and tested example: c3/README.md */
-window.BG=function(D){
+window.BG=function(D){if(window.C3G)C3G.open(D);
 let SUP=0;const HOLD=(R,CK)=>{let t=0,iv=0,rep=false,gen=0;const stop=()=>{gen++;clearTimeout(t);clearTimeout(iv);if(rep)SUP=Date.now();rep=false};
 R.addEventListener('pointerdown',e=>{stop();const b=e.target.closest('button[data-d]');if(!b||e.ctrlKey||e.metaKey)return;const q='button[data-a="'+b.dataset.a+'"][data-i="'+b.dataset.i+'"][data-d="'+b.dataset.d+'"]',sh=e.shiftKey,g=gen,pid=e.pointerId;
 const t0=Date.now();t=setTimeout(()=>{if(g!=gen)return;rep=true;try{R.setPointerCapture(pid)}catch(_){}let n=0;const tick=()=>{if(g!=gen)return;const x=R.querySelector(q);if(!x||x.style.visibility=='hidden'||Date.now()-t0>90000){stop();return}CK({target:x,shiftKey:sh,hold:n,ms:Date.now()-t0});n++;if(g==gen)iv=setTimeout(tick,n<6?110:n<20?70:45)};tick()},350)});
