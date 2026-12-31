@@ -126,8 +126,8 @@
 642	Book of the Devil (A gift that Baphomet Jr. loves, it helps to win one as a pet)	i	5
 644	Gift Box (something unknown is inside)	i	20
 645	Concentration Potion (attack speed +4 × AGI / 200, Concentration for 30 min)	i	10
-656	Awakening Potion (attack speed +6 × AGI / 200, Awakening for 30 min · Lv 40, not for Acolyte, Priest, Bard and Dancer)	i	15
-657	Berserk Potion (attack speed +9 × AGI / 200, Berserk for 30 min · Lv 85, only for Swordman, Knight, Crusader, Mage, Wizard, Merchant, Blacksmith, Alchemist, Rogue)	i	20
+656	Awakening Potion (attack speed +6 × AGI / 200, Awakening for 30 min)	i	15
+657	Berserk Potion (attack speed +9 × AGI / 200, Berserk for 30 min)	i	20
 658	Union of Tribe (gives the guild 500000 to 1000000 EXP)	i	50
 659	Her Heart (A gift that Bongun loves, it helps to win one as a pet)	i	5
 660	Forbidden Red Candle (A gift that Zealotus loves, it helps to win one as a pet)	i	5
@@ -1596,8 +1596,8 @@
 14499	Peacock Feather Box (gives Peacock Feather [1])	i	1
 14500	Life Insurrance Certificate (no EXP is lost at the next death for 1 h)	i	1
 14509	Light Concentration Potion (attack speed +4 × AGI / 200, Concentration for 30 min)	i	2
-14510	Light Awakening Potion (attack speed +6 × AGI / 200, Awakening for 30 min · Lv 40, not for Acolyte, Priest, Bard and Dancer)	i	2
-14511	Light Berserk Potion (attack speed +9 × AGI / 200, Berserk for 30 min · Lv 85, only for Swordman, Knight, Crusader, Mage, Wizard, Merchant, Blacksmith, Alchemist, Rogue)	i	2
+14510	Light Awakening Potion (attack speed +6 × AGI / 200, Awakening for 30 min)	i	2
+14511	Light Berserk Potion (attack speed +9 × AGI / 200, Berserk for 30 min)	i	2
 14532	Field Manual 25% (base and Job EXP +25% for 30 min)	i	1
 14533	Field Manual 100% (base and Job EXP +100% for 1 h)	i	1
 14546	I Love You Firecracker	i	2
