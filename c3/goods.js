@@ -3226,242 +3226,242 @@
 28380	Fresh Grass Necklace [1] (accessory · Perfect Dodge +5 · cooldown of Scar of Tarou -5 s · needs Lv 100)	g	10	{"slot":"accessory","Perfect Dodge":5}
 28604	Crimson Bible [2] (book · ATK 45 · ATK +5 for every 10 Base levels above 70, +refine step × itself, 225 at most · MATK +225, -225 more below refine +16, +refine step × itself below refine +16 · needs Lv 70)	g	45	{"slot":"weapon","ATK":45,"ic":"book:purple"}
 28705	Crimson Dagger [2] (dagger · ATK 55 · ATK +5 for every 10 Base levels above 70, +refine step × itself, 225 at most · MATK +225, -225 more below refine +16, +refine step × itself below refine +16 · needs Lv 70)	g	55	{"slot":"weapon","ATK":55,"ic":"sword:gray"}
-670	Bag of Gold Coins	e	40
-672	Bag of Bronze Coins	e	40
-674	Mithril Coin	e	4
-676	Bag of Silver Coins	e	40
-677	Platinum Coin	e	4
-701	Ora Ora	e	20
-702	Animal Gore	e	10
-703	Hinalle	e	1
-704	Aloe	e	1
-705	Clover	e	1
-706	Four Leaf Clover	e	1
-707	Singing Plant	e	1
-708	Ment	e	1
-709	Izidor	e	1
-710	Illusion Flower	e	1
-711	Shoot	e	1
-712	Flower	e	1
-713	Empty Bottle	e	2
-714	Emperium	e	100
-715	Yellow Gemstone	e	0.1
-716	Red Gemstone	e	0.1
-717	Blue Gemstone	e	0.1
-718	Garnet	e	10
-719	Amethyst	e	10
-720	Aquamarine	e	10
-721	Emerald	e	10
-722	Pearl	e	10
-723	Ruby	e	10
-724	Cursed Ruby	e	10
-725	Sardonyx	e	10
-726	Sapphire	e	10
-727	Opal	e	10
-728	Topaz	e	10
-729	Zircon	e	10
-730	1carat Diamond	e	10
-731	2carat Diamond	e	10
-732	3carat Diamond	e	10
-733	Cracked Diamond	e	10
-734	Red Frame	e	20
-735	Chung Jah	e	50
-736	China	e	30
-737	Black Ladle	e	5
-738	Pencil Case	e	10
-739	Rouge	e	1
-740	Puppet	e	10
-741	Poring Doll	e	10
-742	Chonchon Doll	e	10
-743	Spore Doll	e	10
-744	Bouquet	e	5
-745	Wedding Bouquet	e	5
-746	Glass Bead	e	5
-747	Crystal Mirror	e	5
-748	Witherless Rose	e	1
-749	Frozen Rose	e	1
-750	Baphomet Doll	e	10
-751	Osiris Doll	e	10
-752	Rocker Doll	e	10
-753	Yoyo Doll	e	10
-754	Raccoon Doll	e	10
-756	Rough Oridecon	e	20
-757	Rough Elunium	e	20
-901	Daenggie	e	1
-902	Tree Root	e	1
-903	Reptile Tongue	e	1
-904	Scorpion Tail	e	1
-905	Stem	e	1
-906	Pointed Scale	e	1
-907	Resin	e	1
-908	Spawn	e	1
-909	Jellopy	e	1
-910	Garlet	e	1
-911	Scell	e	1
-912	Zargon	e	1
-913	Tooth of Bat	e	1
-914	Fluff	e	1
-915	Chrysalis	e	1
-916	Feather of Birds	e	1
-917	Talon	e	1
-918	Sticky Webfoot	e	1
-919	Animal Skin	e	1
-920	Wolf Claw	e	1
-921	Mushroom Spore	e	1
-922	Orc's Fang	e	1
-923	Evil Horn	e	1
-924	Powder of Butterfly	e	1
-925	Bill of Birds	e	1
-926	Snake Scale	e	1
-928	Insect Feeler	e	1
-929	Immortal Heart	e	1
-930	Rotten Bandage	e	1
-931	Orcish Voucher	e	1
-932	Skel-Bone	e	1
-934	Memento	e	1
-935	Shell	e	1
-936	Scale Shell	e	1
-937	Venom Canine	e	1
-938	Sticky Mucus	e	1
-939	Bee Sting	e	1
-940	Grasshopper's Leg	e	1
-941	Nose Ring	e	1
-942	Yoyo Tail	e	1
-943	Solid Shell	e	1
-944	Horseshoe	e	1
-945	Raccoon Leaf	e	1
-946	Snail's Shell	e	1
-947	Horn	e	1
-948	Bear's Footskin	e	1
-949	Feather	e	1
-950	Heart of Mermaid	e	1
-951	Fin	e	1
-952	Cactus Needle	e	1
-953	Stone Heart	e	1
-954	Shining Scale	e	1
-955	Worm Peeling	e	1
-956	Gill	e	1
-957	Decayed Nail	e	1
-958	Horrendous Mouth	e	1
-959	Stinky Scale	e	1
-960	Nipper	e	1
-961	Conch	e	1
-962	Tentacle	e	1
-963	Sharp Scale	e	1
-964	Crab Shell	e	1
-965	Clam Shell	e	1
-966	Clam Flesh	e	1
-967	Turtle Shell	e	1
-968	Heroic Emblem	e	1
-969	Gold	e	20
-970	Alcohol	e	3
-971	Detrimindexta	e	3
-972	Karvodailnirol	e	3
-973	Counteragent	e	7
-974	Mixture	e	7
-975	Scarlet Dyestuffs	e	15
-976	Lemon Dyestuffs	e	15
-978	Cobaltblue Dyestuffs	e	15
-979	Darkgreen Dyestuffs	e	15
-980	Orange Dyestuffs	e	15
-981	Violet Dyestuffs	e	15
-982	White Dyestuffs	e	15
-983	Black Dyestuffs	e	15
-984	Oridecon	e	20
-985	Elunium	e	20
-986	Anvil	e	50
-987	Oridecon Anvil	e	70
-988	Golden Anvil	e	90
-989	Emperium Anvil	e	100
-990	Red Blood	e	5
-991	Crystal Blue	e	5
-992	Wind of Verdure	e	5
-993	Green Live	e	5
-994	Flame Heart	e	30
-995	Mystic Frozen	e	30
-996	Rough Wind	e	30
-997	Great Nature	e	30
-998	Iron	e	5
-999	Steel	e	10
-1000	Star Crumb	e	10
-1001	Star Dust	e	1
-1002	Iron Ore	e	15
-1003	Coal	e	5
-1004	Chivalry Emblem	e	10
-1005	Hammer of Blacksmith	e	80
-1006	Old Magicbook	e	3
-1007	Necklace of Wisdom	e	4
-1008	Necklace of Oblivion	e	10
-1009	Hand of God	e	2
-1010	Phracon	e	20
-1011	Emveretarcon	e	20
-1012	Frill	e	1
-1013	Rainbow Shell	e	1
-1014	Ant Jaw	e	1
-1015	Tongue	e	1
-1016	Rat Tail	e	1
-1017	Mole Whiskers	e	1
-1018	Mole Claw	e	1
-1019	Trunk	e	1
-1020	Black Hair	e	1
-1021	Dokebi Horn	e	1
-1022	Nine Tails	e	1
-1023	Fish Tail	e	1
-1024	Squid Ink	e	1
-1025	Cobweb	e	1
-1026	Acorn	e	1
-1027	Porcupine Quill	e	1
-1028	Mane	e	1
-1029	Tiger Skin	e	1
-1030	Tiger's Footskin	e	1
-1031	Mantis Scythe	e	1
-1032	Maneater Blossom	e	1
-1033	Maneater Root	e	1
-1034	Blue Hair	e	1
-1035	Dragon Canine	e	1
-1036	Dragon Scale	e	1
-1037	Dragon Tail	e	1
-1038	Little Evil Horn	e	1
-1039	Little Evil Wing	e	1
-1040	Elder Pixie's Moustache	e	1
-1041	Lantern	e	1
-1042	Bug Leg	e	1
-1043	Orc Claw	e	1
-1044	Zenorc's Fang	e	1
-1045	Cultish Masque	e	1
-1046	Scorpion Nipper	e	1
-1047	Dead Medusa	e	1
-1048	Horrendous Hair	e	1
-1049	Skirt of Virgin	e	1
-1050	Tendon	e	1
-1051	Detonator	e	1
-1052	Single Cell	e	1
-1053	Ancient Tooth	e	1
-1054	Ancient Lips	e	1
-1055	Earthworm Peeling	e	1
-1056	Grit	e	1
-1057	Moth Dust	e	1
-1058	Moth Wings	e	1
-1059	Fabric	e	1
-1060	Golden Hair	e	1
-1061	Witched Starsand	e	1
-1062	Jack o' Pumpkin	e	1
-1063	Fang	e	1
-1064	Reins	e	1
-1065	Trap	e	0.2
-1066	Fine-grained Trunk	e	1
-1067	Solid Trunk	e	1
-1068	Barren Trunk	e	1
-1069	Orange Net Mushroom	e	1
-1070	Orange Gooey Mushroom	e	1
-1092	Empty Test Tube	e	1
-1093	Empty Potion Bottle	e	1
-1094	Short Daenggie	e	1
-1095	Needle of Alarm	e	1
-1096	Round Shell	e	1
-1097	Worn Out Page	e	1
-1098	Manacles	e	1
-1099	Worn-out Prison Uniform	e	1
+670	Bag of Gold Coins	l	40
+672	Bag of Bronze Coins	l	40
+674	Mithril Coin	l	4
+676	Bag of Silver Coins	l	40
+677	Platinum Coin	l	4
+701	Ora Ora	l	20
+702	Animal Gore	m	10
+703	Hinalle	l	1
+704	Aloe	m	1
+705	Clover	m	1
+706	Four Leaf Clover	m	1
+707	Singing Plant	m	1
+708	Ment	m	1
+709	Izidor	m	1
+710	Illusion Flower	m	1
+711	Shoot	m	1
+712	Flower	l	1
+713	Empty Bottle	m	2
+714	Emperium	m	100
+715	Yellow Gemstone	m	0.1
+716	Red Gemstone	m	0.1
+717	Blue Gemstone	m	0.1
+718	Garnet	m	10
+719	Amethyst	m	10
+720	Aquamarine	m	10
+721	Emerald	l	10
+722	Pearl	m	10
+723	Ruby	m	10
+724	Cursed Ruby	m	10
+725	Sardonyx	l	10
+726	Sapphire	m	10
+727	Opal	m	10
+728	Topaz	m	10
+729	Zircon	m	10
+730	1carat Diamond	m	10
+731	2carat Diamond	l	10
+732	3carat Diamond	l	10
+733	Cracked Diamond	m	10
+734	Red Frame	l	20
+735	Chung Jah	l	50
+736	China	m	30
+737	Black Ladle	l	5
+738	Pencil Case	l	10
+739	Rouge	l	1
+740	Puppet	l	10
+741	Poring Doll	l	10
+742	Chonchon Doll	l	10
+743	Spore Doll	l	10
+744	Bouquet	l	5
+745	Wedding Bouquet	l	5
+746	Glass Bead	l	5
+747	Crystal Mirror	l	5
+748	Witherless Rose	l	1
+749	Frozen Rose	l	1
+750	Baphomet Doll	l	10
+751	Osiris Doll	l	10
+752	Rocker Doll	l	10
+753	Yoyo Doll	l	10
+754	Raccoon Doll	l	10
+756	Rough Oridecon	m	20
+757	Rough Elunium	m	20
+901	Daenggie	l	1
+902	Tree Root	m	1
+903	Reptile Tongue	m	1
+904	Scorpion Tail	m	1
+905	Stem	m	1
+906	Pointed Scale	l	1
+907	Resin	l	1
+908	Spawn	m	1
+909	Jellopy	m	1
+910	Garlet	m	1
+911	Scell	m	1
+912	Zargon	m	1
+913	Tooth of Bat	m	1
+914	Fluff	l	1
+915	Chrysalis	l	1
+916	Feather of Birds	l	1
+917	Talon	l	1
+918	Sticky Webfoot	m	1
+919	Animal Skin	l	1
+920	Wolf Claw	m	1
+921	Mushroom Spore	m	1
+922	Orc's Fang	m	1
+923	Evil Horn	m	1
+924	Powder of Butterfly	l	1
+925	Bill of Birds	l	1
+926	Snake Scale	l	1
+928	Insect Feeler	l	1
+929	Immortal Heart	m	1
+930	Rotten Bandage	l	1
+931	Orcish Voucher	l	1
+932	Skel-Bone	l	1
+934	Memento	m	1
+935	Shell	l	1
+936	Scale Shell	m	1
+937	Venom Canine	m	1
+938	Sticky Mucus	l	1
+939	Bee Sting	m	1
+940	Grasshopper's Leg	m	1
+941	Nose Ring	l	1
+942	Yoyo Tail	m	1
+943	Solid Shell	l	1
+944	Horseshoe	l	1
+945	Raccoon Leaf	m	1
+946	Snail's Shell	l	1
+947	Horn	m	1
+948	Bear's Footskin	m	1
+949	Feather	l	1
+950	Heart of Mermaid	m	1
+951	Fin	m	1
+952	Cactus Needle	m	1
+953	Stone Heart	l	1
+954	Shining Scale	m	1
+955	Worm Peeling	l	1
+956	Gill	m	1
+957	Decayed Nail	m	1
+958	Horrendous Mouth	m	1
+959	Stinky Scale	m	1
+960	Nipper	m	1
+961	Conch	m	1
+962	Tentacle	m	1
+963	Sharp Scale	m	1
+964	Crab Shell	l	1
+965	Clam Shell	l	1
+966	Clam Flesh	m	1
+967	Turtle Shell	l	1
+968	Heroic Emblem	m	1
+969	Gold	m	20
+970	Alcohol	m	3
+971	Detrimindexta	l	3
+972	Karvodailnirol	m	3
+973	Counteragent	l	7
+974	Mixture	l	7
+975	Scarlet Dyestuffs	l	15
+976	Lemon Dyestuffs	l	15
+978	Cobaltblue Dyestuffs	l	15
+979	Darkgreen Dyestuffs	l	15
+980	Orange Dyestuffs	l	15
+981	Violet Dyestuffs	l	15
+982	White Dyestuffs	l	15
+983	Black Dyestuffs	l	15
+984	Oridecon	m	20
+985	Elunium	m	20
+986	Anvil	l	50
+987	Oridecon Anvil	l	70
+988	Golden Anvil	l	90
+989	Emperium Anvil	l	100
+990	Red Blood	m	5
+991	Crystal Blue	m	5
+992	Wind of Verdure	m	5
+993	Green Live	m	5
+994	Flame Heart	m	30
+995	Mystic Frozen	m	30
+996	Rough Wind	m	30
+997	Great Nature	m	30
+998	Iron	m	5
+999	Steel	m	10
+1000	Star Crumb	m	10
+1001	Star Dust	m	1
+1002	Iron Ore	m	15
+1003	Coal	m	5
+1004	Chivalry Emblem	m	10
+1005	Hammer of Blacksmith	l	80
+1006	Old Magicbook	m	3
+1007	Necklace of Wisdom	l	4
+1008	Necklace of Oblivion	l	10
+1009	Hand of God	l	2
+1010	Phracon	m	20
+1011	Emveretarcon	m	20
+1012	Frill	m	1
+1013	Rainbow Shell	l	1
+1014	Ant Jaw	l	1
+1015	Tongue	m	1
+1016	Rat Tail	l	1
+1017	Mole Whiskers	m	1
+1018	Mole Claw	m	1
+1019	Trunk	m	1
+1020	Black Hair	l	1
+1021	Dokebi Horn	m	1
+1022	Nine Tails	m	1
+1023	Fish Tail	m	1
+1024	Squid Ink	m	1
+1025	Cobweb	m	1
+1026	Acorn	l	1
+1027	Porcupine Quill	m	1
+1028	Mane	m	1
+1029	Tiger Skin	l	1
+1030	Tiger's Footskin	l	1
+1031	Mantis Scythe	m	1
+1032	Maneater Blossom	m	1
+1033	Maneater Root	m	1
+1034	Blue Hair	m	1
+1035	Dragon Canine	m	1
+1036	Dragon Scale	l	1
+1037	Dragon Tail	m	1
+1038	Little Evil Horn	m	1
+1039	Little Evil Wing	l	1
+1040	Elder Pixie's Moustache	l	1
+1041	Lantern	m	1
+1042	Bug Leg	m	1
+1043	Orc Claw	m	1
+1044	Zenorc's Fang	m	1
+1045	Cultish Masque	l	1
+1046	Scorpion Nipper	l	1
+1047	Dead Medusa	l	1
+1048	Horrendous Hair	m	1
+1049	Skirt of Virgin	l	1
+1050	Tendon	m	1
+1051	Detonator	m	1
+1052	Single Cell	l	1
+1053	Ancient Tooth	m	1
+1054	Ancient Lips	m	1
+1055	Earthworm Peeling	l	1
+1056	Grit	l	1
+1057	Moth Dust	m	1
+1058	Moth Wings	l	1
+1059	Fabric	m	1
+1060	Golden Hair	l	1
+1061	Witched Starsand	m	1
+1062	Jack o' Pumpkin	m	1
+1063	Fang	m	1
+1064	Reins	m	1
+1065	Trap	m	0.2
+1066	Fine-grained Trunk	m	1
+1067	Solid Trunk	m	1
+1068	Barren Trunk	m	1
+1069	Orange Net Mushroom	l	1
+1070	Orange Gooey Mushroom	l	1
+1092	Empty Test Tube	m	1
+1093	Empty Potion Bottle	m	1
+1094	Short Daenggie	l	1
+1095	Needle of Alarm	m	1
+1096	Round Shell	m	1
+1097	Worn Out Page	l	1
+1098	Manacles	m	1
+1099	Worn-out Prison Uniform	l	1
 1750	Arrow (ATK 25)	e	0.1
 1751	Silver Arrow (attacks become Holy, ATK 30)	e	0.1
 1752	Fire Arrow (attacks become Fire, ATK 30)	e	0.1
@@ -3702,1019 +3702,1019 @@
 4375	Orc Baby Card (for cloaks · damage taken from Neutral attacks -10%, -5% more from refine +9 · Flee +10, +5 more from refine +9)	e	1
 4377	Grove Card (for accessories · 0.5% chance: Formless also drop Fruit Mix)	e	1
 4545	Novice Poring Card (for headgear · LUK +1)	e	1
-6020	Fur	e	1
-6021	Peaked Hat	e	1
-6022	Hard Skin	e	1
-6023	Mystic Horn	e	1
-6024	17Carat Diamond	e	1
-6032	Horn of Hillslion	e	1
-6033	Horn of Tendrilion	e	1
-6041	Strong Vine	e	5
-6053	Circle Step	e	10
-6060	Month Viewing Ticket	e	1
-6061	Blood Beginner	e	5
-6062	Letter Moon Cake	e	1
-6063	Letter Moon Cake	e	1
-6064	Letter Moon Cake	e	1
-6065	Letter Moon Cake	e	1
-6066	Letter Moon Cake	e	1
-6067	Letter Moon Cake	e	1
-6068	Leather Rabbit	e	1
-6069	Abundance	e	1
-6086	Withered Flower	e	1
-6087	Spiritual Crystal	e	1
-6088	Spiritual Crystal	e	1
-6089	Dark Piece	e	1
-6090	Refined Bradium	e	5
-6091	Darkred Scale Piece	e	1
-6094	Traditional Sweets	e	1
-6095	Flavored Alcohol	e	1
-6096	Fish With Blue Back	e	1
-6097	Pumpkin Pie	e	1
-6098	Small Snow Flower	e	1
-6099	Grilled Rice Cake	e	1
-6100	Damp Darkness	e	1
-6104	Big Cell	e	1
-6105	Morning Dew	e	1
-6106	Well Ripened Berry	e	1
-6107	Sunset On The Rock	e	1
-6108	Apple Pudding	e	1
-6109	Plant Neutrient	e	1
-6110	Vital Flower	e	1
-6111	Mystic Stone	e	1
-6112	Fresh Plant	e	1
-6113	Vital Flower	e	1
-6114	Flame Gemstone	e	1
-6115	Bun	e	1
-6120	Face Paint	e	2
-6121	Makeover Brush	e	0
-6122	Paint Brush	e	0
-6123	Surface Paint	e	3
-6124	Wolf Flute	e	0
-6125	Spring Time Box	e	0
-6126	Summer Happy Box	e	0
-6144	Regrettable Tears	e	0.2
-6145	Vulcan Bullet	e	0.1
-6146	Magic Gear Fuel	e	0.1
-6147	Liquid Condensed Bullet	e	0.1
-6186	Monkey Wrench	e	1
-6187	Blank Card	e	1
-6188	Slotting Advertisement	e	1
-6210	Seed Of Thorny Plant	e	0.1
-6211	Bloodsuck Plant Seed	e	0.1
-6212	Bomb Mushroom Spore	e	0.1
-6213	Explosive Powder	e	0.1
-6214	Smoke Powder	e	0.1
-6215	Tear Gas	e	0.1
-6216	Oil Bottle	e	0.1
-6217	Mandragora Flowerpot	e	0.1
-6222	Shining Beads	e	0
-6223	Carnium	e	15
-6224	Bradium	e	15
-6240	HD Oridecon	e	1
-6241	HD Elunium	e	1
-6242	Midgard Coin	e	1
-6244	Gun Powder	e	0.1
-6245	Black Powder	e	0.1
-6246	Yellow Powder	e	0.1
-6247	White Powder	e	0.1
-6248	Melange Pot	e	1
-6249	Savage Meat	e	1
-6250	Cooking Skewer	e	1
-6251	Black Charcoal	e	1
-6252	Blood Of Wolf	e	1
-6253	Cold Ice	e	1
-6254	Beef Head	e	1
-6255	Large Cookpot	e	1
-6256	Ice Piece	e	1
-6257	Ice Crystal	e	1
-6258	Comodo Tropical Fruit	e	1
-6259	Drosera Tentacle	e	1
-6260	Petite's Tail	e	1
-6261	Fine Noodles	e	1
-6262	Cool Gravy	e	1
-6263	Coconut Fruit	e	1
-6264	Melon	e	1
-6265	Pineapple	e	1
-6279	Apple Bomb Guidebook	e	1
-6280	Pineapple Bomb Guidebook	e	1
-6281	Coconut Fruit Bomb Guidebook	e	1
-6282	Melon Bomb Guidebook	e	1
-6283	Banana Bomb Guidebook	e	1
-6284	How To Grow Plant Genes	e	1
-6285	Manual: How To Make High Quality Potion	e	1
-6288	F Happy Box	e	0
-6291	F Enriched Elunium	e	1
-6292	F Enriched Oridecon	e	1
-6293	F Token Of Siegfried	e	1
-6296	Training Notice	e	1
-6297	Throwing Bottle	e	1
-6298	Pumpkin Head Crushed	e	0
-6299	Worn Cloth Piece	e	0
-6302	GM Handwriting	e	0
-6311	E Happy Box	e	0
-6314	E Enriched Elunium	e	1
-6315	E Enriched Oridecon	e	1
-6316	E Token Of Siegfried	e	1
-6319	Small Bradium	e	1
-6320	Premium Reset Stone	e	0
-6321	Rakehorn Helm	e	1
-6322	Antler Helmet	e	1
-6323	Two-Horned Helmet	e	1
-6324	Single Horned Helmet	e	1
-6325	White Spider Limb	e	1
-6326	Queen Wing Piece	e	1
-6328	Calender January	e	0
-6329	Calender February	e	0
-6330	Calender March	e	0
-6331	Calender April	e	0
-6332	Calender May	e	0
-6333	Calender June	e	0
-6334	Calender July	e	0
-6335	Calender August	e	0
-6336	Calender September	e	0
-6337	Calender October	e	0
-6338	Calender November	e	0
-6339	Calender December	e	0
-6347	Bless Word Paper	e	0
-6348	Bless Word Paper	e	0
-6349	Bless Word Paper	e	0
-6350	Bless Word Paper	e	0
-6351	Bless Word Paper	e	0
-6352	Bless Word Paper	e	0
-6353	Bless Word Paper	e	0
-6354	Bless Word Paper	e	0
-6355	Bless Word Paper	e	0
-6356	Bless Word Paper	e	0
-6357	Fortune Cookie Fail	e	1
-6360	Scarlet Point	e	0.5
-6361	Indigo Point	e	0.5
-6362	Yellow Wish Point	e	0.5
-6363	Lime Green Point	e	0.5
-6377	Buy Market Permit	e	1
-6379	Card Coin	e	1
-6380	Mora Coin	e	0
-6381	Field Shovel	e	1
-6382	Urn	e	1
-6383	Lope's Clue	e	1
-6386	Bath Water Sample	e	0
-6387	Teeth Sample	e	0
-6388	Scale Sample	e	0
-6389	Sample Of Puddle Research	e	0
-6390	Small Pocket	e	0
-6391	Splendid Supply Kit	e	200
-6392	Bradium Box	e	1
-6393	Round Feather	e	1
-6394	Golden Feather	e	1
-6395	Angel Magic Powder	e	1
-6403	Comodo Leather	e	1
-6405	Cendrawasih Feather	e	1
-6406	Shining Cendrawasih Feather	e	10
-6407	Raw Crystal Stone Fragment	e	1
-6408	Raw Crystal Stone	e	1
-6409	Raw Crystal Stone Mass	e	1
-6410	Idul Fitri Card	e	1
-6411	Ripe Watermelon	e	1
-6413	New Insurance	e	1
-6414	Ragunta Card	e	1
-6417	Silvervine Fruit	e	0
-6418	A Grade Coin	e	0
-6419	B Grade Coin	e	0
-6420	C Grade Coin	e	0
-6421	D Grade Coin	e	0
-6422	E Grade Coin	e	0
-6423	Sea God's Wrath	e	0
-6424	Spirit Piece	e	0
-6425	Halloween Certificate	e	0
-6426	Bad Canned Food	e	1
-6436	Sea God's Call	e	0
-6440	General Lubrication	e	0
-6441	Advanced Lubrication	e	0
-6443	Sillit Pong Bottle	e	0
-6444	Emperium G	e	100
-6451	Unknown Fish	e	0
-6453	Undelivered Gift	e	1
-6454	Santa Bag	e	1
-6455	Tiny Ticket	e	0
-6466	Clean Water	e	1
-6467	Perfume	e	1
-6468	Thai Perfume	e	1
-6469	Warrior's Will	e	1
-6470	Blood Thirst	e	1
-6471	Chills Of Death	e	1
-6493	Makibishi	e	0.1
-6496	Tikbalang's Thick Spine	e	1
-6497	Lesser Agimat	e	5
-6498	Jejellopy	e	1
-6499	Ancient Grudge	e	1
-6508	Silver Bracelet	e	1
-6509	Mysterious Flower	e	1
-6510	Elegant Flower	e	1
-6511	Beautiful Flower	e	1
-6512	Fire Amulet	e	0.1
-6513	Ice Amulet	e	0.1
-6514	Wind Amulet	e	0.1
-6515	Earth Amulet	e	0.1
-6516	Bakonawa Doll	e	1
-6517	Bangungot Doll	e	1
-6518	Buwaya Doll	e	1
-6523	Piece of Bakonawa's Spirit	e	1
-6524	Piece of Bangungot's Spirit	e	1
-6525	Piece of Buwaya's Spirit	e	1
-6533	Torn Document	e	50
-6534	Fruit Sundae	e	5
-6537	Sky Medal	e	0
-6538	Real Blank Card	e	0
-6542	Star Shape Mushroom	e	10
-6550	Brownie Ticket	e	0
-6557	Fancy Fairy Wing	e	1
-6558	Pile Of Acorn	e	1
-6559	Eye Drops	e	1
-6560	Leaf Bookmark	e	1
-6561	Dustball	e	1
-6565	Racy Spice	e	1
-6581	Holy Amulet	e	1
-6607	Temporal Crystal	e	1
-6608	Coagulated Spell	e	1
-6609	Glast Decayed Nail	e	1
-6610	Glast Horrendous Mouth	e	1
-6611	Colorful Key	e	1
-6612	Gold Coin Basket	e	20
-6613	Colorful Brooch	e	1
-6635	Blacksmith Blessing	e	0
-6636	STR Stone (Upper)	e	10
-6637	INT Stone (Upper)	e	10
-6638	AGI Stone (Upper)	e	10
-6639	DEX Stone (Upper)	e	10
-6640	VIT Stone (Upper)	e	10
-6641	LUK Stone (Upper)	e	10
-6642	ATK Stone (Middle)	e	10
-6643	MATK Stone (Middle)	e	10
-6644	HIT Stone (Lower)	e	10
-6645	FLEE Stone (Lower)	e	10
-6648	Old Crown	e	1
-6649	Broken Horn	e	1
-6650	Old Ring	e	1
-6651	Rusty Bracalet	e	1
-6652	Old Photo Album	e	1
-6653	Old Pill	e	1
-6671	Geffen Coin Magic Tournament	e	0
-6672	Gray Shard	e	0.1
-6673	Bossnia Tickets	e	0
-6681	Christmas Cookie	e	1
-6682	Bag Of Selling Goods	e	1
-6683	Dried Flower	e	1
-6684	Token Of Hero	e	0
-6685	Morocc Certification	e	0
-6686	Brick	e	200
-6687	Rope	e	200
-6688	Wood	e	200
-6689	Burning Bug Skin	e	0
-6690	Yummy Stem	e	0
-6691	Burning Feather	e	0
-6692	Patrol Log	e	0.1
-6693	Stone Of Blessing	e	1
-6694	Monster Blood	e	1
-6695	Golem's Fiery Stone Tooth	e	10
-6696	Frilldora's Fiery Nape	e	1
-6697	Costumes Exchange Coupons	e	1
-6698	Wooden Axe	e	100
-6699	Faith Silence	e	0
-6700	White Snake Scale	e	0
-6701	Treasure Dwarf	e	0
-6702	Sweat Dwarf	e	0
-6703	Warrior Tears	e	0
-6704	Warrior Anger	e	0
-6705	Warrior Certificate	e	0
-6706	Guardian Flowers	e	0
-6707	Cash Hair Coupon	e	1
-6708	Mana Crystal	e	0
-6709	Crisp Silk	e	0
-6710	Tied Snake	e	0
-6714	Sheena's Soul	e	0
-6715	Darklord Soulpiece	e	0
-6719	Jitterbug's Tooth	e	10
-6720	Status Reset Coupon	e	0
-6721	Status Reset Coupon	e	0
-6722	Delicious Clam Flesh	e	0
-6723	Delicious Canned Food	e	0
-6724	Savage Box	e	0
-6725	Grand Peco Box	e	0
-6726	Desert Wolf Box	e	0
-6727	Arranged Photo Album	e	0
-6732	Monster Coin	e	0
-6733	Tingly Feather	e	0
-6746	Steel Artifact	e	0
-6747	Steel Artifact	e	0
-6748	Daily Report He And His Team	e	0
-6749	Operation Control Device	e	0
-6750	Failed Engine	e	1
-6751	Crushed Can Iron Plate	e	1
-6752	Charleston Parts	e	1
-6753	Token Of Destruction	e	0
-6754	Collected Medicinal Herbs	e	0
-6755	Contaminated Magic	e	1
-6756	Cohesive Energy	e	0
-6757	The Memory Recorder	e	0
-6795	Ticket Special RO2	e	0
-6796	RO2 Name Card	e	0
-6803	Fragments Of Gigan	e	1
-6804	Organic Pumpkin	e	1
-6805	Inorganic Pumpkin	e	1
-6813	Kafra Ticket	e	1
-6814	Swordman Soul	e	1
-6815	Merchant Soul	e	1
-6816	Thief Soul	e	1
-6817	Mage Soul	e	1
-6818	Archer Soul	e	1
-6819	Acolyte Soul	e	1
-6824	Experimental Dong Memory Record	e	1
-6825	Air Cleaner Box	e	1000
-6826	Fresh Grapes	e	10
-6827	Complete Machine Parts	e	0
-6828	Gravity Safety Device	e	10
-6832	Questioned Parts	e	1
-6834	Legendary Fur	e	1
-6835	Legendary Mane	e	1
-6836	Talisman Of Soul	e	0
-6837	Piece Of Soul Mouse	e	0
-6838	Secret Orders Of Prophet K	e	0
-6839	Gold Choco Coin	e	0
-6840	Silver Choco Coin	e	0
-6841	Bronze Choco Coin	e	0
-6842	Huge Jewery	e	0
-6843	Thin Ring	e	0
-6844	Mild Stone	e	0
-6845	That Thing	e	0
-6847	Very Small Box	e	0
-6848	Light Box	e	0
-6849	Request Complete Certificate	e	0
-6850	Questionable Box	e	0
-6851	Questionable Document	e	0
-6852	Super Corrector	e	0
-6853	Thanks Bouquet	e	0
-6854	Novus Captured	e	0
-6855	Tatacho Captured	e	0
-6856	Manuscript Written By Pigoreum	e	0
-6857	Very Hard Stone	e	0
-6858	Lude Captured	e	0
-6859	Wanderer Captured	e	0
-6860	Piece Of Soul Cow	e	0
-6862	Piece Of Soul Tiger	e	0
-6863	Strong Piece Of Soul Tiger	e	0
-6882	Advanced Bait	e	0
-6885	Piece Of Soul Dragon	e	0
-6886	Strong Piece Of Soul Dragon	e	0
-6892	Invasion Plan	e	1
-6893	Human's Cookbook	e	1
-6894	Champion Badge	e	1
-6895	Processed Ancient Rune	e	0
-6896	Processed Mystic Rune	e	0
-6897	Blue Whale	e	0
-6898	Whale	e	0
-6899	Giant Octopus	e	0
-6900	Giant Squid	e	0
-6901	Sturgeon	e	0
-6902	King Lobster	e	0
-6903	King Earthworm	e	0
-6904	Piece Of Soul Snake	e	0
-6905	Broken Magic Stone	e	0
-6907	Piece Of Soul Horse	e	0
-6909	Actinidia Cat Fruit	e	0
-6912	Piece Of Soul Sheep	e	0
-6913	Holy Rosary	e	0
-6914	Black Horn	e	0
-6915	Captured Soul	e	0
-6916	Piece Of Soul Monkey	e	0
-6917	Piece Of Soul Chicken	e	0
-6919	Honor Token	e	0
-6920	Rune Magic Powder	e	1
-6921	Dehumidifiers	e	1
-6922	Sandpaper	e	1
-6923	Bright Fire Lights	e	1
-6924	Red Eye	e	1
-6925	Letter Of Prisoner	e	0
-6926	Rune-Midgarts History Book	e	0
-6927	Stone That Contained Sea	e	0
-6928	Poring Scourer	e	0
-6929	Letter With Stamped Seal	e	0
-6930	Samples New Business Items	e	0
-6931	Secret Documents	e	0
-6932	Rare Book	e	0
-6933	Banquet Invitation Letter	e	0
-6934	Magnificent Dish	e	100
-6935	High-Class Dish	e	0
-6936	Cold Core	e	1
-6937	Silicone Shell	e	1
-6938	Hedgehog Picks	e	1
-6939	Worn-Out Belt	e	1
-6940	Moving Black Material	e	1
-6941	Fragments Valkyrie Power	e	1
-6942	Will Master	e	1
-6953	Ramor Refine Ticket	e	0
-6954	Piece Of Soul Dog	e	0
-6955	Piece Of Soul Pig	e	0
-6956	Captured Sheep	e	0
-6957	Lamb Fleece	e	0
-6958	Lamb Horns	e	0
-6960	Sky Fortress Key	e	1
-6961	Huge Metal Scrap	e	100
-6962	Old Fuel	e	10
-6963	HP Absorption Stone (Garment)	e	10
-6964	SP Absorption Stone (Garment)	e	10
-6999	HP Absorption Stone (Upper)	e	10
-7001	Mould Powder	e	1
-7002	Ogre Tooth	e	1
-7003	Anolian Skin	e	1
-7004	Mud Lump	e	1
-7005	Skull	e	1
-7006	Wing of Red Bat	e	1
-7007	Claw of Rat	e	1
-7008	Stiff Horn	e	1
-7009	Glitter Shell	e	1
-7010	Tail of Steel Scorpion	e	1
-7011	Claw of Monkey	e	1
-7012	Tough Scalelike Stem	e	1
-7013	Coral Reef	e	1
-7014	Old Portrait	e	10
-7015	Bookclip in Memory	e	2
-7016	Spoon Stub	e	2
-7017	Executioner's Mitten	e	3
-7018	Young Twig	e	1
-7019	Loki's Whispers	e	1
-7020	Mother's Nightmare	e	1
-7021	Foolishness of the Blind	e	1
-7022	Old Hilt	e	3
-7023	Blade Lost in Darkness	e	4
-7024	Bloody Edge	e	4
-7025	Lucifer's Lament	e	5
-7026	Key of Clock Tower	e	3
-7027	Key of Underground	e	3
-7030	Claw of Desert Wolf	e	1
-7031	Old Frying Pan	e	1
-7032	Piece of Egg Shell	e	1
-7033	Poison Spore	e	1
-7034	Red Stocking	e	1
-7035	Matchstick	e	1
-7036	Fang of Hatii	e	1
-7038	Yarn	e	1
-7041	Fine Grit	e	1
-7043	Fine Sand	e	1
-7047	Alice's Apron	e	1
-7048	Talon of Griffon	e	1
-7049	Stone	e	3
-7050	Cotton Mat	e	1
-7051	Silk Mat	e	1
-7052	Old Papers	e	1
-7053	Cyfar	e	1
-7054	Brigan	e	1
-7055	Animal Poop	e	5
-7062	Broken Turtle Shell	e	1
-7063	Soft Feather	e	1
-7064	Wing of Dragonfly	e	1
-7065	Sea-Otter Fur	e	1
-7066	Ice Cubic	e	1
-7067	Stone Fragment	e	1
-7068	Burnt Tree	e	1
-7069	Destroyed Armor	e	1
-7070	Broken Shell	e	1
-7071	Tattered Clothes	e	1
-7072	Old Shuriken	e	1
-7093	Cogwheel	e	1
-7094	Fragment	e	1
-7095	Metal Fragment	e	1
-7096	Lava	e	1
-7097	Burning Heart	e	1
-7098	Live Coal	e	1
-7099	Worn-out Magic Scroll	e	1
-7100	Sharp Leaf	e	1
-7101	Peco Peco Feather	e	1
-7102	Nightmare	e	1
-7103	Unknown Liquid Bottle	e	1
-7104	False Angel Wing	e	1
-7105	False Heaven Ring	e	1
-7106	Antelope Horn	e	1
-7107	Antelope Skin	e	1
-7108	Piece of Shield	e	1
-7109	Shining Spear Blade	e	1
-7110	Broken Sword	e	1
-7111	Slick Paper	e	1
-7112	Sharp Paper	e	1
-7113	Broken Pharaoh Emblem	e	1
-7114	Masque of Tutankhamen	e	1
-7115	Harpy Feather	e	1
-7116	Harpy Talon	e	1
-7117	Torn Magic Book	e	1
-7118	Torn Scroll	e	1
-7119	Bacillus	e	1
-7120	Burning Horseshoe	e	1
-7121	Honey Pot	e	1
-7122	Burning Hair	e	1
-7123	Dragon Skin	e	1
-7124	Sand Clump	e	1
-7125	Scorpion Claw	e	1
-7126	Large Jellopy	e	1
-7127	Alcohol Creation Guide	e	1
-7128	Bottle Grenade Creation Guide	e	1
-7129	Acid Bottle Creation Guide	e	1
-7130	Plant Bottle Creation Guide	e	1
-7131	Marine Sphere Creation Guide	e	1
-7132	Glistening Coat Creation Guide	e	1
-7133	Slim Potion Creation Guide	e	1
-7134	Medicine Bowl	e	1
-7135	Bottle Grenade	e	1
-7136	Acid Bottle	e	1
-7137	Plant Bottle	e	1
-7138	Marine Sphere Bottle	e	1
-7139	Glistening Coat	e	1
-7140	Seed of Life	e	1
-7141	Morning Dew of Yggdrasil	e	1
-7142	Embryo	e	1
-7143	Glass Tube	e	1
-7144	Potion Creation Guide	e	1
-7149	Yellow Plate	e	1
-7150	Piece of Bamboo	e	1
-7151	Oil Paper	e	1
-7152	Glossy Hair	e	1
-7153	Worn-out Kimono	e	1
-7154	Poisonous Powder	e	1
-7155	Poisonous Toad Skin	e	1
-7156	Broken Shuriken	e	1
-7157	Dark Mask	e	1
-7158	Broken Liquor Jar	e	1
-7159	Tengu Nose	e	1
-7161	Black Bear Skin	e	1
-7162	Cloud Crumb	e	1
-7163	Hard Feeler	e	1
-7164	Solid Peach	e	1
-7165	Transparent Celestial Robe	e	1
-7166	Soft Silk	e	1
-7167	Strange Steel Piece	e	1
-7168	Giant Butterfly Wing	e	1
-7169	Ba Gua	e	1
-7170	Tuxedo	e	1
-7171	Leopard Skin	e	1
-7172	Leopard Claw	e	1
-7182	Cacao	e	2
-7186	Thin Trunk	e	1
-7187	Festival Mask	e	1
-7188	Brown Root	e	1
-7189	Wooden Heart	e	1
-7190	Solid Husk	e	1
-7192	Vane	e	1
-7193	Sprout	e	1
-7194	Soft Blade of Grass	e	1
-7195	Slingshot	e	1
-7196	Shoulder Protector	e	1
-7197	Tough Vines	e	1
-7198	Huge Leaf	e	1
-7200	Elastic Band	e	1
-7201	Log	e	1
-7202	Pincher of Beetle	e	1
-7203	Strong Branch	e	1
-7204	Gunpowder	e	1
-7205	Piece of Black Cloth	e	1
-7206	Black Cat Doll	e	1
-7207	Old Manteau	e	1
-7208	Rusty Kitchen Knife	e	1
-7209	Helm of Dullahan	e	1
-7210	Armor Piece of Dullahan	e	1
-7211	Fragment of Rossata Stone	e	1
-7212	Hung Doll	e	1
-7213	Needle Packet	e	1
-7214	Bat Cage	e	1
-7215	Broken Needle	e	1
-7216	Red Muffler	e	1
-7217	Spool	e	1
-7218	Decomposed Rope	e	1
-7219	Striped Sock	e	1
-7220	Ectoplasm	e	1
-7221	Tangled Chains	e	1
-7222	Wooden Gnarl	e	1
-7223	Contorted Self-Portrait	e	1
-7225	Pumpkin Lantern	e	1
-7226	Pellet	e	1
-7228	Gold Bullion	e	30
-7229	Silver Bullion	e	30
-7230	Platinum Bullion	e	30
-7231	Gold Ore	e	15
-7232	Silver Ore	e	15
-7233	Mithril Ore	e	15
-7262	Folding Fan of Cat Ghost	e	1
-7263	Cat's Eye	e	1
-7264	Dry Sand	e	1
-7265	Dragon Horn	e	1
-7266	Denture from Dragon Mask	e	1
-7267	Tiger Panty	e	1
-7268	Little Ghost Doll	e	1
-7269	Pinafore	e	1
-7270	Nursing Bottle	e	1
-7272	Rice Ball Doll	e	1
-7277	Munak Doll	e	1
-7279	Vita500 Lid	e	1
-7285	Holy Threads	e	1
-7286	Red Chile	e	1
-7287	Holier Threads	e	1
-7288	Engagement Ring	e	1
-7289	Peridot	e	10
-7290	Phlogopite	e	10
-7291	Agate	e	10
-7292	Muscovite	e	10
-7293	Rose Quartz	e	10
-7294	Turquoise	e	10
-7295	Citrin	e	10
-7296	Pyroxene	e	10
-7297	Biotite	e	10
-7298	Fig Leaf	e	1
-7299	Straw Basket	e	1
-7300	Gemstone	e	1
-7301	Tassel	e	1
-7302	Krathong	e	1
-7310	Free Ticket for Peco Ride	e	1
-7311	Free Ticket for Flyship	e	0
-7312	Jubilee	e	1
-7313	Witch's Medal	e	0
-7314	The Sign	e	0
-7315	Dark Crystal Fragment	e	1
-7316	Insect Leg	e	1
-7317	Rusty Screw	e	1
-7318	Old Pick	e	1
-7319	Used Iron Plate	e	1
-7320	Dust Pollutant	e	1
-7321	Crystal Fragment	e	1
-7322	Toxic Gas	e	1
-7323	Battered Kettle	e	1
-7325	Flexible Tube	e	1
-7326	Fluorescent Liquid	e	1
-7327	Flashlight	e	1
-7331	Heaven Flower	e	1
-7340	Will of the Darkness	e	5
-7341	Old Pendant	e	0
-7342	File Folder	e	0
-7343	Sealed File Folder	e	0
-7344	Shinokas Case File	e	0
-7345	Handcuffs	e	1
-7346	Ymir's Heart Piece	e	0
-7347	Research Chart	e	1
-7348	Membership Card	e	1
-7349	Archive Permit	e	0
-7350	Pass	e	1
-7351	Friend's Diary	e	0
-7352	Transparent Plate	e	1
-7353	Transparent Plate	e	1
-7354	Transparent Plate	e	1
-7355	Transparent Plate	e	1
-7356	Crest Piece	e	1
-7357	Crest Piece	e	1
-7358	Crest Piece	e	1
-7359	Crest Piece	e	1
-7399	Selamat	e	1
-7400	Hari	e	1
-7401	Kemerdekaan	e	1
-7402	Republik	e	1
-7403	Indonesia	e	1
-7404	Ke-60	e	1
-7405	Crushed Can	e	1
-7406	Yuebing	e	1
-7407	Yuebing	e	1
-7408	Yuebing	e	1
-7409	Yuebing	e	1
-7410	Yuebing	e	1
-7411	Yuebing	e	1
-7412	Yuebing	e	1
-7413	Yuebing	e	1
-7414	Yuebing	e	1
-7415	Summoning Stone	e	1
-7419	Embryo Creation Guide	e	1
-7433	Blank Scroll	e	1
-7434	Elemental Potion Creation Guide	e	1
-7435	Golden Ornament	e	1
-7436	Fragment of Agony	e	1
-7437	Fragment of Misery	e	1
-7438	Fragment of Hatred	e	1
-7439	Fragment of Despair	e	1
-7440	Red Feather	e	1
-7441	Blue Feather	e	1
-7442	Cursed Seal	e	1
-7443	Three-Headed Dragon's Head	e	1
-7444	Treasure Box	e	1
-7445	Green Bijou	e	1
-7446	Blue Bijou	e	1
-7447	Red Bijou	e	1
-7448	Yellow Bijou	e	1
-7449	Bloody Page	e	1
-7450	Skeletal Armor Piece	e	1
-7451	Fire Dragon Scale	e	1
-7452	Yellow Spice	e	1
-7453	Sweet Sauce	e	1
-7454	Savory Sauce	e	1
-7455	Spicy Sauce	e	1
-7456	Red Spice	e	1
-7457	Cooking Oil	e	1
-7458	Fortune Horn	e	1
-7459	Idul Fitri Card	e	1
-7460	Niflheim Express Ticket	e	1
-7472	Level 1 Cookbook	e	1
-7473	Level 2 Cookbook	e	1
-7474	Level 3 Cookbook	e	1
-7475	Level 4 Cookbook	e	1
-7476	Level 5 Cookbook	e	1
-7477	Level 6 Cookbook	e	1
-7478	Level 7 Cookbook	e	1
-7479	Level 8 Cookbook	e	1
-7480	Level 9 Cookbook	e	1
-7481	Level 10 Cookbook	e	1
-7482	Pot	e	1
-7507	Solid Iron Piece	e	1
-7510	Valhalla's Flower	e	1
-7511	Rune of Darkness	e	1
-7512	Burnt Part	e	1
-7513	Pocket Watch	e	1
-7514	Monster Ticket	e	0
-7515	Prize Medal	e	0
-7517	Gold Coin	e	10
-7521	Flame Stone	e	0.1
-7522	Ice Stone	e	0.1
-7523	Wind Stone	e	0.1
-7524	Shadow Orb	e	0.1
-7525	Summer Festival Ticket	e	1
-7526	Manuscript Paper	e	0
-7547	Soccer Ball	e	1
-7548	Soccer Shoes	e	1
-7549	Brazilian Flag	e	1
-7550	6.13 Ticket	e	1
-7551	6.18 Ticket	e	1
-7552	6.22 Ticket	e	1
-7561	Glacial Heart	e	1
-7562	Ice Scale	e	1
-7563	Bloody Rune	e	1
-7564	Rotten Meat	e	1
-7565	Sticky Poison	e	1
-7566	Will of Red Darkness	e	1
-7567	Suspicious Hat	e	1
-7568	White Mask	e	1
-7575	Red Jewel	e	0
-7576	Blue Jewel	e	0
-7577	Yellow Jewel	e	5
-7578	Countermagic Crystal	e	1
-7579	Silk Handkerchief of Zhi Nu	e	1
-7580	Black Marble	e	1
-7581	Celebration Document	e	1
-7582	Jewel of Destruction	e	1
-7583	Evil Mind	e	1
-7584	Guard's First Proof	e	1
-7585	Guard's Second Proof	e	1
-7586	Guard's Third Proof	e	1
-7587	Guard's Fourth Proof	e	1
-7588	IPOD Coupon	e	1
-7589	Lettered Moon Snack 01	e	1
-7590	Lettered Moon Snack 02	e	1
-7591	Lettered Moon Snack 03	e	1
-7592	Lettered Moon Snack 04	e	1
-7593	Lettered Moon Snack 05	e	1
-7594	Sonia's Letter	e	1
-7595	Special Sword	e	1
-7596	Special Shield	e	1
-7597	Magic Stone	e	1
-7607	Neck of Demon Dragon	e	1
-7608	Premium Ticket	e	1
-7610	Food Exchange Ticket	e	1
-7611	Symbol of Fox	e	10
-7612	Heart of Queen Fox	e	10
-7614	Wrapping Paper	e	1
-7615	MVP Voucher	e	1
-7616	Miniboss Voucher	e	1
-7617	Monster Voucher	e	1
-7618	Monster Crystal	e	10
-7619	Enriched Elunium	e	1
-7620	Enriched Oridecon	e	1
-7621	Token Of Siegfried	e	1
-7624	Spring Stanza23	e	1
-7626	Bubble Gum Token	e	1
-7635	Incense Bag	e	0
-7640	Butterfly Hair Decoration	e	1
-7641	Medical Cure Box	e	0
-7642	Bloody Coin	e	0
-7643	Bloody Letter	e	1
-7644	Unsent Letter	e	0
-7646	RO Luk Bookmark	e	1
-7648	Snake Bookmark	e	1
-7649	Big Luk Bookmark	e	1
-7651	Mystery Egg	e	1
-7663	Full Metal Jacket	e	0.1
-7664	Grenade Launcher	e	0.1
-7665	Dragon Tail Missile	e	0.1
-7666	Time Travel Scroll	e	0
-7667	Abandoned Machine	e	0
-7668	Clean Bandage	e	0
-7669	Rubbing Alchohol	e	0
-7670	Sour Grass	e	0
-7671	First Aid Kit	e	0
-7672	Relief Food	e	0
-7674	Mysterious Ingredient	e	0
-7685	Sweet and Sour Melon	e	1
-7690	Special Exchange Coupons	e	0
-7701	Soul	e	1
-7702	Special Cogwheel	e	1
-7703	Piece of Cogwheel	e	1
-7704	Broken Thermometer	e	0
-7705	Note of Geologist	e	0
-7706	Broken Carrot Juice	e	4
-7707	Broken Banana Juice	e	4
-7708	Broken Apple Juice	e	4
-7709	Broken Grape Juice	e	4
-7710	Black Gemstone	e	3
-7720	Gold Coin	e	1
-7721	Treasure Box	e	50
-7722	Debt Note	e	0
-7723	Diamond of Ruin	e	0
-7724	Forbidden Secret Art	e	0
-7725	Unlucky Emerald	e	0
-7726	Token of King	e	0
-7729	Rok Star Badge	e	10
-7742	Kaong	e	1
-7743	Gulaman	e	1
-7744	Leche Flan	e	1
-7745	Ube Jam	e	1
-7746	Sago	e	1
-7747	Langka	e	1
-7748	Sweet Beans	e	1
-7749	Sweet Bananas	e	1
-7750	Macapuno	e	1
-7751	Old White Cloth	e	1
-7752	Clattering Skull	e	1
-7753	Broken Farming Utensil	e	1
-7754	Broken Crown	e	1
-7755	Research Note	e	0
-7756	Sealed Book	e	1
-7757	Mithril	e	10
-7758	Star Crystal	e	10
-7759	Geologist's Report	e	0
-7760	Yaga's Magic Book	e	1
-7761	Magic Gourd Bottle	e	1
-7762	Yaga's Pestle	e	1
-7763	Sticky Herb	e	1
-7764	High Strength Adhesive	e	1
-7765	Baba Yaga's Secret Medicine	e	1
-7766	Bok Choy	e	1
-7767	Green Maiden's Cake	e	1
-7795	Mammi's Photo Album	e	1
-7796	Author's Autograph	e	1
-7797	Author's Memo	e	1
-7798	Fragment of Darkness	e	1
-7799	Crystal of Darkness	e	1
-7821	Green Apple	e	1
-7822	Whole Barbecue	e	1
-7823	Meat Veg Skewer	e	1
-7824	Spirit Liquor	e	1
-7825	Heroic Stone	e	1
-7850	Wooden Block	e	10
-7851	Wii Raffle Ticket	e	1
-7852	Divx Player Raffle Ticket	e	1
-7853	iPod nano Raffle Ticket	e	1
-7854	Comodo Festival Ticket	e	1
-7855	Heart	e	1
-7856	Girl's Bouquet	e	5
-7857	Hand-made Kitty Doll	e	3
-7858	Dragonball Yellow	e	1
-7859	Game Ticket	e	10
-7863	Special Gold	e	20
-7864	Love Flower	e	1
-7865	Gold Pouch	e	0
-7866	Certificate	e	0
-7867	Sesame Bag	e	10
-7868	Fresh Water	e	10
-7869	Rice Pouch	e	10
-7870	Corn	e	2
-7871	Bean Bag	e	2
-7872	Herb	e	3
-7873	MVP Monster Scroll	e	1
-7874	Create Monster Scroll	e	1
-7875	Pirate Treasure	e	0
-7891	Mug	e	10
-7892	Charcoal	e	1
-7893	Sulphur	e	1
-7894	Nitrogen Acid	e	1
-7905	Rok Star Badge	e	10
-7907	Bobbin Of Goddess	e	1
-7914	Ancient Language Document	e	0
-7918	Fragment Of Memory	e	10
-7919	Festival Ticket	e	1
-7921	Essence Of Dragon	e	1
-7924	Gold Paper	e	1
-7925	Essence of a Powerful Dimension	e	0
-7926	Incense	e	1
-7927	Candle TW	e	1
-7928	Brazil National Flag	e	1
-7929	Gold Coin	e	1
-7931	Poison Kit	e	1
-7932	Poison Herb Nerium	e	1
-7933	Poison Herb Rantana	e	1
-7934	Poison Herb Makulata	e	1
-7935	Poison Herb Seratum	e	1
-7936	Poison Herb Scoporia	e	1
-7937	Poison Herb Amoena	e	1
-7938	Light Granule	e	1
-7939	Elder Branch	e	1
-7940	Special Alloy Trap	e	0.2
-7941	Halloween Ticket	e	0
-7944	Sealed Box	e	1
-7946	Gold Ring Of Valentine	e	0
-7947	Silver Ring Of Valentine	e	0
-7948	Box	e	1
-7949	Woven Wool	e	0
-7950	Ayothaya Fest Ticket	e	0
-7951	Golden Tulip Flower	e	0
-7954	Summer Festival Ticket	e	1
-7955	Lost Card1	e	0
-7956	Lost Card2	e	0
-7957	Lost Card3	e	0
-7958	Lost Card4	e	0
-7962	Treasure Map1	e	0
-7963	Treasure Map2	e	0
-7964	Treasure Map3	e	0
-7965	Treasure Map4	e	0
-7966	Weird Parchment1	e	0
-7967	Weird Parchment2	e	0
-7968	Weird Parchment3	e	0
-7969	Weird Parchment4	e	0
-7973	Immortality Egg	e	0
-7974	Illusion Piece	e	0
-7976	Gf Magic Coin	e	0
-7978	Spring Stanza1	e	1
-7979	Spring Stanza2	e	1
-7980	Spring Stanza3	e	1
-7981	Spring Stanza4	e	1
-7982	Spring Stanza5	e	1
-7983	Spring Stanza6	e	1
-7984	Spring Stanza7	e	1
-7985	Spring Stanza8	e	1
-7986	Spring Stanza9	e	1
-7987	Spring Stanza10	e	1
-7988	Spring Stanza11	e	1
-7989	Spring Stanza12	e	1
-7990	Spring Stanza13	e	1
-7991	Spring Stanza14	e	1
-7992	Spring Stanza15	e	1
-7993	Spring Stanza16	e	1
-7994	Spring Stanza17	e	1
-7995	Spring Stanza18	e	1
-7996	Spring Stanza19	e	1
-7997	Spring Stanza20	e	1
-7998	Spring Stanza21	e	1
-7999	Spring Stanza22	e	1
-11000	History book of Prontera	e	1
-11001	Adventure Story Vol.1	e	1
-11002	Chef King Orleans Vol.1	e	1
-11003	Kafra Legend Vol.1	e	1
-11004	Old Book	e	1
-11005	Rune Royal Family Book	e	1
-11006	Blood Flower Vol.1	e	1
-11007	Blood Flower Vol.2	e	1
-11008	Biographical Dictionary Copy Edition	e	1
-11009	Adventure Story Vol.2	e	1
-11020	Japan Book1	e	1
-11021	Japan Book2	e	1
-11022	Mix Cook Book	e	5
-11023	Increase Stamina Study	e	5
-11024	Vital Drink CB	e	5
-11025	Swordman Book Basic	e	1
-11026	Swordman Book Practice	e	1
-11027	Swrodman Book Misc	e	1
-11028	Thief Book Basic	e	1
-11029	Thief Book Practice	e	1
-11030	Thief Book Misc	e	1
-11031	Archer Book Basic	e	1
-11032	Archer Book Practice	e	1
-11033	Archer Book Misc	e	1
-11034	Acol Book Basic	e	1
-11035	Acol Book Practice	e	1
-11036	Acol Book Misc	e	1
-11037	Mage Book Basic	e	1
-11038	Mage Book Practice	e	1
-11039	Mage Book Misc	e	1
-11040	Mer Book Basic	e	1
-11041	Mer Book Practice	e	1
-11042	Mer Book Misc	e	1
-11043	TK Book Basic	e	1
-11044	TK Book Practice	e	1
-11045	TK Book Misc	e	1
-11046	Ninja Book Basic	e	1
-11047	Ninja Book Practice	e	1
-11048	Ninja Book Misc	e	1
-11049	Gun Book Basic	e	1
-11050	Gun Book Practice	e	1
-11051	Gun Book Misc	e	1
-11052	SN Book Basic	e	1
-11053	SN Book Practice	e	1
-11054	SN Book Misc	e	1
-11055	Basic Adventure	e	1
-11056	Elemental Spirit Guide	e	1
-11057	February Sweets	e	5
-11061	Honor Proof Exchange List	e	1
-11575	Lucky Cookie	e	3
-11576	Lucky Lollipop	e	4
-11579	Lucky Candy	e	3
+6020	Fur	l	1
+6021	Peaked Hat	l	1
+6022	Hard Skin	l	1
+6023	Mystic Horn	l	1
+6024	17Carat Diamond	l	1
+6032	Horn of Hillslion	l	1
+6033	Horn of Tendrilion	l	1
+6041	Strong Vine	l	5
+6053	Circle Step	l	10
+6060	Month Viewing Ticket	l	1
+6061	Blood Beginner	l	5
+6062	Letter Moon Cake	l	1
+6063	Letter Moon Cake	l	1
+6064	Letter Moon Cake	l	1
+6065	Letter Moon Cake	l	1
+6066	Letter Moon Cake	l	1
+6067	Letter Moon Cake	l	1
+6068	Leather Rabbit	l	1
+6069	Abundance	l	1
+6086	Withered Flower	l	1
+6087	Spiritual Crystal	l	1
+6088	Spiritual Crystal	l	1
+6089	Dark Piece	l	1
+6090	Refined Bradium	m	5
+6091	Darkred Scale Piece	l	1
+6094	Traditional Sweets	l	1
+6095	Flavored Alcohol	l	1
+6096	Fish With Blue Back	l	1
+6097	Pumpkin Pie	l	1
+6098	Small Snow Flower	l	1
+6099	Grilled Rice Cake	l	1
+6100	Damp Darkness	l	1
+6104	Big Cell	l	1
+6105	Morning Dew	l	1
+6106	Well Ripened Berry	l	1
+6107	Sunset On The Rock	l	1
+6108	Apple Pudding	l	1
+6109	Plant Neutrient	l	1
+6110	Vital Flower	l	1
+6111	Mystic Stone	l	1
+6112	Fresh Plant	l	1
+6113	Vital Flower	l	1
+6114	Flame Gemstone	l	1
+6115	Bun	l	1
+6120	Face Paint	m	2
+6121	Makeover Brush	m	0
+6122	Paint Brush	m	0
+6123	Surface Paint	m	3
+6124	Wolf Flute	m	0
+6125	Spring Time Box	l	0
+6126	Summer Happy Box	l	0
+6144	Regrettable Tears	m	0.2
+6145	Vulcan Bullet	m	0.1
+6146	Magic Gear Fuel	m	0.1
+6147	Liquid Condensed Bullet	m	0.1
+6186	Monkey Wrench	m	1
+6187	Blank Card	l	1
+6188	Slotting Advertisement	l	1
+6210	Seed Of Thorny Plant	m	0.1
+6211	Bloodsuck Plant Seed	m	0.1
+6212	Bomb Mushroom Spore	m	0.1
+6213	Explosive Powder	m	0.1
+6214	Smoke Powder	m	0.1
+6215	Tear Gas	m	0.1
+6216	Oil Bottle	m	0.1
+6217	Mandragora Flowerpot	m	0.1
+6222	Shining Beads	l	0
+6223	Carnium	m	15
+6224	Bradium	m	15
+6240	HD Oridecon	m	1
+6241	HD Elunium	m	1
+6242	Midgard Coin	l	1
+6244	Gun Powder	m	0.1
+6245	Black Powder	l	0.1
+6246	Yellow Powder	l	0.1
+6247	White Powder	l	0.1
+6248	Melange Pot	m	1
+6249	Savage Meat	m	1
+6250	Cooking Skewer	m	1
+6251	Black Charcoal	m	1
+6252	Blood Of Wolf	m	1
+6253	Cold Ice	m	1
+6254	Beef Head	m	1
+6255	Large Cookpot	m	1
+6256	Ice Piece	m	1
+6257	Ice Crystal	m	1
+6258	Comodo Tropical Fruit	m	1
+6259	Drosera Tentacle	m	1
+6260	Petite's Tail	m	1
+6261	Fine Noodles	m	1
+6262	Cool Gravy	m	1
+6263	Coconut Fruit	l	1
+6264	Melon	l	1
+6265	Pineapple	l	1
+6279	Apple Bomb Guidebook	l	1
+6280	Pineapple Bomb Guidebook	l	1
+6281	Coconut Fruit Bomb Guidebook	l	1
+6282	Melon Bomb Guidebook	l	1
+6283	Banana Bomb Guidebook	l	1
+6284	How To Grow Plant Genes	m	1
+6285	Manual: How To Make High Quality Potion	m	1
+6288	F Happy Box	l	0
+6291	F Enriched Elunium	l	1
+6292	F Enriched Oridecon	l	1
+6293	F Token Of Siegfried	l	1
+6296	Training Notice	l	1
+6297	Throwing Bottle	l	1
+6298	Pumpkin Head Crushed	l	0
+6299	Worn Cloth Piece	l	0
+6302	GM Handwriting	l	0
+6311	E Happy Box	l	0
+6314	E Enriched Elunium	l	1
+6315	E Enriched Oridecon	l	1
+6316	E Token Of Siegfried	l	1
+6319	Small Bradium	l	1
+6320	Premium Reset Stone	l	0
+6321	Rakehorn Helm	l	1
+6322	Antler Helmet	l	1
+6323	Two-Horned Helmet	l	1
+6324	Single Horned Helmet	l	1
+6325	White Spider Limb	l	1
+6326	Queen Wing Piece	l	1
+6328	Calender January	l	0
+6329	Calender February	l	0
+6330	Calender March	l	0
+6331	Calender April	l	0
+6332	Calender May	l	0
+6333	Calender June	l	0
+6334	Calender July	l	0
+6335	Calender August	l	0
+6336	Calender September	l	0
+6337	Calender October	l	0
+6338	Calender November	l	0
+6339	Calender December	l	0
+6347	Bless Word Paper	l	0
+6348	Bless Word Paper	l	0
+6349	Bless Word Paper	l	0
+6350	Bless Word Paper	l	0
+6351	Bless Word Paper	l	0
+6352	Bless Word Paper	l	0
+6353	Bless Word Paper	l	0
+6354	Bless Word Paper	l	0
+6355	Bless Word Paper	l	0
+6356	Bless Word Paper	l	0
+6357	Fortune Cookie Fail	l	1
+6360	Scarlet Point	m	0.5
+6361	Indigo Point	m	0.5
+6362	Yellow Wish Point	m	0.5
+6363	Lime Green Point	m	0.5
+6377	Buy Market Permit	m	1
+6379	Card Coin	l	1
+6380	Mora Coin	l	0
+6381	Field Shovel	l	1
+6382	Urn	l	1
+6383	Lope's Clue	l	1
+6386	Bath Water Sample	l	0
+6387	Teeth Sample	l	0
+6388	Scale Sample	l	0
+6389	Sample Of Puddle Research	l	0
+6390	Small Pocket	l	0
+6391	Splendid Supply Kit	l	200
+6392	Bradium Box	l	1
+6393	Round Feather	l	1
+6394	Golden Feather	l	1
+6395	Angel Magic Powder	l	1
+6403	Comodo Leather	l	1
+6405	Cendrawasih Feather	l	1
+6406	Shining Cendrawasih Feather	l	10
+6407	Raw Crystal Stone Fragment	l	1
+6408	Raw Crystal Stone	l	1
+6409	Raw Crystal Stone Mass	l	1
+6410	Idul Fitri Card	l	1
+6411	Ripe Watermelon	l	1
+6413	New Insurance	l	1
+6414	Ragunta Card	l	1
+6417	Silvervine Fruit	m	0
+6418	A Grade Coin	l	0
+6419	B Grade Coin	l	0
+6420	C Grade Coin	l	0
+6421	D Grade Coin	l	0
+6422	E Grade Coin	l	0
+6423	Sea God's Wrath	l	0
+6424	Spirit Piece	l	0
+6425	Halloween Certificate	l	0
+6426	Bad Canned Food	l	1
+6436	Sea God's Call	l	0
+6440	General Lubrication	l	0
+6441	Advanced Lubrication	l	0
+6443	Sillit Pong Bottle	l	0
+6444	Emperium G	l	100
+6451	Unknown Fish	l	0
+6453	Undelivered Gift	l	1
+6454	Santa Bag	l	1
+6455	Tiny Ticket	l	0
+6466	Clean Water	l	1
+6467	Perfume	l	1
+6468	Thai Perfume	l	1
+6469	Warrior's Will	l	1
+6470	Blood Thirst	l	1
+6471	Chills Of Death	l	1
+6493	Makibishi	m	0.1
+6496	Tikbalang's Thick Spine	l	1
+6497	Lesser Agimat	l	5
+6498	Jejellopy	l	1
+6499	Ancient Grudge	l	1
+6508	Silver Bracelet	l	1
+6509	Mysterious Flower	l	1
+6510	Elegant Flower	l	1
+6511	Beautiful Flower	l	1
+6512	Fire Amulet	m	0.1
+6513	Ice Amulet	m	0.1
+6514	Wind Amulet	m	0.1
+6515	Earth Amulet	m	0.1
+6516	Bakonawa Doll	l	1
+6517	Bangungot Doll	l	1
+6518	Buwaya Doll	l	1
+6523	Piece of Bakonawa's Spirit	l	1
+6524	Piece of Bangungot's Spirit	l	1
+6525	Piece of Buwaya's Spirit	l	1
+6533	Torn Document	l	50
+6534	Fruit Sundae	l	5
+6537	Sky Medal	l	0
+6538	Real Blank Card	l	0
+6542	Star Shape Mushroom	l	10
+6550	Brownie Ticket	l	0
+6557	Fancy Fairy Wing	l	1
+6558	Pile Of Acorn	l	1
+6559	Eye Drops	l	1
+6560	Leaf Bookmark	l	1
+6561	Dustball	l	1
+6565	Racy Spice	l	1
+6581	Holy Amulet	l	1
+6607	Temporal Crystal	l	1
+6608	Coagulated Spell	m	1
+6609	Glast Decayed Nail	l	1
+6610	Glast Horrendous Mouth	l	1
+6611	Colorful Key	l	1
+6612	Gold Coin Basket	l	20
+6613	Colorful Brooch	l	1
+6635	Blacksmith Blessing	m	0
+6636	STR Stone (Upper)	l	10
+6637	INT Stone (Upper)	l	10
+6638	AGI Stone (Upper)	l	10
+6639	DEX Stone (Upper)	l	10
+6640	VIT Stone (Upper)	l	10
+6641	LUK Stone (Upper)	l	10
+6642	ATK Stone (Middle)	l	10
+6643	MATK Stone (Middle)	l	10
+6644	HIT Stone (Lower)	l	10
+6645	FLEE Stone (Lower)	l	10
+6648	Old Crown	l	1
+6649	Broken Horn	l	1
+6650	Old Ring	l	1
+6651	Rusty Bracalet	l	1
+6652	Old Photo Album	l	1
+6653	Old Pill	l	1
+6671	Geffen Coin Magic Tournament	l	0
+6672	Gray Shard	l	0.1
+6673	Bossnia Tickets	l	0
+6681	Christmas Cookie	l	1
+6682	Bag Of Selling Goods	l	1
+6683	Dried Flower	l	1
+6684	Token Of Hero	l	0
+6685	Morocc Certification	l	0
+6686	Brick	l	200
+6687	Rope	l	200
+6688	Wood	l	200
+6689	Burning Bug Skin	l	0
+6690	Yummy Stem	l	0
+6691	Burning Feather	l	0
+6692	Patrol Log	l	0.1
+6693	Stone Of Blessing	l	1
+6694	Monster Blood	l	1
+6695	Golem's Fiery Stone Tooth	l	10
+6696	Frilldora's Fiery Nape	l	1
+6697	Costumes Exchange Coupons	l	1
+6698	Wooden Axe	l	100
+6699	Faith Silence	l	0
+6700	White Snake Scale	l	0
+6701	Treasure Dwarf	l	0
+6702	Sweat Dwarf	l	0
+6703	Warrior Tears	l	0
+6704	Warrior Anger	l	0
+6705	Warrior Certificate	l	0
+6706	Guardian Flowers	l	0
+6707	Cash Hair Coupon	l	1
+6708	Mana Crystal	l	0
+6709	Crisp Silk	l	0
+6710	Tied Snake	l	0
+6714	Sheena's Soul	l	0
+6715	Darklord Soulpiece	l	0
+6719	Jitterbug's Tooth	l	10
+6720	Status Reset Coupon	l	0
+6721	Status Reset Coupon	l	0
+6722	Delicious Clam Flesh	l	0
+6723	Delicious Canned Food	l	0
+6724	Savage Box	l	0
+6725	Grand Peco Box	l	0
+6726	Desert Wolf Box	l	0
+6727	Arranged Photo Album	l	0
+6732	Monster Coin	l	0
+6733	Tingly Feather	l	0
+6746	Steel Artifact	l	0
+6747	Steel Artifact	l	0
+6748	Daily Report He And His Team	l	0
+6749	Operation Control Device	l	0
+6750	Failed Engine	l	1
+6751	Crushed Can Iron Plate	l	1
+6752	Charleston Parts	l	1
+6753	Token Of Destruction	l	0
+6754	Collected Medicinal Herbs	l	0
+6755	Contaminated Magic	m	1
+6756	Cohesive Energy	l	0
+6757	The Memory Recorder	l	0
+6795	Ticket Special RO2	l	0
+6796	RO2 Name Card	l	0
+6803	Fragments Of Gigan	l	1
+6804	Organic Pumpkin	l	1
+6805	Inorganic Pumpkin	l	1
+6813	Kafra Ticket	l	1
+6814	Swordman Soul	l	1
+6815	Merchant Soul	l	1
+6816	Thief Soul	l	1
+6817	Mage Soul	l	1
+6818	Archer Soul	l	1
+6819	Acolyte Soul	l	1
+6824	Experimental Dong Memory Record	l	1
+6825	Air Cleaner Box	l	1000
+6826	Fresh Grapes	l	10
+6827	Complete Machine Parts	l	0
+6828	Gravity Safety Device	l	10
+6832	Questioned Parts	l	1
+6834	Legendary Fur	l	1
+6835	Legendary Mane	l	1
+6836	Talisman Of Soul	l	0
+6837	Piece Of Soul Mouse	l	0
+6838	Secret Orders Of Prophet K	l	0
+6839	Gold Choco Coin	l	0
+6840	Silver Choco Coin	l	0
+6841	Bronze Choco Coin	l	0
+6842	Huge Jewery	l	0
+6843	Thin Ring	l	0
+6844	Mild Stone	l	0
+6845	That Thing	l	0
+6847	Very Small Box	l	0
+6848	Light Box	l	0
+6849	Request Complete Certificate	l	0
+6850	Questionable Box	l	0
+6851	Questionable Document	l	0
+6852	Super Corrector	l	0
+6853	Thanks Bouquet	l	0
+6854	Novus Captured	l	0
+6855	Tatacho Captured	l	0
+6856	Manuscript Written By Pigoreum	l	0
+6857	Very Hard Stone	l	0
+6858	Lude Captured	l	0
+6859	Wanderer Captured	l	0
+6860	Piece Of Soul Cow	l	0
+6862	Piece Of Soul Tiger	l	0
+6863	Strong Piece Of Soul Tiger	l	0
+6882	Advanced Bait	l	0
+6885	Piece Of Soul Dragon	l	0
+6886	Strong Piece Of Soul Dragon	l	0
+6892	Invasion Plan	l	1
+6893	Human's Cookbook	l	1
+6894	Champion Badge	l	1
+6895	Processed Ancient Rune	l	0
+6896	Processed Mystic Rune	l	0
+6897	Blue Whale	l	0
+6898	Whale	l	0
+6899	Giant Octopus	l	0
+6900	Giant Squid	l	0
+6901	Sturgeon	l	0
+6902	King Lobster	l	0
+6903	King Earthworm	l	0
+6904	Piece Of Soul Snake	l	0
+6905	Broken Magic Stone	l	0
+6907	Piece Of Soul Horse	l	0
+6909	Actinidia Cat Fruit	l	0
+6912	Piece Of Soul Sheep	l	0
+6913	Holy Rosary	l	0
+6914	Black Horn	l	0
+6915	Captured Soul	l	0
+6916	Piece Of Soul Monkey	l	0
+6917	Piece Of Soul Chicken	l	0
+6919	Honor Token	m	0
+6920	Rune Magic Powder	l	1
+6921	Dehumidifiers	l	1
+6922	Sandpaper	l	1
+6923	Bright Fire Lights	l	1
+6924	Red Eye	l	1
+6925	Letter Of Prisoner	l	0
+6926	Rune-Midgarts History Book	l	0
+6927	Stone That Contained Sea	l	0
+6928	Poring Scourer	l	0
+6929	Letter With Stamped Seal	l	0
+6930	Samples New Business Items	l	0
+6931	Secret Documents	l	0
+6932	Rare Book	l	0
+6933	Banquet Invitation Letter	l	0
+6934	Magnificent Dish	l	100
+6935	High-Class Dish	l	0
+6936	Cold Core	l	1
+6937	Silicone Shell	l	1
+6938	Hedgehog Picks	l	1
+6939	Worn-Out Belt	l	1
+6940	Moving Black Material	l	1
+6941	Fragments Valkyrie Power	l	1
+6942	Will Master	l	1
+6953	Ramor Refine Ticket	l	0
+6954	Piece Of Soul Dog	l	0
+6955	Piece Of Soul Pig	l	0
+6956	Captured Sheep	l	0
+6957	Lamb Fleece	l	0
+6958	Lamb Horns	l	0
+6960	Sky Fortress Key	l	1
+6961	Huge Metal Scrap	l	100
+6962	Old Fuel	l	10
+6963	HP Absorption Stone (Garment)	l	10
+6964	SP Absorption Stone (Garment)	l	10
+6999	HP Absorption Stone (Upper)	l	10
+7001	Mould Powder	l	1
+7002	Ogre Tooth	m	1
+7003	Anolian Skin	m	1
+7004	Mud Lump	l	1
+7005	Skull	l	1
+7006	Wing of Red Bat	m	1
+7007	Claw of Rat	l	1
+7008	Stiff Horn	m	1
+7009	Glitter Shell	l	1
+7010	Tail of Steel Scorpion	m	1
+7011	Claw of Monkey	l	1
+7012	Tough Scalelike Stem	l	1
+7013	Coral Reef	l	1
+7014	Old Portrait	m	10
+7015	Bookclip in Memory	l	2
+7016	Spoon Stub	l	2
+7017	Executioner's Mitten	l	3
+7018	Young Twig	m	1
+7019	Loki's Whispers	m	1
+7020	Mother's Nightmare	m	1
+7021	Foolishness of the Blind	m	1
+7022	Old Hilt	m	3
+7023	Blade Lost in Darkness	m	4
+7024	Bloody Edge	m	4
+7025	Lucifer's Lament	m	5
+7026	Key of Clock Tower	m	3
+7027	Key of Underground	m	3
+7030	Claw of Desert Wolf	m	1
+7031	Old Frying Pan	m	1
+7032	Piece of Egg Shell	l	1
+7033	Poison Spore	m	1
+7034	Red Stocking	l	1
+7035	Matchstick	m	1
+7036	Fang of Hatii	m	1
+7038	Yarn	l	1
+7041	Fine Grit	l	1
+7043	Fine Sand	l	1
+7047	Alice's Apron	l	1
+7048	Talon of Griffon	l	1
+7049	Stone	m	3
+7050	Cotton Mat	l	1
+7051	Silk Mat	l	1
+7052	Old Papers	l	1
+7053	Cyfar	l	1
+7054	Brigan	m	1
+7055	Animal Poop	l	5
+7062	Broken Turtle Shell	l	1
+7063	Soft Feather	l	1
+7064	Wing of Dragonfly	l	1
+7065	Sea-Otter Fur	l	1
+7066	Ice Cubic	m	1
+7067	Stone Fragment	m	1
+7068	Burnt Tree	m	1
+7069	Destroyed Armor	m	1
+7070	Broken Shell	l	1
+7071	Tattered Clothes	l	1
+7072	Old Shuriken	l	1
+7093	Cogwheel	l	1
+7094	Fragment	l	1
+7095	Metal Fragment	l	1
+7096	Lava	l	1
+7097	Burning Heart	m	1
+7098	Live Coal	m	1
+7099	Worn-out Magic Scroll	m	1
+7100	Sharp Leaf	m	1
+7101	Peco Peco Feather	l	1
+7102	Nightmare	l	1
+7103	Unknown Liquid Bottle	l	1
+7104	False Angel Wing	l	1
+7105	False Heaven Ring	l	1
+7106	Antelope Horn	l	1
+7107	Antelope Skin	l	1
+7108	Piece of Shield	m	1
+7109	Shining Spear Blade	m	1
+7110	Broken Sword	l	1
+7111	Slick Paper	l	1
+7112	Sharp Paper	l	1
+7113	Broken Pharaoh Emblem	l	1
+7114	Masque of Tutankhamen	l	1
+7115	Harpy Feather	l	1
+7116	Harpy Talon	l	1
+7117	Torn Magic Book	l	1
+7118	Torn Scroll	l	1
+7119	Bacillus	m	1
+7120	Burning Horseshoe	m	1
+7121	Honey Pot	l	1
+7122	Burning Hair	l	1
+7123	Dragon Skin	m	1
+7124	Sand Clump	l	1
+7125	Scorpion Claw	m	1
+7126	Large Jellopy	m	1
+7127	Alcohol Creation Guide	m	1
+7128	Bottle Grenade Creation Guide	m	1
+7129	Acid Bottle Creation Guide	m	1
+7130	Plant Bottle Creation Guide	m	1
+7131	Marine Sphere Creation Guide	m	1
+7132	Glistening Coat Creation Guide	m	1
+7133	Slim Potion Creation Guide	m	1
+7134	Medicine Bowl	m	1
+7135	Bottle Grenade	m	1
+7136	Acid Bottle	m	1
+7137	Plant Bottle	m	1
+7138	Marine Sphere Bottle	m	1
+7139	Glistening Coat	m	1
+7140	Seed of Life	m	1
+7141	Morning Dew of Yggdrasil	m	1
+7142	Embryo	m	1
+7143	Glass Tube	m	1
+7144	Potion Creation Guide	m	1
+7149	Yellow Plate	l	1
+7150	Piece of Bamboo	m	1
+7151	Oil Paper	l	1
+7152	Glossy Hair	l	1
+7153	Worn-out Kimono	l	1
+7154	Poisonous Powder	l	1
+7155	Poisonous Toad Skin	m	1
+7156	Broken Shuriken	l	1
+7157	Dark Mask	l	1
+7158	Broken Liquor Jar	l	1
+7159	Tengu Nose	l	1
+7161	Black Bear Skin	l	1
+7162	Cloud Crumb	l	1
+7163	Hard Feeler	m	1
+7164	Solid Peach	m	1
+7165	Transparent Celestial Robe	l	1
+7166	Soft Silk	l	1
+7167	Strange Steel Piece	l	1
+7168	Giant Butterfly Wing	l	1
+7169	Ba Gua	l	1
+7170	Tuxedo	l	1
+7171	Leopard Skin	l	1
+7172	Leopard Claw	m	1
+7182	Cacao	m	2
+7186	Thin Trunk	l	1
+7187	Festival Mask	l	1
+7188	Brown Root	m	1
+7189	Wooden Heart	l	1
+7190	Solid Husk	l	1
+7192	Vane	l	1
+7193	Sprout	l	1
+7194	Soft Blade of Grass	m	1
+7195	Slingshot	l	1
+7196	Shoulder Protector	l	1
+7197	Tough Vines	l	1
+7198	Huge Leaf	m	1
+7200	Elastic Band	l	1
+7201	Log	l	1
+7202	Pincher of Beetle	l	1
+7203	Strong Branch	l	1
+7204	Gunpowder	l	1
+7205	Piece of Black Cloth	l	1
+7206	Black Cat Doll	l	1
+7207	Old Manteau	l	1
+7208	Rusty Kitchen Knife	l	1
+7209	Helm of Dullahan	l	1
+7210	Armor Piece of Dullahan	m	1
+7211	Fragment of Rossata Stone	l	1
+7212	Hung Doll	l	1
+7213	Needle Packet	l	1
+7214	Bat Cage	l	1
+7215	Broken Needle	l	1
+7216	Red Muffler	l	1
+7217	Spool	l	1
+7218	Decomposed Rope	l	1
+7219	Striped Sock	l	1
+7220	Ectoplasm	l	1
+7221	Tangled Chains	m	1
+7222	Wooden Gnarl	l	1
+7223	Contorted Self-Portrait	l	1
+7225	Pumpkin Lantern	l	1
+7226	Pellet	l	1
+7228	Gold Bullion	l	30
+7229	Silver Bullion	l	30
+7230	Platinum Bullion	l	30
+7231	Gold Ore	l	15
+7232	Silver Ore	l	15
+7233	Mithril Ore	l	15
+7262	Folding Fan of Cat Ghost	l	1
+7263	Cat's Eye	m	1
+7264	Dry Sand	l	1
+7265	Dragon Horn	l	1
+7266	Denture from Dragon Mask	l	1
+7267	Tiger Panty	l	1
+7268	Little Ghost Doll	l	1
+7269	Pinafore	l	1
+7270	Nursing Bottle	l	1
+7272	Rice Ball Doll	l	1
+7277	Munak Doll	l	1
+7279	Vita500 Lid	l	1
+7285	Holy Threads	l	1
+7286	Red Chile	m	1
+7287	Holier Threads	l	1
+7288	Engagement Ring	l	1
+7289	Peridot	l	10
+7290	Phlogopite	l	10
+7291	Agate	l	10
+7292	Muscovite	l	10
+7293	Rose Quartz	l	10
+7294	Turquoise	l	10
+7295	Citrin	l	10
+7296	Pyroxene	l	10
+7297	Biotite	l	10
+7298	Fig Leaf	m	1
+7299	Straw Basket	l	1
+7300	Gemstone	l	1
+7301	Tassel	l	1
+7302	Krathong	l	1
+7310	Free Ticket for Peco Ride	l	1
+7311	Free Ticket for Flyship	l	0
+7312	Jubilee	l	1
+7313	Witch's Medal	l	0
+7314	The Sign	l	0
+7315	Dark Crystal Fragment	m	1
+7316	Insect Leg	m	1
+7317	Rusty Screw	l	1
+7318	Old Pick	m	1
+7319	Used Iron Plate	m	1
+7320	Dust Pollutant	l	1
+7321	Crystal Fragment	m	1
+7322	Toxic Gas	l	1
+7323	Battered Kettle	m	1
+7325	Flexible Tube	l	1
+7326	Fluorescent Liquid	l	1
+7327	Flashlight	l	1
+7331	Heaven Flower	l	1
+7340	Will of the Darkness	m	5
+7341	Old Pendant	l	0
+7342	File Folder	l	0
+7343	Sealed File Folder	l	0
+7344	Shinokas Case File	l	0
+7345	Handcuffs	l	1
+7346	Ymir's Heart Piece	l	0
+7347	Research Chart	l	1
+7348	Membership Card	l	1
+7349	Archive Permit	l	0
+7350	Pass	l	1
+7351	Friend's Diary	l	0
+7352	Transparent Plate	l	1
+7353	Transparent Plate	l	1
+7354	Transparent Plate	l	1
+7355	Transparent Plate	l	1
+7356	Crest Piece	l	1
+7357	Crest Piece	l	1
+7358	Crest Piece	l	1
+7359	Crest Piece	l	1
+7399	Selamat	l	1
+7400	Hari	l	1
+7401	Kemerdekaan	l	1
+7402	Republik	l	1
+7403	Indonesia	l	1
+7404	Ke-60	l	1
+7405	Crushed Can	l	1
+7406	Yuebing	l	1
+7407	Yuebing	l	1
+7408	Yuebing	l	1
+7409	Yuebing	l	1
+7410	Yuebing	l	1
+7411	Yuebing	l	1
+7412	Yuebing	l	1
+7413	Yuebing	l	1
+7414	Yuebing	l	1
+7415	Summoning Stone	l	1
+7419	Embryo Creation Guide	l	1
+7433	Blank Scroll	m	1
+7434	Elemental Potion Creation Guide	m	1
+7435	Golden Ornament	m	1
+7436	Fragment of Agony	l	1
+7437	Fragment of Misery	l	1
+7438	Fragment of Hatred	l	1
+7439	Fragment of Despair	l	1
+7440	Red Feather	l	1
+7441	Blue Feather	l	1
+7442	Cursed Seal	m	1
+7443	Three-Headed Dragon's Head	l	1
+7444	Treasure Box	l	1
+7445	Green Bijou	m	1
+7446	Blue Bijou	m	1
+7447	Red Bijou	m	1
+7448	Yellow Bijou	m	1
+7449	Bloody Page	l	1
+7450	Skeletal Armor Piece	m	1
+7451	Fire Dragon Scale	m	1
+7452	Yellow Spice	m	1
+7453	Sweet Sauce	m	1
+7454	Savory Sauce	m	1
+7455	Spicy Sauce	m	1
+7456	Red Spice	m	1
+7457	Cooking Oil	m	1
+7458	Fortune Horn	l	1
+7459	Idul Fitri Card	l	1
+7460	Niflheim Express Ticket	l	1
+7472	Level 1 Cookbook	m	1
+7473	Level 2 Cookbook	m	1
+7474	Level 3 Cookbook	m	1
+7475	Level 4 Cookbook	m	1
+7476	Level 5 Cookbook	m	1
+7477	Level 6 Cookbook	m	1
+7478	Level 7 Cookbook	m	1
+7479	Level 8 Cookbook	m	1
+7480	Level 9 Cookbook	m	1
+7481	Level 10 Cookbook	m	1
+7482	Pot	m	1
+7507	Solid Iron Piece	l	1
+7510	Valhalla's Flower	m	1
+7511	Rune of Darkness	m	1
+7512	Burnt Part	l	1
+7513	Pocket Watch	l	1
+7514	Monster Ticket	l	0
+7515	Prize Medal	l	0
+7517	Gold Coin	l	10
+7521	Flame Stone	m	0.1
+7522	Ice Stone	m	0.1
+7523	Wind Stone	m	0.1
+7524	Shadow Orb	m	0.1
+7525	Summer Festival Ticket	l	1
+7526	Manuscript Paper	l	0
+7547	Soccer Ball	l	1
+7548	Soccer Shoes	l	1
+7549	Brazilian Flag	l	1
+7550	6.13 Ticket	l	1
+7551	6.18 Ticket	l	1
+7552	6.22 Ticket	l	1
+7561	Glacial Heart	m	1
+7562	Ice Scale	m	1
+7563	Bloody Rune	l	1
+7564	Rotten Meat	l	1
+7565	Sticky Poison	m	1
+7566	Will of Red Darkness	m	1
+7567	Suspicious Hat	l	1
+7568	White Mask	l	1
+7575	Red Jewel	l	0
+7576	Blue Jewel	l	0
+7577	Yellow Jewel	l	5
+7578	Countermagic Crystal	l	1
+7579	Silk Handkerchief of Zhi Nu	l	1
+7580	Black Marble	l	1
+7581	Celebration Document	l	1
+7582	Jewel of Destruction	l	1
+7583	Evil Mind	l	1
+7584	Guard's First Proof	l	1
+7585	Guard's Second Proof	l	1
+7586	Guard's Third Proof	l	1
+7587	Guard's Fourth Proof	l	1
+7588	IPOD Coupon	l	1
+7589	Lettered Moon Snack 01	l	1
+7590	Lettered Moon Snack 02	l	1
+7591	Lettered Moon Snack 03	l	1
+7592	Lettered Moon Snack 04	l	1
+7593	Lettered Moon Snack 05	l	1
+7594	Sonia's Letter	l	1
+7595	Special Sword	l	1
+7596	Special Shield	l	1
+7597	Magic Stone	l	1
+7607	Neck of Demon Dragon	l	1
+7608	Premium Ticket	l	1
+7610	Food Exchange Ticket	l	1
+7611	Symbol of Fox	l	10
+7612	Heart of Queen Fox	l	10
+7614	Wrapping Paper	l	1
+7615	MVP Voucher	l	1
+7616	Miniboss Voucher	l	1
+7617	Monster Voucher	l	1
+7618	Monster Crystal	l	10
+7619	Enriched Elunium	m	1
+7620	Enriched Oridecon	m	1
+7621	Token Of Siegfried	l	1
+7624	Spring Stanza23	l	1
+7626	Bubble Gum Token	l	1
+7635	Incense Bag	l	0
+7640	Butterfly Hair Decoration	l	1
+7641	Medical Cure Box	l	0
+7642	Bloody Coin	l	0
+7643	Bloody Letter	l	1
+7644	Unsent Letter	l	0
+7646	RO Luk Bookmark	l	1
+7648	Snake Bookmark	l	1
+7649	Big Luk Bookmark	l	1
+7651	Mystery Egg	l	1
+7663	Full Metal Jacket	m	0.1
+7664	Grenade Launcher	m	0.1
+7665	Dragon Tail Missile	m	0.1
+7666	Time Travel Scroll	l	0
+7667	Abandoned Machine	l	0
+7668	Clean Bandage	l	0
+7669	Rubbing Alchohol	l	0
+7670	Sour Grass	l	0
+7671	First Aid Kit	l	0
+7672	Relief Food	l	0
+7674	Mysterious Ingredient	l	0
+7685	Sweet and Sour Melon	l	1
+7690	Special Exchange Coupons	l	0
+7701	Soul	l	1
+7702	Special Cogwheel	l	1
+7703	Piece of Cogwheel	l	1
+7704	Broken Thermometer	l	0
+7705	Note of Geologist	l	0
+7706	Broken Carrot Juice	l	4
+7707	Broken Banana Juice	l	4
+7708	Broken Apple Juice	l	4
+7709	Broken Grape Juice	l	4
+7710	Black Gemstone	l	3
+7720	Gold Coin	l	1
+7721	Treasure Box	l	50
+7722	Debt Note	l	0
+7723	Diamond of Ruin	l	0
+7724	Forbidden Secret Art	l	0
+7725	Unlucky Emerald	l	0
+7726	Token of King	l	0
+7729	Rok Star Badge	l	10
+7742	Kaong	l	1
+7743	Gulaman	l	1
+7744	Leche Flan	l	1
+7745	Ube Jam	l	1
+7746	Sago	l	1
+7747	Langka	l	1
+7748	Sweet Beans	l	1
+7749	Sweet Bananas	l	1
+7750	Macapuno	l	1
+7751	Old White Cloth	l	1
+7752	Clattering Skull	m	1
+7753	Broken Farming Utensil	m	1
+7754	Broken Crown	l	1
+7755	Research Note	l	0
+7756	Sealed Book	l	1
+7757	Mithril	l	10
+7758	Star Crystal	l	10
+7759	Geologist's Report	l	0
+7760	Yaga's Magic Book	l	1
+7761	Magic Gourd Bottle	l	1
+7762	Yaga's Pestle	l	1
+7763	Sticky Herb	l	1
+7764	High Strength Adhesive	l	1
+7765	Baba Yaga's Secret Medicine	l	1
+7766	Bok Choy	l	1
+7767	Green Maiden's Cake	l	1
+7795	Mammi's Photo Album	l	1
+7796	Author's Autograph	l	1
+7797	Author's Memo	l	1
+7798	Fragment of Darkness	l	1
+7799	Crystal of Darkness	l	1
+7821	Green Apple	l	1
+7822	Whole Barbecue	l	1
+7823	Meat Veg Skewer	l	1
+7824	Spirit Liquor	l	1
+7825	Heroic Stone	l	1
+7850	Wooden Block	l	10
+7851	Wii Raffle Ticket	l	1
+7852	Divx Player Raffle Ticket	l	1
+7853	iPod nano Raffle Ticket	l	1
+7854	Comodo Festival Ticket	l	1
+7855	Heart	l	1
+7856	Girl's Bouquet	l	5
+7857	Hand-made Kitty Doll	l	3
+7858	Dragonball Yellow	l	1
+7859	Game Ticket	l	10
+7863	Special Gold	l	20
+7864	Love Flower	l	1
+7865	Gold Pouch	l	0
+7866	Certificate	l	0
+7867	Sesame Bag	l	10
+7868	Fresh Water	l	10
+7869	Rice Pouch	l	10
+7870	Corn	l	2
+7871	Bean Bag	l	2
+7872	Herb	l	3
+7873	MVP Monster Scroll	l	1
+7874	Create Monster Scroll	l	1
+7875	Pirate Treasure	l	0
+7891	Mug	l	10
+7892	Charcoal	l	1
+7893	Sulphur	l	1
+7894	Nitrogen Acid	l	1
+7905	Rok Star Badge	l	10
+7907	Bobbin Of Goddess	l	1
+7914	Ancient Language Document	l	0
+7918	Fragment Of Memory	l	10
+7919	Festival Ticket	l	1
+7921	Essence Of Dragon	l	1
+7924	Gold Paper	l	1
+7925	Essence of a Powerful Dimension	l	0
+7926	Incense	l	1
+7927	Candle TW	l	1
+7928	Brazil National Flag	l	1
+7929	Gold Coin	l	1
+7931	Poison Kit	m	1
+7932	Poison Herb Nerium	m	1
+7933	Poison Herb Rantana	m	1
+7934	Poison Herb Makulata	m	1
+7935	Poison Herb Seratum	m	1
+7936	Poison Herb Scoporia	m	1
+7937	Poison Herb Amoena	m	1
+7938	Light Granule	m	1
+7939	Elder Branch	m	1
+7940	Special Alloy Trap	m	0.2
+7941	Halloween Ticket	l	0
+7944	Sealed Box	l	1
+7946	Gold Ring Of Valentine	l	0
+7947	Silver Ring Of Valentine	l	0
+7948	Box	l	1
+7949	Woven Wool	l	0
+7950	Ayothaya Fest Ticket	l	0
+7951	Golden Tulip Flower	l	0
+7954	Summer Festival Ticket	l	1
+7955	Lost Card1	l	0
+7956	Lost Card2	l	0
+7957	Lost Card3	l	0
+7958	Lost Card4	l	0
+7962	Treasure Map1	l	0
+7963	Treasure Map2	l	0
+7964	Treasure Map3	l	0
+7965	Treasure Map4	l	0
+7966	Weird Parchment1	l	0
+7967	Weird Parchment2	l	0
+7968	Weird Parchment3	l	0
+7969	Weird Parchment4	l	0
+7973	Immortality Egg	l	0
+7974	Illusion Piece	l	0
+7976	Gf Magic Coin	l	0
+7978	Spring Stanza1	l	1
+7979	Spring Stanza2	l	1
+7980	Spring Stanza3	l	1
+7981	Spring Stanza4	l	1
+7982	Spring Stanza5	l	1
+7983	Spring Stanza6	l	1
+7984	Spring Stanza7	l	1
+7985	Spring Stanza8	l	1
+7986	Spring Stanza9	l	1
+7987	Spring Stanza10	l	1
+7988	Spring Stanza11	l	1
+7989	Spring Stanza12	l	1
+7990	Spring Stanza13	l	1
+7991	Spring Stanza14	l	1
+7992	Spring Stanza15	l	1
+7993	Spring Stanza16	l	1
+7994	Spring Stanza17	l	1
+7995	Spring Stanza18	l	1
+7996	Spring Stanza19	l	1
+7997	Spring Stanza20	l	1
+7998	Spring Stanza21	l	1
+7999	Spring Stanza22	l	1
+11000	History book of Prontera	l	1
+11001	Adventure Story Vol.1	l	1
+11002	Chef King Orleans Vol.1	l	1
+11003	Kafra Legend Vol.1	l	1
+11004	Old Book	l	1
+11005	Rune Royal Family Book	l	1
+11006	Blood Flower Vol.1	l	1
+11007	Blood Flower Vol.2	l	1
+11008	Biographical Dictionary Copy Edition	l	1
+11009	Adventure Story Vol.2	l	1
+11020	Japan Book1	l	1
+11021	Japan Book2	l	1
+11022	Mix Cook Book	m	5
+11023	Increase Stamina Study	m	5
+11024	Vital Drink CB	m	5
+11025	Swordman Book Basic	l	1
+11026	Swordman Book Practice	l	1
+11027	Swrodman Book Misc	l	1
+11028	Thief Book Basic	l	1
+11029	Thief Book Practice	l	1
+11030	Thief Book Misc	l	1
+11031	Archer Book Basic	l	1
+11032	Archer Book Practice	l	1
+11033	Archer Book Misc	l	1
+11034	Acol Book Basic	l	1
+11035	Acol Book Practice	l	1
+11036	Acol Book Misc	l	1
+11037	Mage Book Basic	l	1
+11038	Mage Book Practice	l	1
+11039	Mage Book Misc	l	1
+11040	Mer Book Basic	l	1
+11041	Mer Book Practice	l	1
+11042	Mer Book Misc	l	1
+11043	TK Book Basic	l	1
+11044	TK Book Practice	l	1
+11045	TK Book Misc	l	1
+11046	Ninja Book Basic	l	1
+11047	Ninja Book Practice	l	1
+11048	Ninja Book Misc	l	1
+11049	Gun Book Basic	l	1
+11050	Gun Book Practice	l	1
+11051	Gun Book Misc	l	1
+11052	SN Book Basic	l	1
+11053	SN Book Practice	l	1
+11054	SN Book Misc	l	1
+11055	Basic Adventure	l	1
+11056	Elemental Spirit Guide	l	1
+11057	February Sweets	l	5
+11061	Honor Proof Exchange List	l	1
+11575	Lucky Cookie	l	3
+11576	Lucky Lollipop	l	4
+11579	Lucky Candy	l	3
 13200	Bullet (ATK 25)	e	0.1
 13201	Surplus Silver Bullet (attacks become Holy, ATK 15)	e	0.2
 13202	Surplus Bloody Shell (1% chance: the target gets bleeding on physical attacks, ATK 30)	e	0.2
@@ -4768,250 +4768,250 @@
 18006	Lightning Cannon Ball (attacks become Wind, ATK 120)	e	0.1
 18007	Stone Cannon Ball (attacks become Earth, ATK 120)	e	0.1
 18008	Fire Cannon Ball (attacks become Fire, ATK 120)	e	0.1
-22519	Stops Buff	e	0
-22520	Stops Buff Reset	e	0
-22589	Savage Ora Ora	e	0
-22590	Grand Peco Ora Ora	e	0
-22591	Desert Wolf Ora Ora	e	0
-22717	Wanderer Ball	e	0
-22718	Lude Ball	e	0
-22719	Tatacho Ball	e	0
-22720	Novus Ball	e	0
-25058	Twinkle Effect (Upper)	e	10
-25059	Ghost Effect (Middle)	e	10
-25060	Critical Stone (Middle)	e	10
-25061	Range Stone (Middle)	e	10
-25062	Greed Stone (Lower)	e	10
-25063	Health Stone (Lower)	e	10
-25064	Magic Stone (Lower)	e	10
-25065	Detoxify Stone (Lower)	e	10
-25067	Casting Stone (Garment)	e	10
-25068	ASPD Stone (Upper)	e	10
-25069	Reload Stone (Upper)	e	10
-25070	Reload Stone (Middle)	e	10
-25071	Reload Stone (Lower)	e	10
-25072	Kyrie Stone (Lower)	e	10
-25136	Electric Effect (Middle)	e	10
-25137	Green Floor (Bottom)	e	10
-25138	Shrink Effect (Middle)	e	10
-25139	Identify Stone (Bottom)	e	10
-25140	Resurrection Stone(Lower)	e	10
-25141	Experience Stone (Middle)	e	10
-25170	Minor Casting Stone (Garment)	e	10
-25171	Experience Stone (Upper)	e	10
-25172	Variable Casting Stone (Upper)	e	10
-25173	Variable Casting Stone (Middle)	e	10
-25174	Variable Casting Stone (Bottom)	e	10
-25175	Lex Aeterna Stone (Middle)	e	10
-25176	Blue Aura Effect (Middle)	e	10
-25177	Shadow Effect (Middle)	e	10
-25178	Pink Glow Effect (Middle)	e	10
-25187	Slug Bullet	e	120
-25205	Shrink Effect (Bottom)	e	10
-25206	Electric Effect (Upper)	e	10
-25207	SPAbsorb Stone (Upper)	e	10
-25208	SPAbsorb Stone (Garment)	e	10
-25209	HPAbsorb Stone (Garment)	e	10
-25210	HPAbsorb Stone (Upper)	e	10
-25212	Condensed Magic Blood	e	1
-25224	White Body Effect (Middle)	e	10
-25225	Exploding Effect (Middle)	e	10
-25226	Water Field Effect (Lower)	e	10
-25227	Heal Stone (Bottom)	e	10
-25228	Teleport Stone (Bottom)	e	10
-25229	Steal Stone (Bottom)	e	10
-25231	Suspicious Bottle	e	1
-25232	Cheap Lubricant	e	1
-25233	Cotton Tufts	e	1
-25256	Hazy Dream Fragment	e	1
-25257	Bloody Love Letter	e	1
-25258	Broken Arrow	e	1
-25259	Recruitment Leaflet	e	1
-25261	Torn Paper	e	1
-25262	Well-dried Clover	e	1
-25263	Short Bat Hair	e	1
-25264	Cluster of Nightmares	e	1
-25265	Shining Spore	e	1
-25266	Dried Yggdrasil Leaf	e	1
-25267	Suspicious Pentacle	e	1
-25271	Illusion Stone	e	0
-25272	Illusion Gemstone	e	1
-25273	Mysterious Medal	e	0
-25276	Clean Bone	e	1
-25277	Deadly Poison Powder	e	1
-25278	Bandit's Scarf	e	1
-25279	Crude Ammo	e	1
-25280	Broken Shotgun	e	1
-25281	Crude Scimitar	e	1
-25282	Worn Revolver	e	1
-25283	Brown Muffler	e	1
-25284	Swamp Bug Shell	e	1
-25285	Brown Rat Tail	e	1
-25302	Double Attack Stone (Garment)	e	10
-25303	Critical Stone (Garment)	e	10
-25304	Critical Stone (Upper)	e	10
-25305	Critical Stone (Bottom)	e	10
-25306	Variable Casting Stone (Garment)	e	10
-25318	Sweetie Skin	e	1
-25320	Suspicious Melon	e	1
-25409	Champion Stone (Upper)	e	10
-25410	Champion Stone (Middle)	e	10
-25411	Champion Stone (Lower)	e	10
-25412	Sura Stone (Garment)	e	10
-25413	Sniper Stone (Upper)	e	10
-25414	Sniper Stone (Middle)	e	10
-25415	Sniper Stone (Lower)	e	10
-25416	Ranger Stone (Garment)	e	10
-25417	Scholar Stone (Upper)	e	10
-25418	Scholar Stone (Middle)	e	10
-25419	Scholar Stone (Lower)	e	10
-25420	Sorcerer Stone (Garment)	e	10
-25445	Lord Knight Stone (Upper)	e	10
-25446	Lord Knight Stone (Middle)	e	10
-25447	Lord Knight Stone (Lower)	e	10
-25448	Rune Knight Stone (Garment)	e	10
-25449	Genetic Stone (Garment)	e	10
-25450	Creator Stone (Upper)	e	10
-25451	Creator Stone (Middle)	e	10
-25452	Creator Stone (Lower)	e	10
-25453	High Wizard Stone (Upper)	e	10
-25454	High Wizard Stone (Middle)	e	10
-25455	High Wizard Stone (Lower)	e	10
-25456	Warlock Stone (Garment)	e	10
-25464	World Moving Ticket	e	0
-25490	Stalker Stone (Upper)	e	10
-25491	Stalker Stone (Middle)	e	10
-25492	Stalker Stone (Lower)	e	10
-25493	Shadow Chaser Stone (Garment)	e	10
-25494	Mastersmith Stone (Upper)	e	10
-25495	Mastersmith Stone (Middle)	e	10
-25496	Mastersmith Stone (Lower)	e	10
-25497	Mechanic Stone (Garment)	e	10
-25498	Clown Gypsy Stone (Upper)	e	10
-25499	Clown Gypsy Stone (Middle)	e	10
-25500	Clown Gypsy Stone (Lower)	e	10
-25501	Wanderer Minstrel Stone (Garment)	e	10
-25505	Jokers Wild	e	1
-25506	Cute Broom	e	1
-25507	Colorful Coral	e	1
-25508	Orc Warlord Token	e	1
-25509	Shiny Round Shell	e	1
-25615	Nasarin's Soul Stone	e	1
-25627	Gold Card	e	1
-25723	Cor Core	e	1
-25729	Shadowdecon	e	2
-25731	Zelunium	e	2
-25772	Delicious Juice	e	1
-25773	Snake's Venom	e	1
-25774	Mantis Flower	e	1
-25775	Fluffy Cloth Piece	e	1
-25776	Very Solid Purple Shell	e	1
-25777	Mysterious Sap	e	1
-25778	Autumn Light Jelly Piece	e	1
-25779	Short Binding Rope	e	1
-25892	Deep Sea Shell	e	1
-25893	Deep Sea Fish's Tail	e	1
-25894	Rotten Deep Sea Fish	e	1
-25895	Deep Sea Starfish	e	1
-25896	Deep Sea Crab	e	1
-25899	Abyssal Essence	e	1
-1000275	Beaker	e	0.1
-1000276	Flame Acid Bottle	e	0.1
-1000277	Earth Acid Bottle	e	0.1
-1000278	Gale Acid Bottle	e	0.1
-1000279	Icicle Acid Bottle	e	0.1
-1000280	High Coating Bottle	e	0.1
-1000281	High Plant Bottle	e	0.1
-1000289	Device Capsule	e	0.5
-1000290	Auto Battle Capsule	e	1
-1000291	Wind Stone 4th	e	0.1
-1000292	Earth Stone 4th	e	0.1
-1000293	Flame Stone 4th	e	0.1
-1000294	Poison Stone 4th	e	0.1
-1000295	Ice Stone 4th	e	0.1
-1000311	Hawk Flute	e	0
-1000321	Amber	e	10
-1000346	4th Job Guide	e	0
-1000352	Device Creation Guide	e	1
-1000374	Ultra-Low Carbonated Soda	e	10
-1000510	Ant Antennae	e	1
-1000511	Ant Legs	e	1
-1000512	Ant's Jaw	e	1
-1000513	Dangerous Acid	e	1
-1000514	Gaia's Worn Hat	e	1
-1000515	Small Shovel	e	1
-1000516	Bat Jawbone	e	1
-1000517	Bat Fur	e	1
-1000552	Evil Water	e	1
-1000563	Soa Charm	e	0.1
-1000564	Nw Grenade	e	0.1
-1000565	SS Charm	e	0.1
-1000566	SS Charm F	e	0.1
-1000567	SS Charm W	e	0.1
-1000568	SS Charm G	e	0.1
-1000569	SS Charm L	e	0.1
-1000707	Low-quality Rgan Magic Core	e	1
-1000822	Rgan Shell	e	1
-1000823	Monstrous Cell	e	1
-1000824	Calapy	e	1
-1000825	Cacalapy	e	1
-1000826	Prickly Shell	e	1
-1000827	Thin Nipper	e	1
-1000828	Transparent Shell	e	1
-1000829	Bait Bellflower	e	1
-1000830	Thin Tough Shell	e	1
-1000831	Shiny Seaweed Stem	e	1
-1000832	Frozen Insect Shell	e	1
-1000889	Complex Fruit Juice	e	1
-1001072	Evil Orb	e	1
-1001073	Ectoplasmic Stone	e	1
-1001074	Heavy Chain	e	1
-1001075	Evil Minded Ruby	e	1
-1001076	Small Sewing Kit	e	1
-1001077	Wood Block	e	1
-1001078	Fragments of the Blue Moon	e	1
-1001079	Monstrous Tentacles	e	1
-1001080	Congealed Poison	e	1
-1001081	Slimy Fluid	e	1
-1001082	Monster's Stone	e	1
-1001083	Maple Leaves	e	1
-1001084	Blaze Stone	e	1
-1001085	Cool Liquid	e	1
-1001086	Blue Crystal Shard	e	1
-1001087	Bright Shining Crystal	e	1
-1001088	Fresh Pear	e	1
-1001089	Aromatic Flower	e	1
-1001226	Legan's Advanced Magic Core	e	1
-1001227	Coral bracelet	e	1
-1001228	Seashell hairpin	e	1
-1001229	Seaweed Belt	e	1
-1001230	Scale Armor Fragment	e	1
-1001231	Soft Fluorescent Cell (Sour)	e	1
-1001232	Soft Fluorescent Cell (salty)	e	1
-1001233	Fluorescent Fluorescent Cell (Daldal)	e	1
-1001234	Bear Hide	e	1
-1001238	Mystic Magic Mass	e	1
-1001239	Broken Trident	e	1
-1001240	Irwin Private Hat	e	1
-1001241	Private Irwin Hat	e	1
-1001242	Corporal Irwin Hat	e	1
-1001243	Arwin Manic Hat	e	1
-1001244	Large Gray Feather	e	1
-1001245	Large White Feather	e	1
-1001246	Copo's Head Feather	e	1
-1001247	Kkopo Eggshell Fragment	e	1
-1001478	Pure Diamond	e	30
-1001479	Black Diamond	e	30
-1001480	Golden Diamond	e	30
-1001975	Gray Petal	e	1
-1001977	Hal	e	1
-1001988	Sound Bean	e	1
-1001990	Fire Ring	e	1
-1001992	Noise	e	1
-1001994	Black Tulip	e	1
-1002020	Tears of the King's Eye	e	1
-1002021	Igpi	e	1
-1002048	Soft Lava Jelly	e	1
+22519	Stops Buff	l	0
+22520	Stops Buff Reset	l	0
+22589	Savage Ora Ora	l	0
+22590	Grand Peco Ora Ora	l	0
+22591	Desert Wolf Ora Ora	l	0
+22717	Wanderer Ball	l	0
+22718	Lude Ball	l	0
+22719	Tatacho Ball	l	0
+22720	Novus Ball	l	0
+25058	Twinkle Effect (Upper)	l	10
+25059	Ghost Effect (Middle)	l	10
+25060	Critical Stone (Middle)	l	10
+25061	Range Stone (Middle)	l	10
+25062	Greed Stone (Lower)	l	10
+25063	Health Stone (Lower)	l	10
+25064	Magic Stone (Lower)	l	10
+25065	Detoxify Stone (Lower)	l	10
+25067	Casting Stone (Garment)	l	10
+25068	ASPD Stone (Upper)	l	10
+25069	Reload Stone (Upper)	l	10
+25070	Reload Stone (Middle)	l	10
+25071	Reload Stone (Lower)	l	10
+25072	Kyrie Stone (Lower)	l	10
+25136	Electric Effect (Middle)	l	10
+25137	Green Floor (Bottom)	l	10
+25138	Shrink Effect (Middle)	l	10
+25139	Identify Stone (Bottom)	l	10
+25140	Resurrection Stone(Lower)	l	10
+25141	Experience Stone (Middle)	l	10
+25170	Minor Casting Stone (Garment)	l	10
+25171	Experience Stone (Upper)	l	10
+25172	Variable Casting Stone (Upper)	l	10
+25173	Variable Casting Stone (Middle)	l	10
+25174	Variable Casting Stone (Bottom)	l	10
+25175	Lex Aeterna Stone (Middle)	l	10
+25176	Blue Aura Effect (Middle)	l	10
+25177	Shadow Effect (Middle)	l	10
+25178	Pink Glow Effect (Middle)	l	10
+25187	Slug Bullet	m	120
+25205	Shrink Effect (Bottom)	l	10
+25206	Electric Effect (Upper)	l	10
+25207	SPAbsorb Stone (Upper)	l	10
+25208	SPAbsorb Stone (Garment)	l	10
+25209	HPAbsorb Stone (Garment)	l	10
+25210	HPAbsorb Stone (Upper)	l	10
+25212	Condensed Magic Blood	l	1
+25224	White Body Effect (Middle)	l	10
+25225	Exploding Effect (Middle)	l	10
+25226	Water Field Effect (Lower)	l	10
+25227	Heal Stone (Bottom)	l	10
+25228	Teleport Stone (Bottom)	l	10
+25229	Steal Stone (Bottom)	l	10
+25231	Suspicious Bottle	l	1
+25232	Cheap Lubricant	l	1
+25233	Cotton Tufts	l	1
+25256	Hazy Dream Fragment	m	1
+25257	Bloody Love Letter	m	1
+25258	Broken Arrow	m	1
+25259	Recruitment Leaflet	l	1
+25261	Torn Paper	m	1
+25262	Well-dried Clover	m	1
+25263	Short Bat Hair	m	1
+25264	Cluster of Nightmares	m	1
+25265	Shining Spore	m	1
+25266	Dried Yggdrasil Leaf	m	1
+25267	Suspicious Pentacle	m	1
+25271	Illusion Stone	m	0
+25272	Illusion Gemstone	l	1
+25273	Mysterious Medal	l	0
+25276	Clean Bone	l	1
+25277	Deadly Poison Powder	l	1
+25278	Bandit's Scarf	l	1
+25279	Crude Ammo	l	1
+25280	Broken Shotgun	l	1
+25281	Crude Scimitar	l	1
+25282	Worn Revolver	l	1
+25283	Brown Muffler	l	1
+25284	Swamp Bug Shell	l	1
+25285	Brown Rat Tail	l	1
+25302	Double Attack Stone (Garment)	l	10
+25303	Critical Stone (Garment)	l	10
+25304	Critical Stone (Upper)	l	10
+25305	Critical Stone (Bottom)	l	10
+25306	Variable Casting Stone (Garment)	l	10
+25318	Sweetie Skin	l	1
+25320	Suspicious Melon	l	1
+25409	Champion Stone (Upper)	l	10
+25410	Champion Stone (Middle)	l	10
+25411	Champion Stone (Lower)	l	10
+25412	Sura Stone (Garment)	l	10
+25413	Sniper Stone (Upper)	l	10
+25414	Sniper Stone (Middle)	l	10
+25415	Sniper Stone (Lower)	l	10
+25416	Ranger Stone (Garment)	l	10
+25417	Scholar Stone (Upper)	l	10
+25418	Scholar Stone (Middle)	l	10
+25419	Scholar Stone (Lower)	l	10
+25420	Sorcerer Stone (Garment)	l	10
+25445	Lord Knight Stone (Upper)	l	10
+25446	Lord Knight Stone (Middle)	l	10
+25447	Lord Knight Stone (Lower)	l	10
+25448	Rune Knight Stone (Garment)	l	10
+25449	Genetic Stone (Garment)	l	10
+25450	Creator Stone (Upper)	l	10
+25451	Creator Stone (Middle)	l	10
+25452	Creator Stone (Lower)	l	10
+25453	High Wizard Stone (Upper)	l	10
+25454	High Wizard Stone (Middle)	l	10
+25455	High Wizard Stone (Lower)	l	10
+25456	Warlock Stone (Garment)	l	10
+25464	World Moving Ticket	l	0
+25490	Stalker Stone (Upper)	l	10
+25491	Stalker Stone (Middle)	l	10
+25492	Stalker Stone (Lower)	l	10
+25493	Shadow Chaser Stone (Garment)	l	10
+25494	Mastersmith Stone (Upper)	l	10
+25495	Mastersmith Stone (Middle)	l	10
+25496	Mastersmith Stone (Lower)	l	10
+25497	Mechanic Stone (Garment)	l	10
+25498	Clown Gypsy Stone (Upper)	l	10
+25499	Clown Gypsy Stone (Middle)	l	10
+25500	Clown Gypsy Stone (Lower)	l	10
+25501	Wanderer Minstrel Stone (Garment)	l	10
+25505	Jokers Wild	l	1
+25506	Cute Broom	l	1
+25507	Colorful Coral	l	1
+25508	Orc Warlord Token	l	1
+25509	Shiny Round Shell	l	1
+25615	Nasarin's Soul Stone	m	1
+25627	Gold Card	l	1
+25723	Cor Core	m	1
+25729	Shadowdecon	m	2
+25731	Zelunium	l	2
+25772	Delicious Juice	l	1
+25773	Snake's Venom	l	1
+25774	Mantis Flower	l	1
+25775	Fluffy Cloth Piece	l	1
+25776	Very Solid Purple Shell	l	1
+25777	Mysterious Sap	l	1
+25778	Autumn Light Jelly Piece	l	1
+25779	Short Binding Rope	l	1
+25892	Deep Sea Shell	m	1
+25893	Deep Sea Fish's Tail	m	1
+25894	Rotten Deep Sea Fish	m	1
+25895	Deep Sea Starfish	m	1
+25896	Deep Sea Crab	m	1
+25899	Abyssal Essence	m	1
+1000275	Beaker	l	0.1
+1000276	Flame Acid Bottle	m	0.1
+1000277	Earth Acid Bottle	m	0.1
+1000278	Gale Acid Bottle	m	0.1
+1000279	Icicle Acid Bottle	m	0.1
+1000280	High Coating Bottle	l	0.1
+1000281	High Plant Bottle	m	0.1
+1000289	Device Capsule	m	0.5
+1000290	Auto Battle Capsule	m	1
+1000291	Wind Stone 4th	m	0.1
+1000292	Earth Stone 4th	m	0.1
+1000293	Flame Stone 4th	m	0.1
+1000294	Poison Stone 4th	m	0.1
+1000295	Ice Stone 4th	m	0.1
+1000311	Hawk Flute	m	0
+1000321	Amber	m	10
+1000346	4th Job Guide	l	0
+1000352	Device Creation Guide	m	1
+1000374	Ultra-Low Carbonated Soda	l	10
+1000510	Ant Antennae	m	1
+1000511	Ant Legs	m	1
+1000512	Ant's Jaw	m	1
+1000513	Dangerous Acid	m	1
+1000514	Gaia's Worn Hat	m	1
+1000515	Small Shovel	m	1
+1000516	Bat Jawbone	m	1
+1000517	Bat Fur	m	1
+1000552	Evil Water	l	1
+1000563	Soa Charm	m	0.1
+1000564	Nw Grenade	m	0.1
+1000565	SS Charm	m	0.1
+1000566	SS Charm F	m	0.1
+1000567	SS Charm W	m	0.1
+1000568	SS Charm G	m	0.1
+1000569	SS Charm L	m	0.1
+1000707	Low-quality Rgan Magic Core	l	1
+1000822	Rgan Shell	l	1
+1000823	Monstrous Cell	l	1
+1000824	Calapy	l	1
+1000825	Cacalapy	l	1
+1000826	Prickly Shell	l	1
+1000827	Thin Nipper	l	1
+1000828	Transparent Shell	l	1
+1000829	Bait Bellflower	l	1
+1000830	Thin Tough Shell	l	1
+1000831	Shiny Seaweed Stem	l	1
+1000832	Frozen Insect Shell	l	1
+1000889	Complex Fruit Juice	l	1
+1001072	Evil Orb	l	1
+1001073	Ectoplasmic Stone	l	1
+1001074	Heavy Chain	l	1
+1001075	Evil Minded Ruby	l	1
+1001076	Small Sewing Kit	l	1
+1001077	Wood Block	l	1
+1001078	Fragments of the Blue Moon	l	1
+1001079	Monstrous Tentacles	l	1
+1001080	Congealed Poison	l	1
+1001081	Slimy Fluid	l	1
+1001082	Monster's Stone	l	1
+1001083	Maple Leaves	l	1
+1001084	Blaze Stone	l	1
+1001085	Cool Liquid	l	1
+1001086	Blue Crystal Shard	l	1
+1001087	Bright Shining Crystal	l	1
+1001088	Fresh Pear	l	1
+1001089	Aromatic Flower	l	1
+1001226	Legan's Advanced Magic Core	l	1
+1001227	Coral bracelet	l	1
+1001228	Seashell hairpin	l	1
+1001229	Seaweed Belt	l	1
+1001230	Scale Armor Fragment	l	1
+1001231	Soft Fluorescent Cell (Sour)	l	1
+1001232	Soft Fluorescent Cell (salty)	l	1
+1001233	Fluorescent Fluorescent Cell (Daldal)	l	1
+1001234	Bear Hide	l	1
+1001238	Mystic Magic Mass	l	1
+1001239	Broken Trident	l	1
+1001240	Irwin Private Hat	l	1
+1001241	Private Irwin Hat	l	1
+1001242	Corporal Irwin Hat	l	1
+1001243	Arwin Manic Hat	l	1
+1001244	Large Gray Feather	l	1
+1001245	Large White Feather	l	1
+1001246	Copo's Head Feather	l	1
+1001247	Kkopo Eggshell Fragment	l	1
+1001478	Pure Diamond	l	30
+1001479	Black Diamond	l	30
+1001480	Golden Diamond	l	30
+1001975	Gray Petal	l	1
+1001977	Hal	l	1
+1001988	Sound Bean	l	1
+1001990	Fire Ring	l	1
+1001992	Noise	l	1
+1001994	Black Tulip	l	1
+1002020	Tears of the King's Eye	l	1
+1002021	Igpi	l	1
+1002048	Soft Lava Jelly	l	1
 1220001	Kunai (ATK 30)	e	0.1
 1220002	Kunai Of Nothing (attacks become Ghost, ATK 30)	e	0.1
 1220003	Kunai Of Shadow (attacks become Shadow, ATK 30)	e	0.1
