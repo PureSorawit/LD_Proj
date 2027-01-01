@@ -78,7 +78,7 @@ A monster of a place (`q`): `[number in m, amount, numbers, more]`
 - **The ground of the world map (`sea`, `g`) is drawn once for each country.** The one in the example is only a rough sketch.
 
 ### Still open
-- The world map is one picture, good for about ten to fifteen towns. Before a second country opens it needs one map for each country and a button to switch between them. Not built yet.
+- The world map is one picture, good for about ten to fifteen towns. Before a second country opens it needs one map for each country and a button to switch between them. Decided 2027-01-01: one page each for the kingdom, every other country, the islands across the sea, Lasagna, and other dimensions (no distance there, gates as lines). A page appears when the hero knows something on it. Not built yet.
 
 ### What waits (`mk`)
 `[town id or number of a place, text, day or text, "icon:color"]`.
