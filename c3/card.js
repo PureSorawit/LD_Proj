@@ -11,7 +11,9 @@ box.innerHTML=h;
 const t=box.querySelector('textarea'),er=box.querySelector('.er');
 const fit=()=>{t.style.height='auto';t.style.height=(t.scrollHeight+1)+'px'};
 fit();t.addEventListener('input',()=>{fit();er.textContent=''});
-box.onclick=(ev=>{const b=ev.target.closest('button');if(!b)return;const a=b.dataset.a,i=+b.dataset.i;
+/* one tap sends once: after Go all buttons wait for some seconds and none keeps the focus, or Enter and space send the same sentence again */
+let busy=0;const go=v=>{if(busy)return;busy=1;const l=[...box.querySelectorAll('button')];l.forEach(x=>{x.disabled=true;x.style.opacity=.5});if(document.activeElement)document.activeElement.blur();sendPrompt(v);setTimeout(()=>{busy=0;l.forEach(x=>{x.disabled=false;x.style.opacity=''})},5000)};
+box.onclick=(ev=>{const b=ev.target.closest('button');if(!b||busy)return;const a=b.dataset.a,i=+b.dataset.i;
 if(a=='e'){t.value=ops[i][0];fit();t.focus()}
-else if(a=='g')sendPrompt(ops[i][0]);
-else if(a=='s'){const v=t.value.trim();if(!v){er.textContent='Type an action first';return}sendPrompt(v)}})};
+else if(a=='g')go(ops[i][0]);
+else if(a=='s'){const v=t.value.trim();if(!v){er.textContent='Type an action first';return}go(v)}})};
