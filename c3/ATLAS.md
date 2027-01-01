@@ -67,6 +67,11 @@ A monster of a place (`q`): `[number in m, amount, numbers, more]`
 - numbers: **one row for each entry of `w`**, in the same order: `[danger, EXP, Job EXP, Zeny, luck, kills, lowest HP in %]`, everything for one hour and her own share. Danger: 0 easy, 1 take care, 2 dangerous, 3 too strong. `luck` = cards, old boxes and gear with a slot on average, beside the sure Zeny. `0` in place of the rows = not fought yet, no numbers.
 - more: `{t: tactic in words, a: arrow, ah: hours the arrows last, e: job from the board, n: [notes]}`. The engine picks the best tactic; there are no switches for skills, groups, traps or jumping.
 
+### `land.js`: how the engine sends it
+`land.js` holds what never changes: monsters with their drops, places with their position, neighbors, hours and jumps, towns, roads, coast and ground of the kingdom. It is made by a script. Each land that opens later has its own file in `lands/` and is loaded behind it. So a call stays short:
+- `AT(C3M.atlas(D))` with `at, tm, day, hl, gm, need, w` as below, and: `hq` = place > numbers one behind the other: `monster, place of its arrow in ar or -1, hours the arrows last, place of its way in wy or -1`, then for each choice of company `danger (-1 = not counted), EXP, Job EXP, Zeny, luck, kills, lowest HP`; `b` = `[[monster, kills, found drops as bits in hex, 1 = card found]]`; `tj` = Teleports her SP allow now, `wn` = Fly Wings in the bag (missing = she can't); `pc` = pace (0.5 with a cart or Peco Peco); `go` = paid ways `{town: [[kind, days, Zeny, [], note]]}`; `pp` = people she knows `{town: [[name, class]]}`; `ee` = Eden papers `{"place/monster": text}`; `no` = closed places; `ld`, `sn` = later lands and the towns she knows.
+- `BE(C3M.beasts(D))` with `lv, need, me`, and: `b` as above, `been` = places she has been to, `x` = EXP by level difference, `sk` = `[[skill, icon]]`, `e` = `{monster: {my: [[place in sk, arrow, without DEF, with DEF]], w, nt, d: [things that aren't on the list]}}`, `hv` = her cards.
+
 ### What the engine must have ready
 - A map is a picture of the moment it was opened. Every opening gets fresh data; an open one never changes.
 - **Every town and every place has its position (`x`, `y`) and its neighbors (`l`, `r`)**, also those the hero hasn't found yet, so that a new one appears by itself. Only the known ones are sent.
