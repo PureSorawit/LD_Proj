@@ -38,7 +38,7 @@ Four views: **Around** (the land round the town), **Best prey** (every monster o
 | `g` | ground on the world map: `[kind, x, y, half width, half height]` |
 | `tab` | view at the start: `around`, `best`, `pick`, `world` |
 | `only` | show only these views, `["pick"]` = nothing but the choice of prey |
-| `srt`, `far` | order in Best prey: `e` EXP, `j` Job EXP, `z` Zeny, `l` Zeny + luck; `far:1` = all towns |
+| `srt`, `far` | order in Best prey: `e` EXP, `j` Job EXP, `z` Zeny, `l` Zeny + luck, `b` both (half EXP, half sure Zeny, each as a part of the best prey in the list that isn't dangerous; the window counts this itself); `far:1` = all towns |
 | `q` | a first search in Best prey (monster, element, place, town) |
 | `sel`, `ts` | place (its number) and town (its id) that are open at the start |
 
