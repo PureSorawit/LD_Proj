@@ -67,6 +67,14 @@ A monster of a place (`q`): `[number in m, amount, numbers, more]`
 - numbers: **one row for each entry of `w`**, in the same order: `[danger, EXP, Job EXP, Zeny, luck, kills, lowest HP in %]`, everything for one hour and her own share. Danger: 0 easy, 1 take care, 2 dangerous, 3 too strong. `luck` = cards, old boxes and gear with a slot on average, beside the sure Zeny. `0` in place of the rows = not fought yet, no numbers.
 - more: `{t: tactic in words, a: arrow, ah: hours the arrows last, e: job from the board, n: [notes]}`. The engine picks the best tactic; there are no switches for skills, groups, traps or jumping.
 
+### What the engine must have ready
+- A map is a picture of the moment it was opened. Every opening gets fresh data; an open one never changes.
+- **Every town and every place has its position (`x`, `y`) and its neighbors (`l`, `r`)**, also those the hero hasn't found yet, so that a new one appears by itself. Only the known ones are sent.
+- **The ground of the world map (`sea`, `g`) is drawn once for each country.** The one in the example is only a rough sketch.
+
+### Still open
+- The world map is one picture, good for about ten to fifteen towns. Before a second country opens it needs one map for each country and a button to switch between them. Not built yet.
+
 ### What waits (`mk`)
 `[town id or number of a place, text, day or text, "icon:color"]`.
 
