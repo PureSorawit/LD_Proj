@@ -26,7 +26,7 @@ Four views: **Around** (the land round the town), **Best prey** (every monster o
 | Field | What it is |
 |---|---|
 | `h` | title; without it the name of the town |
-| `day`, `gm` | today, the hero's Zeny |
+| `day`, `tm`, `gm` | today, the time now as `"14:10"`, the hero's Zeny |
 | `at`, `save` | id of the town she is in, id of the save point |
 | `hu` | the time in the order, `"until evening"` |
 | `need` | `[base EXP, job EXP]` of her whole present level. With it EXP is shown as % of a level, without it as a number |
@@ -47,7 +47,7 @@ Four views: **Around** (the land round the town), **Best prey** (every monster o
 ### A town (`t`)
 `{id, n: name, x, y, seen: 1, i: "icon:color", s: text, c: [x, y] of the town on its own map, w: [[person, note]], go: [ways], no: why nobody gets there}`. Without `seen` it is dashed, "only heard of".
 
-A way in `go`: `[kind, days, Zeny, [towns on the way], note]`. Kinds: `walk cart ship wing tele kafra portal air`. 0 days = at once. The engine finds the ways; the window only draws the picked one. What costs more than `gm` is shown with "not enough".
+A way in `go`: `[kind, days, Zeny, [towns on the way], note, arrival]`, arrival in words: `"day 75, 18:00"`. Days may be a text too (`"4 h"`). Kinds: `walk cart ship wing tele kafra portal air`. 0 days = at once. The engine finds the ways; the window only draws the picked one. What costs more than `gm` is shown with "not enough".
 
 ### A way between towns (`r`)
 `[id, id]` or `[id, id, "ship"]` (dotted).
@@ -55,6 +55,7 @@ A way in `go`: `[kind, days, Zeny, [towns on the way], note]`. Kinds: `walk cart
 ### A place (`p`)
 `{n: name, t: id of its town, k: kind, x, y, h: hours from the town, s: text, l: [neighbors], no: why it is closed, q: [monsters]}`
 - `k`: `field wood desert mountain cave ruin water snow castle danger town shop inn guild holy place`.
+- `h`: hours on foot from the town (0.7 = 42 min). With `tm` the window also says when she would be there. In Best prey a place at another town shows the quickest way she can pay.
 - Without `x` it stands folded under "In town".
 - `l`: numbers of the places it hangs on, `-1` = the town (also when `l` is missing). The first one is the way she takes.
 
@@ -75,13 +76,13 @@ A monster of a place (`q`): `[number in m, amount, numbers, more]`
 
 ### Example
 ```js icons.js atlas.js
-AT({day:72,at:"payon",save:"payon",lv:35,gm:2850,hu:"until evening",need:[97300,61000],
+AT({day:72,tm:"14:10",at:"payon",save:"payon",lv:35,gm:2850,hu:"until evening",need:[97300,61000],
 w:[[],[["Friend","Swordman",33]],[["Friend","Swordman",33],["Alda","Acolyte",36]]],
 m:[["Willow",8,"earth",{k:140,f:[3,3]}],["Poring",1,"water",{k:61,f:[4,5]}],["Wormtail",17,"earth",{k:820,f:[4,4]}],["Spore",18,"water",{k:312,f:[3,4]}],["Boa",18,"earth",{k:1274,f:[4,4]}],["Bigfoot",29,"earth",{k:95,f:[3,4]}],["Zombie",17,"undead",{k:40,f:[2,3]}],["Familiar",24,"shadow",{k:22,f:[2,5]}],["Poporing",30,"poison",{k:3,f:[1,4]}],["Archer Skeleton",50,"undead",{k:12,f:[2,5]}],["Soldier Skeleton",34,"undead",{k:0,f:[0,5]}],["Horn",32,"earth",{k:410,f:[4,4]}],["Elder Willow",34,"fire",{k:233,f:[2,3]}],["Argos",47,"poison",{k:0,f:[0,3]}],["Wolf",45,"earth",{k:9,f:[1,4]}],["Eddga",65,"fire",{b:2}],["Hornet",11,"wind",{k:30,f:[2,4]}],["Creamy",16,"wind",{k:77,f:[3,4]}],["Smokie",29,"earth",{k:55,f:[3,4]}]],
 t:[{id:"payon",n:"Payon",x:66,y:66,seen:1,s:"forest town of the Archers",c:[50,47],w:[["The bow maker","friendly"],["Old Tom","fisherman"]]},
-{id:"prontera",n:"Prontera",x:45,y:40,seen:1,i:"building-castle:purple",s:"the capital",go:[["walk",3],["wing",2,0,[],"about 60 wings each"],["kafra",0,1200],["portal",0,900,[],"a Priest near the Kafra"]],w:[["The smith","has my sword"]]},
+{id:"prontera",n:"Prontera",x:45,y:40,seen:1,i:"building-castle:purple",s:"the capital",go:[["walk",3,0,[],"","day 75, 18:00"],["wing",2,0,[],"about 60 wings each","day 74, 18:00"],["kafra",0,1200],["portal",0,900,[],"a Priest near the Kafra"]],w:[["The smith","has my sword"]]},
 {id:"izlude",n:"Izlude",x:53,y:48,seen:1,i:"sword:blue",s:"harbor of the Swordmen",go:[["walk",3.5,0,["prontera"]],["kafra",0,1250]]},
-{id:"alberta",n:"Alberta",x:82,y:82,seen:1,i:"anchor:blue",s:"harbor of the merchants",go:[["walk",2],["cart",1,400,[],"leaves at 7:00"],["kafra",0,1000]]},
+{id:"alberta",n:"Alberta",x:82,y:82,seen:1,i:"anchor:blue",s:"harbor of the merchants",go:[["walk",2],["cart",1,400,[],"leaves at 7:00","day 73, 19:00"],["kafra",0,1000]]},
 {id:"geffen",n:"Geffen",x:20,y:38,s:"town of the Mages",go:[["walk",6,0,["prontera"]],["kafra",0,3100]]},
 {id:"morroc",n:"Morroc",x:27,y:72,s:"desert town",go:[["walk",8,0,["prontera"]]]},
 {id:"aldebaran",n:"Aldebaran",x:38,y:10,s:"town of canals"},{id:"byalan",n:"Byalan",x:88,y:42,i:"ripple:blue",s:"an island with a cave under the sea",go:[["ship",4,150,["prontera","izlude"]]]}],
