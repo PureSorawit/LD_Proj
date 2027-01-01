@@ -20,7 +20,7 @@ With `go.js`: `{f:'AT', id:'at', d:D}` and `{f:'BE', id:'be', d:D}`.
 
 ## atlas.js: the map
 
-Four views: **Around** (the land round the town), **Best prey** (every monster once, the best first), **Choose** (tick what to hunt), **World** (ways to other towns).
+Four views: **Around** (the land round the town), **Best prey** (every monster once, the best first), **Choose** (tick what to hunt), **World** (ways to other towns; the hunting places there are folded, six at a time).
 
 ### D
 | Field | What it is |
