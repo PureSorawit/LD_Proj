@@ -24,6 +24,7 @@ The little loop waits until the file has loaded, and says so when it does not. R
 | `points.js` | `PT(D)` · `pt` | spend stat and skill points | live preview of all numbers; this and the next skill level |
 | `tree.js` | `ST(D)` · `st` | skills as chains from left to right, needed level on the line, one tap takes what is needed with it; `plan:1` = plan a new person | "I spend skill points: ..." |
 | `stats.js` | `SB(D)` · `sb` | stat planner for a new person: sliders up and down, results counted before it opens | "My stats: STR 1, AGI 62, ..." |
+| `job-icons.webp` | `C3J(class, size)` in icons.js | the badges of all 79 classes, our own drawings | used by status, guild, tree and fight; '' for a class it doesn't know, then the old line icon stands there |
 | `status.js` | `SW(D)` · `sw` | the hero's own window: Status, Gear, Costume, Deeds, Skills (new game) | needs icons.js; data in the head of the file; bars, deeds, titles, Marks, sets, enchants and traits; tabs only when there is something |
 | `spend.js` | `PO(D)` · `po` | spend stat and trait points (new game) | same data and same sentence as points.js, no damage at all, hold + or − |
 | `storage.js` | `BX(D)` · `bx` | bag and storage in one list (new game) | needs icons.js; one arrow moves a thing, three big buttons, the headings Bag and Storage sort by their numbers, same sentence as trade.js with `st:true` |
