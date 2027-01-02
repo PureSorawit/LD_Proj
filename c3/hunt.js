@@ -1,7 +1,7 @@
 /* Report of a hunt: can he go on, or stop? What he decides with stands open, the lists fold. Call HU(D), div id "hu". Data format: c3/README.md. The engine counts, this file only draws. */
 window.HU=function(D){
 if(!document.getElementById('hu-css')){const e=document.createElement('style');e.id='hu-css';e.textContent=
-'.hu{font-size:13px;line-height:1.5;color:var(--text-primary);padding:4px 0}.hu .s{color:var(--text-secondary);font-size:12px}.hu .top{min-height:32px;display:flex;align-items:center;gap:8px;padding-right:48px}'
+'.hu{font-size:13px;line-height:1.5;color:var(--text-primary);padding:4px 0}.hu .s{color:var(--text-secondary);font-size:12px}.hu .top{min-height:32px;display:flex;align-items:center;gap:8px;padding-right:104px}'
 +'.hu i.ti{font-size:17px;width:18px;text-align:center;flex:none}.hu .s i.ti{font-size:14px;width:auto;vertical-align:-2px;margin-right:4px}'
 +'.hu .st{display:flex;gap:8px;align-items:flex-start;border-radius:var(--radius);padding:8px 12px;margin:2px 0;background:var(--bg-warning);color:var(--text-warning)}.hu .st.ok{background:var(--bg-success);color:var(--text-success)}.hu .st.bad{background:var(--bg-danger);color:var(--text-danger)}.hu .st span{min-width:0;overflow-wrap:anywhere}'
 +'.hu .ev{margin-top:4px;border-radius:var(--radius);padding:6px 12px;background:var(--bg-neutral);display:flex;gap:8px}'
@@ -30,7 +30,7 @@ el.innerHTML='<div class="top">'+i('map-pin','coral')+'<span>'+E(D.h)+' <span cl
 +bar('Base Lv',D.base,'amber','star')+bar('Job Lv',D.job,'green','briefcase')
 +(L.length?'<div class="h">'+i('sparkles','blue')+' Found</div>'+L.slice(0,4).map(fd).join('')+fold('sparkles','blue',(L.length-4)+' more','','',L.slice(4).map(fd).join('')):'')
 +(P.length?'<div class="h">'+i('users','blue')+' Party</div>'+P.slice(0,4).map(who).join('')+(P.length>4?fold('users','blue',(P.length-4)+' more','','',P.slice(4).map(who).join('')):''):'')
-+((D.go||[]).length?'<div class="h">'+i('help-circle','teal')+' Can you go on?</div>'+D.go.map(g=>row(g[0]?i(g[0],g[1]):icn(g[1]),E(g[2]),E(g[3]),g[4]==1?'w':g[4]==2?'d':'s')).join(''):'')
++(D.hl!=null?'<div class="r" style="margin-top:8px">'+i('clock-hour-8','teal')+'<span class="k">Hunting hours left</span><span class="v '+(D.hl<=0?'d':D.hl<1?'w':'')+'"><b style="font-weight:500">'+(D.hl<=0?'none, tired above that':E(D.ht))+'</b> <span class="s">of 8 h</span></span></div>':'')+((D.go||[]).length?'<div class="h">'+i('help-circle','teal')+' Can you go on?</div>'+D.go.map(g=>row(g[0]?i(g[0],g[1]):icn(g[1]),E(g[2]),E(g[3]),g[4]==1?'w':g[4]==2?'d':'s')).join(''):'')
 +'<div class="h">'+i('hand-click','purple')+' Tap to open</div>'
 +fold('skull','gray','Kills',K.rows.length+(K.rows.length==1?' kind':' kinds'),K.note?E(K.note):'',K.rows.map(k=>row(k[4]?i(k[4][0],k[4][1]):i('skull','gray'),E(k[0])+' <span class="s">Lv '+N(k[1])+'</span> ×'+N(k[2]),k[3]?E(k[3]):'')).join(''))
 +fold('backpack','brown','Loot',Z.rows.length+(Z.rows.length==1?' kind':' kinds')+(Z.more?', without '+E(Z.more):''),N(Z.z||0)+'z',Z.rows.map(k=>row(icn(k[0]),E(k[0])+' ×'+N(k[1])+(k[3]!=null?' <span class="s">yours '+N(k[3])+'</span>':''),k[2]!=null?N(k[2])+'z':'')).join(''))

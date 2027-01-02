@@ -4,7 +4,7 @@ window.PO=function(D){
 const el=document.getElementById('po');el.className='po';
 if(!document.getElementById('po-css')){const s=document.createElement('style');s.id='po-css';s.textContent=`
 .po{font-size:13px;color:var(--text-primary);line-height:1.4;padding:4px 0}.po b{font-weight:500}.po .s{font-size:12px;color:var(--text-secondary);font-weight:400}.po i.ti{font-size:16px;vertical-align:-2px;margin-right:4px;flex:none}
-.po .hd{min-height:32px;display:flex;align-items:center;padding-right:48px;color:var(--text-secondary)}
+.po .hd{min-height:32px;display:flex;align-items:center;padding-right:104px;color:var(--text-secondary)}
 .po .h{display:flex;align-items:center;gap:8px;font-weight:500;margin:12px 0 4px;flex-wrap:wrap}.po .le{margin-left:auto;font-weight:400;padding:2px 10px;border-radius:var(--radius);background:var(--bg-accent);color:var(--text-accent)}.po .le.no{background:var(--bg-neutral);color:var(--text-secondary)}
 .po .rw{display:flex;align-items:center;gap:8px;min-height:46px;padding:5px 0;border-bottom:.5px solid var(--border);box-sizing:border-box}.po .rw>i.ti{font-size:20px;margin:0 2px 0 0}.po .n{flex:1;min-width:0}.po .nx{display:block}
 .po .wk{color:var(--text-danger)}.po .s i.ti{font-size:12px;margin:0 1px 0 0;vertical-align:-1px}.po .up{color:var(--text-success);font-weight:500}

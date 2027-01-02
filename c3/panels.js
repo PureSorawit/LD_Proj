@@ -6,7 +6,7 @@ const I=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]
 const F=v=>typeof v=='number'?v.toLocaleString():v;
 const WD={3:[36,32,32],4:[24,18,12,46],5:[28,14,12,34,12]};
 const tb=(h,c,r,w)=>{const n=(c&&c.length)||(r[0]||[]).length,W=w||WD[n],cg=W?'<colgroup>'+W.map(x=>'<col style="width:'+x+'%">').join('')+'</colgroup>':'';return (h?'<div class="ph">'+I(h)+'</div>':'')+'<table>'+cg+(c&&c.length?'<tr>'+c.map(x=>'<th>'+I(x)+'</th>').join('')+'</tr>':'')+r.map(x=>'<tr>'+x.map(y=>'<td>'+I(F(y))+'</td>').join('')+'</tr>').join('')+'</table>'};
-let h='<div style="height:32px;display:flex;align-items:center;padding-right:48px;color:var(--text-secondary)">'+I(D.h||'')+'</div>';
+let h='<div style="height:32px;display:flex;align-items:center;padding-right:104px;color:var(--text-secondary)">'+I(D.h||'')+'</div>';
 (D.s||[]).forEach(x=>h+=tb(x[0],x[1],x[2],x[3]));
 if(D.n)h+='<div class="ln">'+I(D.n)+'</div>';
 el.innerHTML=h};

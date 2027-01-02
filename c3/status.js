@@ -6,7 +6,7 @@ window.SW=function(D){
 const el=document.getElementById('sw');el.className='sw';
 if(!document.getElementById('sw-css')){const s=document.createElement('style');s.id='sw-css';s.textContent=`
 .sw{font-size:13px;color:var(--text-primary);line-height:1.4;padding:4px 0}.sw b{font-weight:500}.sw .s{font-size:12px;color:var(--text-secondary);font-weight:400}
-.sw .hd{display:flex;flex-wrap:wrap;align-items:center;gap:2px 14px;min-height:32px;padding-right:48px}.sw .nm{font-size:16px;font-weight:500}.sw .ln{display:flex;flex-wrap:wrap;gap:2px 14px;color:var(--text-secondary);margin:0 0 8px}.sw .ln b{color:var(--text-primary)}.sw .ln span{white-space:nowrap}
+.sw .hd{display:flex;flex-wrap:wrap;align-items:center;gap:2px 14px;min-height:32px;padding-right:104px}.sw .nm{font-size:16px;font-weight:500}.sw .ln{display:flex;flex-wrap:wrap;gap:2px 14px;color:var(--text-secondary);margin:0 0 8px}.sw .ln b{color:var(--text-primary)}.sw .ln span{white-space:nowrap}
 .sw i.ti{font-size:16px;vertical-align:-2px;margin-right:4px;flex:none}
 .sw .cn .fa{flex:1 1 100%;color:var(--text-danger,#c0392b);font-weight:500}
 .sw .me{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 18px;margin:0 0 10px}.sw .me .l{display:flex;align-items:center;justify-content:space-between;gap:6px;white-space:nowrap}.sw .me .l>span:last-child{font-variant-numeric:tabular-nums}.sw .br{height:5px;border-radius:3px;background:var(--bg-neutral);overflow:hidden;margin-top:3px}.sw .br span{display:block;height:100%}.sw .hs i.ti{margin:0}.sw .wk{color:var(--text-danger)}

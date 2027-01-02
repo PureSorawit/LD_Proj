@@ -2736,203 +2736,203 @@
 101162	Rgan Transformation Scroll (⚠️ not readable yet: transform 21530 1200000 · For 2 min: HP from Dried Ice Gangu +100%)	i	0
 101331	Fruit Set Trap (A gift that Familiar loves, it helps to win one as a pet)	i	1
 101471	Alchemist Selection Box	i	1
-1101	Sword [3] (sword · ATK 25 · needs Lv 2)	g	50	{"slot":"weapon","ATK":25,"ic":"sword:gray"}
-1102	Sword [4] (sword · ATK 25 · needs Lv 2)	g	50	{"slot":"weapon","ATK":25,"ic":"sword:gray"}
-1104	Falchion [3] (sword · ATK 39 · needs Lv 2)	g	60	{"slot":"weapon","ATK":39,"ic":"sword:gray"}
-1105	Falchion [4] (sword · ATK 39 · needs Lv 2)	g	60	{"slot":"weapon","ATK":39,"ic":"sword:gray"}
-1107	Blade [3] (sword · ATK 53 · needs Lv 2)	g	70	{"slot":"weapon","ATK":53,"ic":"sword:gray"}
-1108	Blade [4] (sword · ATK 53 · needs Lv 2)	g	70	{"slot":"weapon","ATK":53,"ic":"sword:gray"}
-1110	Rapier [2] (sword · ATK 70 · needs Lv 14)	g	50	{"slot":"weapon","ATK":70,"ic":"sword:gray"}
-1113	Scimitar [2] (sword · ATK 85 · needs Lv 14)	g	70	{"slot":"weapon","ATK":85,"ic":"sword:gray"}
-1116	Katana [3] (two-handed sword · ATK 60 · two hands · needs Lv 4)	g	100	{"slot":"weapon","ATK":60,"ic":"sword:gray"}
-1117	Katana [4] (two-handed sword · ATK 60 · two hands · needs Lv 4)	g	100	{"slot":"weapon","ATK":60,"ic":"sword:gray"}
-1119	Tsurugi [1] (sword · ATK 130 · needs Lv 27)	g	120	{"slot":"weapon","ATK":130,"ic":"sword:gray"}
-1120	Tsurugi [2] (sword · ATK 130 · needs Lv 27)	g	120	{"slot":"weapon","ATK":130,"ic":"sword:gray"}
-1122	Ring Pommel Saber [2] (sword · ATK 100 · needs Lv 14)	g	90	{"slot":"weapon","ATK":100,"ic":"sword:gray"}
-1123	Haedonggum [1] (sword · ATK 120 · INT +3 · needs Lv 27)	g	90	{"slot":"weapon","ATK":120,"INT":3,"ic":"sword:gray"}
-1124	Orcish Sword (sword · ATK 90 · monsters can't weaken the weapon, ATK -25% for 5 s · needs Lv 5)	g	80	{"slot":"weapon","ATK":90,"ic":"sword:gray"}
-1126	Saber [2] (sword · ATK 115 · needs Lv 27)	g	100	{"slot":"weapon","ATK":115,"ic":"sword:gray"}
-1129	Flamberge (sword · ATK 150 · needs Lv 27)	g	150	{"slot":"weapon","ATK":150,"ic":"sword:gray"}
-1133	Fireblend (sword · ATK 100 · attacks become Fire · Can use Fire Bolt Lv 3 · 10% chance: normal attacks also cast Fire Bolt Lv 3, with a bow or gun 5% · needs Lv 40)	g	50	{"slot":"weapon","ATK":100,"ic":"sword:gray"}
-1136	Solar Sword (sword · ATK 85 · attacks become Fire · An attack gives 1% of its damage back as HP · Loses 15 SP every 10 s · needs Lv 40)	g	120	{"slot":"weapon","ATK":85,"ic":"sword:gray"}
-1146	Town Sword [1] (sword · ATK 100 · needs Lv 30)	g	80	{"slot":"weapon","ATK":100,"ic":"sword:gray"}
-1147	Town Sword [2] (sword · ATK 100 · needs Lv 30)	g	80	{"slot":"weapon","ATK":100,"ic":"sword:gray"}
-1148	Star Dust Blade [1] (sword · ATK 140 · 5% chance: the target gets stun on physical attacks · Monsters can't weaken the weapon, ATK -25% for 5 s · needs Lv 45)	g	100	{"slot":"weapon","ATK":140,"ic":"sword:gray"}
-1151	Slayer [2] (two-handed sword · ATK 90 · two hands · needs Lv 18)	g	130	{"slot":"weapon","ATK":90,"ic":"sword:gray"}
-1152	Slayer [3] (two-handed sword · ATK 90 · two hands · needs Lv 18)	g	130	{"slot":"weapon","ATK":90,"ic":"sword:gray"}
-1154	Bastard Sword [2] (two-handed sword · ATK 115 · two hands · needs Lv 18)	g	160	{"slot":"weapon","ATK":115,"ic":"sword:gray"}
-1157	Two-Handed Sword [1] (two-handed sword · ATK 160 · two hands · needs Lv 33)	g	220	{"slot":"weapon","ATK":160,"ic":"sword:gray"}
-1158	Two-Handed Sword [2] (two-handed sword · ATK 160 · two hands · needs Lv 33)	g	220	{"slot":"weapon","ATK":160,"ic":"sword:gray"}
-1160	Broad Sword [1] (two-handed sword · ATK 140 · DEF +5 · Monsters can't weaken the weapon, ATK -25% for 5 s · two hands · needs Lv 33)	g	200	{"slot":"weapon","ATK":140,"ic":"sword:gray"}
-1162	Broad Sword [2] (two-handed sword · ATK 140 · DEF +5 · Monsters can't weaken the weapon, ATK -25% for 5 s · two hands · needs Lv 33)	g	200	{"slot":"weapon","ATK":140,"ic":"sword:gray"}
-1163	Claymore (two-handed sword · ATK 180 · two hands · needs Lv 33)	g	250	{"slot":"weapon","ATK":180,"ic":"sword:gray"}
-1164	Muramasa (two-handed sword · ATK 155 · Critical +30 · attack speed +8% · 0.1% chance: gets curse oneself when attacking · two hands · needs Lv 48)	g	100	{"slot":"weapon","ATK":155,"Critical":30,"ic":"sword:gray"}
-1168	Zweihander (two-handed sword · ATK 200 · monsters can't weaken the weapon, ATK -25% for 5 s · two hands · needs Lv 48)	g	220	{"slot":"weapon","ATK":200,"ic":"sword:gray"}
+1101	Sword [3] (sword · ATK 25 · needs Lv 2)	g	50	{"slot":"weapon","lv":2,"ATK":25,"ic":"sword:gray"}
+1102	Sword [4] (sword · ATK 25 · needs Lv 2)	g	50	{"slot":"weapon","lv":2,"ATK":25,"ic":"sword:gray"}
+1104	Falchion [3] (sword · ATK 39 · needs Lv 2)	g	60	{"slot":"weapon","lv":2,"ATK":39,"ic":"sword:gray"}
+1105	Falchion [4] (sword · ATK 39 · needs Lv 2)	g	60	{"slot":"weapon","lv":2,"ATK":39,"ic":"sword:gray"}
+1107	Blade [3] (sword · ATK 53 · needs Lv 2)	g	70	{"slot":"weapon","lv":2,"ATK":53,"ic":"sword:gray"}
+1108	Blade [4] (sword · ATK 53 · needs Lv 2)	g	70	{"slot":"weapon","lv":2,"ATK":53,"ic":"sword:gray"}
+1110	Rapier [2] (sword · ATK 70 · needs Lv 14)	g	50	{"slot":"weapon","lv":14,"ATK":70,"ic":"sword:gray"}
+1113	Scimitar [2] (sword · ATK 85 · needs Lv 14)	g	70	{"slot":"weapon","lv":14,"ATK":85,"ic":"sword:gray"}
+1116	Katana [3] (two-handed sword · ATK 60 · two hands · needs Lv 4)	g	100	{"slot":"weapon","lv":4,"ATK":60,"ic":"sword:gray"}
+1117	Katana [4] (two-handed sword · ATK 60 · two hands · needs Lv 4)	g	100	{"slot":"weapon","lv":4,"ATK":60,"ic":"sword:gray"}
+1119	Tsurugi [1] (sword · ATK 130 · needs Lv 27)	g	120	{"slot":"weapon","lv":27,"ATK":130,"ic":"sword:gray"}
+1120	Tsurugi [2] (sword · ATK 130 · needs Lv 27)	g	120	{"slot":"weapon","lv":27,"ATK":130,"ic":"sword:gray"}
+1122	Ring Pommel Saber [2] (sword · ATK 100 · needs Lv 14)	g	90	{"slot":"weapon","lv":14,"ATK":100,"ic":"sword:gray"}
+1123	Haedonggum [1] (sword · ATK 120 · INT +3 · needs Lv 27)	g	90	{"slot":"weapon","lv":27,"ATK":120,"INT":3,"ic":"sword:gray"}
+1124	Orcish Sword (sword · ATK 90 · monsters can't weaken the weapon, ATK -25% for 5 s · needs Lv 5)	g	80	{"slot":"weapon","lv":5,"ATK":90,"ic":"sword:gray"}
+1126	Saber [2] (sword · ATK 115 · needs Lv 27)	g	100	{"slot":"weapon","lv":27,"ATK":115,"ic":"sword:gray"}
+1129	Flamberge (sword · ATK 150 · needs Lv 27)	g	150	{"slot":"weapon","lv":27,"ATK":150,"ic":"sword:gray"}
+1133	Fireblend (sword · ATK 100 · attacks become Fire · Can use Fire Bolt Lv 3 · 10% chance: normal attacks also cast Fire Bolt Lv 3, with a bow or gun 5% · needs Lv 40)	g	50	{"slot":"weapon","lv":40,"ATK":100,"ic":"sword:gray"}
+1136	Solar Sword (sword · ATK 85 · attacks become Fire · An attack gives 1% of its damage back as HP · Loses 15 SP every 10 s · needs Lv 40)	g	120	{"slot":"weapon","lv":40,"ATK":85,"ic":"sword:gray"}
+1146	Town Sword [1] (sword · ATK 100 · needs Lv 30)	g	80	{"slot":"weapon","lv":30,"ATK":100,"ic":"sword:gray"}
+1147	Town Sword [2] (sword · ATK 100 · needs Lv 30)	g	80	{"slot":"weapon","lv":30,"ATK":100,"ic":"sword:gray"}
+1148	Star Dust Blade [1] (sword · ATK 140 · 5% chance: the target gets stun on physical attacks · Monsters can't weaken the weapon, ATK -25% for 5 s · needs Lv 45)	g	100	{"slot":"weapon","lv":45,"ATK":140,"ic":"sword:gray"}
+1151	Slayer [2] (two-handed sword · ATK 90 · two hands · needs Lv 18)	g	130	{"slot":"weapon","lv":18,"ATK":90,"ic":"sword:gray"}
+1152	Slayer [3] (two-handed sword · ATK 90 · two hands · needs Lv 18)	g	130	{"slot":"weapon","lv":18,"ATK":90,"ic":"sword:gray"}
+1154	Bastard Sword [2] (two-handed sword · ATK 115 · two hands · needs Lv 18)	g	160	{"slot":"weapon","lv":18,"ATK":115,"ic":"sword:gray"}
+1157	Two-Handed Sword [1] (two-handed sword · ATK 160 · two hands · needs Lv 33)	g	220	{"slot":"weapon","lv":33,"ATK":160,"ic":"sword:gray"}
+1158	Two-Handed Sword [2] (two-handed sword · ATK 160 · two hands · needs Lv 33)	g	220	{"slot":"weapon","lv":33,"ATK":160,"ic":"sword:gray"}
+1160	Broad Sword [1] (two-handed sword · ATK 140 · DEF +5 · Monsters can't weaken the weapon, ATK -25% for 5 s · two hands · needs Lv 33)	g	200	{"slot":"weapon","lv":33,"ATK":140,"ic":"sword:gray"}
+1162	Broad Sword [2] (two-handed sword · ATK 140 · DEF +5 · Monsters can't weaken the weapon, ATK -25% for 5 s · two hands · needs Lv 33)	g	200	{"slot":"weapon","lv":33,"ATK":140,"ic":"sword:gray"}
+1163	Claymore (two-handed sword · ATK 180 · two hands · needs Lv 33)	g	250	{"slot":"weapon","lv":33,"ATK":180,"ic":"sword:gray"}
+1164	Muramasa (two-handed sword · ATK 155 · Critical +30 · attack speed +8% · 0.1% chance: gets curse oneself when attacking · two hands · needs Lv 48)	g	100	{"slot":"weapon","lv":48,"ATK":155,"Critical":30,"ic":"sword:gray"}
+1168	Zweihander (two-handed sword · ATK 200 · monsters can't weaken the weapon, ATK -25% for 5 s · two hands · needs Lv 48)	g	220	{"slot":"weapon","lv":48,"ATK":200,"ic":"sword:gray"}
 1201	Knife [3] (dagger · ATK 17)	g	40	{"slot":"weapon","ATK":17,"ic":"sword:gray"}
 1202	Knife [4] (dagger · ATK 17)	g	40	{"slot":"weapon","ATK":17,"ic":"sword:gray"}
 1204	Cutter [3] (dagger · ATK 30)	g	50	{"slot":"weapon","ATK":30,"ic":"sword:gray"}
 1205	Cutter [4] (dagger · ATK 30)	g	50	{"slot":"weapon","ATK":30,"ic":"sword:gray"}
 1207	Main Gauche [3] (dagger · ATK 43)	g	60	{"slot":"weapon","ATK":43,"ic":"sword:gray"}
 1208	Main Gauche [4] (dagger · ATK 43)	g	60	{"slot":"weapon","ATK":43,"ic":"sword:gray"}
-1210	Dirk [2] (dagger · ATK 59 · needs Lv 12)	g	50	{"slot":"weapon","ATK":59,"ic":"sword:gray"}
-1211	Dirk [3] (dagger · ATK 59 · needs Lv 12)	g	50	{"slot":"weapon","ATK":59,"ic":"sword:gray"}
-1213	Dagger [2] (dagger · ATK 73 · needs Lv 12)	g	60	{"slot":"weapon","ATK":73,"ic":"sword:gray"}
-1214	Dagger [3] (dagger · ATK 73 · needs Lv 12)	g	60	{"slot":"weapon","ATK":73,"ic":"sword:gray"}
-1216	Stiletto [2] (dagger · ATK 87 · needs Lv 12)	g	70	{"slot":"weapon","ATK":87,"ic":"sword:gray"}
-1217	Stiletto [3] (dagger · ATK 87 · needs Lv 12)	g	70	{"slot":"weapon","ATK":87,"ic":"sword:gray"}
-1219	Gladius [2] (dagger · ATK 105 · needs Lv 24)	g	70	{"slot":"weapon","ATK":105,"ic":"sword:gray"}
-1222	Damascus [1] (dagger · ATK 118 · monsters can't weaken the weapon, ATK -25% for 5 s · needs Lv 24)	g	80	{"slot":"weapon","ATK":118,"ic":"sword:gray"}
-1223	Fortune Sword (dagger · ATK 90 · LUK +5, Perfect Dodge +20 · needs Lv 24)	g	50	{"slot":"weapon","ATK":90,"LUK":5,"Perfect Dodge":20,"ic":"sword:gray"}
-1226	Damascus [2] (dagger · ATK 118 · monsters can't weaken the weapon, ATK -25% for 5 s · needs Lv 24)	g	80	{"slot":"weapon","ATK":118,"ic":"sword:gray"}
-1231	Bazerald (dagger · ATK 70 · MATK 105, INT +5 · attacks become Fire · needs Lv 36)	g	50	{"slot":"weapon","ATK":70,"MATK":105,"INT":5,"ic":"sword:gray"}
-1232	Assassin Dagger (dagger · ATK 140 · max HP +20% · Max SP +15% · Attack speed +2% · Attacks become Shadow · needs Lv 36)	g	60	{"slot":"weapon","ATK":140,"ic":"sword:gray"}
-1234	Moonlight Dagger (dagger · ATK 50 · max SP +10% · +3 SP with each physical hit · needs Lv 36)	g	70	{"slot":"weapon","ATK":50,"ic":"sword:gray"}
-1236	Sucsamad (dagger · ATK 140 · physical damage against Earth enemies +10% · Physical damage against Wind enemies +10% · Monsters can't weaken the weapon, ATK -25% for 5 s · needs Lv 36)	g	80	{"slot":"weapon","ATK":140,"ic":"sword:gray"}
-1237	Grimtooth (dagger · ATK 180 · Flee +10, Perfect Dodge +5 · DEF -50% · Soft DEF -50% · needs Lv 36)	g	80	{"slot":"weapon","ATK":180,"Flee":10,"Perfect Dodge":5,"ic":"sword:gray"}
-1239	Poison Knife (dagger · ATK 64 · attacks become Poison · 30% chance: the target gets poison on physical attacks · needs Lv 65)	g	80	{"slot":"weapon","ATK":64,"ic":"sword:gray"}
-1245	Cinquedea [1] (dagger · ATK 110 · needs Lv 30)	g	70	{"slot":"weapon","ATK":110,"ic":"sword:gray"}
-1250	Jur [2] (katar · ATK 125 · two hands · needs Lv 18)	g	80	{"slot":"weapon","ATK":125,"ic":"swords:gray"}
-1251	Jur [3] (katar · ATK 125 · two hands · needs Lv 18)	g	80	{"slot":"weapon","ATK":125,"ic":"swords:gray"}
-1252	Katar [1] (katar · ATK 148 · DEX +1 · two hands · needs Lv 33)	g	120	{"slot":"weapon","ATK":148,"DEX":1,"ic":"swords:gray"}
-1254	Jamadhar (katar · ATK 165 · two hands · needs Lv 33)	g	150	{"slot":"weapon","ATK":165,"ic":"swords:gray"}
-1255	Jamadhar [1] (katar · ATK 165 · two hands · needs Lv 33)	g	150	{"slot":"weapon","ATK":165,"ic":"swords:gray"}
-1257	Katar of Quaking (katar · ATK 105 · attacks become Earth · 5% chance: the target gets blind on physical attacks · two hands · needs Lv 55)	g	120	{"slot":"weapon","ATK":105,"ic":"swords:gray"}
-1258	Katar of Raging Blaze (katar · ATK 105 · attacks become Fire · 5% chance: the target gets silence on physical attacks · two hands · needs Lv 55)	g	120	{"slot":"weapon","ATK":105,"ic":"swords:gray"}
-1259	Katar of Piercing Wind (katar · ATK 105 · attacks become Wind · 5% chance: the target gets sleep on physical attacks · two hands · needs Lv 55)	g	120	{"slot":"weapon","ATK":105,"ic":"swords:gray"}
-1260	Sharpened Legbone of Ghoul (katar · ATK 150 · attacks become Undead · two hands · needs Lv 65)	g	170	{"slot":"weapon","ATK":150,"ic":"swords:gray"}
-1261	Infiltrator (katar · ATK 140 · Flee +5, Perfect Dodge +2 · physical damage against Demi-Humans +50% · Physical damage against human players +50% · DEF +3 · two hands · needs Lv 75)	g	150	{"slot":"weapon","ATK":140,"Flee":5,"Perfect Dodge":2,"ic":"swords:gray"}
-1262	Loki's Nail (katar · ATK 115 · 3% chance: the target gets bleeding on physical attacks · two hands · needs Lv 55)	g	120	{"slot":"weapon","ATK":115,"ic":"swords:gray"}
-1285	Chakram [2] (katar · ATK 130 · at Katar Mastery Lv 10: Hit +10 · Meteor Assault damage +20% · two hands · needs Lv 50)	g	100	{"slot":"weapon","ATK":130,"ic":"swords:gray"}
-1301	Axe [3] (axe · ATK 38 · needs Lv 3)	g	80	{"slot":"weapon","ATK":38,"ic":"axe:brown"}
-1302	Axe [4] (axe · ATK 38 · needs Lv 3)	g	80	{"slot":"weapon","ATK":38,"ic":"axe:brown"}
-1304	Orcish Axe (axe · ATK 75 · needs Lv 3)	g	150	{"slot":"weapon","ATK":75,"ic":"axe:brown"}
-1351	Battle Axe [3] (two-handed axe · ATK 80 · two hands · needs Lv 3)	g	150	{"slot":"weapon","ATK":80,"ic":"axe:brown"}
-1352	Battle Axe [4] (two-handed axe · ATK 80 · two hands · needs Lv 3)	g	150	{"slot":"weapon","ATK":80,"ic":"axe:brown"}
-1354	Hammer [2] (two-handed axe · ATK 120 · two hands · needs Lv 16)	g	200	{"slot":"weapon","ATK":120,"ic":"axe:brown"}
-1357	Buster [1] (two-handed axe · ATK 155 · two hands · needs Lv 30)	g	220	{"slot":"weapon","ATK":155,"ic":"axe:brown"}
-1358	Buster [2] (two-handed axe · ATK 155 · two hands · needs Lv 30)	g	220	{"slot":"weapon","ATK":155,"ic":"axe:brown"}
-1360	Two-Handed Axe [1] (two-handed axe · ATK 185 · two hands · needs Lv 30)	g	250	{"slot":"weapon","ATK":185,"ic":"axe:brown"}
-1361	Two-Handed Axe [2] (two-handed axe · ATK 185 · two hands · needs Lv 30)	g	250	{"slot":"weapon","ATK":185,"ic":"axe:brown"}
-1363	Bloody Axe (two-handed axe · ATK 170 · STR +10 · walking speed +25%, only the highest counts; beside Increase AGI and the like only the higher one · two hands · needs Lv 44)	g	400	{"slot":"weapon","ATK":170,"STR":10,"ic":"axe:brown"}
-1366	Light Epsilon (two-handed axe · ATK 180 · attacks become Holy · Can use Heal Lv 3 · Physical damage against Demons +3% · two hands · needs Lv 44)	g	230	{"slot":"weapon","ATK":180,"ic":"axe:brown"}
-1371	Doom Slayer [1] (two-handed axe · ATK 10 · attack speed -40% · SP cost of skills +100% · From 95 own STR: ATK +340 · 30% chance: the target gets stun on physical attacks · 5% chance: the enemy's DEF -15% for 5 s · two hands · needs Lv 80)	g	600	{"slot":"weapon","ATK":10,"ic":"axe:brown"}
-1387	Giant Axe [1] (two-handed axe · ATK 330 · cart Termination damage +15% · From 95 own STR: Hit +10 · attack speed +3% · two hands · needs Lv 50)	g	400	{"slot":"weapon","ATK":330,"ic":"axe:brown"}
-1401	Javelin [3] (spear · ATK 28 · needs Lv 4)	g	70	{"slot":"weapon","ATK":28,"ic":"sword:gray"}
-1402	Javelin [4] (spear · ATK 28 · needs Lv 4)	g	70	{"slot":"weapon","ATK":28,"ic":"sword:gray"}
-1404	Spear [3] (spear · ATK 44 · needs Lv 4)	g	85	{"slot":"weapon","ATK":44,"ic":"sword:gray"}
-1405	Spear [4] (spear · ATK 44 · needs Lv 4)	g	85	{"slot":"weapon","ATK":44,"ic":"sword:gray"}
-1407	Pike [3] (spear · ATK 60 · needs Lv 4)	g	100	{"slot":"weapon","ATK":60,"ic":"sword:gray"}
-1408	Pike [4] (spear · ATK 60 · needs Lv 4)	g	100	{"slot":"weapon","ATK":60,"ic":"sword:gray"}
-1410	Lance (two-handed spear · ATK 185 · two hands · needs Lv 33)	g	250	{"slot":"weapon","ATK":185,"ic":"sword:gray"}
-1411	Lance (two-handed spear · ATK 185 · two hands · needs Lv 33)	g	250	{"slot":"weapon","ATK":185,"ic":"sword:gray"}
-1413	Gungnir (spear · ATK 120 · Hit +30 · attacks become Wind · 25% more of the attacks always hit · needs Lv 4)	g	50	{"slot":"weapon","ATK":120,"Hit":30,"ic":"sword:gray"}
-1421	Battle Hook [1] (spear · ATK 140 · 5% chance: the target gets stun on physical attacks · Physical damage against Demi-Humans +20% · Physical damage against human players +20% · Can use Pierce Lv 3 · needs Lv 65)	g	90	{"slot":"weapon","ATK":140,"ic":"sword:gray"}
-1443	Crimson Spear [2] (spear · ATK 90 · ATK +refine step × itself, 225 at most · ATK +5 for every 10 Base levels above 70 · needs Lv 70)	g	90	{"slot":"weapon","ATK":90,"ic":"sword:gray"}
-1451	Guisarme [2] (two-handed spear · ATK 84 · two hands · needs Lv 18)	g	100	{"slot":"weapon","ATK":84,"ic":"sword:gray"}
-1452	Guisarme [3] (two-handed spear · ATK 84 · two hands · needs Lv 18)	g	100	{"slot":"weapon","ATK":84,"ic":"sword:gray"}
-1454	Glaive [2] (two-handed spear · ATK 104 · two hands · needs Lv 18)	g	120	{"slot":"weapon","ATK":104,"ic":"sword:gray"}
-1455	Glaive [3] (two-handed spear · ATK 104 · two hands · needs Lv 18)	g	120	{"slot":"weapon","ATK":104,"ic":"sword:gray"}
-1457	Partizan [1] (two-handed spear · ATK 124 · two hands · needs Lv 18)	g	200	{"slot":"weapon","ATK":124,"ic":"sword:gray"}
-1458	Partizan [2] (two-handed spear · ATK 124 · two hands · needs Lv 18)	g	200	{"slot":"weapon","ATK":124,"ic":"sword:gray"}
-1460	Trident [2] (two-handed spear · ATK 150 · two hands · needs Lv 33)	g	120	{"slot":"weapon","ATK":150,"ic":"sword:gray"}
-1463	Halberd [1] (two-handed spear · ATK 165 · two hands · needs Lv 33)	g	250	{"slot":"weapon","ATK":165,"ic":"sword:gray"}
-1464	Halberd [2] (two-handed spear · ATK 165 · two hands · needs Lv 33)	g	250	{"slot":"weapon","ATK":165,"ic":"sword:gray"}
-1466	Crescent Scythe (two-handed spear · ATK 180 · Critical +30, Hit +10 · two hands · needs Lv 48)	g	250	{"slot":"weapon","ATK":180,"Critical":30,"Hit":10,"ic":"sword:gray"}
-1472	Soul Staff (staff · ATK 25 · MATK 200, INT +5, AGI +2 · two hands · needs Lv 73)	g	140	{"slot":"weapon","ATK":25,"MATK":200,"INT":5,"AGI":2,"ic":"wand:purple"}
-1473	Wizardry Staff (staff · ATK 120 · MATK 200, INT +6, DEX +2 · two hands · needs Lv 90)	g	240	{"slot":"weapon","ATK":120,"MATK":200,"INT":6,"DEX":2,"ic":"wand:purple"}
-1476	Crescent Scythe [1] (two-handed spear · ATK 180 · Critical +30, Hit +10 · two hands · needs Lv 48)	g	250	{"slot":"weapon","ATK":180,"Critical":30,"Hit":10,"ic":"sword:gray"}
-1477	Spectral Spear (two-handed spear · ATK 170 · damage taken from Undead -10% · Damage taken from Demons -10% · Damage taken from Shadow attacks -10% · Physical damage against Shadow enemies +20% · Physical damage against Undead enemies +20% · Physical damage against Demons +20% · 10% chance: gets confusion oneself when attacking · +50 HP for each close-range physical kill · two hands · needs Lv 75)	g	200	{"slot":"weapon","ATK":170,"ic":"sword:gray"}
-1498	Crimson Lance [2] (two-handed spear · ATK 175 · ATK +refine step × itself, 225 at most · ATK +5 for every 10 Base levels above 70 · two hands · needs Lv 70)	g	175	{"slot":"weapon","ATK":175,"ic":"sword:gray"}
-1501	Club [3] (mace · ATK 23 · needs Lv 2)	g	70	{"slot":"weapon","ATK":23,"ic":"hammer:brown"}
-1502	Club [4] (mace · ATK 23 · needs Lv 2)	g	70	{"slot":"weapon","ATK":23,"ic":"hammer:brown"}
-1504	Mace [3] (mace · ATK 37 · needs Lv 2)	g	80	{"slot":"weapon","ATK":37,"ic":"hammer:brown"}
-1505	Mace [4] (mace · ATK 37 · needs Lv 2)	g	80	{"slot":"weapon","ATK":37,"ic":"hammer:brown"}
-1507	Smasher [2] (mace · ATK 54 · needs Lv 14)	g	100	{"slot":"weapon","ATK":54,"ic":"hammer:brown"}
-1508	Smasher [3] (mace · ATK 54 · needs Lv 14)	g	100	{"slot":"weapon","ATK":54,"ic":"hammer:brown"}
-1510	Flail [2] (mace · ATK 69 · needs Lv 14)	g	90	{"slot":"weapon","ATK":69,"ic":"hammer:brown"}
-1511	Flail [3] (mace · ATK 69 · needs Lv 14)	g	90	{"slot":"weapon","ATK":69,"ic":"hammer:brown"}
-1513	Morning Star [1] (mace · ATK 110 · needs Lv 27)	g	150	{"slot":"weapon","ATK":110,"ic":"hammer:brown"}
-1516	Sword Mace (mace · ATK 130 · needs Lv 27)	g	120	{"slot":"weapon","ATK":130,"ic":"hammer:brown"}
-1517	Sword Mace [1] (mace · ATK 130 · needs Lv 27)	g	120	{"slot":"weapon","ATK":130,"ic":"hammer:brown"}
-1519	Chain [2] (mace · ATK 84 · needs Lv 14)	g	80	{"slot":"weapon","ATK":84,"ic":"hammer:brown"}
-1520	Chain [3] (mace · ATK 84 · needs Lv 14)	g	80	{"slot":"weapon","ATK":84,"ic":"hammer:brown"}
-1522	Stunner (mace · ATK 140 · 10% chance: the target gets stun on physical attacks · needs Lv 27)	g	200	{"slot":"weapon","ATK":140,"ic":"hammer:brown"}
-1524	Golden Mace [1] (mace · ATK 110 · physical damage against Undead +10% · Monsters can't weaken the weapon, ATK -25% for 5 s · needs Lv 40)	g	80	{"slot":"weapon","ATK":110,"ic":"hammer:brown"}
-1525	Long Mace (mace · ATK 135 · ranged physical damage taken -10% · needs Lv 40)	g	80	{"slot":"weapon","ATK":135,"ic":"hammer:brown"}
-1552	Tablet [1] (book · ATK 125 · needs Lv 27)	g	80	{"slot":"weapon","ATK":125,"ic":"book:purple"}
-1553	Book of Billows (book · ATK 90 · attacks become Water · needs Lv 27)	g	75	{"slot":"weapon","ATK":90,"ic":"book:purple"}
-1554	Book of Mother Earth (book · ATK 90 · attacks become Earth · needs Lv 27)	g	75	{"slot":"weapon","ATK":90,"ic":"book:purple"}
-1555	Book of the Blazing Sun (book · ATK 90 · attacks become Fire · needs Lv 27)	g	75	{"slot":"weapon","ATK":90,"ic":"book:purple"}
-1556	Book of Gust of Wind (book · ATK 90 · attacks become Wind · needs Lv 27)	g	75	{"slot":"weapon","ATK":90,"ic":"book:purple"}
-1557	Book of the Apocalypse (book · ATK 120 · attacks become Shadow · Physical damage against Water enemies +7% · Physical damage against Earth enemies +7% · Physical damage against Fire enemies +7% · Physical damage against Wind enemies +7% · Damage taken from Holy attacks +5% · needs Lv 40)	g	80	{"slot":"weapon","ATK":120,"ic":"book:purple"}
-1558	Girl's Diary [1] (book · ATK 60 · physical damage against Bongun +150% · needs Lv 40)	g	30	{"slot":"weapon","ATK":60,"ic":"book:purple"}
-1559	Legacy of Dragon (book · ATK 130 · INT +3 · ignores the DEF of Dragons · +10 SP for each close-range physical kill of Dragons · needs Lv 70)	g	70	{"slot":"weapon","ATK":130,"INT":3,"ic":"book:purple"}
-1564	Encyclopedia [2] (book · ATK 110 · MATK 100, INT +3, DEX +2 · critical +20, +1 for every 5 points of own LUK · needs Lv 70)	g	200	{"slot":"weapon","ATK":110,"MATK":100,"INT":3,"DEX":2,"ic":"book:purple"}
+1210	Dirk [2] (dagger · ATK 59 · needs Lv 12)	g	50	{"slot":"weapon","lv":12,"ATK":59,"ic":"sword:gray"}
+1211	Dirk [3] (dagger · ATK 59 · needs Lv 12)	g	50	{"slot":"weapon","lv":12,"ATK":59,"ic":"sword:gray"}
+1213	Dagger [2] (dagger · ATK 73 · needs Lv 12)	g	60	{"slot":"weapon","lv":12,"ATK":73,"ic":"sword:gray"}
+1214	Dagger [3] (dagger · ATK 73 · needs Lv 12)	g	60	{"slot":"weapon","lv":12,"ATK":73,"ic":"sword:gray"}
+1216	Stiletto [2] (dagger · ATK 87 · needs Lv 12)	g	70	{"slot":"weapon","lv":12,"ATK":87,"ic":"sword:gray"}
+1217	Stiletto [3] (dagger · ATK 87 · needs Lv 12)	g	70	{"slot":"weapon","lv":12,"ATK":87,"ic":"sword:gray"}
+1219	Gladius [2] (dagger · ATK 105 · needs Lv 24)	g	70	{"slot":"weapon","lv":24,"ATK":105,"ic":"sword:gray"}
+1222	Damascus [1] (dagger · ATK 118 · monsters can't weaken the weapon, ATK -25% for 5 s · needs Lv 24)	g	80	{"slot":"weapon","lv":24,"ATK":118,"ic":"sword:gray"}
+1223	Fortune Sword (dagger · ATK 90 · LUK +5, Perfect Dodge +20 · needs Lv 24)	g	50	{"slot":"weapon","lv":24,"ATK":90,"LUK":5,"Perfect Dodge":20,"ic":"sword:gray"}
+1226	Damascus [2] (dagger · ATK 118 · monsters can't weaken the weapon, ATK -25% for 5 s · needs Lv 24)	g	80	{"slot":"weapon","lv":24,"ATK":118,"ic":"sword:gray"}
+1231	Bazerald (dagger · ATK 70 · MATK 105, INT +5 · attacks become Fire · needs Lv 36)	g	50	{"slot":"weapon","lv":36,"ATK":70,"MATK":105,"INT":5,"ic":"sword:gray"}
+1232	Assassin Dagger (dagger · ATK 140 · max HP +20% · Max SP +15% · Attack speed +2% · Attacks become Shadow · needs Lv 36)	g	60	{"slot":"weapon","lv":36,"ATK":140,"ic":"sword:gray"}
+1234	Moonlight Dagger (dagger · ATK 50 · max SP +10% · +3 SP with each physical hit · needs Lv 36)	g	70	{"slot":"weapon","lv":36,"ATK":50,"ic":"sword:gray"}
+1236	Sucsamad (dagger · ATK 140 · physical damage against Earth enemies +10% · Physical damage against Wind enemies +10% · Monsters can't weaken the weapon, ATK -25% for 5 s · needs Lv 36)	g	80	{"slot":"weapon","lv":36,"ATK":140,"ic":"sword:gray"}
+1237	Grimtooth (dagger · ATK 180 · Flee +10, Perfect Dodge +5 · DEF -50% · Soft DEF -50% · needs Lv 36)	g	80	{"slot":"weapon","lv":36,"ATK":180,"Flee":10,"Perfect Dodge":5,"ic":"sword:gray"}
+1239	Poison Knife (dagger · ATK 64 · attacks become Poison · 30% chance: the target gets poison on physical attacks · needs Lv 65)	g	80	{"slot":"weapon","lv":65,"ATK":64,"ic":"sword:gray"}
+1245	Cinquedea [1] (dagger · ATK 110 · needs Lv 30)	g	70	{"slot":"weapon","lv":30,"ATK":110,"ic":"sword:gray"}
+1250	Jur [2] (katar · ATK 125 · two hands · needs Lv 18)	g	80	{"slot":"weapon","lv":18,"ATK":125,"ic":"swords:gray"}
+1251	Jur [3] (katar · ATK 125 · two hands · needs Lv 18)	g	80	{"slot":"weapon","lv":18,"ATK":125,"ic":"swords:gray"}
+1252	Katar [1] (katar · ATK 148 · DEX +1 · two hands · needs Lv 33)	g	120	{"slot":"weapon","lv":33,"ATK":148,"DEX":1,"ic":"swords:gray"}
+1254	Jamadhar (katar · ATK 165 · two hands · needs Lv 33)	g	150	{"slot":"weapon","lv":33,"ATK":165,"ic":"swords:gray"}
+1255	Jamadhar [1] (katar · ATK 165 · two hands · needs Lv 33)	g	150	{"slot":"weapon","lv":33,"ATK":165,"ic":"swords:gray"}
+1257	Katar of Quaking (katar · ATK 105 · attacks become Earth · 5% chance: the target gets blind on physical attacks · two hands · needs Lv 55)	g	120	{"slot":"weapon","lv":55,"ATK":105,"ic":"swords:gray"}
+1258	Katar of Raging Blaze (katar · ATK 105 · attacks become Fire · 5% chance: the target gets silence on physical attacks · two hands · needs Lv 55)	g	120	{"slot":"weapon","lv":55,"ATK":105,"ic":"swords:gray"}
+1259	Katar of Piercing Wind (katar · ATK 105 · attacks become Wind · 5% chance: the target gets sleep on physical attacks · two hands · needs Lv 55)	g	120	{"slot":"weapon","lv":55,"ATK":105,"ic":"swords:gray"}
+1260	Sharpened Legbone of Ghoul (katar · ATK 150 · attacks become Undead · two hands · needs Lv 65)	g	170	{"slot":"weapon","lv":65,"ATK":150,"ic":"swords:gray"}
+1261	Infiltrator (katar · ATK 140 · Flee +5, Perfect Dodge +2 · physical damage against Demi-Humans +50% · Physical damage against human players +50% · DEF +3 · two hands · needs Lv 75)	g	150	{"slot":"weapon","lv":75,"ATK":140,"Flee":5,"Perfect Dodge":2,"ic":"swords:gray"}
+1262	Loki's Nail (katar · ATK 115 · 3% chance: the target gets bleeding on physical attacks · two hands · needs Lv 55)	g	120	{"slot":"weapon","lv":55,"ATK":115,"ic":"swords:gray"}
+1285	Chakram [2] (katar · ATK 130 · at Katar Mastery Lv 10: Hit +10 · Meteor Assault damage +20% · two hands · needs Lv 50)	g	100	{"slot":"weapon","lv":50,"ATK":130,"ic":"swords:gray"}
+1301	Axe [3] (axe · ATK 38 · needs Lv 3)	g	80	{"slot":"weapon","lv":3,"ATK":38,"ic":"axe:brown"}
+1302	Axe [4] (axe · ATK 38 · needs Lv 3)	g	80	{"slot":"weapon","lv":3,"ATK":38,"ic":"axe:brown"}
+1304	Orcish Axe (axe · ATK 75 · needs Lv 3)	g	150	{"slot":"weapon","lv":3,"ATK":75,"ic":"axe:brown"}
+1351	Battle Axe [3] (two-handed axe · ATK 80 · two hands · needs Lv 3)	g	150	{"slot":"weapon","lv":3,"ATK":80,"ic":"axe:brown"}
+1352	Battle Axe [4] (two-handed axe · ATK 80 · two hands · needs Lv 3)	g	150	{"slot":"weapon","lv":3,"ATK":80,"ic":"axe:brown"}
+1354	Hammer [2] (two-handed axe · ATK 120 · two hands · needs Lv 16)	g	200	{"slot":"weapon","lv":16,"ATK":120,"ic":"axe:brown"}
+1357	Buster [1] (two-handed axe · ATK 155 · two hands · needs Lv 30)	g	220	{"slot":"weapon","lv":30,"ATK":155,"ic":"axe:brown"}
+1358	Buster [2] (two-handed axe · ATK 155 · two hands · needs Lv 30)	g	220	{"slot":"weapon","lv":30,"ATK":155,"ic":"axe:brown"}
+1360	Two-Handed Axe [1] (two-handed axe · ATK 185 · two hands · needs Lv 30)	g	250	{"slot":"weapon","lv":30,"ATK":185,"ic":"axe:brown"}
+1361	Two-Handed Axe [2] (two-handed axe · ATK 185 · two hands · needs Lv 30)	g	250	{"slot":"weapon","lv":30,"ATK":185,"ic":"axe:brown"}
+1363	Bloody Axe (two-handed axe · ATK 170 · STR +10 · walking speed +25%, only the highest counts; beside Increase AGI and the like only the higher one · two hands · needs Lv 44)	g	400	{"slot":"weapon","lv":44,"ATK":170,"STR":10,"ic":"axe:brown"}
+1366	Light Epsilon (two-handed axe · ATK 180 · attacks become Holy · Can use Heal Lv 3 · Physical damage against Demons +3% · two hands · needs Lv 44)	g	230	{"slot":"weapon","lv":44,"ATK":180,"ic":"axe:brown"}
+1371	Doom Slayer [1] (two-handed axe · ATK 10 · attack speed -40% · SP cost of skills +100% · From 95 own STR: ATK +340 · 30% chance: the target gets stun on physical attacks · 5% chance: the enemy's DEF -15% for 5 s · two hands · needs Lv 80)	g	600	{"slot":"weapon","lv":80,"ATK":10,"ic":"axe:brown"}
+1387	Giant Axe [1] (two-handed axe · ATK 330 · cart Termination damage +15% · From 95 own STR: Hit +10 · attack speed +3% · two hands · needs Lv 50)	g	400	{"slot":"weapon","lv":50,"ATK":330,"ic":"axe:brown"}
+1401	Javelin [3] (spear · ATK 28 · needs Lv 4)	g	70	{"slot":"weapon","lv":4,"ATK":28,"ic":"sword:gray"}
+1402	Javelin [4] (spear · ATK 28 · needs Lv 4)	g	70	{"slot":"weapon","lv":4,"ATK":28,"ic":"sword:gray"}
+1404	Spear [3] (spear · ATK 44 · needs Lv 4)	g	85	{"slot":"weapon","lv":4,"ATK":44,"ic":"sword:gray"}
+1405	Spear [4] (spear · ATK 44 · needs Lv 4)	g	85	{"slot":"weapon","lv":4,"ATK":44,"ic":"sword:gray"}
+1407	Pike [3] (spear · ATK 60 · needs Lv 4)	g	100	{"slot":"weapon","lv":4,"ATK":60,"ic":"sword:gray"}
+1408	Pike [4] (spear · ATK 60 · needs Lv 4)	g	100	{"slot":"weapon","lv":4,"ATK":60,"ic":"sword:gray"}
+1410	Lance (two-handed spear · ATK 185 · two hands · needs Lv 33)	g	250	{"slot":"weapon","lv":33,"ATK":185,"ic":"sword:gray"}
+1411	Lance (two-handed spear · ATK 185 · two hands · needs Lv 33)	g	250	{"slot":"weapon","lv":33,"ATK":185,"ic":"sword:gray"}
+1413	Gungnir (spear · ATK 120 · Hit +30 · attacks become Wind · 25% more of the attacks always hit · needs Lv 4)	g	50	{"slot":"weapon","lv":4,"ATK":120,"Hit":30,"ic":"sword:gray"}
+1421	Battle Hook [1] (spear · ATK 140 · 5% chance: the target gets stun on physical attacks · Physical damage against Demi-Humans +20% · Physical damage against human players +20% · Can use Pierce Lv 3 · needs Lv 65)	g	90	{"slot":"weapon","lv":65,"ATK":140,"ic":"sword:gray"}
+1443	Crimson Spear [2] (spear · ATK 90 · ATK +refine step × itself, 225 at most · ATK +5 for every 10 Base levels above 70 · needs Lv 70)	g	90	{"slot":"weapon","lv":70,"ATK":90,"ic":"sword:gray"}
+1451	Guisarme [2] (two-handed spear · ATK 84 · two hands · needs Lv 18)	g	100	{"slot":"weapon","lv":18,"ATK":84,"ic":"sword:gray"}
+1452	Guisarme [3] (two-handed spear · ATK 84 · two hands · needs Lv 18)	g	100	{"slot":"weapon","lv":18,"ATK":84,"ic":"sword:gray"}
+1454	Glaive [2] (two-handed spear · ATK 104 · two hands · needs Lv 18)	g	120	{"slot":"weapon","lv":18,"ATK":104,"ic":"sword:gray"}
+1455	Glaive [3] (two-handed spear · ATK 104 · two hands · needs Lv 18)	g	120	{"slot":"weapon","lv":18,"ATK":104,"ic":"sword:gray"}
+1457	Partizan [1] (two-handed spear · ATK 124 · two hands · needs Lv 18)	g	200	{"slot":"weapon","lv":18,"ATK":124,"ic":"sword:gray"}
+1458	Partizan [2] (two-handed spear · ATK 124 · two hands · needs Lv 18)	g	200	{"slot":"weapon","lv":18,"ATK":124,"ic":"sword:gray"}
+1460	Trident [2] (two-handed spear · ATK 150 · two hands · needs Lv 33)	g	120	{"slot":"weapon","lv":33,"ATK":150,"ic":"sword:gray"}
+1463	Halberd [1] (two-handed spear · ATK 165 · two hands · needs Lv 33)	g	250	{"slot":"weapon","lv":33,"ATK":165,"ic":"sword:gray"}
+1464	Halberd [2] (two-handed spear · ATK 165 · two hands · needs Lv 33)	g	250	{"slot":"weapon","lv":33,"ATK":165,"ic":"sword:gray"}
+1466	Crescent Scythe (two-handed spear · ATK 180 · Critical +30, Hit +10 · two hands · needs Lv 48)	g	250	{"slot":"weapon","lv":48,"ATK":180,"Critical":30,"Hit":10,"ic":"sword:gray"}
+1472	Soul Staff (staff · ATK 25 · MATK 200, INT +5, AGI +2 · two hands · needs Lv 73)	g	140	{"slot":"weapon","lv":73,"ATK":25,"MATK":200,"INT":5,"AGI":2,"ic":"wand:purple"}
+1473	Wizardry Staff (staff · ATK 120 · MATK 200, INT +6, DEX +2 · two hands · needs Lv 90)	g	240	{"slot":"weapon","lv":90,"ATK":120,"MATK":200,"INT":6,"DEX":2,"ic":"wand:purple"}
+1476	Crescent Scythe [1] (two-handed spear · ATK 180 · Critical +30, Hit +10 · two hands · needs Lv 48)	g	250	{"slot":"weapon","lv":48,"ATK":180,"Critical":30,"Hit":10,"ic":"sword:gray"}
+1477	Spectral Spear (two-handed spear · ATK 170 · damage taken from Undead -10% · Damage taken from Demons -10% · Damage taken from Shadow attacks -10% · Physical damage against Shadow enemies +20% · Physical damage against Undead enemies +20% · Physical damage against Demons +20% · 10% chance: gets confusion oneself when attacking · +50 HP for each close-range physical kill · two hands · needs Lv 75)	g	200	{"slot":"weapon","lv":75,"ATK":170,"ic":"sword:gray"}
+1498	Crimson Lance [2] (two-handed spear · ATK 175 · ATK +refine step × itself, 225 at most · ATK +5 for every 10 Base levels above 70 · two hands · needs Lv 70)	g	175	{"slot":"weapon","lv":70,"ATK":175,"ic":"sword:gray"}
+1501	Club [3] (mace · ATK 23 · needs Lv 2)	g	70	{"slot":"weapon","lv":2,"ATK":23,"ic":"hammer:brown"}
+1502	Club [4] (mace · ATK 23 · needs Lv 2)	g	70	{"slot":"weapon","lv":2,"ATK":23,"ic":"hammer:brown"}
+1504	Mace [3] (mace · ATK 37 · needs Lv 2)	g	80	{"slot":"weapon","lv":2,"ATK":37,"ic":"hammer:brown"}
+1505	Mace [4] (mace · ATK 37 · needs Lv 2)	g	80	{"slot":"weapon","lv":2,"ATK":37,"ic":"hammer:brown"}
+1507	Smasher [2] (mace · ATK 54 · needs Lv 14)	g	100	{"slot":"weapon","lv":14,"ATK":54,"ic":"hammer:brown"}
+1508	Smasher [3] (mace · ATK 54 · needs Lv 14)	g	100	{"slot":"weapon","lv":14,"ATK":54,"ic":"hammer:brown"}
+1510	Flail [2] (mace · ATK 69 · needs Lv 14)	g	90	{"slot":"weapon","lv":14,"ATK":69,"ic":"hammer:brown"}
+1511	Flail [3] (mace · ATK 69 · needs Lv 14)	g	90	{"slot":"weapon","lv":14,"ATK":69,"ic":"hammer:brown"}
+1513	Morning Star [1] (mace · ATK 110 · needs Lv 27)	g	150	{"slot":"weapon","lv":27,"ATK":110,"ic":"hammer:brown"}
+1516	Sword Mace (mace · ATK 130 · needs Lv 27)	g	120	{"slot":"weapon","lv":27,"ATK":130,"ic":"hammer:brown"}
+1517	Sword Mace [1] (mace · ATK 130 · needs Lv 27)	g	120	{"slot":"weapon","lv":27,"ATK":130,"ic":"hammer:brown"}
+1519	Chain [2] (mace · ATK 84 · needs Lv 14)	g	80	{"slot":"weapon","lv":14,"ATK":84,"ic":"hammer:brown"}
+1520	Chain [3] (mace · ATK 84 · needs Lv 14)	g	80	{"slot":"weapon","lv":14,"ATK":84,"ic":"hammer:brown"}
+1522	Stunner (mace · ATK 140 · 10% chance: the target gets stun on physical attacks · needs Lv 27)	g	200	{"slot":"weapon","lv":27,"ATK":140,"ic":"hammer:brown"}
+1524	Golden Mace [1] (mace · ATK 110 · physical damage against Undead +10% · Monsters can't weaken the weapon, ATK -25% for 5 s · needs Lv 40)	g	80	{"slot":"weapon","lv":40,"ATK":110,"ic":"hammer:brown"}
+1525	Long Mace (mace · ATK 135 · ranged physical damage taken -10% · needs Lv 40)	g	80	{"slot":"weapon","lv":40,"ATK":135,"ic":"hammer:brown"}
+1552	Tablet [1] (book · ATK 125 · needs Lv 27)	g	80	{"slot":"weapon","lv":27,"ATK":125,"ic":"book:purple"}
+1553	Book of Billows (book · ATK 90 · attacks become Water · needs Lv 27)	g	75	{"slot":"weapon","lv":27,"ATK":90,"ic":"book:purple"}
+1554	Book of Mother Earth (book · ATK 90 · attacks become Earth · needs Lv 27)	g	75	{"slot":"weapon","lv":27,"ATK":90,"ic":"book:purple"}
+1555	Book of the Blazing Sun (book · ATK 90 · attacks become Fire · needs Lv 27)	g	75	{"slot":"weapon","lv":27,"ATK":90,"ic":"book:purple"}
+1556	Book of Gust of Wind (book · ATK 90 · attacks become Wind · needs Lv 27)	g	75	{"slot":"weapon","lv":27,"ATK":90,"ic":"book:purple"}
+1557	Book of the Apocalypse (book · ATK 120 · attacks become Shadow · Physical damage against Water enemies +7% · Physical damage against Earth enemies +7% · Physical damage against Fire enemies +7% · Physical damage against Wind enemies +7% · Damage taken from Holy attacks +5% · needs Lv 40)	g	80	{"slot":"weapon","lv":40,"ATK":120,"ic":"book:purple"}
+1558	Girl's Diary [1] (book · ATK 60 · physical damage against Bongun +150% · needs Lv 40)	g	30	{"slot":"weapon","lv":40,"ATK":60,"ic":"book:purple"}
+1559	Legacy of Dragon (book · ATK 130 · INT +3 · ignores the DEF of Dragons · +10 SP for each close-range physical kill of Dragons · needs Lv 70)	g	70	{"slot":"weapon","lv":70,"ATK":130,"INT":3,"ic":"book:purple"}
+1564	Encyclopedia [2] (book · ATK 110 · MATK 100, INT +3, DEX +2 · critical +20, +1 for every 5 points of own LUK · needs Lv 70)	g	200	{"slot":"weapon","lv":70,"ATK":110,"MATK":100,"INT":3,"DEX":2,"ic":"book:purple"}
 1601	Rod [3] (staff · ATK 15 · MATK 30)	g	40	{"slot":"weapon","ATK":15,"MATK":30,"ic":"wand:purple"}
 1602	Rod [4] (staff · ATK 15 · MATK 30)	g	40	{"slot":"weapon","ATK":15,"MATK":30,"ic":"wand:purple"}
-1604	Wand [2] (staff · ATK 25 · MATK 45, INT +1 · needs Lv 12)	g	40	{"slot":"weapon","ATK":25,"MATK":45,"INT":1,"ic":"wand:purple"}
-1605	Wand [3] (staff · ATK 25 · MATK 45, INT +1 · needs Lv 12)	g	40	{"slot":"weapon","ATK":25,"MATK":45,"INT":1,"ic":"wand:purple"}
-1607	Staff [2] (staff · ATK 40 · MATK 70, INT +2 · needs Lv 12)	g	40	{"slot":"weapon","ATK":40,"MATK":70,"INT":2,"ic":"wand:purple"}
-1608	Staff [3] (staff · ATK 40 · MATK 70, INT +2 · needs Lv 12)	g	40	{"slot":"weapon","ATK":40,"MATK":70,"INT":2,"ic":"wand:purple"}
-1610	Arc Wand [1] (staff · ATK 60 · MATK 95, INT +3 · needs Lv 24)	g	40	{"slot":"weapon","ATK":60,"MATK":95,"INT":3,"ic":"wand:purple"}
-1611	Arc Wand [2] (staff · ATK 60 · MATK 95, INT +3 · needs Lv 24)	g	40	{"slot":"weapon","ATK":60,"MATK":95,"INT":3,"ic":"wand:purple"}
-1613	Mighty Staff (staff · ATK 130 · MATK 100, STR +10 · -2 SP with each physical hit · needs Lv 24)	g	70	{"slot":"weapon","ATK":130,"MATK":100,"STR":10,"ic":"wand:purple"}
-1614	Wand of Occult (staff · ATK 75 · MATK 105, INT +3 · needs Lv 24)	g	70	{"slot":"weapon","ATK":75,"MATK":105,"INT":3,"ic":"wand:purple"}
-1615	Evil Bone Wand (staff · ATK 40 · MATK 110, INT +4 · attacks become Undead · needs Lv 24)	g	70	{"slot":"weapon","ATK":40,"MATK":110,"INT":4,"ic":"wand:purple"}
-1622	Hypnotist's Staff [2] (staff · ATK 70 · MATK 120, INT +1 · needs Lv 30)	g	50	{"slot":"weapon","ATK":70,"MATK":120,"INT":1,"ic":"wand:purple"}
-1625	Healing Staff (staff · ATK 10 · MATK 105 · attacks become Holy · Healing by own skills +3% for every 2 refine steps · needs Lv 55)	g	40	{"slot":"weapon","ATK":10,"MATK":105,"ic":"wand:purple"}
-1629	Gentleman's Staff [1] (staff · ATK 40 · MATK 125, DEX +1 · needs Lv 50)	g	50	{"slot":"weapon","ATK":40,"MATK":125,"DEX":1,"ic":"wand:purple"}
-1648	Staff Of Bordeaux (staff · ATK 30 · MATK 170, INT +2, DEX +1 · at Dragonology Lv 5: SP cost of skills -15% · INT +3 · needs Lv 50)	g	50	{"slot":"weapon","ATK":30,"MATK":170,"INT":2,"DEX":1,"ic":"wand:purple"}
-1649	Laphine Staff (staff · ATK 30 · MATK 180 · fixed cast time -1% for each refine step, only the strongest counts · needs Lv 100)	g	50	{"slot":"weapon","ATK":30,"MATK":180,"ic":"wand:purple"}
-1680	Crimson Rod [2] (staff · ATK 60 · MATK 70, INT +4 · MATK +5 for every 10 Base levels above 70, +refine step × itself, 225 at most · Monsters can't weaken the weapon, ATK -25% for 5 s · needs Lv 70)	g	60	{"slot":"weapon","ATK":60,"MATK":70,"INT":4,"ic":"wand:purple"}
-1690	Mysterious Foxtail Staff [3] (staff · ATK 80 · MATK 180 · max SP +50, +10 for every 3 refine steps · MATK +10 for every 3 refine steps · Monsters can't weaken the weapon, ATK -25% for 5 s · needs Lv 60)	g	40	{"slot":"weapon","ATK":80,"MATK":180,"ic":"wand:purple"}
-1691	Strange God Foxtail Staff [2] (staff · ATK 100 · MATK 240, max SP +100 · MATK +2% for every 3 refine steps · Max SP +1% for every 3 refine steps · Monsters can't weaken the weapon, ATK -25% for 5 s · From refine +7: ATK -100, +20 for each refine step up to +10 · MATK -240, +48 for each refine step up to +10 · needs Lv 100)	g	50	{"slot":"weapon","ATK":100,"MATK":240,"max SP":100,"ic":"wand:purple"}
-1694	Foxtail Model [3] (staff · ATK 150 · max HP +100 · ranged physical damage +8% · DEX +2 for every 3 refine steps · Max SP +10 for every 3 refine steps · needs Lv 60)	g	30	{"slot":"weapon","ATK":150,"max HP":100,"ic":"wand:purple"}
-1701	Bow [3] (bow · ATK 15 · two hands · needs Lv 4)	g	50	{"slot":"weapon","ATK":15,"ic":"bow:brown"}
-1702	Bow [4] (bow · ATK 15 · two hands · needs Lv 4)	g	50	{"slot":"weapon","ATK":15,"ic":"bow:brown"}
-1704	Composite Bow [3] (bow · ATK 29 · two hands · needs Lv 4)	g	60	{"slot":"weapon","ATK":29,"ic":"bow:brown"}
-1705	Composite Bow [4] (bow · ATK 29 · two hands · needs Lv 4)	g	60	{"slot":"weapon","ATK":29,"ic":"bow:brown"}
-1707	Great Bow [2] (bow · ATK 50 · two hands · needs Lv 18)	g	100	{"slot":"weapon","ATK":50,"ic":"bow:brown"}
-1708	Great Bow [3] (bow · ATK 50 · two hands · needs Lv 18)	g	100	{"slot":"weapon","ATK":50,"ic":"bow:brown"}
-1710	Crossbow [2] (bow · ATK 65 · two hands · needs Lv 18)	g	90	{"slot":"weapon","ATK":65,"ic":"bow:brown"}
-1713	Arbalest [1] (bow · ATK 90 · DEX +2 · two hands · needs Lv 33)	g	100	{"slot":"weapon","ATK":90,"DEX":2,"ic":"bow:brown"}
-1714	Gakkung Bow [1] (bow · ATK 100 · two hands · needs Lv 33)	g	110	{"slot":"weapon","ATK":100,"ic":"bow:brown"}
-1715	Arbalest [2] (bow · ATK 90 · DEX +2 · two hands · needs Lv 33)	g	100	{"slot":"weapon","ATK":90,"DEX":2,"ic":"bow:brown"}
-1718	Hunter Bow (bow · ATK 125 · two hands · needs Lv 33)	g	150	{"slot":"weapon","ATK":125,"ic":"bow:brown"}
-1722	Ballista (bow · ATK 145 · two hands · needs Lv 77)	g	350	{"slot":"weapon","ATK":145,"ic":"bow:brown"}
-1734	Orc Archer Bow (bow · ATK 120 · 2% chance: a kill also drops Steel Arrow · two hands · needs Lv 65)	g	160	{"slot":"weapon","ATK":120,"ic":"bow:brown"}
-1746	Elven Bow [1] (bow · ATK 160 · DEX +2 · two hands · needs Lv 100)	g	150	{"slot":"weapon","ATK":160,"DEX":2,"ic":"bow:brown"}
+1604	Wand [2] (staff · ATK 25 · MATK 45, INT +1 · needs Lv 12)	g	40	{"slot":"weapon","lv":12,"ATK":25,"MATK":45,"INT":1,"ic":"wand:purple"}
+1605	Wand [3] (staff · ATK 25 · MATK 45, INT +1 · needs Lv 12)	g	40	{"slot":"weapon","lv":12,"ATK":25,"MATK":45,"INT":1,"ic":"wand:purple"}
+1607	Staff [2] (staff · ATK 40 · MATK 70, INT +2 · needs Lv 12)	g	40	{"slot":"weapon","lv":12,"ATK":40,"MATK":70,"INT":2,"ic":"wand:purple"}
+1608	Staff [3] (staff · ATK 40 · MATK 70, INT +2 · needs Lv 12)	g	40	{"slot":"weapon","lv":12,"ATK":40,"MATK":70,"INT":2,"ic":"wand:purple"}
+1610	Arc Wand [1] (staff · ATK 60 · MATK 95, INT +3 · needs Lv 24)	g	40	{"slot":"weapon","lv":24,"ATK":60,"MATK":95,"INT":3,"ic":"wand:purple"}
+1611	Arc Wand [2] (staff · ATK 60 · MATK 95, INT +3 · needs Lv 24)	g	40	{"slot":"weapon","lv":24,"ATK":60,"MATK":95,"INT":3,"ic":"wand:purple"}
+1613	Mighty Staff (staff · ATK 130 · MATK 100, STR +10 · -2 SP with each physical hit · needs Lv 24)	g	70	{"slot":"weapon","lv":24,"ATK":130,"MATK":100,"STR":10,"ic":"wand:purple"}
+1614	Wand of Occult (staff · ATK 75 · MATK 105, INT +3 · needs Lv 24)	g	70	{"slot":"weapon","lv":24,"ATK":75,"MATK":105,"INT":3,"ic":"wand:purple"}
+1615	Evil Bone Wand (staff · ATK 40 · MATK 110, INT +4 · attacks become Undead · needs Lv 24)	g	70	{"slot":"weapon","lv":24,"ATK":40,"MATK":110,"INT":4,"ic":"wand:purple"}
+1622	Hypnotist's Staff [2] (staff · ATK 70 · MATK 120, INT +1 · needs Lv 30)	g	50	{"slot":"weapon","lv":30,"ATK":70,"MATK":120,"INT":1,"ic":"wand:purple"}
+1625	Healing Staff (staff · ATK 10 · MATK 105 · attacks become Holy · Healing by own skills +3% for every 2 refine steps · needs Lv 55)	g	40	{"slot":"weapon","lv":55,"ATK":10,"MATK":105,"ic":"wand:purple"}
+1629	Gentleman's Staff [1] (staff · ATK 40 · MATK 125, DEX +1 · needs Lv 50)	g	50	{"slot":"weapon","lv":50,"ATK":40,"MATK":125,"DEX":1,"ic":"wand:purple"}
+1648	Staff Of Bordeaux (staff · ATK 30 · MATK 170, INT +2, DEX +1 · at Dragonology Lv 5: SP cost of skills -15% · INT +3 · needs Lv 50)	g	50	{"slot":"weapon","lv":50,"ATK":30,"MATK":170,"INT":2,"DEX":1,"ic":"wand:purple"}
+1649	Laphine Staff (staff · ATK 30 · MATK 180 · fixed cast time -1% for each refine step, only the strongest counts · needs Lv 100)	g	50	{"slot":"weapon","lv":100,"ATK":30,"MATK":180,"ic":"wand:purple"}
+1680	Crimson Rod [2] (staff · ATK 60 · MATK 70, INT +4 · MATK +5 for every 10 Base levels above 70, +refine step × itself, 225 at most · Monsters can't weaken the weapon, ATK -25% for 5 s · needs Lv 70)	g	60	{"slot":"weapon","lv":70,"ATK":60,"MATK":70,"INT":4,"ic":"wand:purple"}
+1690	Mysterious Foxtail Staff [3] (staff · ATK 80 · MATK 180 · max SP +50, +10 for every 3 refine steps · MATK +10 for every 3 refine steps · Monsters can't weaken the weapon, ATK -25% for 5 s · needs Lv 60)	g	40	{"slot":"weapon","lv":60,"ATK":80,"MATK":180,"ic":"wand:purple"}
+1691	Strange God Foxtail Staff [2] (staff · ATK 100 · MATK 240, max SP +100 · MATK +2% for every 3 refine steps · Max SP +1% for every 3 refine steps · Monsters can't weaken the weapon, ATK -25% for 5 s · From refine +7: ATK -100, +20 for each refine step up to +10 · MATK -240, +48 for each refine step up to +10 · needs Lv 100)	g	50	{"slot":"weapon","lv":100,"ATK":100,"MATK":240,"max SP":100,"ic":"wand:purple"}
+1694	Foxtail Model [3] (staff · ATK 150 · max HP +100 · ranged physical damage +8% · DEX +2 for every 3 refine steps · Max SP +10 for every 3 refine steps · needs Lv 60)	g	30	{"slot":"weapon","lv":60,"ATK":150,"max HP":100,"ic":"wand:purple"}
+1701	Bow [3] (bow · ATK 15 · two hands · needs Lv 4)	g	50	{"slot":"weapon","lv":4,"ATK":15,"ic":"bow:brown"}
+1702	Bow [4] (bow · ATK 15 · two hands · needs Lv 4)	g	50	{"slot":"weapon","lv":4,"ATK":15,"ic":"bow:brown"}
+1704	Composite Bow [3] (bow · ATK 29 · two hands · needs Lv 4)	g	60	{"slot":"weapon","lv":4,"ATK":29,"ic":"bow:brown"}
+1705	Composite Bow [4] (bow · ATK 29 · two hands · needs Lv 4)	g	60	{"slot":"weapon","lv":4,"ATK":29,"ic":"bow:brown"}
+1707	Great Bow [2] (bow · ATK 50 · two hands · needs Lv 18)	g	100	{"slot":"weapon","lv":18,"ATK":50,"ic":"bow:brown"}
+1708	Great Bow [3] (bow · ATK 50 · two hands · needs Lv 18)	g	100	{"slot":"weapon","lv":18,"ATK":50,"ic":"bow:brown"}
+1710	Crossbow [2] (bow · ATK 65 · two hands · needs Lv 18)	g	90	{"slot":"weapon","lv":18,"ATK":65,"ic":"bow:brown"}
+1713	Arbalest [1] (bow · ATK 90 · DEX +2 · two hands · needs Lv 33)	g	100	{"slot":"weapon","lv":33,"ATK":90,"DEX":2,"ic":"bow:brown"}
+1714	Gakkung Bow [1] (bow · ATK 100 · two hands · needs Lv 33)	g	110	{"slot":"weapon","lv":33,"ATK":100,"ic":"bow:brown"}
+1715	Arbalest [2] (bow · ATK 90 · DEX +2 · two hands · needs Lv 33)	g	100	{"slot":"weapon","lv":33,"ATK":90,"DEX":2,"ic":"bow:brown"}
+1718	Hunter Bow (bow · ATK 125 · two hands · needs Lv 33)	g	150	{"slot":"weapon","lv":33,"ATK":125,"ic":"bow:brown"}
+1722	Ballista (bow · ATK 145 · two hands · needs Lv 77)	g	350	{"slot":"weapon","lv":77,"ATK":145,"ic":"bow:brown"}
+1734	Orc Archer Bow (bow · ATK 120 · 2% chance: a kill also drops Steel Arrow · two hands · needs Lv 65)	g	160	{"slot":"weapon","lv":65,"ATK":120,"ic":"bow:brown"}
+1746	Elven Bow [1] (bow · ATK 160 · DEX +2 · two hands · needs Lv 100)	g	150	{"slot":"weapon","lv":100,"ATK":160,"DEX":2,"ic":"bow:brown"}
 1801	Waghnak [3] (knuckle · ATK 30)	g	40	{"slot":"weapon","ATK":30,"ic":"hand-grab:gray"}
-1803	Knuckle Dusters [2] (knuckle · ATK 50 · needs Lv 12)	g	45	{"slot":"weapon","ATK":50,"ic":"hand-grab:gray"}
-1805	Studded Knuckles [2] (knuckle · ATK 65 · needs Lv 12)	g	45	{"slot":"weapon","ATK":65,"ic":"hand-grab:gray"}
-1807	Fist (knuckle · ATK 115 · needs Lv 24)	g	65	{"slot":"weapon","ATK":115,"ic":"hand-grab:gray"}
-1809	Claw [1] (knuckle · ATK 86 · STR +2 · needs Lv 24)	g	50	{"slot":"weapon","ATK":86,"STR":2,"ic":"hand-grab:gray"}
-1811	Finger [1] (knuckle · ATK 97 · needs Lv 24)	g	50	{"slot":"weapon","ATK":97,"ic":"hand-grab:gray"}
-1901	Violin [3] (instrument · ATK 50 · needs Lv 2)	g	70	{"slot":"weapon","ATK":50,"ic":"music:brown"}
-1903	Mandolin [2] (instrument · ATK 90 · needs Lv 14)	g	40	{"slot":"weapon","ATK":90,"ic":"music:brown"}
-1905	Lute [2] (instrument · ATK 105 · needs Lv 14)	g	50	{"slot":"weapon","ATK":105,"ic":"music:brown"}
-1907	Guitar (instrument · ATK 142 · needs Lv 27)	g	90	{"slot":"weapon","ATK":142,"ic":"music:brown"}
-1909	Harp [1] (instrument · ATK 114 · INT +2 · needs Lv 27)	g	90	{"slot":"weapon","ATK":114,"INT":2,"ic":"music:brown"}
-1911	Gumoongoh [1] (instrument · ATK 126 · needs Lv 27)	g	130	{"slot":"weapon","ATK":126,"ic":"music:brown"}
-1914	Burning Passion Guitar (instrument · ATK 110 · attacks become Fire · needs Lv 27)	g	90	{"slot":"weapon","ATK":110,"ic":"music:brown"}
-1916	Green Acre Guitar (instrument · ATK 110 · attacks become Earth · needs Lv 27)	g	90	{"slot":"weapon","ATK":110,"ic":"music:brown"}
-1917	Gentle Breeze Guitar (instrument · ATK 110 · attacks become Wind · needs Lv 27)	g	90	{"slot":"weapon","ATK":110,"ic":"music:brown"}
-1950	Rope [3] (whip · ATK 45 · needs Lv 3)	g	40	{"slot":"weapon","ATK":45,"ic":"wave-sine:brown"}
-1952	Whip [2] (whip · ATK 80 · needs Lv 16)	g	30	{"slot":"weapon","ATK":80,"ic":"wave-sine:brown"}
-1954	Wire Whip [2] (whip · ATK 95 · needs Lv 16)	g	100	{"slot":"weapon","ATK":95,"ic":"wave-sine:brown"}
-1956	Rante Whip (whip · ATK 135 · needs Lv 30)	g	90	{"slot":"weapon","ATK":135,"ic":"wave-sine:brown"}
-1958	Tail Whip [1] (whip · ATK 105 · LUK +3 · needs Lv 30)	g	70	{"slot":"weapon","ATK":105,"LUK":3,"ic":"wave-sine:brown"}
-1960	Whip [1] (whip · ATK 120 · needs Lv 30)	g	70	{"slot":"weapon","ATK":120,"ic":"wave-sine:brown"}
-1965	Red Flame Whip (whip · ATK 110 · attacks become Fire · needs Lv 30)	g	70	{"slot":"weapon","ATK":110,"ic":"wave-sine:brown"}
-1966	Icicle Whip (whip · ATK 110 · attacks become Water · needs Lv 30)	g	70	{"slot":"weapon","ATK":110,"ic":"wave-sine:brown"}
-1967	Gaia Whip (whip · ATK 110 · attacks become Earth · needs Lv 30)	g	70	{"slot":"weapon","ATK":110,"ic":"wave-sine:brown"}
-1968	Skipping Rope (whip · ATK 120 · Critical +20 · needs Lv 30)	g	40	{"slot":"weapon","ATK":120,"Critical":20,"ic":"wave-sine:brown"}
-1970	Queen's Whip (whip · ATK 150 · arrow Vulcan damage +10% · Throw Arrow damage +10% · needs Lv 65)	g	110	{"slot":"weapon","ATK":150,"ic":"wave-sine:brown"}
-1971	Electric Wire (whip · ATK 110 · attacks become Wind · needs Lv 30)	g	70	{"slot":"weapon","ATK":110,"ic":"wave-sine:brown"}
-1973	Sea Witch's Foot [1] (whip · ATK 110 · +5 SP for each close-range physical kill · 5% chance: casts Frost Nova Lv 3 on the attacker when hit by physical attacks and skills, from afar 2.5% · 10% chance: normal attacks also cast Wide Silence Lv 2 on oneself, with a bow or gun 5% · needs Lv 70)	g	150	{"slot":"weapon","ATK":110,"ic":"wave-sine:brown"}
-2004	Kronos (staff · ATK 30 · MATK 240 · INT +3, +1 for every 2 refine steps · Max HP +300, +, 50 for each refine step / 2, rounded down · 0.1% chance: magic attacks give for 5 s: MATK +12% · SP cost of skills +20% · two hands · needs Lv 50)	g	100	{"slot":"weapon","ATK":30,"MATK":240,"ic":"wand:purple"}
-2005	Dea Staff [1] (staff · ATK 30 · MATK 220, INT +6, VIT +2 · attacks become Holy · MATK +1% for every 2 refine steps · 2% chance: using Heal gives for 1 s: at once: Gives 200 SP, always the same · two hands · needs Lv 50)	g	100	{"slot":"weapon","ATK":30,"MATK":220,"INT":6,"VIT":2,"ic":"wand:purple"}
-2025	Crimson Two-Handed Staff [2] (staff · ATK 100 · MATK 150, INT +5 · MATK +5 for every 10 Base levels above 70, +refine step × itself, 225 at most · two hands · needs Lv 70)	g	100	{"slot":"weapon","ATK":100,"MATK":150,"INT":5,"ic":"wand:purple"}
+1803	Knuckle Dusters [2] (knuckle · ATK 50 · needs Lv 12)	g	45	{"slot":"weapon","lv":12,"ATK":50,"ic":"hand-grab:gray"}
+1805	Studded Knuckles [2] (knuckle · ATK 65 · needs Lv 12)	g	45	{"slot":"weapon","lv":12,"ATK":65,"ic":"hand-grab:gray"}
+1807	Fist (knuckle · ATK 115 · needs Lv 24)	g	65	{"slot":"weapon","lv":24,"ATK":115,"ic":"hand-grab:gray"}
+1809	Claw [1] (knuckle · ATK 86 · STR +2 · needs Lv 24)	g	50	{"slot":"weapon","lv":24,"ATK":86,"STR":2,"ic":"hand-grab:gray"}
+1811	Finger [1] (knuckle · ATK 97 · needs Lv 24)	g	50	{"slot":"weapon","lv":24,"ATK":97,"ic":"hand-grab:gray"}
+1901	Violin [3] (instrument · ATK 50 · needs Lv 2)	g	70	{"slot":"weapon","lv":2,"ATK":50,"ic":"music:brown"}
+1903	Mandolin [2] (instrument · ATK 90 · needs Lv 14)	g	40	{"slot":"weapon","lv":14,"ATK":90,"ic":"music:brown"}
+1905	Lute [2] (instrument · ATK 105 · needs Lv 14)	g	50	{"slot":"weapon","lv":14,"ATK":105,"ic":"music:brown"}
+1907	Guitar (instrument · ATK 142 · needs Lv 27)	g	90	{"slot":"weapon","lv":27,"ATK":142,"ic":"music:brown"}
+1909	Harp [1] (instrument · ATK 114 · INT +2 · needs Lv 27)	g	90	{"slot":"weapon","lv":27,"ATK":114,"INT":2,"ic":"music:brown"}
+1911	Gumoongoh [1] (instrument · ATK 126 · needs Lv 27)	g	130	{"slot":"weapon","lv":27,"ATK":126,"ic":"music:brown"}
+1914	Burning Passion Guitar (instrument · ATK 110 · attacks become Fire · needs Lv 27)	g	90	{"slot":"weapon","lv":27,"ATK":110,"ic":"music:brown"}
+1916	Green Acre Guitar (instrument · ATK 110 · attacks become Earth · needs Lv 27)	g	90	{"slot":"weapon","lv":27,"ATK":110,"ic":"music:brown"}
+1917	Gentle Breeze Guitar (instrument · ATK 110 · attacks become Wind · needs Lv 27)	g	90	{"slot":"weapon","lv":27,"ATK":110,"ic":"music:brown"}
+1950	Rope [3] (whip · ATK 45 · needs Lv 3)	g	40	{"slot":"weapon","lv":3,"ATK":45,"ic":"wave-sine:brown"}
+1952	Whip [2] (whip · ATK 80 · needs Lv 16)	g	30	{"slot":"weapon","lv":16,"ATK":80,"ic":"wave-sine:brown"}
+1954	Wire Whip [2] (whip · ATK 95 · needs Lv 16)	g	100	{"slot":"weapon","lv":16,"ATK":95,"ic":"wave-sine:brown"}
+1956	Rante Whip (whip · ATK 135 · needs Lv 30)	g	90	{"slot":"weapon","lv":30,"ATK":135,"ic":"wave-sine:brown"}
+1958	Tail Whip [1] (whip · ATK 105 · LUK +3 · needs Lv 30)	g	70	{"slot":"weapon","lv":30,"ATK":105,"LUK":3,"ic":"wave-sine:brown"}
+1960	Whip [1] (whip · ATK 120 · needs Lv 30)	g	70	{"slot":"weapon","lv":30,"ATK":120,"ic":"wave-sine:brown"}
+1965	Red Flame Whip (whip · ATK 110 · attacks become Fire · needs Lv 30)	g	70	{"slot":"weapon","lv":30,"ATK":110,"ic":"wave-sine:brown"}
+1966	Icicle Whip (whip · ATK 110 · attacks become Water · needs Lv 30)	g	70	{"slot":"weapon","lv":30,"ATK":110,"ic":"wave-sine:brown"}
+1967	Gaia Whip (whip · ATK 110 · attacks become Earth · needs Lv 30)	g	70	{"slot":"weapon","lv":30,"ATK":110,"ic":"wave-sine:brown"}
+1968	Skipping Rope (whip · ATK 120 · Critical +20 · needs Lv 30)	g	40	{"slot":"weapon","lv":30,"ATK":120,"Critical":20,"ic":"wave-sine:brown"}
+1970	Queen's Whip (whip · ATK 150 · arrow Vulcan damage +10% · Throw Arrow damage +10% · needs Lv 65)	g	110	{"slot":"weapon","lv":65,"ATK":150,"ic":"wave-sine:brown"}
+1971	Electric Wire (whip · ATK 110 · attacks become Wind · needs Lv 30)	g	70	{"slot":"weapon","lv":30,"ATK":110,"ic":"wave-sine:brown"}
+1973	Sea Witch's Foot [1] (whip · ATK 110 · +5 SP for each close-range physical kill · 5% chance: casts Frost Nova Lv 3 on the attacker when hit by physical attacks and skills, from afar 2.5% · 10% chance: normal attacks also cast Wide Silence Lv 2 on oneself, with a bow or gun 5% · needs Lv 70)	g	150	{"slot":"weapon","lv":70,"ATK":110,"ic":"wave-sine:brown"}
+2004	Kronos (staff · ATK 30 · MATK 240 · INT +3, +1 for every 2 refine steps · Max HP +300, +, 50 for each refine step / 2, rounded down · 0.1% chance: magic attacks give for 5 s: MATK +12% · SP cost of skills +20% · two hands · needs Lv 50)	g	100	{"slot":"weapon","lv":50,"ATK":30,"MATK":240,"ic":"wand:purple"}
+2005	Dea Staff [1] (staff · ATK 30 · MATK 220, INT +6, VIT +2 · attacks become Holy · MATK +1% for every 2 refine steps · 2% chance: using Heal gives for 1 s: at once: Gives 200 SP, always the same · two hands · needs Lv 50)	g	100	{"slot":"weapon","lv":50,"ATK":30,"MATK":220,"INT":6,"VIT":2,"ic":"wand:purple"}
+2025	Crimson Two-Handed Staff [2] (staff · ATK 100 · MATK 150, INT +5 · MATK +5 for every 10 Base levels above 70, +refine step × itself, 225 at most · two hands · needs Lv 70)	g	100	{"slot":"weapon","lv":70,"ATK":100,"MATK":150,"INT":5,"ic":"wand:purple"}
 2101	Guard (shield · DEF 20)	g	30	{"slot":"shield","DEF":20}
 2102	Guard [1] (shield · DEF 20)	g	30	{"slot":"shield","DEF":20}
 2103	Buckler (shield · DEF 40)	g	60	{"slot":"shield","DEF":40}
@@ -2942,13 +2942,13 @@
 2107	Mirror Shield (shield · DEF 45 · MDEF +5)	g	100	{"slot":"shield","DEF":45,"MDEF":5}
 2108	Mirror Shield [1] (shield · DEF 45 · MDEF +5)	g	100	{"slot":"shield","DEF":45,"MDEF":5}
 2109	Memory Book (shield · DEF 25 · INT +1, MDEF +2)	g	100	{"slot":"shield","DEF":25,"INT":1,"MDEF":2}
-2116	Angelic Guard [1] (shield · DEF 30 · damage taken from Demons -5% · needs Lv 20)	g	40	{"slot":"shield","DEF":30}
-2117	Arm Guard (shield · DEF 50 · needs Lv 20)	g	15	{"slot":"shield","DEF":50}
-2139	Flame Thrower (shield · DEF 60 · needs Lv 99)	g	200	{"slot":"shield","DEF":60}
-2146	Silver Guard [1] (shield · DEF 60 · needs Lv 22)	g	30	{"slot":"shield","DEF":60}
-2147	Round Buckleer [1] (shield · DEF 90 · needs Lv 22)	g	60	{"slot":"shield","DEF":90}
-2148	Rosa Shield [1] (shield · DEF 130 · needs Lv 100)	g	130	{"slot":"shield","DEF":130}
-2171	Fox Wrist Guard [1] (shield · DEF 45 · Flee +5 · needs Lv 100)	g	20	{"slot":"shield","DEF":45,"Flee":5}
+2116	Angelic Guard [1] (shield · DEF 30 · damage taken from Demons -5% · needs Lv 20)	g	40	{"slot":"shield","lv":20,"DEF":30}
+2117	Arm Guard (shield · DEF 50 · needs Lv 20)	g	15	{"slot":"shield","lv":20,"DEF":50}
+2139	Flame Thrower (shield · DEF 60 · needs Lv 99)	g	200	{"slot":"shield","lv":99,"DEF":60}
+2146	Silver Guard [1] (shield · DEF 60 · needs Lv 22)	g	30	{"slot":"shield","lv":22,"DEF":60}
+2147	Round Buckleer [1] (shield · DEF 90 · needs Lv 22)	g	60	{"slot":"shield","lv":22,"DEF":90}
+2148	Rosa Shield [1] (shield · DEF 130 · needs Lv 100)	g	130	{"slot":"shield","lv":100,"DEF":130}
+2171	Fox Wrist Guard [1] (shield · DEF 45 · Flee +5 · needs Lv 100)	g	20	{"slot":"shield","lv":100,"DEF":45,"Flee":5}
 2201	Sunglasses (head · chance of blind -5% · middle)	g	10	{"slot":"head"}
 2203	Glasses (head · middle)	g	10	{"slot":"head"}
 2205	Diver Goggles (head · middle)	g	10	{"slot":"head"}
@@ -2972,15 +2972,15 @@
 2231	Gemmed Sallet [1] (head · DEF 8 · MDEF +3 · top)	g	50	{"slot":"head","DEF":8,"MDEF":3}
 2232	Circlet (head · DEF 6 · MDEF +3 · top)	g	30	{"slot":"head","DEF":6,"MDEF":3}
 2233	Circlet [1] (head · DEF 6 · MDEF +3 · top)	g	30	{"slot":"head","DEF":6,"MDEF":3}
-2234	Tiara (head · DEF 7 · INT +2 · top · needs Lv 45)	g	40	{"slot":"head","DEF":7,"INT":2}
-2235	Crown (head · DEF 7 · INT +2 · top · needs Lv 45)	g	40	{"slot":"head","DEF":7,"INT":2}
+2234	Tiara (head · DEF 7 · INT +2 · top · needs Lv 45)	g	40	{"slot":"head","lv":45,"DEF":7,"INT":2}
+2235	Crown (head · DEF 7 · INT +2 · top · needs Lv 45)	g	40	{"slot":"head","lv":45,"DEF":7,"INT":2}
 2239	Monocle (head · middle)	g	10	{"slot":"head"}
 2241	Grampa Beard (head · low)	g	10	{"slot":"head"}
 2242	Purple Glasses (head · DEF 2 · chance of blind -10% · middle)	g	10	{"slot":"head","DEF":2}
 2243	Geek Glasses (head · DEF 1 · chance of blind -15% · middle)	g	10	{"slot":"head","DEF":1}
 2244	Big Ribbon (head · DEF 3 · MDEF +3 · top)	g	20	{"slot":"head","DEF":3,"MDEF":3}
 2245	Sweet Gent (head · DEF 5 · top)	g	40	{"slot":"head","DEF":5}
-2246	Golden Gear (head · DEF 9 · monsters can't weaken the headgear, DEF -15% for 5 s · top · needs Lv 40)	g	90	{"slot":"head","DEF":9}
+2246	Golden Gear (head · DEF 9 · monsters can't weaken the headgear, DEF -15% for 5 s · top · needs Lv 40)	g	90	{"slot":"head","lv":40,"DEF":9}
 2247	Romantic Gent (head · DEF 5 · top)	g	40	{"slot":"head","DEF":5}
 2248	Western Grace (head · DEF 5 · top)	g	40	{"slot":"head","DEF":5}
 2249	Coronet (head · DEF 5 · INT +1 · top)	g	30	{"slot":"head","DEF":5,"INT":1}
@@ -2991,13 +2991,13 @@
 2255	Evil Wing (head · DEF 6 · MDEF +2, STR +1 · damage taken from Angels -3% · top)	g	10	{"slot":"head","DEF":6,"MDEF":2,"STR":1}
 2256	Majestic Goat (head · DEF 9 · STR +1 · top)	g	80	{"slot":"head","DEF":9,"STR":1}
 2257	Unicorn Horn (head · DEF 4 · top)	g	10	{"slot":"head","DEF":4}
-2258	Spiky Band (head · DEF 12 · top · needs Lv 50)	g	100	{"slot":"head","DEF":12}
+2258	Spiky Band (head · DEF 12 · top · needs Lv 50)	g	100	{"slot":"head","lv":50,"DEF":12}
 2259	Mini Propeller (head · DEF 2 · top)	g	10	{"slot":"head","DEF":2}
 2262	Clown Nose (head · low)	g	10	{"slot":"head"}
 2263	Zorro Masque (head · middle)	g	10	{"slot":"head"}
 2264	Munak Hat (head · DEF 5 · damage taken from Undead -10% · low and middle and top)	g	30	{"slot":"head","DEF":5}
 2265	Gangster Mask (head · chance of silence -15% · low)	g	10	{"slot":"head"}
-2266	Iron Cain (head · DEF 4 · low · needs Lv 50)	g	30	{"slot":"head","DEF":4}
+2266	Iron Cain (head · DEF 4 · low · needs Lv 50)	g	30	{"slot":"head","lv":50,"DEF":4}
 2267	Cigarette (head · damage taken from Insects -3% · low)	g	10	{"slot":"head"}
 2268	Pipe (head · damage taken from Insects -3% · low)	g	10	{"slot":"head"}
 2269	Romantic Flower (head · damage taken from Plants -3% · low)	g	10	{"slot":"head"}
@@ -3009,13 +3009,13 @@
 2277	Nurse Cap (head · DEF 4 · INT +1 · top)	g	10	{"slot":"head","DEF":4,"INT":1}
 2279	Bomb Wick (head · DEF 2 · top)	g	10	{"slot":"head","DEF":2}
 2282	Halo (head · damage taken from Holy attacks -15% · top)	g	10	{"slot":"head"}
-2285	Apple of Archer (head · DEF 1 · DEX +3 · top · needs Lv 30)	g	20	{"slot":"head","DEF":1,"DEX":3}
-2286	Elven Ears (head · middle · needs Lv 70)	g	10	{"slot":"head"}
+2285	Apple of Archer (head · DEF 1 · DEX +3 · top · needs Lv 30)	g	20	{"slot":"head","lv":30,"DEF":1,"DEX":3}
+2286	Elven Ears (head · middle · needs Lv 70)	g	10	{"slot":"head","lv":70}
 2288	Mr. Scream (head · DEF 1 · low and middle)	g	10	{"slot":"head","DEF":1}
 2289	Poo Poo Hat (head · damage taken from Demi-Humans -10% · Damage taken from human players -10% · top)	g	70	{"slot":"head"}
 2291	Masquerade (head · physical damage against Demi-Humans +3% · Physical damage against human players +3% · middle)	g	10	{"slot":"head"}
 2294	Stellar (head · DEF 1 · top)	g	10	{"slot":"head","DEF":1}
-2296	Binoculars (head · DEF 2 · DEX +1 · middle · needs Lv 50)	g	10	{"slot":"head","DEF":2,"DEX":1}
+2296	Binoculars (head · DEF 2 · DEX +1 · middle · needs Lv 50)	g	10	{"slot":"head","lv":50,"DEF":2,"DEX":1}
 2297	Goblin Mask (head · DEF 1 · low and middle)	g	10	{"slot":"head","DEF":1}
 2298	Green Feeler (head · DEF 3 · top)	g	10	{"slot":"head","DEF":3}
 2299	Orc Helm (head · DEF 9 · top)	g	50	{"slot":"head","DEF":9}
@@ -3033,10 +3033,10 @@
 2313	Padded Armor [1] (armor · DEF 35)	g	280	{"slot":"armor","DEF":35}
 2314	Chain Mail (armor · DEF 55)	g	330	{"slot":"armor","DEF":55}
 2315	Chain Mail [1] (armor · DEF 55)	g	330	{"slot":"armor","DEF":55}
-2316	Full Plate (armor · DEF 70 · needs Lv 40)	g	450	{"slot":"armor","DEF":70}
-2317	Full Plate [1] (armor · DEF 70 · needs Lv 40)	g	450	{"slot":"armor","DEF":70}
-2318	Lord's Clothes [1] (armor · DEF 59 · MDEF +5, INT +1 · needs Lv 70)	g	250	{"slot":"armor","DEF":59,"MDEF":5,"INT":1}
-2319	Glittering Jacket [1] (armor · DEF 58 · MDEF +5 · 3% chance: the target gets blind on physical attacks · needs Lv 60)	g	250	{"slot":"armor","DEF":58,"MDEF":5}
+2316	Full Plate (armor · DEF 70 · needs Lv 40)	g	450	{"slot":"armor","lv":40,"DEF":70}
+2317	Full Plate [1] (armor · DEF 70 · needs Lv 40)	g	450	{"slot":"armor","lv":40,"DEF":70}
+2318	Lord's Clothes [1] (armor · DEF 59 · MDEF +5, INT +1 · needs Lv 70)	g	250	{"slot":"armor","lv":70,"DEF":59,"MDEF":5,"INT":1}
+2319	Glittering Jacket [1] (armor · DEF 58 · MDEF +5 · 3% chance: the target gets blind on physical attacks · needs Lv 60)	g	250	{"slot":"armor","lv":60,"DEF":58,"MDEF":5}
 2320	Formal Suit [1] (armor · DEF 40)	g	30	{"slot":"armor","DEF":40}
 2321	Silk Robe (armor · DEF 20 · MDEF +10)	g	40	{"slot":"armor","DEF":20,"MDEF":10}
 2322	Silk Robe [1] (armor · DEF 20 · MDEF +10)	g	40	{"slot":"armor","DEF":20,"MDEF":10}
@@ -3044,19 +3044,19 @@
 2324	Scapulare [1] (armor · DEF 24)	g	40	{"slot":"armor","DEF":24}
 2325	Saint's Robe (armor · DEF 50 · MDEF +5)	g	60	{"slot":"armor","DEF":50,"MDEF":5}
 2326	Saint's Robe [1] (armor · DEF 50 · MDEF +5)	g	60	{"slot":"armor","DEF":50,"MDEF":5}
-2327	Holy Robe (armor · DEF 57 · MDEF +5 · damage taken from Demons -15% · Damage taken from Shadow attacks -10% · needs Lv 60)	g	170	{"slot":"armor","DEF":57,"MDEF":5}
+2327	Holy Robe (armor · DEF 57 · MDEF +5 · damage taken from Demons -15% · Damage taken from Shadow attacks -10% · needs Lv 60)	g	170	{"slot":"armor","lv":60,"DEF":57,"MDEF":5}
 2328	Wooden Mail (armor · DEF 25)	g	100	{"slot":"armor","DEF":25}
-2330	Tights (armor · DEF 27 · DEX +1 · needs Lv 45)	g	50	{"slot":"armor","DEF":27,"DEX":1}
-2331	Tights [1] (armor · DEF 27 · DEX +1 · needs Lv 45)	g	50	{"slot":"armor","DEF":27,"DEX":1}
+2330	Tights (armor · DEF 27 · DEX +1 · needs Lv 45)	g	50	{"slot":"armor","lv":45,"DEF":27,"DEX":1}
+2331	Tights [1] (armor · DEF 27 · DEX +1 · needs Lv 45)	g	50	{"slot":"armor","lv":45,"DEF":27,"DEX":1}
 2332	Silver Robe (armor · DEF 23)	g	70	{"slot":"armor","DEF":23}
 2333	Silver Robe [1] (armor · DEF 23)	g	70	{"slot":"armor","DEF":23}
-2334	Mage Coat (armor · DEF 40 · MDEF +5, INT +1 · needs Lv 50)	g	60	{"slot":"armor","DEF":40,"MDEF":5,"INT":1}
+2334	Mage Coat (armor · DEF 40 · MDEF +5, INT +1 · needs Lv 50)	g	60	{"slot":"armor","lv":50,"DEF":40,"MDEF":5,"INT":1}
 2335	Thief Clothes (armor · DEF 40 · AGI +1)	g	10	{"slot":"armor","DEF":40,"AGI":1}
 2336	Thief Clothes [1] (armor · DEF 40 · AGI +1)	g	10	{"slot":"armor","DEF":40,"AGI":1}
-2337	Ninja Suit (armor · DEF 58 · AGI +1, MDEF +3 · needs Lv 50)	g	150	{"slot":"armor","DEF":58,"AGI":1,"MDEF":3}
+2337	Ninja Suit (armor · DEF 58 · AGI +1, MDEF +3 · needs Lv 50)	g	150	{"slot":"armor","lv":50,"DEF":58,"AGI":1,"MDEF":3}
 2338	Wedding Dress (armor · DEF 10 · MDEF +15)	g	50	{"slot":"armor","DEF":10,"MDEF":15}
 2339	Pantie (armor · DEF 22)	g	10	{"slot":"armor","DEF":22}
-2355	Angelic Protection [1] (armor · DEF 25 · MDEF +20 · needs Lv 40)	g	60	{"slot":"armor","DEF":25,"MDEF":20}
+2355	Angelic Protection [1] (armor · DEF 25 · MDEF +20 · needs Lv 40)	g	60	{"slot":"armor","lv":40,"DEF":25,"MDEF":20}
 2401	Sandals (shoes · DEF 5)	g	20	{"slot":"shoes","DEF":5}
 2402	Sandals [1] (shoes · DEF 5)	g	20	{"slot":"shoes","DEF":5}
 2403	Shoes (shoes · DEF 10)	g	40	{"slot":"shoes","DEF":10}
@@ -3066,123 +3066,123 @@
 2407	Crystal Pumps (shoes · DEF 5 · MDEF +10, LUK +5)	g	10	{"slot":"shoes","DEF":5,"MDEF":10,"LUK":5}
 2408	Shackles (shoes · DEF 18)	g	300	{"slot":"shoes","DEF":18}
 2409	High Heels (shoes · DEF 10 · MDEF +5)	g	60	{"slot":"shoes","DEF":10,"MDEF":5}
-2420	Angel's Reincarnation [1] (shoes · DEF 8 · max HP +100 · needs Lv 25)	g	30	{"slot":"shoes","DEF":8,"max HP":100}
+2420	Angel's Reincarnation [1] (shoes · DEF 8 · max HP +100 · needs Lv 25)	g	30	{"slot":"shoes","lv":25,"DEF":8,"max HP":100}
 2501	Hood (cloak · DEF 4)	g	20	{"slot":"cloak","DEF":4}
 2502	Hood [1] (cloak · DEF 4)	g	20	{"slot":"cloak","DEF":4}
 2503	Muffler (cloak · DEF 8)	g	40	{"slot":"cloak","DEF":8}
 2504	Muffler [1] (cloak · DEF 8)	g	40	{"slot":"cloak","DEF":8}
 2505	Manteau (cloak · DEF 13)	g	60	{"slot":"cloak","DEF":13}
 2506	Manteau [1] (cloak · DEF 13)	g	60	{"slot":"cloak","DEF":13}
-2507	Ancient Cape (cloak · DEF 9 · AGI +1 · needs Lv 40)	g	60	{"slot":"cloak","DEF":9,"AGI":1}
+2507	Ancient Cape (cloak · DEF 9 · AGI +1 · needs Lv 40)	g	60	{"slot":"cloak","lv":40,"DEF":9,"AGI":1}
 2508	Ragamuffin Manteau (cloak · DEF 4 · MDEF +10)	g	50	{"slot":"cloak","DEF":4,"MDEF":10}
-2521	Angelic Cardigan [1] (cloak · DEF 6 · natural HP recovery +5% · needs Lv 20)	g	40	{"slot":"cloak","DEF":6}
+2521	Angelic Cardigan [1] (cloak · DEF 6 · natural HP recovery +5% · needs Lv 20)	g	40	{"slot":"cloak","lv":20,"DEF":6}
 2522	Undershirt (cloak · DEF 5 · MDEF +1)	g	15	{"slot":"cloak","DEF":5,"MDEF":1}
-2527	Dragon Breath [1] (cloak · DEF 16 · damage taken from Dragons -15% · needs Lv 48)	g	60	{"slot":"cloak","DEF":16}
-2601	Ring (accessory · STR +2 · needs Lv 20)	g	10	{"slot":"accessory","STR":2}
-2602	Earring (accessory · INT +2 · needs Lv 20)	g	10	{"slot":"accessory","INT":2}
-2603	Necklace (accessory · VIT +2 · needs Lv 20)	g	10	{"slot":"accessory","VIT":2}
-2604	Glove (accessory · DEX +2 · needs Lv 20)	g	10	{"slot":"accessory","DEX":2}
-2605	Brooch (accessory · AGI +2 · needs Lv 20)	g	10	{"slot":"accessory","AGI":2}
+2527	Dragon Breath [1] (cloak · DEF 16 · damage taken from Dragons -15% · needs Lv 48)	g	60	{"slot":"cloak","lv":48,"DEF":16}
+2601	Ring (accessory · STR +2 · needs Lv 20)	g	10	{"slot":"accessory","lv":20,"STR":2}
+2602	Earring (accessory · INT +2 · needs Lv 20)	g	10	{"slot":"accessory","lv":20,"INT":2}
+2603	Necklace (accessory · VIT +2 · needs Lv 20)	g	10	{"slot":"accessory","lv":20,"VIT":2}
+2604	Glove (accessory · DEX +2 · needs Lv 20)	g	10	{"slot":"accessory","lv":20,"DEX":2}
+2605	Brooch (accessory · AGI +2 · needs Lv 20)	g	10	{"slot":"accessory","lv":20,"AGI":2}
 2607	Clip [1] (accessory · max SP +10)	g	10	{"slot":"accessory","max SP":10}
-2608	Rosary (accessory · MDEF +5, LUK +2 · needs Lv 20)	g	10	{"slot":"accessory","MDEF":5,"LUK":2}
+2608	Rosary (accessory · MDEF +5, LUK +2 · needs Lv 20)	g	10	{"slot":"accessory","lv":20,"MDEF":5,"LUK":2}
 2609	Skull Ring (accessory)	g	10	{"slot":"accessory"}
 2611	Silver Ring (accessory)	g	10	{"slot":"accessory"}
 2612	Flower Ring (accessory)	g	10	{"slot":"accessory"}
 2613	Diamond Ring (accessory)	g	10	{"slot":"accessory"}
-2615	Safety Ring (accessory · MDEF +5 · needs Lv 40)	g	10	{"slot":"accessory","MDEF":5}
-2617	Celebrant's Mitten (accessory · DEF 1 · INT +1 · needs Lv 35)	g	10	{"slot":"accessory","DEF":1,"INT":1}
-2618	Matyr's Leash (accessory · DEF 1 · AGI +1 · needs Lv 35)	g	10	{"slot":"accessory","DEF":1,"AGI":1}
-2619	Bow Thimble (accessory · ranged physical damage +3% · needs Lv 65)	g	10	{"slot":"accessory"}
-2621	Ring [1] (accessory · STR +1 · needs Lv 90)	g	20	{"slot":"accessory","STR":1}
-2622	Earring [1] (accessory · INT +1 · needs Lv 90)	g	20	{"slot":"accessory","INT":1}
-2624	Glove [1] (accessory · DEX +1 · needs Lv 90)	g	20	{"slot":"accessory","DEX":1}
-2625	Brooch [1] (accessory · AGI +1 · needs Lv 90)	g	20	{"slot":"accessory","AGI":1}
-2626	Rosary [1] (accessory · MDEF +3, LUK +1 · needs Lv 90)	g	20	{"slot":"accessory","MDEF":3,"LUK":1}
-2627	Belt [1] (accessory · needs Lv 25)	g	120	{"slot":"accessory"}
+2615	Safety Ring (accessory · MDEF +5 · needs Lv 40)	g	10	{"slot":"accessory","lv":40,"MDEF":5}
+2617	Celebrant's Mitten (accessory · DEF 1 · INT +1 · needs Lv 35)	g	10	{"slot":"accessory","lv":35,"DEF":1,"INT":1}
+2618	Matyr's Leash (accessory · DEF 1 · AGI +1 · needs Lv 35)	g	10	{"slot":"accessory","lv":35,"DEF":1,"AGI":1}
+2619	Bow Thimble (accessory · ranged physical damage +3% · needs Lv 65)	g	10	{"slot":"accessory","lv":65}
+2621	Ring [1] (accessory · STR +1 · needs Lv 90)	g	20	{"slot":"accessory","lv":90,"STR":1}
+2622	Earring [1] (accessory · INT +1 · needs Lv 90)	g	20	{"slot":"accessory","lv":90,"INT":1}
+2624	Glove [1] (accessory · DEX +1 · needs Lv 90)	g	20	{"slot":"accessory","lv":90,"DEX":1}
+2625	Brooch [1] (accessory · AGI +1 · needs Lv 90)	g	20	{"slot":"accessory","lv":90,"AGI":1}
+2626	Rosary [1] (accessory · MDEF +3, LUK +1 · needs Lv 90)	g	20	{"slot":"accessory","lv":90,"MDEF":3,"LUK":1}
+2627	Belt [1] (accessory · needs Lv 25)	g	120	{"slot":"accessory","lv":25}
 2628	Novice Armlet [1] (accessory)	g	20	{"slot":"accessory"}
-2716	Librarian Glove [1] (accessory · max SP +20 · needs Lv 80)	g	10	{"slot":"accessory","max SP":20}
-2717	Pocket Watch (accessory · DEF 1 · needs Lv 80)	g	20	{"slot":"accessory","DEF":1}
-2800	Accelerator [1] (accessory · AGI +2 · needs Lv 99)	g	10	{"slot":"accessory","AGI":2}
-2801	Hovering Booster [1] (accessory · AGI +1 · when taken off: ends hovering · needs Lv 99)	g	200	{"slot":"accessory","AGI":1}
-2802	Suicidal Device [1] (accessory · needs Lv 99)	g	100	{"slot":"accessory"}
-2803	Shape Shifter [1] (accessory · INT +3 · needs Lv 99)	g	50	{"slot":"accessory","INT":3}
-2804	Cooling Device [1] (accessory · DEX +1 · needs Lv 99)	g	250	{"slot":"accessory","DEX":1}
-2805	Magnetic Field Generator [1] (accessory · DEX +1 · needs Lv 99)	g	600	{"slot":"accessory","DEX":1}
-2806	Barrier Builder [1] (accessory · DEF 3 · DEX +1 · needs Lv 99)	g	800	{"slot":"accessory","DEF":3,"DEX":1}
-2807	Repair Kit [1] (accessory · needs Lv 99)	g	40	{"slot":"accessory"}
-2808	Camouflague Generator [1] (accessory · AGI +3 · needs Lv 99)	g	100	{"slot":"accessory","AGI":3}
-2809	High Quality Cooler [1] (accessory · DEX +1 · needs Lv 99)	g	250	{"slot":"accessory","DEX":1}
-2810	Special Cooler [1] (accessory · DEX +1 · needs Lv 99)	g	250	{"slot":"accessory","DEX":1}
-2894	Sura Gauntlet (accessory · DEF 1 · STR +5 · max SP +6% · Max HP -6% · From 120 own STR: ATK +30 · needs Lv 130)	g	40	{"slot":"accessory","DEF":1,"STR":5}
-5002	Jewel Crown (head · DEF 9 · INT +2, LUK +1, MDEF +3 · top · needs Lv 60)	g	60	{"slot":"head","DEF":9,"INT":2,"LUK":1,"MDEF":3}
+2716	Librarian Glove [1] (accessory · max SP +20 · needs Lv 80)	g	10	{"slot":"accessory","lv":80,"max SP":20}
+2717	Pocket Watch (accessory · DEF 1 · needs Lv 80)	g	20	{"slot":"accessory","lv":80,"DEF":1}
+2800	Accelerator [1] (accessory · AGI +2 · needs Lv 99)	g	10	{"slot":"accessory","lv":99,"AGI":2}
+2801	Hovering Booster [1] (accessory · AGI +1 · when taken off: ends hovering · needs Lv 99)	g	200	{"slot":"accessory","lv":99,"AGI":1}
+2802	Suicidal Device [1] (accessory · needs Lv 99)	g	100	{"slot":"accessory","lv":99}
+2803	Shape Shifter [1] (accessory · INT +3 · needs Lv 99)	g	50	{"slot":"accessory","lv":99,"INT":3}
+2804	Cooling Device [1] (accessory · DEX +1 · needs Lv 99)	g	250	{"slot":"accessory","lv":99,"DEX":1}
+2805	Magnetic Field Generator [1] (accessory · DEX +1 · needs Lv 99)	g	600	{"slot":"accessory","lv":99,"DEX":1}
+2806	Barrier Builder [1] (accessory · DEF 3 · DEX +1 · needs Lv 99)	g	800	{"slot":"accessory","lv":99,"DEF":3,"DEX":1}
+2807	Repair Kit [1] (accessory · needs Lv 99)	g	40	{"slot":"accessory","lv":99}
+2808	Camouflague Generator [1] (accessory · AGI +3 · needs Lv 99)	g	100	{"slot":"accessory","lv":99,"AGI":3}
+2809	High Quality Cooler [1] (accessory · DEX +1 · needs Lv 99)	g	250	{"slot":"accessory","lv":99,"DEX":1}
+2810	Special Cooler [1] (accessory · DEX +1 · needs Lv 99)	g	250	{"slot":"accessory","lv":99,"DEX":1}
+2894	Sura Gauntlet (accessory · DEF 1 · STR +5 · max SP +6% · Max HP -6% · From 120 own STR: ATK +30 · needs Lv 130)	g	40	{"slot":"accessory","lv":130,"DEF":1,"STR":5}
+5002	Jewel Crown (head · DEF 9 · INT +2, LUK +1, MDEF +3 · top · needs Lv 60)	g	60	{"slot":"head","lv":60,"DEF":9,"INT":2,"LUK":1,"MDEF":3}
 5003	Joker Jester (head · DEF 3 · LUK +2, MDEF +5 · top)	g	10	{"slot":"head","DEF":3,"LUK":2,"MDEF":5}
 5005	Gas Mask (head · DEF 1 · chance of poison -30% · low and middle)	g	10	{"slot":"head","DEF":1}
-5007	Grand Circlet (head · DEF 7 · STR +1, INT +1, LUK +1, MDEF +4 · top · needs Lv 55)	g	20	{"slot":"head","DEF":7,"STR":1,"INT":1,"LUK":1,"MDEF":4}
+5007	Grand Circlet (head · DEF 7 · STR +1, INT +1, LUK +1, MDEF +4 · top · needs Lv 55)	g	20	{"slot":"head","lv":55,"DEF":7,"STR":1,"INT":1,"LUK":1,"MDEF":4}
 5008	Puppy Love (head · DEF 1 · top)	g	10	{"slot":"head","DEF":1}
 5009	Safety Helmet (head · DEF 7 · MDEF +3 · monsters can't weaken the headgear, DEF -15% for 5 s · top)	g	50	{"slot":"head","DEF":7,"MDEF":3}
 5010	Indian Fillet (head · DEF 5 · top)	g	10	{"slot":"head","DEF":5}
 5012	Ph.D Hat (head · DEF 5 · top)	g	10	{"slot":"head","DEF":5}
-5014	Fin Helm (head · DEF 5 · middle · needs Lv 65)	g	30	{"slot":"head","DEF":5}
+5014	Fin Helm (head · DEF 5 · middle · needs Lv 65)	g	30	{"slot":"head","lv":65,"DEF":5}
 5015	Egg Shell (head · DEF 6 · top)	g	20	{"slot":"head","DEF":6}
-5017	Bone Helm (head · DEF 15 · damage taken from Shadow attacks +15% · top · needs Lv 70)	g	80	{"slot":"head","DEF":15}
-5030	Panda Hat (head · DEF 6 · top · needs Lv 40)	g	80	{"slot":"head","DEF":6}
-5035	Poring Hat (head · DEF 3 · top · needs Lv 38)	g	70	{"slot":"head","DEF":3}
-5045	Magician Hat (head · DEF 6 · DEX +1, AGI +1, max SP +50 · top · needs Lv 50)	g	50	{"slot":"head","DEF":6,"DEX":1,"AGI":1,"max SP":50}
+5017	Bone Helm (head · DEF 15 · damage taken from Shadow attacks +15% · top · needs Lv 70)	g	80	{"slot":"head","lv":70,"DEF":15}
+5030	Panda Hat (head · DEF 6 · top · needs Lv 40)	g	80	{"slot":"head","lv":40,"DEF":6}
+5035	Poring Hat (head · DEF 3 · top · needs Lv 38)	g	70	{"slot":"head","lv":38,"DEF":3}
+5045	Magician Hat (head · DEF 6 · DEX +1, AGI +1, max SP +50 · top · needs Lv 50)	g	50	{"slot":"head","lv":50,"DEF":6,"DEX":1,"AGI":1,"max SP":50}
 5046	Bongun Hat (head · DEF 5 · low and middle and top)	g	30	{"slot":"head","DEF":5}
-5053	Sphinx Hat (head · DEF 5 · STR +2 · low and top · needs Lv 65)	g	300	{"slot":"head","DEF":5,"STR":2}
-5085	Small Ribbons (head · DEF 2 · middle · needs Lv 45)	g	10	{"slot":"head","DEF":2}
+5053	Sphinx Hat (head · DEF 5 · STR +2 · low and top · needs Lv 65)	g	300	{"slot":"head","lv":65,"DEF":5,"STR":2}
+5085	Small Ribbons (head · DEF 2 · middle · needs Lv 45)	g	10	{"slot":"head","lv":45,"DEF":2}
 5087	Poker Face (head · DEF 1 · low and middle)	g	10	{"slot":"head","DEF":1}
 5088	Surprised Mask (head · DEF 1 · low and middle)	g	10	{"slot":"head","DEF":1}
 5089	Annoyed Mask (head · DEF 1 · low and middle)	g	10	{"slot":"head","DEF":1}
 5090	Goblin Leader Mask (head · DEF 2 · low and middle)	g	10	{"slot":"head","DEF":2}
-5092	Coif (head · DEF 5 · middle and top · needs Lv 65)	g	30	{"slot":"head","DEF":5}
-5111	Galapago Cap (head · DEF 4 · 1% chance: a kill also drops Anodyne · top · needs Lv 55)	g	50	{"slot":"head","DEF":4}
+5092	Coif (head · DEF 5 · middle and top · needs Lv 65)	g	30	{"slot":"head","lv":65,"DEF":5}
+5111	Galapago Cap (head · DEF 4 · 1% chance: a kill also drops Anodyne · top · needs Lv 55)	g	50	{"slot":"head","lv":55,"DEF":4}
 5113	Angry Snarl (head · low)	g	5	{"slot":"head"}
-5125	Angel's Kiss [1] (head · DEF 6 · natural SP recovery +5% · top · needs Lv 50)	g	30	{"slot":"head","DEF":6}
-5141	Marionette Doll [1] (head · DEF 1 · STR +1 · top · needs Lv 30)	g	40	{"slot":"head","DEF":1,"STR":1}
+5125	Angel's Kiss [1] (head · DEF 6 · natural SP recovery +5% · top · needs Lv 50)	g	30	{"slot":"head","lv":50,"DEF":6}
+5141	Marionette Doll [1] (head · DEF 1 · STR +1 · top · needs Lv 30)	g	40	{"slot":"head","lv":30,"DEF":1,"STR":1}
 5160	Majestic Goat [1] (head · DEF 9 · STR +1 · top)	g	80	{"slot":"head","DEF":9,"STR":1}
-5162	Bone Helm [1] (head · DEF 15 · damage taken from Shadow attacks +15% · top · needs Lv 70)	g	80	{"slot":"head","DEF":15}
-13006	Khukri (dagger · ATK 150 · attacks become Shadow · 10% chance: the target gets curse on physical attacks · needs Lv 65)	g	60	{"slot":"weapon","ATK":150,"ic":"sword:gray"}
-13011	Asura [3] (dagger · ATK 50 · MATK 50 · needs Lv 12)	g	60	{"slot":"weapon","ATK":50,"MATK":50,"ic":"sword:gray"}
-13015	Hakujin [1] (dagger · ATK 120 · INT +2 · 1% chance: normal attacks also cast Heal Lv 1 on oneself, with a bow or gun 0.5% · needs Lv 42)	g	80	{"slot":"weapon","ATK":120,"INT":2,"ic":"sword:gray"}
-13035	Sandstorm [4] (dagger · ATK 50 · needs Lv 70)	g	60	{"slot":"weapon","ATK":50,"ic":"sword:gray"}
-13046	Krierg [3] (dagger · ATK 110 · 10% chance: Back Stab gives the target bleeding · Back Stab damage +15% · needs Lv 50)	g	50	{"slot":"weapon","ATK":110,"ic":"sword:gray"}
-13047	Weihna [2] (dagger · ATK 135 · 10% chance: Raid gives the target poison · 0.5% chance: close-range physical attacks and skills give for 5 s: Physical damage against everything +10% · needs Lv 50)	g	50	{"slot":"weapon","ATK":135,"ic":"sword:gray"}
-13102	Crimson Bolt [1] (revolver · ATK 45 · hit -10 · two hands · needs Lv 35)	g	45	{"slot":"weapon","ATK":45,"ic":"focus-2:gray"}
-13104	Garrison [1] (revolver · ATK 70 · hit -10 · two hands · needs Lv 55)	g	50	{"slot":"weapon","ATK":70,"ic":"focus-2:gray"}
-13120	Heaven's Feather & Hell's Fire [1] (revolver · ATK 150 · desperado damage +20% · 2% chance: the target gets burning on physical attacks · two hands · needs Lv 99)	g	80	{"slot":"weapon","ATK":150,"ic":"focus-2:gray"}
-13122	Altair & Ares (revolver · ATK 200 · Hit +5 · attack speed +10% · Ranged physical damage +30% · two hands · needs Lv 140)	g	100	{"slot":"weapon","ATK":200,"Hit":5,"ic":"focus-2:gray"}
+5162	Bone Helm [1] (head · DEF 15 · damage taken from Shadow attacks +15% · top · needs Lv 70)	g	80	{"slot":"head","lv":70,"DEF":15}
+13006	Khukri (dagger · ATK 150 · attacks become Shadow · 10% chance: the target gets curse on physical attacks · needs Lv 65)	g	60	{"slot":"weapon","lv":65,"ATK":150,"ic":"sword:gray"}
+13011	Asura [3] (dagger · ATK 50 · MATK 50 · needs Lv 12)	g	60	{"slot":"weapon","lv":12,"ATK":50,"MATK":50,"ic":"sword:gray"}
+13015	Hakujin [1] (dagger · ATK 120 · INT +2 · 1% chance: normal attacks also cast Heal Lv 1 on oneself, with a bow or gun 0.5% · needs Lv 42)	g	80	{"slot":"weapon","lv":42,"ATK":120,"INT":2,"ic":"sword:gray"}
+13035	Sandstorm [4] (dagger · ATK 50 · needs Lv 70)	g	60	{"slot":"weapon","lv":70,"ATK":50,"ic":"sword:gray"}
+13046	Krierg [3] (dagger · ATK 110 · 10% chance: Back Stab gives the target bleeding · Back Stab damage +15% · needs Lv 50)	g	50	{"slot":"weapon","lv":50,"ATK":110,"ic":"sword:gray"}
+13047	Weihna [2] (dagger · ATK 135 · 10% chance: Raid gives the target poison · 0.5% chance: close-range physical attacks and skills give for 5 s: Physical damage against everything +10% · needs Lv 50)	g	50	{"slot":"weapon","lv":50,"ATK":135,"ic":"sword:gray"}
+13102	Crimson Bolt [1] (revolver · ATK 45 · hit -10 · two hands · needs Lv 35)	g	45	{"slot":"weapon","lv":35,"ATK":45,"ic":"focus-2:gray"}
+13104	Garrison [1] (revolver · ATK 70 · hit -10 · two hands · needs Lv 55)	g	50	{"slot":"weapon","lv":55,"ATK":70,"ic":"focus-2:gray"}
+13120	Heaven's Feather & Hell's Fire [1] (revolver · ATK 150 · desperado damage +20% · 2% chance: the target gets burning on physical attacks · two hands · needs Lv 99)	g	80	{"slot":"weapon","lv":99,"ATK":150,"ic":"focus-2:gray"}
+13122	Altair & Ares (revolver · ATK 200 · Hit +5 · attack speed +10% · Ranged physical damage +30% · two hands · needs Lv 140)	g	100	{"slot":"weapon","lv":140,"ATK":200,"Hit":5,"ic":"focus-2:gray"}
 13150	Branch [3] (rifle · ATK 50 · two hands)	g	50	{"slot":"weapon","ATK":50,"ic":"focus-2:gray"}
-13151	Cyclone [1] (rifle · ATK 120 · Hit +10, Critical +10 · two hands · needs Lv 24)	g	70	{"slot":"weapon","ATK":120,"Hit":10,"Critical":10,"ic":"focus-2:gray"}
-13154	Rolling Stone [1] (shotgun · ATK 135 · normal attacks hit everything within 1 step of the target, only the highest counts · two hands · needs Lv 14)	g	90	{"slot":"weapon","ATK":135,"ic":"focus-2:gray"}
-13155	Black Rose [1] (shotgun · ATK 180 · normal attacks hit everything within 1 step of the target, only the highest counts · two hands · needs Lv 35)	g	90	{"slot":"weapon","ATK":180,"ic":"focus-2:gray"}
-13158	Butcher (gatling gun · ATK 75 · critical +10 against Brutes · Critical +10 against Doram players · two hands · needs Lv 68)	g	250	{"slot":"weapon","ATK":75,"ic":"focus-2:gray"}
-13163	Long Barrel (rifle · ATK 150 · Hit +10, Critical +20 · attack speed -3% · 2% chance: normal attacks also cast Tracking Lv 5, with a bow or gun 1% · two hands · needs Lv 70)	g	100	{"slot":"weapon","ATK":150,"Hit":10,"Critical":20,"ic":"focus-2:gray"}
-13165	Jungle Carbine (rifle · ATK 170 · Hit +10, Critical +4 · attack speed +10% · Hit -1 for every 3 points of own DEX · two hands · needs Lv 70)	g	70	{"slot":"weapon","ATK":170,"Hit":10,"Critical":4,"ic":"focus-2:gray"}
-13168	Thunder P [1] (shotgun · ATK 80 · normal attacks hit everything within 1 step of the target, only the highest counts · Hit -5 · Attack speed +20% · two hands · needs Lv 70)	g	70	{"slot":"weapon","ATK":80,"ic":"focus-2:gray"}
-13189	Color Scope [2] (rifle · ATK 240 · Critical +30, Hit +20 · two hands · needs Lv 105)	g	120	{"slot":"weapon","ATK":240,"Critical":30,"Hit":20,"ic":"focus-2:gray"}
-13192	Death Fire [1] (shotgun · ATK 400 · normal attacks hit everything within 1 step of the target, only the highest counts · Reach +5 · Hit -50 · Attack speed -10% · two hands · needs Lv 108)	g	200	{"slot":"weapon","ATK":400,"ic":"focus-2:gray"}
-13193	Rolling Thunder [1] (shotgun · ATK 280 · normal attacks hit everything within 1 step of the target, only the highest counts · Hit -10 · Attack speed -10% · 3% chance: normal attacks also cast Thunderstorm Lv 5, with a bow or gun 1.5% · two hands · needs Lv 120)	g	180	{"slot":"weapon","ATK":280,"ic":"focus-2:gray"}
-13194	Peace Breaker (shotgun · ATK 250 · normal attacks hit everything within 1 step of the target, only the highest counts · Hit -25 · Attack speed +25% · two hands · needs Lv 140)	g	140	{"slot":"weapon","ATK":250,"ic":"focus-2:gray"}
-13195	RAG203 (rifle · ATK 260 · Critical +15, Hit +10 · 3% chance: normal attacks also cast Decrease AGI Lv 1, with a bow or gun 1.5% · two hands · needs Lv 140)	g	130	{"slot":"weapon","ATK":260,"Critical":15,"Hit":10,"ic":"focus-2:gray"}
-13197	Mini Mei [2] (gatling gun · ATK 220 · Critical +5 · hit -5 · two hands · needs Lv 106)	g	50	{"slot":"weapon","ATK":220,"Critical":5,"ic":"focus-2:gray"}
-13198	Tempest (gatling gun · ATK 250 · Critical +10 · hit -25 · Ranged physical damage +20% · two hands · needs Lv 140)	g	250	{"slot":"weapon","ATK":250,"Critical":10,"ic":"focus-2:gray"}
-13454	Crimson Saber [2] (sword · ATK 85 · ATK +5 for every 10 Base levels above 70, +refine step × itself, 225 at most · needs Lv 70)	g	85	{"slot":"weapon","ATK":85,"ic":"sword:gray"}
-15012	Puente Robe [1] (armor · DEF 42 · fixed cast time -3%, only the strongest counts · Healing by own skills +5% · needs Lv 22)	g	40	{"slot":"armor","DEF":42}
-15013	Claire Suits [1] (armor · DEF 58 · needs Lv 22)	g	280	{"slot":"armor","DEF":58}
-15014	Ebon Armor [1] (armor · DEF 93 · needs Lv 100)	g	450	{"slot":"armor","DEF":93}
-15029	Robe Of Affection (armor · DEF 22 · MDEF +10, INT +1 · armor becomes Holy · SP cost of Clementia -50 · needs Lv 100)	g	30	{"slot":"armor","DEF":22,"MDEF":10,"INT":1}
-15030	Robe Of Judgement (armor · DEF 22 · MDEF +10, STR +1, INT +1 · armor becomes Shadow · Damage taken from everything +10% · Damage taken from Undead -20% · Damage taken from Demons -20% · needs Lv 100)	g	30	{"slot":"armor","DEF":22,"MDEF":10,"STR":1,"INT":1}
-15036	Ur's Plate (armor · DEF 110 · MDEF +10 · max HP +1% for each refine step · Damage taken from Demi-Humans -5% · Damage taken from human players -5% · Damage taken from Formless -5% · needs Lv 100)	g	300	{"slot":"armor","DEF":110,"MDEF":10}
-15037	Peuz's Plate (armor · DEF 110 · MDEF +10, ATK +20, Flee +17 · needs Lv 100)	g	300	{"slot":"armor","DEF":110,"MDEF":10,"ATK +":20,"Flee":17}
-15042	White Wing Suits [1] (armor · DEF 45 · ranged physical damage +2% for each refine step · Flee +1 for each refine step · needs Lv 100)	g	10	{"slot":"armor","DEF":45}
-15053	Special Ninja Suit (armor · DEF 70 · AGI +1, +1 for every 3 refine steps · needs Lv 100)	g	120	{"slot":"armor","DEF":70}
-16000	Erde [2] (mace · ATK 130 · max SP +50 · acid Terror damage +20% · Demonstration damage +20% · Healing by own skills +10% · needs Lv 50)	g	50	{"slot":"weapon","ATK":130,"max SP":50,"ic":"hammer:brown"}
-16001	Red Square Bag [2] (mace · ATK 130 · max HP +200 · acid Terror damage +20% · Demonstration damage +20% · 0.5% chance: a kill also drops Red Potion · 0.2% chance: a kill also drops Orange Potion · 0.2% chance: a kill also drops Yellow Potion · 0.2% chance: a kill also drops White Potion · 0.1% chance: a kill also drops Blue Potion · From 95 own STR: 5% chance: the target gets stun on physical attacks · needs Lv 50)	g	50	{"slot":"weapon","ATK":130,"max HP":200,"ic":"hammer:brown"}
-16003	Carga Mace [2] (mace · ATK 175 · needs Lv 100)	g	150	{"slot":"weapon","ATK":175,"ic":"hammer:brown"}
-16040	Crimson Mace [2] (mace · ATK 80 · ATK +5 for every 10 Base levels above 70, +refine step × itself, 225 at most · needs Lv 70)	g	80	{"slot":"weapon","ATK":80,"ic":"hammer:brown"}
-18130	Crimson Bow [2] (bow · ATK 120 · ATK +5 for every 10 Base levels above 70, +refine step × itself, 225 at most · two hands · needs Lv 70)	g	120	{"slot":"weapon","ATK":120,"ic":"bow:brown"}
-21015	Crimson Two-Handed Sword [2] (two-handed sword · ATK 170 · ATK +5 for every 10 Base levels above 70, +refine step × itself, 225 at most · MATK +225, -225 more below refine +16, +refine step × itself below refine +16 · two hands · needs Lv 70)	g	170	{"slot":"weapon","ATK":170,"ic":"sword:gray"}
+13151	Cyclone [1] (rifle · ATK 120 · Hit +10, Critical +10 · two hands · needs Lv 24)	g	70	{"slot":"weapon","lv":24,"ATK":120,"Hit":10,"Critical":10,"ic":"focus-2:gray"}
+13154	Rolling Stone [1] (shotgun · ATK 135 · normal attacks hit everything within 1 step of the target, only the highest counts · two hands · needs Lv 14)	g	90	{"slot":"weapon","lv":14,"ATK":135,"ic":"focus-2:gray"}
+13155	Black Rose [1] (shotgun · ATK 180 · normal attacks hit everything within 1 step of the target, only the highest counts · two hands · needs Lv 35)	g	90	{"slot":"weapon","lv":35,"ATK":180,"ic":"focus-2:gray"}
+13158	Butcher (gatling gun · ATK 75 · critical +10 against Brutes · Critical +10 against Doram players · two hands · needs Lv 68)	g	250	{"slot":"weapon","lv":68,"ATK":75,"ic":"focus-2:gray"}
+13163	Long Barrel (rifle · ATK 150 · Hit +10, Critical +20 · attack speed -3% · 2% chance: normal attacks also cast Tracking Lv 5, with a bow or gun 1% · two hands · needs Lv 70)	g	100	{"slot":"weapon","lv":70,"ATK":150,"Hit":10,"Critical":20,"ic":"focus-2:gray"}
+13165	Jungle Carbine (rifle · ATK 170 · Hit +10, Critical +4 · attack speed +10% · Hit -1 for every 3 points of own DEX · two hands · needs Lv 70)	g	70	{"slot":"weapon","lv":70,"ATK":170,"Hit":10,"Critical":4,"ic":"focus-2:gray"}
+13168	Thunder P [1] (shotgun · ATK 80 · normal attacks hit everything within 1 step of the target, only the highest counts · Hit -5 · Attack speed +20% · two hands · needs Lv 70)	g	70	{"slot":"weapon","lv":70,"ATK":80,"ic":"focus-2:gray"}
+13189	Color Scope [2] (rifle · ATK 240 · Critical +30, Hit +20 · two hands · needs Lv 105)	g	120	{"slot":"weapon","lv":105,"ATK":240,"Critical":30,"Hit":20,"ic":"focus-2:gray"}
+13192	Death Fire [1] (shotgun · ATK 400 · normal attacks hit everything within 1 step of the target, only the highest counts · Reach +5 · Hit -50 · Attack speed -10% · two hands · needs Lv 108)	g	200	{"slot":"weapon","lv":108,"ATK":400,"ic":"focus-2:gray"}
+13193	Rolling Thunder [1] (shotgun · ATK 280 · normal attacks hit everything within 1 step of the target, only the highest counts · Hit -10 · Attack speed -10% · 3% chance: normal attacks also cast Thunderstorm Lv 5, with a bow or gun 1.5% · two hands · needs Lv 120)	g	180	{"slot":"weapon","lv":120,"ATK":280,"ic":"focus-2:gray"}
+13194	Peace Breaker (shotgun · ATK 250 · normal attacks hit everything within 1 step of the target, only the highest counts · Hit -25 · Attack speed +25% · two hands · needs Lv 140)	g	140	{"slot":"weapon","lv":140,"ATK":250,"ic":"focus-2:gray"}
+13195	RAG203 (rifle · ATK 260 · Critical +15, Hit +10 · 3% chance: normal attacks also cast Decrease AGI Lv 1, with a bow or gun 1.5% · two hands · needs Lv 140)	g	130	{"slot":"weapon","lv":140,"ATK":260,"Critical":15,"Hit":10,"ic":"focus-2:gray"}
+13197	Mini Mei [2] (gatling gun · ATK 220 · Critical +5 · hit -5 · two hands · needs Lv 106)	g	50	{"slot":"weapon","lv":106,"ATK":220,"Critical":5,"ic":"focus-2:gray"}
+13198	Tempest (gatling gun · ATK 250 · Critical +10 · hit -25 · Ranged physical damage +20% · two hands · needs Lv 140)	g	250	{"slot":"weapon","lv":140,"ATK":250,"Critical":10,"ic":"focus-2:gray"}
+13454	Crimson Saber [2] (sword · ATK 85 · ATK +5 for every 10 Base levels above 70, +refine step × itself, 225 at most · needs Lv 70)	g	85	{"slot":"weapon","lv":70,"ATK":85,"ic":"sword:gray"}
+15012	Puente Robe [1] (armor · DEF 42 · fixed cast time -3%, only the strongest counts · Healing by own skills +5% · needs Lv 22)	g	40	{"slot":"armor","lv":22,"DEF":42}
+15013	Claire Suits [1] (armor · DEF 58 · needs Lv 22)	g	280	{"slot":"armor","lv":22,"DEF":58}
+15014	Ebon Armor [1] (armor · DEF 93 · needs Lv 100)	g	450	{"slot":"armor","lv":100,"DEF":93}
+15029	Robe Of Affection (armor · DEF 22 · MDEF +10, INT +1 · armor becomes Holy · SP cost of Clementia -50 · needs Lv 100)	g	30	{"slot":"armor","lv":100,"DEF":22,"MDEF":10,"INT":1}
+15030	Robe Of Judgement (armor · DEF 22 · MDEF +10, STR +1, INT +1 · armor becomes Shadow · Damage taken from everything +10% · Damage taken from Undead -20% · Damage taken from Demons -20% · needs Lv 100)	g	30	{"slot":"armor","lv":100,"DEF":22,"MDEF":10,"STR":1,"INT":1}
+15036	Ur's Plate (armor · DEF 110 · MDEF +10 · max HP +1% for each refine step · Damage taken from Demi-Humans -5% · Damage taken from human players -5% · Damage taken from Formless -5% · needs Lv 100)	g	300	{"slot":"armor","lv":100,"DEF":110,"MDEF":10}
+15037	Peuz's Plate (armor · DEF 110 · MDEF +10, ATK +20, Flee +17 · needs Lv 100)	g	300	{"slot":"armor","lv":100,"DEF":110,"MDEF":10,"ATK +":20,"Flee":17}
+15042	White Wing Suits [1] (armor · DEF 45 · ranged physical damage +2% for each refine step · Flee +1 for each refine step · needs Lv 100)	g	10	{"slot":"armor","lv":100,"DEF":45}
+15053	Special Ninja Suit (armor · DEF 70 · AGI +1, +1 for every 3 refine steps · needs Lv 100)	g	120	{"slot":"armor","lv":100,"DEF":70}
+16000	Erde [2] (mace · ATK 130 · max SP +50 · acid Terror damage +20% · Demonstration damage +20% · Healing by own skills +10% · needs Lv 50)	g	50	{"slot":"weapon","lv":50,"ATK":130,"max SP":50,"ic":"hammer:brown"}
+16001	Red Square Bag [2] (mace · ATK 130 · max HP +200 · acid Terror damage +20% · Demonstration damage +20% · 0.5% chance: a kill also drops Red Potion · 0.2% chance: a kill also drops Orange Potion · 0.2% chance: a kill also drops Yellow Potion · 0.2% chance: a kill also drops White Potion · 0.1% chance: a kill also drops Blue Potion · From 95 own STR: 5% chance: the target gets stun on physical attacks · needs Lv 50)	g	50	{"slot":"weapon","lv":50,"ATK":130,"max HP":200,"ic":"hammer:brown"}
+16003	Carga Mace [2] (mace · ATK 175 · needs Lv 100)	g	150	{"slot":"weapon","lv":100,"ATK":175,"ic":"hammer:brown"}
+16040	Crimson Mace [2] (mace · ATK 80 · ATK +5 for every 10 Base levels above 70, +refine step × itself, 225 at most · needs Lv 70)	g	80	{"slot":"weapon","lv":70,"ATK":80,"ic":"hammer:brown"}
+18130	Crimson Bow [2] (bow · ATK 120 · ATK +5 for every 10 Base levels above 70, +refine step × itself, 225 at most · two hands · needs Lv 70)	g	120	{"slot":"weapon","lv":70,"ATK":120,"ic":"bow:brown"}
+21015	Crimson Two-Handed Sword [2] (two-handed sword · ATK 170 · ATK +5 for every 10 Base levels above 70, +refine step × itself, 225 at most · MATK +225, -225 more below refine +16, +refine step × itself below refine +16 · two hands · needs Lv 70)	g	170	{"slot":"weapon","lv":70,"ATK":170,"ic":"sword:gray"}
 24099	Unfreezing Shadow Weapon (shadow weapon · ATK +1 for each refine step · MATK +1 for each refine step · DEF +1 · Chance of freezing solid -1% for each refine step)	g	0	{"slot":"shadow weapon"}
 24100	Unfreezing Shadow Earring (shadow earring · max HP +10 for each refine step · DEF +1 · Chance of freezing solid -1% for each refine step)	g	0	{"slot":"shadow earring"}
 24101	Unfreezing Shadow Pendant (shadow pendant · max HP +10 for each refine step · DEF +1 · Chance of freezing solid -1% for each refine step)	g	0	{"slot":"shadow pendant"}
@@ -3195,12 +3195,12 @@
 24220	Fire Bolt Shadow Armor (shadow armor · max HP +10 for each refine step · From refine +2: chance 10%, +0.2% for each refine step: close-range physical attacks and skills give for 0.1 s: Normal attacks also cast Fire Bolt Lv 1 for every 2 refine steps, with a bow or gun 50%)	g	0	{"slot":"shadow armor"}
 24221	Lightning Bolt Shadow Armor (shadow armor · max HP +10 for each refine step · From refine +2: chance 10%, +0.2% for each refine step: close-range physical attacks and skills give for 0.1 s: Normal attacks also cast Lightning Bolt Lv 1 for every 2 refine steps, with a bow or gun 50%)	g	0	{"slot":"shadow armor"}
 24222	Earth Spike Shadow Armor (shadow armor · max HP +10 for each refine step · From refine +2: chance 10%, +0.2% for each refine step: close-range physical attacks and skills give for 0.1 s: Normal attacks also cast Earth Spike Lv 1 for every 2 refine steps, with a bow or gun 50%)	g	0	{"slot":"shadow armor"}
-24224	Force Shadow Weapon (shadow weapon · ATK +1 for each refine step · MATK +1 for each refine step · Physical damage against everything +1%, in all +2% from refine +7, in all +3% from refine +9 · needs Lv 70)	g	0	{"slot":"shadow weapon"}
-24225	Force Shadow Earring (shadow earring · max HP +10 for each refine step · ATK +5, +1 for each refine step · From refine +7: max HP +1% · From refine +9: physical damage against everything +1% · needs Lv 70)	g	0	{"slot":"shadow earring"}
-24226	Force Shadow Pendant (shadow pendant · max HP +10 for each refine step · ATK +5, +1 for each refine step · From refine +7: max SP +1% · From refine +9: physical damage against everything +1% · needs Lv 70)	g	0	{"slot":"shadow pendant"}
-24228	Soul Shadow Weapon (shadow weapon · ATK +1 for each refine step · MATK +1 for each refine step · MATK +1%, in all +2% from refine +7, in all +3% from refine +9 · needs Lv 70)	g	0	{"slot":"shadow weapon"}
-24229	Soul Shadow Earring (shadow earring · max HP +10 for each refine step · MATK +5, +1 for each refine step · From refine +7: max HP +1% · From refine +9: MATK +1% · needs Lv 70)	g	0	{"slot":"shadow earring"}
-24230	Soul Shadow Pendant (shadow pendant · max HP +10 for each refine step · MATK +5, +1 for each refine step · From refine +7: max SP +1% · From refine +9: MATK +1% · needs Lv 70)	g	0	{"slot":"shadow pendant"}
+24224	Force Shadow Weapon (shadow weapon · ATK +1 for each refine step · MATK +1 for each refine step · Physical damage against everything +1%, in all +2% from refine +7, in all +3% from refine +9 · needs Lv 70)	g	0	{"slot":"shadow weapon","lv":70}
+24225	Force Shadow Earring (shadow earring · max HP +10 for each refine step · ATK +5, +1 for each refine step · From refine +7: max HP +1% · From refine +9: physical damage against everything +1% · needs Lv 70)	g	0	{"slot":"shadow earring","lv":70}
+24226	Force Shadow Pendant (shadow pendant · max HP +10 for each refine step · ATK +5, +1 for each refine step · From refine +7: max SP +1% · From refine +9: physical damage against everything +1% · needs Lv 70)	g	0	{"slot":"shadow pendant","lv":70}
+24228	Soul Shadow Weapon (shadow weapon · ATK +1 for each refine step · MATK +1 for each refine step · MATK +1%, in all +2% from refine +7, in all +3% from refine +9 · needs Lv 70)	g	0	{"slot":"shadow weapon","lv":70}
+24229	Soul Shadow Earring (shadow earring · max HP +10 for each refine step · MATK +5, +1 for each refine step · From refine +7: max HP +1% · From refine +9: MATK +1% · needs Lv 70)	g	0	{"slot":"shadow earring","lv":70}
+24230	Soul Shadow Pendant (shadow pendant · max HP +10 for each refine step · MATK +5, +1 for each refine step · From refine +7: max SP +1% · From refine +9: MATK +1% · needs Lv 70)	g	0	{"slot":"shadow pendant","lv":70}
 24269	Knight Shadow Armor (shadow armor · max HP +10 for each refine step · SP cost of Bowling Bash -20%, -3% for each refine step)	g	0	{"slot":"shadow armor"}
 24270	Crusader Shadow Armor (shadow armor · max HP +10 for each refine step · Grand Cross damage +20%, +5% for each refine step)	g	0	{"slot":"shadow armor"}
 24271	Blacksmith Shadow Armor (shadow armor · max HP +10 for each refine step · Always: using Weapon Perfection gives for 50 s: Physical damage against enemies of every size +5%, -6% more from refine +7, +1% for each refine step from refine +7 · Magic damage against enemies of every size +5%, -6% more from refine +7, +1% for each refine step from refine +7)	g	0	{"slot":"shadow armor"}
@@ -3220,12 +3220,12 @@
 24317	Doram Magical Shadow Shield (shadow shield · max HP +10 for each refine step · MATK +3% · Always: using Bunch of Shrimp gives for 30 s: +5 SP every 5 s · Cooldown of Catnip Meteor -0.1 s for each refine step · From refine +7: Catnip Meteor damage +5% · From refine +9: Catnip Meteor damage +5%)	g	0	{"slot":"shadow shield"}
 24318	Super Novice Shadow Shield (shadow shield · max HP +1000, max SP +200 · max HP +10 for each refine step · Attack speed +2% for each level of Double Attack, +1% for each refine step · Variable cast time -2% for each level of Owl's Eye, -1% for each refine step · From refine +7: ATK +2% · MATK +2% · From refine +9: ATK +3% · MATK +3%)	g	0	{"slot":"shadow shield","max HP":1000,"max SP":200}
 24319	Gunslinger Shadow Shield (shadow shield · max HP +10 for each refine step · Critical damage +5% · Critical +2 for each level of Single Action, +1 for each refine step · From refine +7: critical damage +2% · From refine +9: critical damage +3%)	g	0	{"slot":"shadow shield"}
-28007	Crimson Katar [2] (katar · ATK 130 · ATK +5 for every 10 Base levels above 70, +refine step × itself, 225 at most · two hands · needs Lv 70)	g	130	{"slot":"weapon","ATK":130,"ic":"swords:gray"}
-28200	End Of The Horizon [1] (grenade launcher · ATK 410 · 5% chance: the target gets stun on ranged physical attacks · 5% chance: the target gets blind on ranged physical attacks · two hands · needs Lv 110)	g	240	{"slot":"weapon","ATK":410,"ic":"focus-2:gray"}
-28201	Southern Cross (grenade launcher · ATK 480 · 3% chance: the target gets curse on physical attacks · 10% chance: normal attacks also cast Cross Slash Lv 1, with a bow or gun 5% · two hands · needs Lv 141)	g	200	{"slot":"weapon","ATK":480,"ic":"focus-2:gray"}
-28380	Fresh Grass Necklace [1] (accessory · Perfect Dodge +5 · cooldown of Scar of Tarou -5 s · needs Lv 100)	g	10	{"slot":"accessory","Perfect Dodge":5}
-28604	Crimson Bible [2] (book · ATK 45 · ATK +5 for every 10 Base levels above 70, +refine step × itself, 225 at most · MATK +225, -225 more below refine +16, +refine step × itself below refine +16 · needs Lv 70)	g	45	{"slot":"weapon","ATK":45,"ic":"book:purple"}
-28705	Crimson Dagger [2] (dagger · ATK 55 · ATK +5 for every 10 Base levels above 70, +refine step × itself, 225 at most · MATK +225, -225 more below refine +16, +refine step × itself below refine +16 · needs Lv 70)	g	55	{"slot":"weapon","ATK":55,"ic":"sword:gray"}
+28007	Crimson Katar [2] (katar · ATK 130 · ATK +5 for every 10 Base levels above 70, +refine step × itself, 225 at most · two hands · needs Lv 70)	g	130	{"slot":"weapon","lv":70,"ATK":130,"ic":"swords:gray"}
+28200	End Of The Horizon [1] (grenade launcher · ATK 410 · 5% chance: the target gets stun on ranged physical attacks · 5% chance: the target gets blind on ranged physical attacks · two hands · needs Lv 110)	g	240	{"slot":"weapon","lv":110,"ATK":410,"ic":"focus-2:gray"}
+28201	Southern Cross (grenade launcher · ATK 480 · 3% chance: the target gets curse on physical attacks · 10% chance: normal attacks also cast Cross Slash Lv 1, with a bow or gun 5% · two hands · needs Lv 141)	g	200	{"slot":"weapon","lv":141,"ATK":480,"ic":"focus-2:gray"}
+28380	Fresh Grass Necklace [1] (accessory · Perfect Dodge +5 · cooldown of Scar of Tarou -5 s · needs Lv 100)	g	10	{"slot":"accessory","lv":100,"Perfect Dodge":5}
+28604	Crimson Bible [2] (book · ATK 45 · ATK +5 for every 10 Base levels above 70, +refine step × itself, 225 at most · MATK +225, -225 more below refine +16, +refine step × itself below refine +16 · needs Lv 70)	g	45	{"slot":"weapon","lv":70,"ATK":45,"ic":"book:purple"}
+28705	Crimson Dagger [2] (dagger · ATK 55 · ATK +5 for every 10 Base levels above 70, +refine step × itself, 225 at most · MATK +225, -225 more below refine +16, +refine step × itself below refine +16 · needs Lv 70)	g	55	{"slot":"weapon","lv":70,"ATK":55,"ic":"sword:gray"}
 670	Bag of Gold Coins	l	40		Bag of Gold Coins (only to sell)
 672	Bag of Bronze Coins	l	40		Bag of Bronze Coins (only to sell)
 674	Mithril Coin	l	4		Mithril Coin (only to sell)
@@ -5016,6 +5016,7 @@
 1220002	Kunai Of Nothing (attacks become Ghost, ATK 30)	e	0.1
 1220003	Kunai Of Shadow (attacks become Shadow, ATK 30)	e	0.1
 1220004	Kunai Of Hamaya (attacks become Holy, ATK 30)	e	0.1
+900000	Bell Thread (around a camp at night: wakes her when something walks or crawls in)	l	2
 
 0	Physical damage against Dragons +5%
 1	Physical damage against Dragons +25%
@@ -5175,16 +5176,17 @@
 4784	Damage taken from Demi-Humans -2%, -2 × (1 for each point of own AGI, +1 for each point of own VIT) / 80, rounded down% · Damage taken from Doram players -2%, -2 × (1 for each point of own AGI, +1 for each point of own VIT) / 80, rounded down% · Damage taken from human players -2%, -2 × (1 for each point of own AGI, +1 for each point of own VIT) / 80, rounded down% · Physical damage against everything +15% · Magic damage against everything +15% · Physical damage against everything +5 × (1 for each point of own STR, +1 for each point of own LUK) / 80, rounded down% · Critical +5 × (1 for each point of own STR, +1 for each point of own LUK) / 80, rounded down · Critical damage +15 × (1 for each point of own STR, +1 for each point of own LUK) / 80, rounded down% · MATK +150 × (1 for each point of own INT, +1 for each point of own DEX) / 80, rounded down · Fixed cast time -0.1 × (1 for each point of own INT, +1 for each point of own DEX) / 80, rounded down s, -0.1 × (1 for each point of own SPL, +1 for each point of own CON) / 60, rounded down s · Healing by own skills +10 × (1 for each point of own INT, +1 for each point of own DEX) / 80, rounded down% · Attack speed +7 × (1 for each point of own AGI, +1 for each point of own VIT) / 80, rounded down% · Max HP +7 × (1 for each point of own AGI, +1 for each point of own VIT) / 80, rounded down% · ATK +120 × (1 for each point of own POW, +1 for each point of own CRT) / 60, rounded down · C.Rate +7 × (1 for each point of own POW, +1 for each point of own CRT) / 60, rounded down · Magic damage against everything +7 × (1 for each point of own SPL, +1 for each point of own CON) / 60, rounded down% · Close-range physical damage +15 × (1 for each point of own STA, +1 for each point of own WIS) / 60, rounded down% · Ranged physical damage +15 × (1 for each point of own STA, +1 for each point of own WIS) / 60, rounded down% · Magic damage +15 × (1 for each point of own STA, +1 for each point of own WIS) / 60, rounded down%`.split('\n\n'),M=new Map(),S=new Map();T[0].split('\n').forEach(l=>{const i=l.indexOf('\t');M.set(+l.slice(0,i),l)});T[1].split('\n').forEach(l=>{const i=l.indexOf('\t');S.set(+l.slice(0,i),l.slice(i+1))});
 /* long: with what a thing is good for, as in the bag */
 const get=(k,long)=>{if(Array.isArray(k))return{n:k[0],t:k[1],w:k[2],g:k[3]||null};const p=(M.get(k)||k+'\tthing '+k+'\te\t0').split('\t');return{n:long&&p[5]||p[1],t:p[2],w:+p[3],g:p[4]?JSON.parse(p[4]):null}},bare=n=>n.replace(/ \(.*$/,''),slotless=n=>bare(n).replace(/ \[\d\]$/,'');
-const ky=r=>Array.isArray(r)?r[0]:r,gear=(g,x)=>g||x?Object.assign({},g||{},x||{}):null;
+/* a native of the market is sent as a number: his name is made out of it as the engine does it */const NT=[["Ald","Ber","Cor","Dag","Ede","Fal","Gar","Har","Ing","Jor","Kel","Lin","Mor","Nor","Osk","Per","Ral","Sel","Tor","Ulf","Val","Wen","Yor","Zan"],["a","an","ar","e","en","ia","ian","ic","ik","in","ina","is","o","on","or","ra","ric","rin","us","win"],["Ashby","Barrow","Brook","Carter","Dale","Fenn","Ford","Grove","Hollis","Kerr","Lowe","Mead","Nash","Oake","Pike","Reeve","Rowe","Slate","Thorpe","Vane","Ward","Yates"]],hh=(n,m)=>{let x=Math.imul(n+77,2654435761)>>>0;x^=x>>>13;x=Math.imul(x,1274126177+m*2)>>>0;return(x^x>>>16)>>>0},nn=i=>typeof i=='number'?NT[0][hh(i,1)%NT[0].length]+NT[1][hh(i,2)%NT[1].length]+' '+NT[2][hh(i,3)%NT[2].length]:i,FL=x=>typeof x=='number'?{m:x&1,f:x>>1}:x||{};
+const ky=r=>Array.isArray(r)?r[0]:r,gear=(g,x)=>{if(!g&&!x)return null;const o=Object.assign({},g||{},x||{});if(o.d){o.all=o.d[0]+'% → '+o.d[1]+'% less damage from every hit';delete o.d}return o};
 const open=D=>{if(D._g)return D;D._g=1;D.ty=D.ty||{};const ty=g=>{D.ty[bare(g.n).toLowerCase()]=g.t};
 if(D.cats)D.buy=D.buy.map(r=>{const g=get(r[0]),x=r[3]||{};ty(g);const o=[g.n,r[1],r[2],x.h||0,g.w,gear(g.g,x.g),x.s||0,null,null,x.b||0];o.k=ky(r[0]);return o});
-if(D.th){D.buy=[];D.stalls=[];D.th.forEach(r=>{const g=get(r[0]),x=r[2]||{},i=D.stalls.length,o=r[3];ty(g);D.stalls.push({id:'',k:ky(r[0]),n:g.n,last:r[1]||0,more:r[4]||0,m:x.m||0,fr:x.f||0,i:['package','gray']});(typeof o[0]=='number'?[[null,o[0],'','',null,o[1]]]:o).forEach(q=>D.buy.push([g.n,q[1],q[5]||1,x.h||0,g.w,gear(g.g,x.g),x.s||0,null,null,x.b||0,i,q[0]==null?'G'+x.i:'#'+q[0],q[2],q[3],q[4]]))})}
+if(D.th){D.buy=[];D.stalls=[];D.th.forEach(r=>{const g=get(r[0]),x=FL(r[2]),i=D.stalls.length,o=r[3];ty(g);D.stalls.push({id:'',k:ky(r[0]),n:g.n,last:r[1]||0,more:r[4]||0,m:x.m||0,fr:x.f||0,i:['package','gray']});(typeof o[0]=='number'?[[null,o[0],'','',null,o[1]]]:o).forEach(q=>D.buy.push([g.n,q[1],q[5]||1,x.h||0,g.w,gear(g.g,x.g),x.s||0,null,null,x.b||0,i,q[0]==null?'G'+x.i:'#'+q[0],typeof q[2]=='number'?(D.sg||[])[q[2]]||'':q[2],nn(q[3]),q[4]]))})}
 /* favorites: [number, last real sale, {h, b, g}, [price in the other kind of shop, 's' shop or 'm' market]]. What isn't for sale in this window becomes D.gone, in a market a row without offers */
 if(D.fav){const H=new Set((D.th?D.stalls:D.buy).map(q=>q.k));D.fav0=D.fav.map(r=>ky(r[0]));D.gone=D.fav.filter(r=>!H.has(ky(r[0]))).map(r=>{const g=get(r[0]),x=r[2]||{};ty(g);return{gh:1,id:'',k:ky(r[0]),n:g.n,last:r[1]||0,o:r[3]||null,i:['package','gray'],x:[g.n,0,0,x.h||0,g.w,gear(g.g,x.g),0,null,null,x.b||0]}});if(D.th)D.stalls.push(...D.gone)}
 /* storage: [thing, in the bag, in storage, {l: his list, s: 1 the rest to storage}] */
 if(D.bx){D.buy=[];D.sell=[];D.li=D.li||{};D.bx.forEach(r=>{const g=get(r[0],1),x=r[3]||{},n=bare(g.n).toLowerCase();ty(g);if(x.l!=null)D.li[n]=[x.l,x.s||0];if(r[2])D.buy.push([g.n,0,r[2],r[1],g.w,null,0]);else D.sell.push([g.n,0,r[1],g.w,null,null,0])})}
 /* bag: [thing, how many, price, code of the list, {n: name, t: text, g: group, u: can be used, s: 1 the rest to storage, f: put aside for}] */
-if(D.bg)D.r=D.bg.map(r=>{const g=get(r[0],1),x=r[4]||{},i=g.n.indexOf(' ('),n=i<0?g.n:g.n.slice(0,i),t=i<0?'':g.n.slice(i+2,-1);return[x.n||n,r[1],g.w,x.t!=null?x.t:t,x.g||(g.t=='g'?'g':g.t=='i'?'u':g.t=='e'?/ Card$/.test(n)?'m':'a':'l'),r[2]||null,null,x.u||0,r[3]||0,x.s||0,g.t].concat(x.f?[x.f]:[])});
+if(D.bg)D.r=D.bg.map(r=>{const g=get(r[0],1),x=r[4]||{},i=g.n.indexOf(' ('),n=i<0?g.n:g.n.slice(0,i),t=i<0?'':g.n.slice(i+2,-1);return Object.assign([x.n||n,r[1],g.w,x.t!=null?x.t:t,x.g||(g.t=='g'?'g':g.t=='i'?'u':g.t=='e'?/ Card$/.test(n)?'m':'a':'l'),r[2]||null,null,x.u||0,r[3]||0,x.s||0,g.t].concat(x.f?[x.f]:[]))});
 if(D.packed)D.sell=D.sell.map(r=>{const g=get(r[0]),x=r[3]||{};ty(g);return[g.n,r[1],r[2],g.w,x.m==null?null:x.m,x.n||null,x.s||0,null,x.b||0,x.r||null,null].concat(x.k?[x.k]:[])});
-(D.want||[]).forEach(r=>{const g=get(r[0]);ty(g);const w=[g.n,r[1],0,g.w,0,null,0,null,r[5]||0,null];w.ro=[r[2],r[3],r[4]];w[2]=0;w.own=r[6]||0;D.sell.push(w)});
+(D.want||[]).forEach(r=>{const g=get(r[0]);ty(g);const w=[g.n,r[1],0,g.w,0,null,0,null,r[5]||0,null];w.ro=[r[2],r[3],nn(r[4])];w[2]=0;w.own=r[6]||0;D.sell.push(w)});
 if(D.sets)D.sets=D.sets.map(s=>[typeof s[0]=='number'?S.get(s[0])||'':s[0],s[1].map(q=>[typeof q[0]=='number'?slotless(get(q[0]).n):q[0],q[1]])]);return D};window.C3G={get,open}})();
